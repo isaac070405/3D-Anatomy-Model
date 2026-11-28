@@ -471,6 +471,12 @@ External iliac vein|Vena ilíaca externa
 Internal iliac vein|Vena ilíaca interna
 Popliteal artery|Arteria poplítea
 Popliteal vein|Vena poplítea
+Anterior tibial artery|Arteria tibial anterior
+Posterior tibial artery|Arteria tibial posterior
+Fibular artery|Arteria peronea
+Dorsalis pedis artery|Arteria dorsal del pie
+Anterior tibial veins|Venas tibiales anteriores
+Posterior tibial veins|Venas tibiales posteriores
 Great saphenous vein|Vena safena magna
 Small saphenous vein|Vena safena parva
 Lymphatic|Linfático

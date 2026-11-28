@@ -648,6 +648,12 @@ Plica fimbriata|Plica fimbriata|f
 Pons|Pons|m
 Popliteal artery|Arteria poplitea|f
 Popliteal vein|Vena poplitea|f
+Anterior tibial artery|Arteria tibialis anterior|f
+Posterior tibial artery|Arteria tibialis posterior|f
+Fibular artery|Arteria fibularis|f
+Dorsalis pedis artery|Arteria dorsalis pedis|f
+Anterior tibial veins|Venae tibiales anteriores|f
+Posterior tibial veins|Venae tibiales posteriores|f
 Popliteus|Musculus popliteus|m
 Portal vein|Vena portae hepatis|f
 Posterior auricular artery|Arteria auricularis posterior|f
