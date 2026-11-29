@@ -1816,7 +1816,24 @@ $('sliceopen').onclick = () => { sliceOpen = true; $('slicebox').style.display =
 // the segments are chained into closed loops and the loops are filled flat, drawn back to front: base tissue, muscle, bone, organs, nerves, vessels (larger loops first).
 const SEC_PRI = { skin: 0, fat: 0, muscular: 1, skeletal: 2, nervous: 4, circulatory: 5 }, SEC_BASE = 0xf1e6cf;
 const secPl = new THREE.Plane(), secInv = new THREE.Matrix4(), secP = new THREE.Vector3();
-let secLoops = [];
+let secLoops = [], secOpen = [];
+// join open chains end to end (tolerance 3 mm) into closed loops
+function stitch(chains) {
+  const T2 = 9e-6, ends = c => [[c.uv[0], c.uv[1]], [c.uv[c.uv.length - 2], c.uv[c.uv.length - 1]]], d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, rev = uv => { const r = new Float32Array(uv.length); for (let i = 0; i < uv.length; i += 2) { r[i] = uv[uv.length - 2 - i]; r[i + 1] = uv[uv.length - 1 - i]; } return r; };
+  const cat = (a, b) => { const r = new Float32Array(a.length + b.length); r.set(a); r.set(b, a.length); return r; };
+  const list = chains.slice(), loops = [];
+  for (let guard = 0; guard < 400 && list.length; guard++) {
+    const c = list[0], [h, t] = ends(c);
+    if (c.uv.length > 6 && d2(h, t) < T2) { loops.push(c); list.shift(); continue; }
+    let best = null;
+    for (let j = 1; j < list.length; j++) { const [h2, t2] = ends(list[j]); for (const [e, k, f] of [[t, h2, 0], [t, t2, 1], [h, t2, 2], [h, h2, 3]]) { const dd = d2(e, k); if (dd < T2 && (!best || dd < best.dd)) best = { j, f, dd }; } }
+    if (!best) { list.shift(); continue; } // no partner: drop it
+    const o2 = list[best.j]; list.splice(best.j, 1);
+    const u2 = o2.uv, uv = best.f === 0 ? cat(c.uv, u2) : best.f === 1 ? cat(c.uv, rev(u2)) : best.f === 2 ? cat(u2, c.uv) : cat(rev(u2), c.uv);
+    list[0] = { uv, o: c.o };
+  }
+  return loops;
+}
 function cutLoops(o, plane, c0, rt, up) {
   const g = o.geometry, pa = g.attributes.position; if (!pa || pa.isInterleavedBufferAttribute) return [];
   if (!g.boundingSphere) g.computeBoundingSphere();
@@ -1839,29 +1856,34 @@ function cutLoops(o, plane, c0, rt, up) {
     const e = []; if (pa_ !== pb) e.push(pa_ ? pt(a, b) : pt(b, a)); if (pb !== pc) e.push(pb ? pt(b, c) : pt(c, b)); if (pc !== pa_) e.push(pc ? pt(c, a) : pt(a, c));
     link(e[0], e[1]);
   }
-  const out = [], seen = new Uint8Array(pts.length / 3), m = o.matrixWorld;
-  for (let s0 = 0; s0 < seen.length; s0++) {
-    if (seen[s0] || nb0[s0] < 0 || nb1[s0] < 0) continue;
-    const chain = []; let prev = -1, cur = s0, closed = false;
+  const out = [], seen = new Uint8Array(nb0.length), m = o.matrixWorld, skin = o.userData.sys === 'skin';
+  const toUV = chain => { const uv = new Float32Array(chain.length * 2); chain.forEach((id, q) => { secP.set(pts[3 * id], pts[3 * id + 1], pts[3 * id + 2]).applyMatrix4(m).sub(c0); uv[2 * q] = secP.dot(rt); uv[2 * q + 1] = secP.dot(up); }); return uv; };
+  const walk = s0 => { const chain = []; let prev = -1, cur = s0, closed = false;
     for (let guard = 0; guard <= seen.length; guard++) {
       seen[cur] = 1; chain.push(cur);
       const nx_ = nb0[cur] !== prev ? nb0[cur] : nb1[cur]; if (nx_ < 0) break;
       if (nx_ === s0 && chain.length > 2) { closed = true; break; }
       if (seen[nx_]) break; prev = cur; cur = nx_;
     }
+    return { chain, closed }; };
+  // open chains start at their free ends so that they are collected whole; the body-surface pieces (torso, arms) are open at the joints and get stitched in buildCaps
+  if (skin) for (let s0 = 0; s0 < seen.length; s0++) if (!seen[s0] && nb0[s0] >= 0 && nb1[s0] < 0) { const w = walk(s0); if (w.chain.length > 1) secOpen.push({ uv: toUV(w.chain), o }); }
+  for (let s0 = 0; s0 < seen.length; s0++) {
+    if (seen[s0] || nb0[s0] < 0 || nb1[s0] < 0) continue;
+    const { chain, closed } = walk(s0);
     if (!closed || chain.length < 3) continue;
-    const uv = new Float32Array(chain.length * 2); let ar = 0;
-    chain.forEach((id, q) => { secP.set(pts[3 * id], pts[3 * id + 1], pts[3 * id + 2]).applyMatrix4(m).sub(c0); uv[2 * q] = secP.dot(rt); uv[2 * q + 1] = secP.dot(up); });
+    const uv = toUV(chain); let ar = 0;
     for (let q = 0; q < chain.length; q++) { const r = (q + 1) % chain.length; ar += uv[2 * q] * uv[2 * r + 1] - uv[2 * r] * uv[2 * q + 1]; }
     if (Math.abs(ar) / 2 > 3e-8) out.push({ uv, area: Math.abs(ar) / 2, o });
   }
   return out;
 }
 function buildCaps(plane, c0, n, rt, up, selLab) {
-  const loops = [];
+  const loops = []; secOpen = [];
   // the skin is hidden while the cut is drawn, but its outline is the base fill; the other layers count only when shown
   const skinVis = o => { while (o && o !== G.skin) { if (!o.visible) return false; o = o.parent; } return true; };
   model.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const sk = o.userData.sys === 'skin'; if (sk ? !skinVis(o) : !vis(o)) return; cutLoops(o, plane, c0, rt, up).forEach(l => loops.push(l)); });
+  stitch(secOpen).forEach(c => { let ar = 0; const n2 = c.uv.length / 2; for (let q = 0; q < n2; q++) { const r = (q + 1) % n2; ar += c.uv[2 * q] * c.uv[2 * r + 1] - c.uv[2 * r] * c.uv[2 * q + 1]; } if (Math.abs(ar) / 2 > 3e-8) loops.push({ uv: c.uv, area: Math.abs(ar) / 2, o: c.o }); });
   const pri = l => { const sy = l.o.userData.sys; return sy in SEC_PRI ? SEC_PRI[sy] : 3; };
   loops.sort((a, b) => pri(a) - pri(b) || b.area - a.area); secLoops = loops;
   const pos = [], col = [], cc = new THREE.Color();
