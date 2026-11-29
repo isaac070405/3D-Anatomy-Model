@@ -688,6 +688,8 @@ Flexor digitorum superficialis|Musculus flexor digitorum superficialis|m
 Flexor hallucis longus|Musculus flexor hallucis longus|m
 Flexor pollicis longus|Musculus flexor pollicis longus|m
 Flexor retinaculum|Retinaculum flexorum|n
+Extensor retinaculum|Retinaculum extensorum|n
+Extensor digitorum (forearm)|Musculus extensor digitorum|m
 Floor of the mouth|Pavimentum oris|n
 Fold|Plica|f
 Foramen|Foramen|n

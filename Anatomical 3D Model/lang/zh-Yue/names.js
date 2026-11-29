@@ -231,6 +231,7 @@ Extensor carpi radialis longus|橈側腕長伸肌
 Extensor carpi radialis brevis|橈側腕短伸肌
 Extensor digitorum (forearm)|指伸肌（前臂）
 Flexor retinaculum|屈肌支持帶
+Extensor retinaculum|伸肌支持帶
 Palmar aponeurosis|掌腱膜
 Thenar muscles|大魚際肌
 Supinator|旋後肌

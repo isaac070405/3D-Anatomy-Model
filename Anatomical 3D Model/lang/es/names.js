@@ -231,6 +231,7 @@ Extensor carpi radialis longus|Extensor radial largo del carpo
 Extensor carpi radialis brevis|Extensor radial corto del carpo
 Extensor digitorum (forearm)|Extensor de los dedos (antebrazo)
 Flexor retinaculum|Retináculo flexor
+Extensor retinaculum|Retináculo extensor
 Palmar aponeurosis|Aponeurosis palmar
 Thenar muscles|Músculos tenares
 Supinator|Supinador
