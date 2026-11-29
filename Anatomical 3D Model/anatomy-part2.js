@@ -1790,6 +1790,7 @@ const AX = {
   sagittal: { v: x => -0.3 + x * 0.6, ends: ['Right lateral', 'Left lateral'], x: 0.5 },
 };
 let axis = 'transverse';
+const SLC = { c0: null, rt: null, up: null };
 const LEG = [['Fat', '#e8c96a'], ['Bone', '#e6d8b8'], ['Muscle', '#a5473b'], ['Artery', '#b3322b'], ['Vein', '#3f5f8f'], ['Lung', '#d89a98'], ['Digestive', '#d68d81'], ['Kidney', '#9a4a3c'], ['Reproductive', '#c9866f'], ['Nerve', '#e8c452'], ['Brain and cord', '#d9b3ae'], ['Selected', '#e8801a']];
 $('legend').innerHTML = LEG.map(([n, c]) => '<span><i style="background:' + c + '"></i>' + n + '</span>').join('');
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 0.008);
@@ -1811,6 +1812,67 @@ addEventListener('resize', () => { if ($('slicebox').classList.contains('big')) 
 $('slicebig').onclick = () => { const b = $('slicebox').classList.toggle('big'); fitBig(); $('slicebig').title = b ? 'Make smaller' : 'Enlarge'; renderSlice(); };
 $('sliceclose').onclick = () => { sliceOpen = false; $('slicebox').style.display = 'none'; $('sliceopen').style.display = 'block'; Object.values(planes).forEach(p => { p.visible = false; }); };
 $('sliceopen').onclick = () => { sliceOpen = true; $('slicebox').style.display = 'block'; $('sliceopen').style.display = 'none'; renderSlice(); };
+// Filled cut faces. The model is built from surface meshes, so a plain cut shows only thin outlines. Each mesh is intersected with the cut plane,
+// the segments are chained into closed loops and the loops are filled flat, drawn back to front: base tissue, muscle, bone, organs, nerves, vessels (larger loops first).
+const SEC_PRI = { fat: 0, muscular: 1, skeletal: 2, nervous: 4, circulatory: 5 }, SEC_BASE = 0xf1e6cf;
+const secPl = new THREE.Plane(), secInv = new THREE.Matrix4(), secP = new THREE.Vector3();
+let secLoops = [];
+function cutLoops(o, plane, c0, rt, up) {
+  const g = o.geometry, pa = g.attributes.position; if (!pa || pa.isInterleavedBufferAttribute) return [];
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  secP.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);
+  if (Math.abs(plane.distanceToPoint(secP)) > g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis()) return [];
+  secInv.copy(o.matrixWorld).invert(); secPl.copy(plane).applyMatrix4(secInv);
+  const nx = secPl.normal.x, ny = secPl.normal.y, nz = secPl.normal.z, k = secPl.constant, P = pa.array, cnt = pa.count, d = new Float32Array(cnt), ix = g.index ? g.index.array : null, T = (ix ? ix.length : cnt) / 3;
+  let lo = 1e9, hi = -1e9;
+  for (let i = 0; i < cnt; i++) { const v = nx * P[3 * i] + ny * P[3 * i + 1] + nz * P[3 * i + 2] + k; d[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+  if (lo >= 0 || hi < 0) return [];
+  const ids = new Map(), pts = [], nb0 = [], nb1 = [];
+  const pt = (i, j) => { // crossing point on edge i (d >= 0) to j (d < 0); computed from the positive end so shared edges give identical numbers
+    const t = d[i] / (d[i] - d[j]), x = P[3 * i] + t * (P[3 * j] - P[3 * i]), y = P[3 * i + 1] + t * (P[3 * j + 1] - P[3 * i + 1]), z = P[3 * i + 2] + t * (P[3 * j + 2] - P[3 * i + 2]);
+    const key = Math.round(x * 1e6) + ',' + Math.round(y * 1e6) + ',' + Math.round(z * 1e6); let id = ids.get(key);
+    if (id === undefined) { id = pts.length; ids.set(key, id); pts.push(x, y, z); nb0.push(-1); nb1.push(-1); } return id; };
+  const link = (a, b) => { if (a === b) return; if (nb0[a] < 0) nb0[a] = b; else if (nb1[a] < 0) nb1[a] = b; if (nb0[b] < 0) nb0[b] = a; else if (nb1[b] < 0) nb1[b] = a; };
+  for (let t = 0; t < T; t++) {
+    const a = ix ? ix[3 * t] : 3 * t, b = ix ? ix[3 * t + 1] : 3 * t + 1, c = ix ? ix[3 * t + 2] : 3 * t + 2, pa_ = d[a] >= 0, pb = d[b] >= 0, pc = d[c] >= 0;
+    if (pa_ === pb && pb === pc) continue;
+    const e = []; if (pa_ !== pb) e.push(pa_ ? pt(a, b) : pt(b, a)); if (pb !== pc) e.push(pb ? pt(b, c) : pt(c, b)); if (pc !== pa_) e.push(pc ? pt(c, a) : pt(a, c));
+    link(e[0], e[1]);
+  }
+  const out = [], seen = new Uint8Array(pts.length / 3), m = o.matrixWorld;
+  for (let s0 = 0; s0 < seen.length; s0++) {
+    if (seen[s0] || nb0[s0] < 0 || nb1[s0] < 0) continue;
+    const chain = []; let prev = -1, cur = s0, closed = false;
+    for (let guard = 0; guard <= seen.length; guard++) {
+      seen[cur] = 1; chain.push(cur);
+      const nx_ = nb0[cur] !== prev ? nb0[cur] : nb1[cur]; if (nx_ < 0) break;
+      if (nx_ === s0 && chain.length > 2) { closed = true; break; }
+      if (seen[nx_]) break; prev = cur; cur = nx_;
+    }
+    if (!closed || chain.length < 3) continue;
+    const uv = new Float32Array(chain.length * 2); let ar = 0;
+    chain.forEach((id, q) => { secP.set(pts[3 * id], pts[3 * id + 1], pts[3 * id + 2]).applyMatrix4(m).sub(c0); uv[2 * q] = secP.dot(rt); uv[2 * q + 1] = secP.dot(up); });
+    for (let q = 0; q < chain.length; q++) { const r = (q + 1) % chain.length; ar += uv[2 * q] * uv[2 * r + 1] - uv[2 * r] * uv[2 * q + 1]; }
+    if (Math.abs(ar) / 2 > 3e-8) out.push({ uv, area: Math.abs(ar) / 2, o });
+  }
+  return out;
+}
+function buildCaps(plane, c0, n, rt, up, selLab) {
+  const loops = [];
+  model.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.userData.sys === 'skin' || !vis(o)) return; cutLoops(o, plane, c0, rt, up).forEach(l => loops.push(l)); });
+  const pri = l => { const sy = l.o.userData.sys; return sy in SEC_PRI ? SEC_PRI[sy] : 3; };
+  loops.sort((a, b) => pri(a) - pri(b) || b.area - a.area); secLoops = loops;
+  const pos = [], col = [], cc = new THREE.Color();
+  for (const l of loops) {
+    const hex = l.o.userData.sys === 'fat' ? SEC_BASE : selLab && l.o.userData.label === selLab ? 0xe8801a : l.o.material.color.getHex(); cc.setHex(hex);
+    const n2 = l.uv.length / 2, ring = []; for (let q = 0; q < n2; q++) ring.push(new THREE.Vector2(l.uv[2 * q], l.uv[2 * q + 1]));
+    let tri; try { tri = THREE.ShapeUtils.triangulateShape(ring, []); } catch (e) { tri = []; }
+    for (const f3 of tri) for (const q of f3) { const u = ring[q].x, v = ring[q].y; pos.push(c0.x + rt.x * u + up.x * v + n.x * 4e-4, c0.y + rt.y * u + up.y * v + n.y * 4e-4, c0.z + rt.z * u + up.z * v + n.z * 4e-4); col.push(cc.r, cc.g, cc.b); }
+  }
+  if (!pos.length) return null;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false })); mesh.renderOrder = -1000; mesh.frustumCulled = false; return mesh;
+}
 function renderSlice() {
   if (!sliceOpen) return;
   const A = AX[axis], v = A.v(A.x); model.updateMatrixWorld(true);
@@ -1820,7 +1882,7 @@ function renderSlice() {
   else if (axis === 'coronal') { n = V(0, 0, -1); c = V(0, 0.86, v); up = V(0, 1, 0); hh = 0.93; }
   else { n = V(1, 0, 0); c = V(v, 0.86, -0.02); up = V(0, 1, 0); hh = 0.93; }
   c.add(off); clip.setFromNormalAndCoplanarPoint(n, c); hh /= VW.z; VW.hh = hh;
-  const rt = new THREE.Vector3().crossVectors(n, up).normalize(); c.addScaledVector(rt, VW.x).addScaledVector(up, VW.y);
+  const rt = new THREE.Vector3().crossVectors(n, up).normalize(), c0 = c.clone(); SLC.c0 = c0; SLC.rt = rt; SLC.up = up.clone(); c.addScaledVector(rt, VW.x).addScaledVector(up, VW.y);
   cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.up.copy(up); cam.position.copy(c); cam.lookAt(c.clone().add(n)); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
   const scene = stage._scene, hid = [], swap = [], bg = scene.background, skinV = G.skin.visible;
   scene.children.forEach(o => { if (o !== model && o.visible) { o.visible = false; hid.push(o); } });
@@ -1829,7 +1891,9 @@ function renderSlice() {
   // the structure selected in the 3D view (its tab is open) is drawn in amber on the cut as well
   const selTab = $('sbar'), selLab = selTab && selTab.classList.contains('open') ? $('sbname').textContent : '';
   model.traverse(o => { if (o.isMesh) { swap.push([o, o.material]); o.material = bmat(selLab && o.userData.label === selLab ? 0xe8801a : o.material.color.getHex()); } });
+  const caps = buildCaps(clip, c0, n, rt, up, selLab); if (caps) scene.add(caps);
   r2.render(scene, cam);
+  if (caps) { scene.remove(caps); caps.geometry.dispose(); caps.material.dispose(); }
   swap.forEach(([o, m]) => { o.material = m; }); hid.forEach(o => { o.visible = true; }); G.skin.visible = skinV; scene.background = bg;
   Object.entries(planes).forEach(([k, p]) => { p.visible = $('showplane').checked && k === axis; });
   if (axis === 'transverse') planes.transverse.position.y = v; else if (axis === 'coronal') planes.coronal.position.z = v; else planes.sagittal.position.x = v;
