@@ -20,6 +20,7 @@ An interactive three.js model of the human body that runs in the browser with no
 - Live cross-sections on the transverse, coronal and sagittal planes.
 - Explode mode, X-ray and atlas colour modes, and region dissection with undo.
 - Preset views for the heart, thorax, kidneys, pelvis, breast, limbs, head and neck.
+- A Close-ups page (second tab in the panel, or `#closeups` in the address) with single-structure focuses and no sex setting: heart chambers and valves, the alveolar unit in three parts, the menstrual cycle, a bisected eye, the ear and the placenta. The eye, ear and placenta models exist only there.
 - Pinned notes, PNG snapshot, and export to OBJ + MTL or GLB.
 - Mobile dock and drawer, adaptive pixel ratio, and a screen-reader announcement region.
 

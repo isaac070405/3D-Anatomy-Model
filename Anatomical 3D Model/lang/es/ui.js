@@ -377,6 +377,38 @@ Special senses|Sentidos especiales
 Endocrine|Endocrino
 three.js failed to load.|No se pudo cargar three.js.
 View|Vista
+Explore Anatomy|Explorar anatomía
+Close-ups|Primeros planos
+Pages|Páginas
+Plate III · Single structures|Lámina III · Estructuras individuales
+Each focus shows one structure on its own, magnified or cut open. The page has no sex setting: every focus is the same for any body.|Cada enfoque muestra una sola estructura, ampliada o abierta. La página no tiene ajuste de sexo: cada enfoque es igual para cualquier cuerpo.
+Choose a focus|Elegir un enfoque
+Single alveolar unit, in three parts|Unidad alveolar única, en tres partes
+1. Airway to duct|1. Vía aérea hasta el conducto
+2. Alveolar sac|2. Saco alveolar
+3. Wall and barrier|3. Pared y barrera
+Menstrual cycle|Ciclo menstrual
+Ovaries and uterus|Ovarios y útero
+Pregnancy|Embarazo
+Placenta|Placenta
+Close-ups page|Página de primeros planos
+Explore Anatomy page|Página Explorar anatomía
+Heart: chambers and valves|Corazón: cavidades y válvulas
+Ovaries and uterus: the menstrual cycle|Ovarios y útero: el ciclo menstrual
+The heart is cut open at the depth set below. The right atrium and ventricle (blue side) send blood to the lungs through the pulmonary valve. The left atrium and ventricle (red side) send it to the body through the aortic valve. The tricuspid and mitral valves sit between atrium and ventricle on each side, held by chordae tendineae and papillary muscles.|El corazón se abre a la profundidad fijada abajo. La aurícula y el ventrículo derechos (lado azul) envían la sangre a los pulmones por la válvula pulmonar. La aurícula y el ventrículo izquierdos (lado rojo) la envían al cuerpo por la válvula aórtica. Las válvulas tricúspide y mitral están entre aurícula y ventrículo de cada lado, sujetas por las cuerdas tendinosas y los músculos papilares.
+Move the day slider (day 1 to 28). The uterine lining sheds over days 1 to 5, regrows as a follicle matures in the ovary, ovulation releases the oocyte on day 14, and the corpus luteum keeps the lining thick in the luteal phase.|Mueva el control de día (día 1 a 28). El endometrio se desprende en los días 1 a 5, vuelve a crecer mientras madura un folículo en el ovario, la ovulación libera el ovocito el día 14 y el cuerpo lúteo mantiene grueso el endometrio en la fase lútea.
+Alveolar unit 1 of 3: terminal bronchiole to alveolar duct|Unidad alveolar 1 de 3: bronquiolo terminal hasta el conducto alveolar
+Alveolar unit 2 of 3: atrium and alveolar sac|Unidad alveolar 2 de 3: atrio y saco alveolar
+Alveolar unit 3 of 3: wall and blood-air barrier|Unidad alveolar 3 de 3: pared y barrera hematogaseosa
+Eye (bisected, magnified about 3 times)|Ojo (seccionado, ampliado unas 3 veces)
+Ear (right, coronal section, magnified about 2 times)|Oído (derecho, corte coronal, ampliado unas 2 veces)
+Placenta (block section, term)|Placenta (corte en bloque, a término)
+Air flows from the terminal bronchiole (smooth muscle and ciliated lining, no gas exchange) into the respiratory bronchiole, where the first alveoli open off the wall, and on into the alveolar duct, a tube made of alveolar mouths. The pulmonary arteriole (blue) feeds each alveolus and the venule (red) drains it.|El aire pasa del bronquiolo terminal (músculo liso y epitelio ciliado, sin intercambio de gases) al bronquiolo respiratorio, donde se abren los primeros alvéolos en la pared, y sigue al conducto alveolar, un tubo formado por bocas alveolares. La arteriola pulmonar (azul) alimenta cada alvéolo y la vénula (roja) lo drena.
+The duct ends in an atrium and an alveolar sac, a cluster of alveoli that open into one space. Pores of Kohn in the shared walls let air pass between neighbours when an airway is blocked. Each alveolus is wrapped in one capillary network.|El conducto termina en un atrio y un saco alveolar, un grupo de alvéolos que se abren a un mismo espacio. Los poros de Kohn en las paredes compartidas dejan pasar aire entre vecinos si una vía aérea se obstruye. Cada alvéolo está envuelto por una red capilar.
+A cutaway alveolus shows surfactant over type I pneumocytes (about 95% of the wall), type II pneumocytes that make surfactant, an alveolar macrophage, and the capillary network. The inset stacks the blood-air barrier, 0.2 to 0.6 micrometres thick, with its thickness exaggerated: oxygen diffuses in and carbon dioxide out.|Un alvéolo abierto muestra el surfactante sobre los neumocitos tipo I (cerca del 95% de la pared), los neumocitos tipo II que lo producen, un macrófago alveolar y la red capilar. El recuadro apila la barrera hematogaseosa, de 0,2 a 0,6 micrómetros, con el grosor exagerado: el oxígeno difunde hacia la sangre y el dióxido de carbono hacia el alvéolo.
+A horizontal section through the right eye. Light passes the cornea, aqueous humour, pupil, lens and vitreous body to the retina. The wall has three layers: retina inside, choroid in the middle, sclera outside. The retina has a macula with a central fovea, and an optic disc where the optic nerve leaves. Two of the six extraocular muscles lie in the cut.|Corte horizontal del ojo derecho. La luz atraviesa la córnea, el humor acuoso, la pupila, el cristalino y el cuerpo vítreo hasta la retina. La pared tiene tres capas: retina por dentro, coroides en medio y esclerótica por fuera. La retina tiene una mácula con fóvea central y un disco óptico por donde sale el nervio óptico. Dos de los seis músculos extraoculares quedan en el corte.
+Outer ear: the auricle and the external acoustic meatus, ending at the tympanic membrane. Middle ear: an air-filled cavity with the malleus, incus and stapes, joined to the nasopharynx by the pharyngotympanic tube. Inner ear: the vestibule and semicircular canals (balance) and the cochlea (hearing), served by CN VIII.|Oído externo: el pabellón auricular y el conducto auditivo externo, que termina en la membrana timpánica. Oído medio: una cavidad con aire que contiene martillo, yunque y estribo, unida a la nasofaringe por la trompa auditiva. Oído interno: el vestíbulo y los conductos semicirculares (equilibrio) y la cóclea (audición), servidos por el nervio craneal VIII.
+Maternal spiral arteries open into the intervillous space and bathe the chorionic villi, which carry fetal blood in capillaries. The two bloods never mix: oxygen, nutrients and antibodies cross the villous barrier to the fetus, and carbon dioxide and wastes cross back. The umbilical cord carries two arteries (deoxygenated) and one vein (oxygenated).|Las arterias espirales maternas se abren al espacio intervelloso y bañan las vellosidades coriónicas, que llevan sangre fetal en capilares. Las dos sangres nunca se mezclan: oxígeno, nutrientes y anticuerpos cruzan la barrera velloso hacia el feto, y el dióxido de carbono y los desechos cruzan en sentido contrario. El cordón umbilical lleva dos arterias (desoxigenadas) y una vena (oxigenada).
 `;
   const map = new Map();
   TEXT.split('\n').forEach(l => { const i = l.indexOf('|'); if (i > 0) map.set(l.slice(0, i).trim(), l.slice(i + 1).trim()); });

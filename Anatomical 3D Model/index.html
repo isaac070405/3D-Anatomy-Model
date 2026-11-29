@@ -174,6 +174,17 @@
     #brainbox{left:8px;right:8px;max-height:calc(100vh - 80px)}
     #tip{display:none!important}
   }
+  /* two pages in one document: Explore Anatomy (default) and Close-ups, switched by the tabs at the top of the panel */
+  .pgtabs{display:flex;gap:6px;margin:0 0 14px}
+  .pgtab{flex:1;font:inherit;font-family:var(--font-heading);font-size:14px;font-weight:600;letter-spacing:.06em;background:transparent;color:var(--color-accent-700);border:1px solid var(--color-accent-500);border-radius:var(--radius-md,4px);padding:8px 8px;cursor:pointer}
+  .pgtab:hover{background:var(--color-accent-100)}
+  .pgtab.on{background:var(--color-accent-200)}
+  body:not(.page-close) .pg-close{display:none}
+  body.page-close .pg-explore{display:none}
+  body.page-close #slicebox,body.page-close #sliceopen,body.page-close #exbar,body.page-close #sbar,body.page-close #pinsvg,body.page-close #pinlbl,body.page-close #dock [data-d=slice],body.page-close #dock [data-d=search]{display:none!important}
+  #closeinfo{font-size:13px;line-height:1.5;margin:10px 0 0;text-align:justify;hyphens:auto}
+  #closeinfo b{font-family:var(--font-heading);font-size:18px;font-weight:600;display:block;margin-bottom:4px;text-align:left}
+  .cgrp{margin:0 0 4px}
   #loadbar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 24px 10px;box-sizing:border-box;background:color-mix(in oklab,var(--color-bg) 94%,transparent);border-top:1px solid var(--color-divider);font-family:var(--font-heading);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-700);transition:opacity .4s}
   #loadbar.done{opacity:0;pointer-events:none}
   #loadbar .lt{display:flex;justify-content:space-between;margin-bottom:5px;font-feature-settings:"tnum"}
@@ -206,11 +217,12 @@
 <div id="live" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></div>
 
 <aside class="panel" data-comment-anchor="e05a1aae89-aside">
-  <div class="kicker">Plate II · Systems of the body</div>
-  <h1>Human anatomy</h1>
-  <p class="lede">A simplified model in anatomical position. Search for a part, peel the layers from skin to bone, explode the body into systems, click a structure to isolate it, and cut through the body with the slice view.</p>
+  <nav class="pgtabs" aria-label="Pages"><button class="pgtab on" type="button" data-pg="explore" aria-pressed="true">Explore Anatomy</button><button class="pgtab" type="button" data-pg="close" aria-pressed="false">Close-ups</button></nav>
+  <div class="kicker pg-explore">Plate II · Systems of the body</div>
+  <h1 class="pg-explore">Human anatomy</h1>
+  <p class="lede pg-explore">A simplified model in anatomical position. Search for a part, peel the layers from skin to bone, explode the body into systems, click a structure to isolate it, and cut through the body with the slice view.</p>
 
-  <div class="sec">
+  <div class="sec pg-explore">
     <h2>Anatomical directions</h2>
     <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="dirshow"> Show direction arrows on the body</label>
     <ul class="dlist" id="dirlist" style="display:none">
@@ -223,7 +235,7 @@
     </ul>
   </div>
 
-  <div class="sec">
+  <div class="sec pg-explore">
     <h2>Body</h2>
     <div class="sx" id="p-sex" role="group" aria-label="Sex of the body"><button class="b on" data-v="male" aria-pressed="true"><span class="gs" aria-hidden="true">&#9794;</span>Male</button><button class="b" data-v="female" aria-pressed="false"><span class="gs" aria-hidden="true">&#9792;</span>Female</button></div>
     <p id="sexnote" style="display:none"></p>
@@ -232,19 +244,19 @@
     <div class="tones" id="p-tone" role="group" aria-label="Skin tone"><button class="t on" data-v="plate" title="Plate (atlas)" aria-label="Plate (atlas)" style="background:#e7ddd2"></button><button class="t" data-v="3b2219" title="#3B2219" aria-label="Skin tone 1, darkest" style="background:#3b2219"></button><button class="t" data-v="8d5524" title="#8D5524" aria-label="Skin tone 2" style="background:#8d5524"></button><button class="t" data-v="c68642" title="#C68642" aria-label="Skin tone 3" style="background:#c68642"></button><button class="t" data-v="e0ac69" title="#E0AC69" aria-label="Skin tone 4" style="background:#e0ac69"></button><button class="t" data-v="f1c27d" title="#F1C27D" aria-label="Skin tone 5" style="background:#f1c27d"></button><button class="t" data-v="ffdbac" title="#FFDBAC" aria-label="Skin tone 6, lightest" style="background:#ffdbac"></button></div>
   </div>
 
-  <div class="sec">
+  <div class="sec pg-explore">
     <h2>Find a part</h2>
     <input class="inp" id="q" type="search" placeholder="Search a part, e.g. femur" aria-label="Search a part" autocomplete="off">
     <div id="qres" style="margin-top:6px"></div>
   </div>
 
-  <div class="sec" id="treesec">
+  <div class="sec pg-explore" id="treesec">
     <h2>Browse by system</h2>
     <div id="crumb" aria-live="polite">Nothing selected</div>
     <div id="tree" role="tree" aria-label="Anatomy by system, group and part"></div>
   </div>
 
-  <div class="sec">
+  <div class="sec pg-explore">
     <h2>Systems</h2>
     <div id="systems"></div>
     <div class="vlegend" aria-label="Vessel colour key">
@@ -259,7 +271,7 @@
     <input type="range" id="rough" min="0" max="1" step="0.01" value="0.55" aria-label="Surface roughness">
   </div>
 
-  <div id="bodyparts">
+  <div id="bodyparts" class="pg-explore">
   <div id="viewnote" aria-live="polite" style="display:none;font-size:12px;line-height:1.4;color:var(--color-neutral-700);margin:12px 0 0;padding:6px 8px;border:1px solid var(--color-divider);border-radius:var(--radius-md,4px)"></div>
   <div class="sec" id="g-brain">
     <h2>1. Brain and spine views</h2>
@@ -287,14 +299,9 @@
   <div class="sec" id="g-trunk">
     <h2>4. Thoracic and abdominal cavity</h2>
     <h3 class="sub">Heart</h3>
-    <div class="vr"><button class="b" data-r="greatvessels">Eight great vessels</button><button class="b" data-r="chambers">Chambers and valves</button><button class="b" data-r="coronary">Coronary arteries and veins</button></div>
-    <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0 6px"><input type="checkbox" id="hcut"> Heart cutaway (open the chambers)</label>
-    <div class="rowl"><span>Cut depth</span></div>
-    <input type="range" id="hdepth" min="-0.01" max="0.095" step="0.002" value="0.05" aria-label="Heart cut depth">
+    <div class="vr"><button class="b" data-r="greatvessels">Eight great vessels</button><button class="b" data-r="coronary">Coronary arteries and veins</button></div>
     <h3 class="sub">Lungs and diaphragm</h3>
     <div class="vb"><button class="b" data-v="thorax">Lungs and diaphragm</button></div>
-    <div class="vr"><button class="b" data-r="alveolus" id="alvbtn" aria-pressed="false">Single alveolar unit</button></div>
-    <input type="checkbox" id="alvshow" hidden aria-hidden="true">
     <div class="rowl" style="margin-top:8px"><span>Lung opacity</span></div>
     <input type="range" id="lungop" min="0.1" max="1" step="0.01" value="0.82" aria-label="Lung opacity">
     <h3 class="sub">The airway tubes</h3>
@@ -302,12 +309,7 @@
     <h3 class="sub">Renal</h3>
     <div class="vb"><button class="b" data-v="kidneys">Kidney</button><button class="b" data-v="kidneysback">Kidney from behind</button><button class="b" data-v="pelvis">Bladder and pelvis</button></div>
     <h3 class="sub">Reproductive organs</h3>
-    <div class="vb"><button class="b" data-v="repro">Reproductive organs</button><button class="b" data-v="reproside">Reproductive pelvis from the side</button><button class="b" data-v="cycle">Ovaries and uterus close-up (female)</button><button class="b" data-v="breast">Breast (female)</button><button class="b" data-v="breastside">Breast from the side (female)</button></div>
-    <div id="cyclebox" style="display:none">
-      <label for="cycleday" style="font-size:12px">Menstrual cycle, day <b id="cycledayn">1</b> of 28: <span id="cyclephase">Menstruation</span></label>
-      <input type="range" id="cycleday" min="1" max="28" step="1" value="1" aria-label="Menstrual cycle day">
-      <p id="cyclenote" style="font-size:12px;line-height:1.45;margin:6px 0 0"></p>
-    </div>
+    <div class="vb"><button class="b" data-v="repro">Reproductive organs</button><button class="b" data-v="reproside">Reproductive pelvis from the side</button><button class="b" data-v="breast">Breast (female)</button><button class="b" data-v="breastside">Breast from the side (female)</button></div>
     <h3 class="sub">Digestive</h3>
     <div class="vr"><button class="b" data-r="oesophagus">Oesophagus</button><button class="b" data-r="stomach">Stomach</button><button class="b" data-r="smallint">Small intestine</button><button class="b" data-r="largeint">Large intestine</button><button class="b" data-r="liver">Liver, gallbladder, bile duct</button><button class="b" data-r="pancreas">Pancreas and pancreatic duct</button><button class="b" data-r="digestall">All digestive</button></div>
     <h3 class="sub">Tonsils and lymphatic system</h3>
@@ -326,6 +328,36 @@
   </div>
   </div>
 
+  <div class="pg-close" id="closepanel">
+    <div class="kicker">Plate III · Single structures</div>
+    <h1>Close-ups</h1>
+    <p class="lede">Each focus shows one structure on its own, magnified or cut open. The page has no sex setting: every focus is the same for any body.</p>
+    <div class="sec" id="g-close">
+      <h2>Choose a focus</h2>
+      <h3 class="sub">Heart</h3>
+      <div class="vr cgrp"><button class="b" data-r="chambers">Chambers and valves</button></div>
+      <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:13px;margin:4px 0 6px;cursor:pointer"><input type="checkbox" id="hcut"> Heart cutaway (open the chambers)</label>
+      <div class="rowl"><span>Cut depth</span></div>
+      <input type="range" id="hdepth" min="-0.01" max="0.095" step="0.002" value="0.05" aria-label="Heart cut depth">
+      <h3 class="sub">Single alveolar unit, in three parts</h3>
+      <div class="vr cgrp"><button class="b" data-r="alvairway">1. Airway to duct</button><button class="b" data-r="alvsac">2. Alveolar sac</button><button class="b" data-r="alvwall">3. Wall and barrier</button></div>
+      <input type="checkbox" id="alvshow" hidden aria-hidden="true">
+      <h3 class="sub">Menstrual cycle</h3>
+      <div class="vb cgrp"><button class="b" data-v="cycle">Ovaries and uterus</button></div>
+      <div id="cyclebox" style="display:none">
+        <label for="cycleday" style="font-size:12px">Menstrual cycle, day <b id="cycledayn">1</b> of 28: <span id="cyclephase">Menstruation</span></label>
+        <input type="range" id="cycleday" min="1" max="28" step="1" value="1" aria-label="Menstrual cycle day">
+        <p id="cyclenote" style="font-size:12px;line-height:1.45;margin:6px 0 0"></p>
+      </div>
+      <h3 class="sub">Eye and ear</h3>
+      <div class="vr cgrp"><button class="b" data-r="closeeye">Eye</button><button class="b" data-r="closeear">Ear</button></div>
+      <h3 class="sub">Pregnancy</h3>
+      <div class="vr cgrp"><button class="b" data-r="placenta">Placenta</button></div>
+      <div class="btns"><button class="b" data-r="reset">Reset</button></div>
+      <div id="closeinfo" aria-live="polite"></div>
+    </div>
+  </div>
+
   <div class="sec" id="viewsec">
     <h2>Rendering</h2>
     <div class="vb" id="p-render"><button class="b" data-v="atlas">Atlas</button><button class="b" data-v="xray">X-ray</button></div>
@@ -333,7 +365,7 @@
     <div class="vb" id="p-present" style="margin-bottom:0"><button class="b" data-v="off">Explore</button><button class="b" data-v="on">Turntable</button></div>
   </div>
 
-  <div class="sec" id="layerssec">
+  <div class="sec pg-explore" id="layerssec">
     <h2>Body layers, skin to bone</h2>
     <input type="range" id="lyslider" min="0" max="13" step="1" value="0" aria-label="Peel body layers from skin to bone">
     <div class="tick"><span>Skin</span><span>Muscles</span><span>Organs</span><span>Bone</span></div>
@@ -342,13 +374,13 @@
     <div id="lylist"></div>
   </div>
 
-  <div class="sec">
+  <div class="sec pg-explore">
     <h2>Peel layers</h2>
     <input type="range" id="peel" min="0" max="3" step="1" value="0" aria-label="Peel layers from skin to bone">
     <div class="tick"><span>Skin</span><span>Muscle</span><span>Organs</span><span>Bone</span></div>
   </div>
 
-  <div class="sec" id="expsec">
+  <div class="sec pg-explore" id="expsec">
     <h2>Exploded view</h2>
     <div class="rowl"><span>Spread parts apart</span><b id="expn">0%</b></div>
     <input type="range" id="expsl" min="0" max="100" step="1" value="0" aria-label="Exploded view amount">
@@ -356,17 +388,17 @@
     <p class="parts" id="expnote" style="margin-top:6px">Every structure moves away from the midline in proportion to its distance from it, and from front to back as well. Skin and fat stay in place.</p>
   </div>
 
-  <div class="sec">
+  <div class="sec pg-explore">
     <h2>Dissect</h2>
     <div class="dz">Click any structure to select it. Its tab can hide it, and Undo brings hidden structures back.</div>
     <div id="dcount">Nothing removed</div>
     <div class="btns"><button class="b" id="undo">Undo</button><button class="b" id="restore">Put all back</button></div>
   </div>
 
-  <div class="sec info" id="info"></div>
+  <div class="sec pg-explore info" id="info"></div>
 
   <div class="foot">Left and right are the figure's own. Drag to turn, scroll to zoom. Downloads include the systems currently shown, minus removed parts.</div>
-  <div class="foot" style="border-top:0;padding-top:4px"><b>Keys:</b> Space resets the view, H hides the selected part, U undoes, X toggles X-ray, 1 2 3 set the cut to transverse, coronal or sagittal. Double-click a surface to leave a note on it.</div>
+  <div class="foot pg-explore" style="border-top:0;padding-top:4px"><b>Keys:</b> Space resets the view, H hides the selected part, U undoes, X toggles X-ray, 1 2 3 set the cut to transverse, coronal or sagittal. Double-click a surface to leave a note on it.</div>
   <nav class="foot" style="border-top:0;padding-top:4px" aria-label="Project documents"><a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/ACCESSIBILITY.md" target="_blank" rel="noopener">Accessibility</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/CITATION.cff" target="_blank" rel="noopener">Cite</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/SUPPORT.md" target="_blank" rel="noopener">Support</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-party notices</a></nav>
   <p class="disc" id="disc">This model does not exactly reflect the real body arrangement; <a href="known-limitations.html" target="_blank" rel="noopener">a few positional or displacement errors</a> may exist.</p>
 </aside>
@@ -412,7 +444,7 @@ window.__load={set:set,done:done,fail:fail};
 // bytes-to-percent helper: lo..hi is this file's share of the bar
 window.__load.span=function(lo,hi,t){return function(e){if(e&&e.lengthComputable&&e.total)set(lo+(hi-lo)*e.loaded/e.total,t)}};
 // Start after parsing: an earlier import() would evaluate the page modules before three-d-stage.js defines the element.
-function watch(){var mods=['anatomy-part1.js','anatomy-part2.js','layers.js','explode.js','camera-tools.js','explode-slider.js','shortcuts.js','perf.js','search.js','tree.js','regions.js','dock.js','snapshot.js','pins.js','privacy.js'],left=mods.length;
+function watch(){var mods=['anatomy-part1.js','anatomy-part2.js','layers.js','explode.js','camera-tools.js','explode-slider.js','shortcuts.js','perf.js','search.js','tree.js','regions.js','dock.js','snapshot.js','pins.js','privacy.js','closeups.js'],left=mods.length;
 // Re-importing a module already on the page returns its own evaluation promise, so this resolves once each script (top-level await included) has finished.
 mods.forEach(function(u){import('./'+u).catch(function(){}).then(function(){left--;if(window.__anat&&window.__anat.ready)set(95+4*(mods.length-left)/mods.length,left?'Starting tools':'Finishing')})});
 var pl=new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',r)});
@@ -438,5 +470,6 @@ setTimeout(done,60000);})();
 <script type="module" src="snapshot.js"></script>
 <script type="module" src="pins.js"></script>
 <script type="module" src="privacy.js"></script>
+<script type="module" src="closeups.js"></script>
 </body>
 </html>
