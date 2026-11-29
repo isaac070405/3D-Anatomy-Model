@@ -195,6 +195,7 @@ Show Visceral coverings|Mostrar cubiertas viscerales
 Show all|Mostrar todo
 Show all layers|Mostrar todas las capas
 Show cutting plane in the model|Mostrar el plano de corte en el modelo
+Cut the model with this plane|Cortar el modelo con este plano
 Show direction arrows on the body|Mostrar flechas de dirección sobre el cuerpo
 Show only this system|Mostrar solo este sistema
 Show selected structure only|Mostrar solo la estructura seleccionada

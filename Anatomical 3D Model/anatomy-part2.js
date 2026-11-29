@@ -1810,7 +1810,7 @@ const fitBig = () => { const b = $('slicebox').classList.contains('big'); SZ.w =
   r2.setSize(SZ.w, SZ.h, false); $('slice').style.width = SZ.w + 'px'; $('slice').style.height = SZ.h + 'px'; $('slicebox').style.width = (SZ.w + 26) + 'px'; };
 addEventListener('resize', () => { if ($('slicebox').classList.contains('big')) { fitBig(); renderSlice(); } });
 $('slicebig').onclick = () => { const b = $('slicebox').classList.toggle('big'); fitBig(); $('slicebig').title = b ? 'Make smaller' : 'Enlarge'; renderSlice(); };
-$('sliceclose').onclick = () => { sliceOpen = false; $('slicebox').style.display = 'none'; $('sliceopen').style.display = 'block'; Object.values(planes).forEach(p => { p.visible = false; }); };
+$('sliceclose').onclick = () => { $('cutmodel').checked = false; CUT.on = false; dropCut(); syncClip(); sliceOpen = false; $('slicebox').style.display = 'none'; $('sliceopen').style.display = 'block'; Object.values(planes).forEach(p => { p.visible = false; }); };
 $('sliceopen').onclick = () => { sliceOpen = true; $('slicebox').style.display = 'block'; $('sliceopen').style.display = 'none'; renderSlice(); };
 // Filled cut faces. The model is built from surface meshes, so a plain cut shows only thin outlines. Each mesh is intersected with the cut plane,
 // the segments are chained into closed loops and the loops are filled flat, drawn back to front: base tissue, muscle, bone, organs, nerves, vessels (larger loops first).
@@ -1878,25 +1878,35 @@ function cutLoops(o, plane, c0, rt, up) {
   }
   return out;
 }
-function buildCaps(plane, c0, n, rt, up, selLab) {
+function collectLoops(plane, c0, rt, up) {
   const loops = []; secOpen = [];
   // the skin is hidden while the cut is drawn, but its outline is the base fill; the other layers count only when shown
   const skinVis = o => { while (o && o !== G.skin) { if (!o.visible) return false; o = o.parent; } return true; };
   model.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const sk = o.userData.sys === 'skin'; if (sk ? !skinVis(o) : !vis(o)) return; cutLoops(o, plane, c0, rt, up).forEach(l => loops.push(l)); });
   stitch(secOpen).forEach(c => { let ar = 0; const n2 = c.uv.length / 2; for (let q = 0; q < n2; q++) { const r = (q + 1) % n2; ar += c.uv[2 * q] * c.uv[2 * r + 1] - c.uv[2 * r] * c.uv[2 * q + 1]; } if (Math.abs(ar) / 2 > 3e-8) loops.push({ uv: c.uv, area: Math.abs(ar) / 2, o: c.o }); });
   const pri = l => { const sy = l.o.userData.sys; return sy in SEC_PRI ? SEC_PRI[sy] : 3; };
-  loops.sort((a, b) => pri(a) - pri(b) || b.area - a.area); secLoops = loops;
+  loops.sort((a, b) => pri(a) - pri(b) || b.area - a.area); return loops;
+}
+// main = drawn in the 3D view: after everything else and without a depth test, so the flat cut face sits over the kept half of the model
+function capMesh(loops, c0, n, rt, up, selLab, shift, main) {
   const pos = [], col = [], cc = new THREE.Color();
   for (const l of loops) {
     const hex = l.o.userData.sys === 'fat' || l.o.userData.sys === 'skin' ? SEC_BASE : selLab && l.o.userData.label === selLab ? 0xe8801a : l.o.material.color.getHex(); cc.setHex(hex);
     const n2 = l.uv.length / 2, ring = []; for (let q = 0; q < n2; q++) ring.push(new THREE.Vector2(l.uv[2 * q], l.uv[2 * q + 1]));
     let tri; try { tri = THREE.ShapeUtils.triangulateShape(ring, []); } catch (e) { tri = []; }
-    for (const f3 of tri) for (const q of f3) { const u = ring[q].x, v = ring[q].y; pos.push(c0.x + rt.x * u + up.x * v + n.x * 4e-4, c0.y + rt.y * u + up.y * v + n.y * 4e-4, c0.z + rt.z * u + up.z * v + n.z * 4e-4); col.push(cc.r, cc.g, cc.b); }
+    for (const f3 of tri) for (const q of f3) { const u = ring[q].x, v = ring[q].y; pos.push(c0.x + rt.x * u + up.x * v + n.x * shift, c0.y + rt.y * u + up.y * v + n.y * shift, c0.z + rt.z * u + up.z * v + n.z * shift); col.push(cc.r, cc.g, cc.b); }
   }
   if (!pos.length) return null;
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false })); mesh.renderOrder = -1000; mesh.frustumCulled = false; return mesh;
+  const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false, transparent: main }));
+  mesh.renderOrder = main ? 1000 : -1000; mesh.frustumCulled = false; mesh.name = main ? 'cut_face' : 'slice_caps'; return mesh;
 }
+function buildCaps(plane, c0, n, rt, up, selLab) { secLoops = collectLoops(plane, c0, rt, up); return capMesh(secLoops, c0, n, rt, up, selLab, 4e-4, false); }
+// The slider can also cut the model in the main view: the renderer clips one half and the cut face is drawn flat. Region views keep their own plane in window.__regionClip.
+const CUT = { on: false, plane: new THREE.Plane(), mesh: null };
+function syncClip() { const r = stage._renderer; if (r) r.clippingPlanes = [...(window.__regionClip || []), ...(CUT.on ? [CUT.plane] : [])]; }
+window.__syncClip = syncClip;
+function dropCut() { if (CUT.mesh) { stage._scene.remove(CUT.mesh); CUT.mesh.geometry.dispose(); CUT.mesh.material.dispose(); CUT.mesh = null; } }
 function renderSlice() {
   if (!sliceOpen) return;
   const A = AX[axis], v = A.v(A.x); model.updateMatrixWorld(true);
@@ -1919,13 +1929,23 @@ function renderSlice() {
   r2.render(scene, cam);
   if (caps) { scene.remove(caps); caps.geometry.dispose(); caps.material.dispose(); }
   swap.forEach(([o, m]) => { o.material = m; }); hid.forEach(o => { o.visible = true; }); G.skin.visible = skinV; scene.background = bg;
-  Object.entries(planes).forEach(([k, p]) => { p.visible = $('showplane').checked && k === axis; });
+  Object.entries(planes).forEach(([k, p]) => { p.visible = $('showplane').checked && k === axis && !CUT.on; });
+  dropCut();
+  if (CUT.on) { // keep the lower part for a transverse cut so the face looks up at the viewer, otherwise the half behind the plane
+    const sg = axis === 'transverse' ? -1 : 1; CUT.plane.copy(clip); if (sg < 0) CUT.plane.negate();
+    CUT.mesh = capMesh(secLoops.filter(l => skinV || l.o.userData.sys !== 'skin'), c0, n.clone().multiplyScalar(sg), rt, up, selLab, 4e-4, true); if (CUT.mesh) stage._scene.add(CUT.mesh);
+  }
+  syncClip();
   if (axis === 'transverse') planes.transverse.position.y = v; else if (axis === 'coronal') planes.coronal.position.z = v; else planes.sagittal.position.x = v;
 }
-function setAxis(a) { axis = a; VW.x = 0; VW.y = 0; VW.z = 1; $('zlab').textContent = '100%'; $('sl').value = AX[a].x; const e = AX[a].ends; $('slends').innerHTML = '<span>' + e[0] + '</span><span>' + e[1] + '</span>'; renderSlice(); }
+function setAxis(a) { const was = axis; axis = a; VW.x = 0; VW.y = 0; VW.z = 1; $('zlab').textContent = '100%'; $('sl').value = AX[a].x; const e = AX[a].ends; $('slends').innerHTML = '<span>' + e[0] + '</span><span>' + e[1] + '</span>'; renderSlice(); if (CUT.on && was !== a) viewCut(); }
 $('axis').onchange = e => setAxis(e.target.value);
 $('sl').addEventListener('input', e => { AX[axis].x = +e.target.value; renderSlice(); });
 $('showplane').onchange = () => renderSlice();
+// fly to the side the cut face looks out of
+const CUTDIR = { transverse: [0, 1, 0.3], coronal: [0, 0.15, 1], sagittal: [-1, 0.15, 0.3] };
+function viewCut() { const go = window.__camFly; if (!go || !SLC.c0) return; const t = SLC.c0.clone(), d = Math.min(2, Math.max(0.8, stage._camera.position.distanceTo(stage._controls.target))); go(t.clone().addScaledVector(new THREE.Vector3(...CUTDIR[axis]).normalize(), d), t, 700); }
+$('cutmodel').onchange = () => { CUT.on = $('cutmodel').checked; if (!CUT.on) { dropCut(); syncClip(); } renderSlice(); if (CUT.on) viewCut(); };
 // click a coloured region of the cut to select that structure in the 3D view.
 // The slice camera looks along the cut normal and sees 8 mm past the plane, so a ray from the click, limited to that depth, finds the surface drawn there.
 window.requestSliceNow = requestSlice;

@@ -227,6 +227,7 @@ Show Visceral coverings|顯示內臟被覆
 Show all|全部顯示
 Show all layers|顯示所有層次
 Show cutting plane in the model|在模型中顯示切割平面
+Cut the model with this plane|用此切面切開模型
 Show direction arrows on the body|在身體上顯示方向箭頭
 Show only this system|只顯示此系統
 Show selected structure only|只顯示所選結構
