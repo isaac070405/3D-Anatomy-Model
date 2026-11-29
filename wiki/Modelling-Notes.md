@@ -1,6 +1,6 @@
 # Modelling Notes
 
-- Organ sizes run about 60–80% of textbook measurements so neighbouring structures fit without overlap.
+- Organ sizes vary by organ. Most solid organs are within about 70 to 120% of reference volumes (see research/part1-organ-size). The lungs, bladder and gallbladder are drawn at rest: lungs at end-expiration, bladder at first desire to void and gallbladder fasting. The lungs reach about 70% of the resting volume because the rib cage limits them.
 - Vessels that join major trunks (renal, testicular, gut arteries) belong to Circulatory so connections stay intact when systems are hidden.
 - Translucent walls (kidney cortex, stomach, bladder, prostate, scrotum) expose internal structure; subsurface effects are approximated with sheen and clearcoat.
 - Fine surface textures (gastric pits, filiform papillae, skin micro-rugae) are omitted because textures don't survive OBJ export.
@@ -12,9 +12,9 @@
 ---
 [← Anatomy review additions](Anatomy-Review-Additions) · [Home](Home)
 
-## Eye meshes
+## Eye geometry
 
-The eyeball (sclera, choroid, retina, vitreous body, cornea, iris and ciliary body, lens, suspensory ligament) uses meshes from feelpp/mesh.eye v1.1 (Zenodo 10.5281/zenodo.15630998, GPL-3.0-only; Chabannes, Prud'homme, Saigre, Sala, Szopos, Trophime). They load from `assets/eye.glb`, scaled to the sclera radius of the model, and the left eye is mirrored for the right. Solid names were matched from geometry (`scripts/eye_names.json`). The two retinal vessels in the source are not shown.
+The eyeball (sclera, choroid, retina, vitreous body, cornea, iris, pupil, lens, suspensory ligament) is built in code from spheres, open spherical shells and rings in `anatomy-part2.js`, scaled to the sclera radius of the model, with the left eye mirrored for the right. It uses no external mesh. The retinal vessels and ciliary body are not shown.
 
 ## Brain from the MNI template
 

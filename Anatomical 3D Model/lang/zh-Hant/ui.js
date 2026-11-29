@@ -9,6 +9,38 @@
 4. Thoracic and abdominal cavity|4. 胸腔和腹腔
 5. Upper limb|5. 上肢
 6. Lower limb|6. 下肢
+Transverse plane|橫切面（水平面）
+Coronal plane|冠狀面（額狀面）
+Sagittal plane|矢狀面
+Limbs|四肢
+Depth|深度
+Nerve signals|神經訊號
+splits top from bottom|將身體分為上下
+splits front from back|將身體分為前後
+splits right from left|將身體分為左右
+Hide private parts|隱藏私密部位
+Before you begin|開始之前
+This atlas shows the whole body, including the external genitalia and the breast. Choose whether to show these regions.|本圖譜顯示整個身體，包括外生殖器和乳房。請選擇是否顯示這些部位。
+Treated as private parts:|視為私密部位：
+The external genitalia (penis and scrotum, or vulva) and the buttocks.|外生殖器（陰莖和陰囊，或外陰）以及臀部。
+The female breast, including nipple and areola. The male chest is not treated as private.|女性乳房，包括乳頭和乳暈。男性胸部不視為私密部位。
+Hidden regions are covered by a neutral swimwear shape. The internal organs, such as the uterus, ovaries and prostate, stay available.|被隱藏的部位會以中性的泳裝形狀遮蓋。子宮、卵巢和前列腺等內部器官仍可查看。
+Show everything|顯示全部
+You can change this later under Body.|之後可在「身體」區段更改。
+Blue|藍色
+vein, carries deoxygenated blood.|靜脈，攜帶缺氧血。
+Red|紅色
+artery, carries oxygenated blood.|動脈，攜帶含氧血。
+Purple|紫色
+special case: pulmonary artery and vein, and the umbilical vessels. Their oxygen content is the reverse of the usual rule.|特殊情況：肺動脈和肺靜脈，以及臍帶血管。其含氧情況與一般規則相反。
+Distal|遠端
+Proximal|近端
+Afferent (toward CNS)|傳入（朝向中樞神經系統）
+Efferent (away from CNS)|傳出（離開中樞神經系統）
+Median (sagittal) plane|正中（矢狀）面
+toward a centre, such as sensory nerves to the CNS.|朝向中樞，例如感覺神經傳向中樞神經系統。
+away from it, such as motor nerves.|離開中樞，例如運動神經。
+Vessel colour key|血管顏色說明
 Afferent|傳入（向心）
 All digestive|全部消化系統
 Anatomical directions|解剖學方位
@@ -31,6 +63,7 @@ Body layers, skin to bone|身體層次，由皮膚至骨骼
 Body region|身體區域
 Bone|骨骼
 Brain and cord|腦與脊髓
+Other tissue|其他組織
 Brain axial|腦部橫切面
 Brain axial series|腦部橫切面系列
 Breast (female)|乳房（女性）
@@ -194,6 +227,7 @@ Show Visceral coverings|顯示內臟被覆
 Show all|全部顯示
 Show all layers|顯示所有層次
 Show cutting plane in the model|在模型中顯示切割平面
+Cut the model with this plane|用此切面切開模型
 Show direction arrows on the body|在身體上顯示方向箭頭
 Show only this system|只顯示此系統
 Show selected structure only|只顯示所選結構
@@ -374,6 +408,7 @@ Not available in Explode anatomy mode.|分解解剖模式下無法使用。
 Special senses|特殊感官
 Endocrine|內分泌
 three.js failed to load.|three.js 載入失敗。
+View|視角
 `;
   const map = new Map();
   TEXT.split('\n').forEach(l => { const i = l.indexOf('|'); if (i > 0) map.set(l.slice(0, i).trim(), l.slice(i + 1).trim()); });
@@ -403,7 +438,6 @@ three.js failed to load.|three.js 載入失敗。
     for (const [re, f] of RULES) { const m = t.match(re); if (m) return f(m); }
     return (Z() && Z().zh(t)) || null;
   }
-  const KEY = 'anatomy-zh-hant';
   const orig = new WeakMap();      // node or element+attribute -> original English
   const ATTRS = ['placeholder', 'title', 'aria-label'];
   const on = () => document.body.classList.contains('zh-on');
@@ -454,7 +488,7 @@ three.js failed to load.|three.js 載入失敗。
     finally { busy = false; mo.takeRecords(); }
   });
   function apply() {
-    const v = on(); document.documentElement.lang = v ? 'zh-Hant' : 'en';
+    const v = on(); document.documentElement.lang = v ? ((Z() && Z().pack) || 'zh-Hant') : 'en';
     busy = true; try { for (const r of roots()) { if (v) walk(r); else restore(r); } } finally { busy = false; mo.takeRecords(); }
   }
   const watched = new Set();

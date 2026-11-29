@@ -432,7 +432,7 @@ Superficial palmar arch|掌淺弓
 Deep palmar arch|掌深弓
 Deep palmar branch of ulnar artery|尺動脈掌深支
 Princeps pollicis artery|拇主要動脈
-Radialis indicis artery|示指橈側動脈
+Radialis indicis artery|食指橈側動脈
 Common palmar digital artery|指掌側總動脈
 Proper palmar digital artery|指掌側固有動脈
 Dorsal metacarpal artery|掌背動脈
@@ -471,6 +471,12 @@ External iliac vein|髂外靜脈
 Internal iliac vein|髂內靜脈
 Popliteal artery|膕動脈
 Popliteal vein|膕靜脈
+Anterior tibial artery|脛前動脈
+Posterior tibial artery|脛後動脈
+Fibular artery|腓動脈
+Dorsalis pedis artery|足背動脈
+Anterior tibial veins|脛前靜脈
+Posterior tibial veins|脛後靜脈
 Great saphenous vein|大隱靜脈
 Small saphenous vein|小隱靜脈
 Lymphatic|淋巴
@@ -1282,7 +1288,7 @@ Urethral opening (female)|尿道口（女性）
 Breast adipose tissue|乳房脂肪組織
 Lactiferous ducts|輸乳管
 Breast lobe and lobule|乳腺葉及小葉
-Acini (milk-producing alveoli)|腺泡（分泌乳汁的肺泡）
+Acini (milk-producing alveoli)|腺泡（分泌乳汁）
 Fibrous connective tissue (breast, right)|纖維結締組織（右乳）
 Fibrous connective tissue (breast, left)|纖維結締組織（左乳）
 Retromammary space and pectoral fascia|乳房後間隙及胸筋膜
@@ -1403,8 +1409,10 @@ Bones and cartilage|骨骼及軟骨
   const zh = en => { if (!en) return null; if (!cache.has(en)) cache.set(en, tr(en)); return cache.get(en); };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const KEY = 'anatomy-zh-hant';
-  let on = true; try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { }
+  // PACK is this pack's id. KEY holds the chosen language: 'zh-Hant', 'zh-Hans' or 'en'. Chinese labels are on only when the choice is this pack.
+  const PACK = 'zh-Hant', KEY = 'anatomy-lang';
+  let on = true;
+  try { const s = localStorage.getItem(KEY); on = s ? s === PACK : localStorage.getItem('anatomy-zh-hant') !== 'off'; } catch (e) { }
 
   const style = document.createElement('style');
   style.textContent = `
@@ -1412,14 +1420,26 @@ Bones and cartilage|骨骼及軟骨
   body.zh-on .zh{display:inline}
   body.zh-on [data-zh]::after{content:" " attr(data-zh);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;font-weight:400;font-size:.94em;letter-spacing:.02em;opacity:.85}
   #tip[data-zh]::after{display:block;margin-top:2px}
-  #zhbtn{margin:0 0 8px}`;
+  #langsw{position:fixed;right:24px;top:24px;z-index:5;display:flex;flex-direction:column;align-items:flex-end}
+  body.present #langsw{display:none}
+  #langsw .lbtn{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;color:var(--color-accent-700);background:color-mix(in oklab,var(--color-bg) 94%,transparent);border:1px solid var(--color-accent-500);border-radius:var(--radius-md,4px);padding:6px 10px;cursor:pointer;box-shadow:var(--shadow-sm)}
+  #langsw .lbtn:hover,#langsw .lbtn[aria-expanded=true]{background:var(--color-accent-100)}
+  #langsw .lbtn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px)}
+  #langsw .lm{margin-top:4px;min-width:100%;background:var(--color-bg);border:1px solid var(--color-divider);border-radius:var(--radius-md,4px);box-shadow:var(--shadow-sm);overflow:hidden}
+  #langsw .lm[hidden]{display:none}
+  #langsw .lo{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;font:inherit;font-size:13px;white-space:nowrap;color:var(--color-accent-700);background:transparent;border:0;padding:7px 12px;cursor:pointer}
+  #langsw .lo+.lo{border-top:1px solid var(--color-accent-200)}
+  #langsw .lo:hover{background:var(--color-accent-100)}
+  #langsw .lo.on{background:var(--color-accent-200);font-weight:600}
+  #langsw .lz{font-family:inherit;font-size:.94em}`;
   document.head.appendChild(style);
   document.body.classList.toggle('zh-on', on);
 
   window.__zh = {
+    pack: PACK,
     zh,
     // html to place after a name that is built with innerHTML; empty when there is no Chinese name
-    tag: en => { const z = zh(en); return z ? ' <span class="zh" lang="zh-Hant">' + esc(z) + '</span>' : ''; },
+    tag: en => { const z = zh(en); return z ? ' <span class="zh" lang="' + PACK + '">' + esc(z) + '</span>' : ''; },
     // for an element whose text is set with textContent: the Chinese name is drawn by CSS and never enters textContent
     set: (el, en) => { const z = zh(en); if (z) { el.dataset.zh = z; el.lang = 'en'; } else delete el.dataset.zh; },
     get on() { return document.body.classList.contains('zh-on'); },
@@ -1427,9 +1447,35 @@ Bones and cartilage|骨骼及軟骨
 
   const lede = document.querySelector('.panel .lede');
   if (lede) {
-    const b = document.createElement('button'); b.className = 'b'; b.id = 'zhbtn'; b.type = 'button';
-    const paint = () => { const v = document.body.classList.contains('zh-on'); b.textContent = v ? '繁體中文標籤：開 · Chinese labels on' : '繁體中文標籤：關 · Chinese labels off'; b.setAttribute('aria-pressed', v); };
-    b.onclick = () => { const v = !document.body.classList.contains('zh-on'); document.body.classList.toggle('zh-on', v); try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) { } paint(); };
-    paint(); lede.insertAdjacentElement('afterend', b);
+    // language switch. Choosing the other Chinese pack saves the choice and reloads, because the loader picks one pack per page.
+    // LANGS-BEGIN
+    const LANGS = [
+      { id: 'zh-Hant', label: 'Traditional Chinese', native: '繁體中文' },
+      { id: 'en', label: 'English' },
+      { id: 'zh-Hans', label: 'Simplified Chinese', native: '简体中文' },
+      { id: 'zh-Yue', label: 'Cantonese', native: '廣東話' },
+      { id: 'es', label: 'Spanish', native: 'Español' },
+      { id: 'la', label: 'Latin', native: 'Latina' },
+    ];
+    // LANGS-END
+    const box = document.createElement('div'); box.id = 'langsw';
+    box.innerHTML = '<button type="button" class="lbtn" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="langcur"></span></button><div class="lm" id="langmenu" role="radiogroup" aria-label="Language" hidden>' +
+      LANGS.map(l => '<button type="button" role="radio" class="lo" data-l="' + l.id + '" aria-checked="false"' + (l.planning ? ' disabled' : '') + '>' +
+        '<span class="ln">' + l.label + '</span>' +
+        (l.native ? '<span class="lz" lang="' + l.id + '">' + l.native + '</span>' : '') + '</button>').join('') + '</div>';
+    const btn = box.querySelector('#langbtn'), menu = box.querySelector('#langmenu');
+    const setOpen = v => { menu.hidden = !v; btn.setAttribute('aria-expanded', v); };
+    btn.addEventListener('click', () => setOpen(menu.hidden));
+    document.addEventListener('click', e => { if (!box.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+    const paint = () => { const cur = document.body.classList.contains('zh-on') ? PACK : 'en'; box.querySelectorAll('.lo').forEach(o => { const v = o.dataset.l === cur; o.classList.toggle('on', v); o.setAttribute('aria-checked', v); if (v) box.querySelector('#langcur').textContent = o.querySelector('.ln').textContent; }); };
+    box.addEventListener('click', e => {
+      const o = e.target.closest('.lo'); if (!o || o.disabled) return;
+      const id = o.dataset.l;
+      try { localStorage.setItem(KEY, id); } catch (err) { }
+      if (id !== 'en' && id !== PACK) { location.reload(); return; }
+      document.body.classList.toggle('zh-on', id === PACK); paint(); setOpen(false);
+    });
+    paint(); document.body.appendChild(box);
   }
 })();

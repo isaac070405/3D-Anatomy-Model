@@ -19,6 +19,10 @@ const PHARYNX = /^(Pharynx|Nasopharynx|Oropharynx|Laryngopharynx)|Pharyngeal ton
 const LYMPH = /lymph|Thoracic duct|Cisterna chyli|Peyer|tonsil|appendix|^Spleen|^Thymus|lacteal|Right lymphatic duct|Lymphatic/i;
 const LYMPH_NOT = /Sinoatrial|Atrioventricular|Omental appendices|Taenia|Thymus gland/;
 
+// lymphatic vessels and ducts belong only to the lymph, neck and tonsil views; organ and airway views would otherwise pick up a few by position
+const LYMPH_VESSEL = it => /lymphatic (vessel|trunk|duct)|lymph vessel|Thoracic duct|Cisterna chyli|(jugular|subclavian|lumbar|intestinal|bronchomediastinal) trunk/i.test(it.label) || (it.sys === 'lymphatic' && /vessel|trunk|duct/i.test(it.label));
+const LYMPH_VIEWS = new Set(['lymphatic', 'cervnodes', 'cisterna', 'nodes', 'lymphvessels', 'neck', 'tonsils']);
+
 const VIEWS = {
   // ───── head ─────
   eye: { name: 'Eye (right)', dir: [-0.55, 0.12, 1], test: any(and(S('senses', /Sclera|Choroid|Retina|Vitreous|Cornea|Iris|Lens|Suspensory ligament of lens|Pupil|Lacrimal gland|Common tendinous ring|Trochlea/), rightSide), and(S('muscular', /rectus|oblique|Levator palpebrae/i), rightSide, Y(1.62, 1.68)), and(S('nervous', /Optic nerve|\(CN II\)|Oculomotor|Trochlear|Abducens/), rightSide, Y(1.6, 1.69))) },
@@ -91,7 +95,7 @@ function init() {
     saved.mesh.forEach((v, o) => { o.visible = v; });
     if (saved.hcut !== undefined && $('hcut').checked !== saved.hcut) { $('hcut').checked = saved.hcut; $('hcut').onchange && $('hcut').onchange(); }
     if (saved.group) saved.group.visible = false;
-    saved = null; rend.clippingPlanes = [];
+    saved = null; window.__regionClip = []; window.__syncClip && window.__syncClip();
   }
   function reset(flyHome) {
     restore(); current = null; note.style.display = 'none';
@@ -118,14 +122,14 @@ function init() {
     if (grp) grp.visible = true;
     items.forEach(it => {
       if (it.sys === 'skin') return;
-      const want = !!v.test(it);
+      const want = !!v.test(it) && (LYMPH_VIEWS.has(key) || !LYMPH_VESSEL(it));
       if (it.o.visible !== want) { saved.mesh.set(it.o, it.o.visible); it.o.visible = want; }
       if (want) on.add(it.sys);
     });
     SYS.forEach(s => { const k = s.k, vis = on.has(k) || (k === 'skin' && v.skin); G[k].visible = !!vis; const cb = document.querySelector(`#systems [data-k="${k}"] input`); if (cb) cb.checked = !!vis; });
     items.forEach(it => { if (it.sys !== 'skin' && it.o.visible && isVis(it.o)) { it.o.updateWorldMatrix(true, false); if (!it.o.geometry.boundingBox) it.o.geometry.computeBoundingBox(); box.union(tmp.copy(it.o.geometry.boundingBox).applyMatrix4(it.o.matrixWorld)); n++; } });
     if (v.hcut && !$('hcut').checked) { $('hcut').checked = true; $('hcut').onchange && $('hcut').onchange(); }
-    rend.clippingPlanes = v.cut ? [cutPlane] : [];
+    window.__regionClip = v.cut ? [cutPlane] : []; window.__syncClip && window.__syncClip();
     if (!n) { say(v.name + ' has no structures in this model yet'); note.style.display = 'block'; note.textContent = v.name + ': no structures found for this view.'; return; }
     plane(!!v.group); current = key; frame(box, v);
     note.style.display = 'block'; note.textContent = 'Showing: ' + v.name + '. Choose Reset to bring everything back.';
@@ -150,7 +154,7 @@ function init() {
       const k = b.dataset.r;
       if (k === 'reset') { reset(true); $('oldreset').click(); return; }
       if (k === 'alveolus') { const cb = $('alvshow'), on = !cb.checked; if (on) { if (saved) restore(); document.querySelectorAll('[data-r]').forEach(x => x.classList.remove('on')); $('oldreset').click(); }
-        cb.checked = on; cb.onchange({ target: cb }); plane(on); if (on && window.__alvG) { const bx = new THREE.Box3().setFromObject(window.__alvG); frame(bx, { dir: [0.04, 0.16, 1], pad: 0.95 }); } b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); note.style.display = on ? 'block' : 'none'; note.textContent = 'Showing: single alveolar unit (magnified). Press the button again or Reset to leave it.'; return; }
+        cb.checked = on; cb.onchange({ target: cb }); plane(on); if (on && window.__alvG) { const bx = new THREE.Box3(), tb = new THREE.Box3(); window.__alvG.updateWorldMatrix(true, true); window.__alvG.traverse(m => { if (m.isMesh && m.visible && isVis(m) && m.geometry) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); bx.union(tb.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld)); } }); if (bx.isEmpty()) bx.setFromObject(window.__alvG); frame(bx, { dir: [0.04, 0.16, 1], pad: 0.6 }); } b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); note.style.display = on ? 'block' : 'none'; note.textContent = 'Showing: single alveolar unit (magnified). Press the button again or Reset to leave it.'; return; }
       if (current === k) { reset(true); return; }   // pressing the active view again leaves it
       show(k); return;
     }

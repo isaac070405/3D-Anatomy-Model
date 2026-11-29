@@ -6,8 +6,10 @@ An interactive three.js model of the human body that runs in the browser with no
 
 [Known gaps](https://isaac070405.github.io/3D-Anatomy-Model/known-limitations.html) · [Wiki](wiki/Home.md) · [Layers view](https://isaac070405.github.io/3D-Anatomy-Model/layers.html)
 
+[![Sponsor isaac070405](https://img.shields.io/badge/Sponsor-isaac070405-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/isaac070405)
+
 > [!NOTE]
-> The model is a simplified teaching model. Shapes, sizes and positions are approximate, and organs run about 60 to 80% of textbook size. It is not for clinical use.
+> The model is a simplified teaching model. Shapes, sizes and positions are approximate, and most solid organs are within about 70 to 120% of reference volumes, the bladder and gallbladder are at resting size, and the lungs are about 70% of their resting volume ([research](research/part1-organ-size/README.md)). It is not for clinical use.
 
 ## Features
 
@@ -64,6 +66,10 @@ cp -r node_modules/@isaac070405/anatomy-lang-zh-hant "Anatomical 3D Model/lang/z
 
 You can also build a zip with `scripts/build_lang_pack.sh zh-Hant`. See `Anatomical 3D Model/lang/zh-Hant/README.md` for removal and editing.
 
+## Latin names and word-origin add-on
+
+`Anatomical 3D Model/lang/latin/` is an optional add-on that works with any language pack. Selecting a structure shows its Latin name (Terminologia Anatomica style, for example Musculus biceps brachii) and a Word origin card in the sidebar with the Greek or Latin source of each root, prefix and suffix, and a plain meaning (hepatic = liver related, hypo- = low). The card uses Traditional Chinese glosses when that pack is on, and English otherwise. To remove it, delete the folder and the `'latin'` entry in `ADDONS` in `lang/loader.js`. Edit entries in `lang/latin/data/*.json` and check them with `python3 scripts/check_latin_addon.py`.
+
 ## Project layout
 
 | Path | Contents |
@@ -71,10 +77,10 @@ You can also build a zip with `scripts/build_lang_pack.sh zh-Hant`. See `Anatomi
 | `Anatomical 3D Model/index.html` | Page, import map and interface |
 | `Anatomical 3D Model/anatomy-*.js` | Procedural geometry for each body region |
 | `Anatomical 3D Model/three-d-stage.js` | Scene, camera, selection and cross-section |
-| `Anatomical 3D Model/lang/` | Optional language packs. `lang/zh-Hant/` is the Traditional Chinese pack (names, interface text, search) |
+| `Anatomical 3D Model/lang/` | Optional language packs. `lang/zh-Hant/` is the Traditional Chinese pack (names, interface text, search). `lang/latin/` is the Latin name and word-origin add-on |
 | `Anatomical 3D Model/layers.js`, `explode.js`, `search.js`, `tree.js` | Peel layers, explode mode, search, anatomical tree |
-| `Anatomical 3D Model/assets/` | `eye.glb`, `mni_brain.glb` and brain volume data |
-| `scripts/` | Python converters for the eye, brain and TotalSegmentator output, and `build_lang_pack.sh` to zip a language pack |
+| `Anatomical 3D Model/assets/` | `mni_brain.glb`, brain volume data, and the male and female skin meshes (`Male_Realistic_BaseMesh.glb`, `Female_Realistic_BaseMesh.glb`) |
+| `scripts/` | Python converters for the brain and TotalSegmentator output, and `build_lang_pack.sh` to zip a language pack |
 | `wiki/` | System pages, interface guide and modelling notes |
 | `.github/workflows/pages.yml` | Deploys `Anatomical 3D Model/` to GitHub Pages on each push to `main` |
 
@@ -84,7 +90,11 @@ Enable Pages once under Settings, Pages, Source: GitHub Actions. Each push to `m
 
 ## Licence
 
-The code and documents written for this project are under the MIT licence (`LICENSE`). Third-party data keeps its own terms:
+The code and documents written for this project are under the MIT licence (`LICENSE`). Third-party items keep their own terms, listed in full in `THIRD_PARTY_NOTICES.md`:
 
-- `Anatomical 3D Model/assets/eye.glb` is derived from feelpp/mesh.eye v1.1 (Zenodo 10.5281/zenodo.15630998), GPL-3.0-only.
-- `Anatomical 3D Model/assets/mni_brain*` is derived from an ICBM 152 (MNI) T1 template, under the licence quoted in `THIRD_PARTY_NOTICES.md`.
+- three.js 0.184.0 (MIT), loaded from unpkg.
+- `Anatomical 3D Model/assets/mni_brain*`, derived from an ICBM 152 (MNI) T1 template, under the licence quoted in `THIRD_PARTY_NOTICES.md`.
+- `Anatomical 3D Model/assets/Male_Realistic_BaseMesh.glb` and `Female_Realistic_BaseMesh.glb`, from the Blender Studio Human Base Meshes bundle v1.4.1 (CC0).
+- TotalSegmentator dataset (CC BY 4.0), an optional input for `scripts/totalsegmentator_to_glb.py`.
+- `Anatomical 3D Model/_ds/` page styles, imported from Claude Design and treated as MIT with the rest of the repository.
+- Barlow, Barlow Condensed, Cormorant Garamond, Lora and Caveat fonts (SIL OFL 1.1), loaded from Google Fonts by the `_ds/` styles and the wireframes page.

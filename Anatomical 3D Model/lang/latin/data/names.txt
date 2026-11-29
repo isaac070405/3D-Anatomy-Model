@@ -1,0 +1,408 @@
+# Full names that are not built from the other lists: names with commas or brackets, plural names, bare fragments and special cases. One "English name|Latin name|gender" per line (x = plural, no agreement).
+# Checked first, so an entry here overrides anything the page would build.
+Genitals|Genitalia|x
+Teeth|Dentes|x
+Sutures and landmarks|Suturae et signa|x
+Vertebrae C1–L5|Vertebrae C1–L5|x
+Intervertebral discs|Disci intervertebrales|x
+Ribs 1–12|Costae I–XII|x
+Sesamoid bones|Ossa sesamoidea|x
+Joint ligaments and menisci|Ligamenta articulationum et menisci|x
+Iliofemoral ligament, lateral band|Ligamentum iliofemorale, pars lateralis|n
+Iliofemoral ligament, medial band|Ligamentum iliofemorale, pars medialis|n
+Floor of mouth, tongue and pharynx|Pavimentum oris, lingua et pharynx|n
+Neck, trunk and shoulder|Collum, truncus et cingulum membri superioris|n
+External oblique, aponeurosis|Musculus obliquus externus abdominis, aponeurosis|m
+Biceps brachii, tendon|Musculus biceps brachii, tendo|m
+Triceps brachii, tendon|Musculus triceps brachii, tendo|m
+Extensor digitorum (forearm)|Musculus extensor digitorum (antebrachium)|m
+Thenar muscles|Musculi thenaris|x
+Biceps femoris, long head|Musculus biceps femoris, caput longum|m
+Biceps femoris, short head|Musculus biceps femoris, caput breve|m
+Calcaneal (Achilles) tendon|Tendo calcaneus (Achillis)|m
+Deep fasciae|Fasciae profundae|x
+Fascia lata (thigh)|Fascia lata (femur)|f
+Crural fascia (leg)|Fascia cruris (crus)|f
+Brachial fascia (arm)|Fascia brachii (brachium)|f
+Antebrachial fascia (forearm)|Fascia antebrachii (antebrachium)|f
+Deep cervical fascia (investing layer)|Fascia cervicalis profunda (lamina superficialis)|f
+Rectus sheath, anterior lamina|Vagina musculi recti abdominis, lamina anterior|f
+Rectus sheath, posterior lamina|Vagina musculi recti abdominis, lamina posterior|f
+Posterior abdominal wall, back and pelvic floor|Paries posterior abdominis, dorsum et diaphragma pelvis|m
+Multifidus|Musculi multifidi|x
+Head and neck vessels|Vasa capitis et colli|x
+Deep temporal arteries|Arteriae temporales profundae|x
+Musculi pectinati|Musculi pectinati|x
+Trabeculae carneae|Trabeculae carneae|x
+Chordae tendineae|Chordae tendineae|x
+Tricuspid valve|Valva atrioventricularis dextra (valva tricuspidalis)|f
+Mitral valve|Valva atrioventricularis sinistra (valva mitralis)|f
+Coronary vessels|Vasa coronaria|x
+Great vessels|Vasa magna|x
+Descending thoracic aorta|Aorta thoracica (pars descendens)|f
+Head, neck and limbs|Caput, collum et membra|n
+Upper limb arteries|Arteriae membri superioris|x
+Pectoral branches|Rami pectorales|x
+Palmar carpal branches|Rami carpales palmares|x
+Upper limb veins|Venae membri superioris|x
+Brachial vein|Venae brachiales|x
+Radial veins|Venae radiales|x
+Ulnar veins|Venae ulnares|x
+Lower limb vessels|Vasa membri inferioris|x
+Cerebral vessels|Vasa cerebri|x
+Iliac, popliteal and saphenous vessels|Vasa iliaca, poplitea et saphena|x
+Nasal septum, perpendicular plate of ethmoid|Septum nasi, lamina perpendicularis ossis ethmoidalis|n
+Inferior nasal concha (mucosa)|Concha nasalis inferior (tunica mucosa)|f
+Ethmoid air cells|Cellulae ethmoidales|x
+Lungs|Pulmones|x
+Pulmonary arteries, intrapulmonary|Arteriae pulmonales, intrapulmonales|x
+Pulmonary veins, intrapulmonary|Venae pulmonales, intrapulmonales|x
+Alveoli|Alveoli pulmonis|x
+Single alveolar unit (magnified)|Unitas alveolaris singularis (aucta)|f
+Cartilage (ends before the terminal bronchiole)|Cartilago (usque ad bronchiolum terminalem)|f
+Pore of Kohn|Porus alveolaris (Kohn)|m
+Elastic fibres|Fibrae elasticae|x
+Lamellar bodies|Corpora lamellaria|x
+Lips and vestibule|Labia et vestibulum oris|x
+Transverse palatine folds (rugae)|Plicae palatinae transversae|x
+Fauces and tonsils (Waldeyer's ring)|Fauces et tonsillae (anulus lymphoideus pharyngis)|x
+Tonsillar crypts|Cryptae tonsillares|x
+Tongue, oral part|Lingua, pars oralis|f
+Tongue, pharyngeal part|Lingua, pars pharyngealis|f
+Fungiform papillae|Papillae fungiformes|x
+Vallate papillae|Papillae vallatae|x
+Foliate papillae|Papillae foliatae|x
+Salivary glands|Glandulae salivariae|x
+Esophagus, cervical part|Oesophagus, pars cervicalis|m
+Esophagus, upper thoracic part|Oesophagus, pars thoracica superior|m
+Esophagus, mid-thoracic part|Oesophagus, pars thoracica media|m
+Esophagus, lower thoracic part|Oesophagus, pars thoracica inferior|m
+Esophagus, abdominal part|Oesophagus, pars abdominalis|m
+Esophageal mucosa (longitudinal folds)|Tunica mucosa oesophagi (plicae longitudinales)|f
+Esophagus, tunica adventitia|Oesophagus, tunica adventitia|m
+Esophagus, abdominal serosa|Oesophagus, tunica serosa abdominalis|m
+Esophagus, longitudinal muscle layer|Oesophagus, stratum longitudinale|m
+Esophagus, circular muscle layer|Oesophagus, stratum circulare|m
+Stomach, cardia|Gaster, pars cardiaca|f
+Stomach, fundus|Gaster, fundus gastricus|f
+Stomach, body|Gaster, corpus gastricum|f
+Stomach, pyloric antrum|Gaster, antrum pyloricum|f
+Stomach, pyloric canal|Gaster, canalis pyloricus|f
+Stomach serosa|Gaster, tunica serosa|f
+Stomach, longitudinal muscle layer|Gaster, stratum longitudinale|f
+Stomach, circular muscle layer|Gaster, stratum circulare|f
+Stomach, oblique muscle layer|Gaster, fibrae obliquae|f
+Gastric mucosa (rugae)|Tunica mucosa gastrica (plicae gastricae)|f
+Short gastric arteries|Arteriae gastricae breves|x
+Liver, biliary tree, pancreas, spleen|Hepar, viae biliares, pancreas, splen|n
+Duodenum, superior part (bulb)|Duodenum, pars superior (bulbus)|n
+Duodenum, descending part|Duodenum, pars descendens|n
+Duodenum, horizontal part|Duodenum, pars horizontalis|n
+Duodenum, ascending part|Duodenum, pars ascendens|n
+Suspensory muscle of duodenum (ligament of Treitz)|Musculus suspensorius duodeni (ligamentum Treitz)|m
+Jejunum mucosa (plicae circulares)|Tunica mucosa jejuni (plicae circulares)|f
+Peyer's patch|Noduli lymphoidei aggregati (Peyer)|x
+Jejunal arteries (simple arcades, long vasa recta)|Arteriae jejunales (arcus simplices, vasa recta longa)|x
+Ileal arteries (multi-tier arcades, short vasa recta)|Arteriae ileales (arcus multiplices, vasa recta brevia)|x
+Omental appendices|Appendices omentales|x
+Transverse rectal fold (valves of Houston)|Plicae transversae recti|x
+Anal columns|Columnae anales|x
+Single tooth (magnified canine, cut lengthwise)|Dens singularis (caninus auctus, sectio longitudinalis)|m
+Dentinal tubules|Canaliculi dentinales|x
+Periodontal ligament|Desmodontium (ligamentum periodontale)|n
+Kidneys|Renes|x
+Renal pyramid (medulla)|Pyramis renalis (medulla)|f
+Renal vessels|Vasa renalia|x
+Suprarenal glands|Glandulae suprarenales|x
+Ureters|Ureteres|x
+Ureter, abdominal part|Ureter, pars abdominalis|m
+Ureter, pelvic part|Ureter, pars pelvica|m
+Ureter, intramural part|Ureter, pars intramuralis|m
+Bladder mucosa (rugae)|Tunica mucosa vesicae (plicae)|f
+Median umbilical ligament (urachus)|Ligamentum umbilicale medianum (urachus)|n
+Urethra, prostatic part|Urethra, pars prostatica|f
+Urethra, membranous part|Urethra, pars membranacea|f
+Tunica vaginalis (parietal layer)|Tunica vaginalis testis (lamina parietalis)|f
+Tunica vaginalis (visceral layer)|Tunica vaginalis testis (lamina visceralis)|f
+Testis, parenchyma|Testis, parenchyma testis|m
+Septula testis|Septula testis|x
+Seminiferous tubules|Tubuli seminiferi|x
+Efferent ductules|Ductuli efferentes testis|x
+Epididymis, head|Epididymis, caput|f
+Epididymis, body|Epididymis, corpus|f
+Epididymis, tail|Epididymis, cauda|f
+Rectoprostatic fascia (Denonvilliers)|Septum rectovesicale (Denonvilliers)|n
+Prostate, capsule|Prostata, capsula prostatae|f
+Prostate, peripheral zone|Prostata, zona peripherica|f
+Prostate, central zone|Prostata, zona centralis|f
+Prostate, transition zone|Prostata, zona transitionalis|f
+Prostatic ductule openings|Orificia ductulorum prostaticorum|x
+Buck's fascia|Fascia penis profunda (Buck)|f
+Prepuce (foreskin)|Praeputium penis|n
+Urethra, spongy part (bulbar)|Urethra, pars spongiosa (bulbaris)|f
+Urethra, spongy part (penile)|Urethra, pars spongiosa (penile)|f
+Sclera (eyeball)|Sclera (bulbus oculi)|f
+Suspensory ligament of lens|Zonula ciliaris (ligamentum suspensorium lentis)|f
+Pharyngotympanic (auditory) tube|Tuba auditiva (pharyngotympanica)|f
+Thyroid gland, right lobe|Glandula thyroidea, lobus dexter|f
+Thyroid gland, left lobe|Glandula thyroidea, lobus sinister|f
+Parathyroid glands, superior pair|Glandulae parathyroideae superiores|x
+Parathyroid glands, inferior pair|Glandulae parathyroideae inferiores|x
+Face, jaw, orbit and larynx|Facies, maxillae, orbita et larynx|f
+Superior alveolar nerves|Nervi alveolares superiores|x
+Deep temporal nerves|Nervi temporales profundi|x
+Short ciliary nerves|Nervi ciliares breves|x
+Supraclavicular nerves|Nervi supraclaviculares|x
+Cochlear root (CN VIII)|Radix cochlearis (nervus VIII)|f
+Vestibular root (CN VIII)|Radix vestibularis (nervus VIII)|f
+Deep structures|Structurae profundae|x
+3rd ventricle|Ventriculus tertius|m
+4th ventricle|Ventriculus quartus|m
+Cranial nerves|Nervi craniales|x
+Olfactory nerve (CN I)|Nervus olfactorius [I]|m
+Optic nerve (CN II)|Nervus opticus [II]|m
+Oculomotor nerve (CN III)|Nervus oculomotorius [III]|m
+Trochlear nerve (CN IV)|Nervus trochlearis [IV]|m
+Trigeminal nerve (CN V)|Nervus trigeminus [V]|m
+Abducens nerve (CN VI)|Nervus abducens [VI]|m
+Facial nerve (CN VII)|Nervus facialis [VII]|m
+Vestibulocochlear nerve (CN VIII)|Nervus vestibulocochlearis [VIII]|m
+Glossopharyngeal nerve (CN IX)|Nervus glossopharyngeus [IX]|m
+Vagus nerve (CN X)|Nervus vagus [X]|m
+Accessory nerve (CN XI)|Nervus accessorius [XI]|m
+Hypoglossal nerve (CN XII)|Nervus hypoglossus [XII]|m
+Brachial plexus, C5 root|Plexus brachialis, radix C5|m
+Forearm and hand nerves|Nervi antebrachii et manus|x
+Head and neck nodes|Nodi lymphoidei capitis et colli|x
+Occipital lymph nodes|Nodi lymphoidei occipitales|x
+Post-auricular (mastoid) lymph nodes|Nodi lymphoidei mastoidei (retroauriculares)|x
+Pre-auricular and parotid lymph nodes|Nodi lymphoidei preauriculares et parotidei|x
+Submental lymph nodes|Nodi lymphoidei submentales|x
+Submandibular lymph nodes|Nodi lymphoidei submandibulares|x
+Superficial cervical lymph nodes|Nodi lymphoidei cervicales superficiales|x
+Deep cervical lymph nodes|Nodi lymphoidei cervicales profundi|x
+Posterior triangle (accessory) lymph nodes|Nodi lymphoidei trigoni cervicalis posterioris (accessorii)|x
+Supraclavicular lymph nodes|Nodi lymphoidei supraclaviculares|x
+Pretracheal and paratracheal lymph nodes|Nodi lymphoidei pretracheales et paratracheales|x
+Thorax and upper limb nodes|Nodi lymphoidei thoracis et membri superioris|x
+Parasternal (internal thoracic) lymph nodes|Nodi lymphoidei parasternales|x
+Anterior mediastinal lymph nodes|Nodi lymphoidei mediastinales anteriores|x
+Tracheobronchial lymph nodes|Nodi lymphoidei tracheobronchiales|x
+Subcarinal lymph nodes|Nodi lymphoidei subcarinales|x
+Axillary lymph nodes, pectoral, central and apical groups|Nodi lymphoidei axillares, gruppi pectorales, centrales et apicales|x
+Epitrochlear lymph nodes|Nodi lymphoidei cubitales (supratrochleares)|x
+Abdominal and pelvic nodes|Nodi lymphoidei abdominis et pelvis|x
+Para-aortic (lumbar) lymph nodes|Nodi lymphoidei lumbales (para-aortici)|x
+Coeliac lymph nodes|Nodi lymphoidei coeliaci|x
+Superior mesenteric lymph nodes|Nodi lymphoidei mesenterici superiores|x
+Inferior mesenteric lymph nodes|Nodi lymphoidei mesenterici inferiores|x
+Mesenteric lymph nodes (jejunal and ileal)|Nodi lymphoidei mesenterici (jejunales et ileales)|x
+Colic lymph nodes|Nodi lymphoidei colici|x
+Gastric lymph nodes|Nodi lymphoidei gastrici|x
+Hepatic lymph nodes (porta hepatis)|Nodi lymphoidei hepatici (porta hepatis)|x
+Splenic hilar lymph nodes|Nodi lymphoidei splenici hilares|x
+Common iliac lymph nodes|Nodi lymphoidei iliaci communes|x
+External iliac lymph nodes|Nodi lymphoidei iliaci externi|x
+Internal iliac lymph nodes|Nodi lymphoidei iliaci interni|x
+Lower limb nodes|Nodi lymphoidei membri inferioris|x
+Superficial inguinal lymph nodes|Nodi lymphoidei inguinales superficiales|x
+Deep inguinal lymph nodes|Nodi lymphoidei inguinales profundi|x
+Popliteal lymph nodes|Nodi lymphoidei popliteales|x
+Lymphatic vessels, trunks and ducts|Vasa lymphatica, trunci et ductus|x
+Lymphatic vessels, deep cervical chain|Vasa lymphatica, catena cervicalis profunda|x
+Lymphatic vessels, iliac and inguinal chain|Vasa lymphatica, catena iliaca et inguinalis|x
+Lymphatic vessels, mesenteric (lacteals)|Vasa lymphatica mesenterii (vasa chylifera)|x
+Lymphatic vessels, collecting vessels of the arm|Vasa lymphatica collectoria membri superioris|x
+Lymphatic vessels, collecting vessels of the leg|Vasa lymphatica collectoria membri inferioris|x
+Magnified|Auctum|x
+basilar part|pars basilaris|f
+petrous part|pars petrosa|f
+Supra-orbital notch (foramen)|Incisura (foramen) supraorbitalis|f
+zygomatic process of temporal bone|processus zygomaticus ossis temporalis|m
+temporal process of zygomatic bone|processus temporalis ossis zygomatici|m
+frontal process|processus frontalis|m
+Posterior nasal aperture (choana)|Apertura nasalis posterior (choana)|f
+medial plate|lamina medialis|f
+lateral plate|lamina lateralis|f
+ramus|ramus|m
+condylar process|processus condylaris|m
+coronoid process|processus coronoideus|m
+angle|angulus|m
+mental tubercle|tuberculum mentale|n
+mental protuberance|protuberantia mentalis|f
+Piriform (nasal) aperture|Apertura piriformis|f
+anterior nasal spine|spina nasalis anterior|f
+maxillary|maxillaris|x
+mandibular|mandibularis|x
+supraspinous fossa|fossa supraspinata|f
+infraspinous fossa (subscapular fossa in front)|fossa infraspinata (fossa subscapularis anterius)|f
+lateral border|margo lateralis|m
+medial border|margo medialis|m
+superior border|margo superior|m
+superior angle|angulus superior|m
+inferior angle|angulus inferior|m
+suprascapular notch|incisura scapulae|f
+supraglenoid tubercle|tuberculum supraglenoidale|n
+infraglenoid tubercle|tuberculum infraglenoidale|n
+greater scapular (spinoglenoid) notch|incisura spinoglenoidalis|f
+Hamate, hook|Os hamatum, hamulus|n
+hook|hamulus|m
+Wrist (radiocarpal) joint|Articulatio radiocarpalis|f
+proximal|proximalis|x
+middle|media|x
+distal|distalis|x
+thumb|pollex|m
+index|index|m
+ring|digitus anularis|m
+little|digitus minimus|m
+great toe|hallux|m
+second toe|digitus secundus pedis|m
+third toe|digitus tertius pedis|m
+fourth toe|digitus quartus pedis|m
+little toe|digitus minimus pedis|m
+posterior process|processus posterior|m
+sustentaculum tali|sustentaculum tali|n
+fibular trochlea|trochlea fibularis|f
+medial tubercle|tuberculum mediale|n
+lateral tubercle|tuberculum laterale|n
+tuberosity|tuberositas|f
+clavicular part|pars clavicularis|f
+acromial part|pars acromialis|f
+spinal part|pars spinalis|f
+long head|caput longum|n
+short head|caput breve|n
+lateral head|caput laterale|n
+medial head|caput mediale|n
+tendon of long head|tendo capitis longi|m
+tendon of insertion|tendo insertionis|m
+Sartorius, gracilis and semitendinosus (pes anserinus)|Musculi sartorius, gracilis et semitendinosus (pes anserinus)|x
+tendon (behind medial malleolus to navicular tuberosity)|tendo (pone malleolum medialem ad tuberositatem ossis navicularis)|m
+tendon (groove on talus, under sustentaculum tali)|tendo (sulcus tali, sub sustentaculo tali)|m
+tendon (hooks round the pterygoid hamulus)|tendo (circum hamulum pterygoideum)|m
+tendinous intersection|intersectio tendinea|f
+descending part|pars descendens|f
+transverse part|pars transversa|f
+ascending part|pars ascendens|f
+sternocostal part|pars sternocostalis|f
+abdominal part|pars abdominalis|f
+iliocostalis|musculus iliocostalis|m
+longissimus|musculus longissimus|m
+spinalis|musculus spinalis|m
+anterior belly|venter anterior|m
+posterior belly|venter posterior|m
+inferior belly|venter inferior|m
+superior belly|venter superior|m
+intermediate tendon|tendo intermedius|m
+sternal head|caput sternale|n
+clavicular head|caput claviculare|n
+vertical part|pars verticalis|f
+superior oblique part|pars obliqua superior|f
+inferior oblique part|pars obliqua inferior|f
+Sinoatrial (SA) node, primary pacemaker|Nodus sinuatrialis (SA), stimulator primarius|m
+Atrioventricular (AV) node|Nodus atrioventricularis (AV)|m
+Atrioventricular bundle (bundle of His)|Fasciculus atrioventricularis (His)|m
+Purkinje fibres|Rami subendocardiales (fibrae Purkinje)|x
+dorsal carpal branch|ramus carpalis dorsalis|m
+Esophageal artery (from aorta)|Arteria oesophagealis (ex aorta)|f
+Sigmoid arteries|Arteriae sigmoideae|x
+cricothyroid branch|ramus cricothyroideus|m
+parietal branch|ramus parietalis|m
+Lateral nasal wall (mucosa)|Paries lateralis nasi (tunica mucosa)|m
+Superior meatus (posterior ethmoid cells open here)|Meatus nasi superior|m
+Middle meatus (frontal, maxillary and anterior ethmoid sinuses open here)|Meatus nasi medius|m
+Inferior meatus (nasolacrimal duct opens here)|Meatus nasi inferior|m
+Maxillary sinus opening (ostium)|Ostium sinus maxillaris|n
+Sphenoethmoidal recess (sphenoid sinus opens here)|Recessus sphenoethmoidalis|m
+Olfactory region (olfactory epithelium on the roof)|Regio olfactoria|f
+Floor of the nasal cavity (mucosa over the hard palate)|Pavimentum cavitatis nasi (tunica mucosa palati duri)|n
+Nasal vestibule (skin-lined entrance)|Vestibulum nasi|n
+Vibrissae (nasal hairs that filter dust)|Vibrissae|x
+Vallate (circumvallate) papillae|Papillae vallatae|x
+Lower oesophageal (gastro-oesophageal) sphincter|Sphincter oesophagi inferior (gastro-oesophageus)|m
+Gastric mucosa (rugae; Magenstrasse along the lesser curvature)|Tunica mucosa gastrica (plicae gastricae; via gastrica ad curvaturam minorem)|f
+Gastro-omental (gastroepiploic) artery|Arteria gastroomentalis (gastroepiploica)|f
+Gastro-omental (gastroepiploic) veins|Venae gastroomentales (gastroepiploicae)|x
+hooding fold|plica velata|f
+longitudinal fold|plica longitudinalis|f
+Transverse rectal fold (valve of Houston, upper)|Plica transversa recti (superior)|f
+Transverse rectal fold (valve of Houston, middle)|Plica transversa recti (media)|f
+Transverse rectal fold (valve of Houston, lower)|Plica transversa recti (inferior)|f
+Pectinate (dentate) line with anal valves and crypts|Linea pectinata cum valvulis et sinibus analibus|f
+deep part (voluntary)|pars profunda (voluntaria)|f
+superficial part (voluntary)|pars superficialis (voluntaria)|f
+subcutaneous part (voluntary)|pars subcutanea (voluntaria)|f
+Nasopharynx (behind the nose, above the soft palate; holds the pharyngeal tonsil and the auditory tube openings)|Pars nasalis pharyngis (nasopharynx)|f
+Oropharynx (behind the mouth, from the soft palate to the tip of the epiglottis; holds the palatine tonsils)|Pars oralis pharyngis (oropharynx)|f
+Laryngopharynx (hypopharynx, from the epiglottis to the cricoid cartilage; the piriform recesses lie beside the larynx)|Pars laryngea pharyngis (laryngopharynx)|f
+superficial part|pars superficialis|f
+deep part|pars profunda|f
+deep part (behind the mandibular ramus)|pars profunda (pone ramum mandibulae)|f
+upper|superior|x
+lower|inferior|x
+Uterus (womb)|Uterus|m
+Fimbriae|Fimbriae tubae uterinae|x
+Ovarian vessels|Vasa ovarica|x
+Dominant (Graafian) follicle|Folliculus ovaricus vesiculosus (Graaf)|m
+Labia majora|Labia majora pudendi|x
+Labia minora|Labia minora pudendi|x
+Urethral opening (female)|Ostium urethrae externum femininum|n
+Acini (milk-producing alveoli)|Acini (alveoli lactiferi)|x
+Fibrous connective tissue (breast, right)|Textus conjunctivus fibrosus (mamma dextra)|m
+Fibrous connective tissue (breast, left)|Textus conjunctivus fibrosus (mamma sinistra)|m
+Montgomery's glands|Glandulae areolares (Montgomery)|x
+Internal thoracic artery branches|Rami arteriae thoracicae internae|x
+Lateral thoracic artery branches|Rami arteriae thoracicae lateralis|x
+Intercostal nerve branches|Rami nervorum intercostalium|x
+Axillary lymph nodes|Nodi lymphoidei axillares|x
+Cooper's ligaments|Ligamenta suspensoria mammae (Cooper)|x
+inferior horn|cornu inferius|n
+ophthalmic division V1|divisio ophthalmica [V1]|f
+maxillary division V2|divisio maxillaris [V2]|f
+mandibular division V3|divisio mandibularis [V3]|f
+Trigeminal nerve (CN V, ganglion)|Nervus trigeminus [V], ganglion trigeminale|m
+Spinal cord, white matter|Medulla spinalis, substantia alba|f
+Spinal cord, grey matter (butterfly)|Medulla spinalis, substantia grisea|f
+white matter|substantia alba|f
+grey matter (butterfly)|substantia grisea|f
+Cauda equina, spinal nerve Co1|Cauda equina, nervus spinalis coccygeus|f
+Dorsal root ganglion Co1|Ganglion spinale coccygeum|n
+medial root|radix medialis|f
+digital branch to thumb|ramus digitalis ad pollicem|m
+digital branch to index finger|ramus digitalis ad indicem|m
+digital branch to middle finger|ramus digitalis ad digitum medium|m
+digital branch to ring finger (lateral half)|ramus digitalis ad digitum anularem (dimidium laterale)|m
+digital branch to ring finger (medial half)|ramus digitalis ad digitum anularem (dimidium mediale)|m
+digital branch to little finger|ramus digitalis ad digitum minimum|m
+L4–L5 roots|Radices L4–L5|x
+S1–S3 roots|Radices S1–S3|x
+inferior dental branches|rami dentales inferiores|x
+internal branch (sensory)|ramus internus (sensorius)|m
+external branch (motor to cricothyroid)|ramus externus (motorius ad musculum cricothyroideum)|m
+superior root (C1)|radix superior (C1)|f
+inferior root (C2–C3)|radix inferior (C2–C3)|f
+branch to infrahyoid muscles|ramus ad musculos infrahyoideos|m
+collecting vessels of the leg, deep|vasa collectoria cruris, profunda|x
+Lymphatic vessels, collecting vessels of the leg, deep|Vasa lymphatica collectoria cruris, profunda|x
+Trigeminal nerve (CN V, ophthalmic division V1)|Nervus trigeminus [V], divisio ophthalmica [V1]|m
+Trigeminal nerve (CN V, maxillary division V2)|Nervus trigeminus [V], divisio maxillaris [V2]|m
+Trigeminal nerve (CN V, mandibular division V3)|Nervus trigeminus [V], divisio mandibularis [V3]|m
+Magnified: Oxygen diffuses from the alveolus into the blood|Auctum: Oxygenium ex alveolo in sanguinem diffundit|x
+Magnified: Carbon dioxide diffuses from the blood into the alveolus|Auctum: Dioxidum carbonii ex sanguine in alveolum diffundit|x
+Magnified tooth: Gingiva (gum), with the gingival sulcus at the neck|Dens auctus: Gingiva, cum sulco gingivali ad collum dentis|m
+Thyroid and parathyroid|Glandulae thyroidea et parathyroideae|x
+Special senses|Organa sensuum|x
+Superficial veins|Venae superficiales|x
+Superficial muscles|Musculi superficiales|x
+Second muscle group|Musculi stratum secundum|x
+Intermediate muscles|Musculi intermedii|x
+Deep muscles|Musculi profundi|x
+Deepest muscles|Musculi profundissimi|x
+Visceral coverings|Tegumenta viscerum|x
+Anterior organs|Organa anteriora|x
+Deep organs|Organa profunda|x
+Deep nerves and vessels|Nervi et vasa profunda|x
+Capsules and ligaments|Capsulae et ligamenta|x
+Bones and cartilage|Ossa et cartilagines|x
+
+Vertebra C1|Atlas [Vertebra cervicalis I] (C1)|m
+Vertebra C2|Axis [Vertebra cervicalis II] (C2)|m

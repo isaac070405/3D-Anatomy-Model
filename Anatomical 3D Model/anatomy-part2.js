@@ -1,4 +1,5 @@
 import { stage, THREE, V, model, SYS, G, M, mat, reg, xf, sph, box, Y, seg, tube, SK, zc, skPt, MS, mm, belly, SU, DP, __nextMcount } from './anatomy-part1.js';
+import { RESCALE, reshape, reshapeGroup, mapPoint } from './anatomy-rescale.js';
 import './anatomy-extras.js';
 import './anatomy-alveolus.js';
 import './anatomy-tooth.js';
@@ -25,7 +26,9 @@ function uTube(name, pts, rf, mt, label, R = 14, sys = UR) {
 }
 const orient = (m, p, dir, axis = Y) => { m.position.copy(p); m.quaternion.setFromUnitVectors(axis, dir.clone().normalize()); return m; };
 // bladder (moderately filled), ellipsoid frame
-const Bc = V(0, 0.85, 0.038), BR = V(0.034, 0.028, 0.027);
+const BR = V(0.034 * RESCALE.bladder.k[0], 0.028 * RESCALE.bladder.k[1], 0.027 * RESCALE.bladder.k[2]);
+// the neck stays where the prostatic urethra starts (y 0.8242, z 0.0485); the centre moves up and back so the bladder grows upward and outward
+const Bc = V(0, 0.8242 + 0.9206 * BR.y, 0.0485 - 0.3902 * BR.z);
 const BW = (n, k = 1) => { const d = V(...n).normalize(); return Bc.clone().add(V(d.x * BR.x * k, d.y * BR.y * k, d.z * BR.z * k)); };
 const UO = s => BW([s * 0.4, -0.6, -0.69], 0.89), IUO = BW([0, -0.92, 0.39], 0.89), NECK = BW([0, -0.92, 0.39], 1.0);
 for (const s of [-1, 1]) {
@@ -214,7 +217,8 @@ for (const s of [-1, 1]) {
   rt(n('testicular_vein_cord'), cs(0.5, 1, 8, V(-s * 0.0022, 0, 0.0012)), 0.0016, mat.vein, lb('Testicular vein'), 8);
   tube('circulatory', n('testicular_artery_abdominal'), [[s * 0.055, 0.86, 0.066], [s * 0.061, 0.872, 0.045], [s * 0.057, 0.9, 0.012], [s * 0.049, 0.95, -0.022], [s * 0.035, 1.0, -0.03], [0.015 + s * 0.0045, 1.035, -0.024]], 0.0008, mat.artery, { label: lb('Testicular artery') });
   tube('circulatory', n('testicular_vein_abdominal'), [[s * 0.056, 0.859, 0.064], [s * 0.064, 0.871, 0.044], [s * 0.06, 0.9, 0.01], [s * 0.052, 0.95, -0.021], ...(s < 0 ? [[-0.03, 0.99, -0.026], [-0.022, 1.02, -0.022]] : [[0.036, 1.0, -0.028], [0.036, 1.046, -0.026]])], 0.0014, mat.vein, { label: lb('Testicular vein') });
-  tube('circulatory', n('inferior_epigastric_artery'), [[s * 0.066, 0.856, 0.056], [s * 0.05, 0.868, 0.074], [s * 0.045, 0.92, 0.09], [s * 0.04, 0.98, 0.096]], 0.0012, mat.artery, { label: lb('Inferior epigastric artery') });
+  const eiA = model.getObjectByName(n('external_iliac_artery')), eiP = eiA && eiA.geometry.parameters.path.getPoints(60).reduce((b, q) => q.distanceTo(V(s * 0.066, 0.856, 0.056)) < b.distanceTo(V(s * 0.066, 0.856, 0.056)) ? q : b); // origin sits on the external iliac artery
+  tube('circulatory', n('inferior_epigastric_artery'), [...(eiP ? [eiP.toArray()] : []), [s * 0.066, 0.856, 0.056], [s * 0.05, 0.868, 0.074], [s * 0.045, 0.92, 0.09], [s * 0.04, 0.98, 0.096]], 0.0012, mat.artery, { label: lb('Inferior epigastric artery') });
   // seminal vesicle: coiled blind sac slanting down and in on the back of the bladder
   const A = V(s * 0.03, 0.84, 0.006), B = V(s * 0.012, 0.824, 0.024), d = B.clone().sub(A), L = d.length(); d.normalize();
   const e1 = new THREE.Vector3().crossVectors(d, Y).normalize(), e2 = new THREE.Vector3().crossVectors(d, e1).normalize(), sv = [];
@@ -259,6 +263,8 @@ for (const s of [-1, 1]) {
   for (let i = 0; i < 6; i++) sph(RP, 'prostatic_ductule_opening_' + i, 0.00022, [(i % 2 ? 1 : -1) * 0.0022, 0.811 - 0.0025 * (i >> 1), 0.0468], rm.dark, { label: 'Prostatic ductule openings' });
   grid('rectoprostatic_fascia', 10, 10, (a, b) => V((b * 2 - 1) * (0.03 - 0.01 * a), 0.846 - 0.049 * a, -0.006 + 0.038 * a + 0.004 * Math.sin(Math.PI * a)), rm.fascia, 'Rectoprostatic fascia (Denonvilliers)').renderOrder = 3;
   grid('perineal_membrane', 10, 12, (a, b) => V((b * 2 - 1) * 0.05 * (1 - a), 0.782 + 0.024 * a, 0.028 + 0.046 * a), rm.memb, 'Perineal membrane').renderOrder = 3;
+  // size correction (research/part1-organ-size): the gland and its zones grow together about the base
+  reshapeGroup(G[RP], /^(prostat|anterior_fibromuscular|urethral_crest|seminal_colliculus)/, RESCALE.prostate.k, RESCALE.prostate.pivot);
 }
 // root and body of the penis, glans, spongy urethra
 {
@@ -295,7 +301,8 @@ for (const s of [-1, 1]) {
 {
   const dia = G.respiratory.getObjectByName('diaphragm');
   const ss = (a, b, x) => { const q = Math.min(1, Math.max(0, (x - a) / (b - a))); return q * q * (3 - 2 * q); }, ga = (x, c, w) => Math.exp(-(((x - c) / w) ** 2));
-  const A = 0.158, Bz = 0.094, z0 = -0.004, rOf = (x, z) => Math.hypot(x / A, (z - z0) / Bz);
+  // the dome ellipse is wider on the left (AL) and deeper behind (BzP) so the spleen, which lies against the left posterior ribs, sits under the dome instead of at its rim
+  const A = 0.158, AL = 0.176, Bz = 0.094, BzP = 0.106, z0 = -0.004, rOf = (x, z) => Math.hypot(x / (x > 0 ? AL : A), (z - z0) / (z < z0 ? BzP : Bz));
   const y0 = (x, z) => { const r = rOf(x, z), rc = Math.min(1, r), Ad = 0.0875 - 0.0075 * Math.tanh(x / 0.02); return 1.05 + 0.065 * (z - z0) / Bz / Math.max(1, r) + Ad * Math.pow(Math.max(0, 1 - rc * rc), 0.9) - 0.012 * ga(x, 0, 0.03) * ga(z, 0.03, 0.05); };
   const X0 = -0.17, Z0 = -0.11, D = 0.004, NX = 86, NZ = 56, N = NX * NZ;
   let top = new Float32Array(N).fill(-9), cap = new Float32Array(N).fill(9);
@@ -611,18 +618,18 @@ const PL = [ // [name, label, pts (right side positive x), radius]
   ['trunk_upper', 'Upper trunk (brachial plexus)', [[0.078, 1.432, -0.004], [0.1, 1.425, -0.002], [0.118, 1.418, 0]], 0.0028],
   ['trunk_middle', 'Middle trunk (brachial plexus)', [[0.078, 1.408, -0.004], [0.1, 1.406, -0.002], [0.118, 1.404, 0]], 0.0028],
   ['trunk_lower', 'Lower trunk (brachial plexus)', [[0.078, 1.384, -0.004], [0.1, 1.386, -0.002], [0.118, 1.388, 0]], 0.0028],
-  ['div_ant_upper', 'Anterior division, upper trunk (brachial plexus)', [[0.118, 1.418, 0], [0.145, 1.404, 0.008], [0.172, 1.388, 0.008]], 0.0019],
-  ['div_ant_middle', 'Anterior division, middle trunk (brachial plexus)', [[0.118, 1.404, 0], [0.145, 1.396, 0.007], [0.172, 1.388, 0.008]], 0.0019],
-  ['div_ant_lower', 'Anterior division, lower trunk (brachial plexus)', [[0.118, 1.388, 0], [0.145, 1.38, 0.004], [0.172, 1.372, 0.002]], 0.0019],
-  ['div_post_upper', 'Posterior division, upper trunk (brachial plexus)', [[0.118, 1.418, 0], [0.145, 1.398, -0.008], [0.172, 1.381, -0.007]], 0.0019],
-  ['div_post_middle', 'Posterior division, middle trunk (brachial plexus)', [[0.118, 1.404, 0], [0.145, 1.392, -0.008], [0.172, 1.381, -0.007]], 0.0019],
-  ['div_post_lower', 'Posterior division, lower trunk (brachial plexus)', [[0.118, 1.388, 0], [0.145, 1.384, -0.008], [0.172, 1.381, -0.007]], 0.0019],
-  ['cord_lateral', 'Lateral cord (brachial plexus)', [[0.172, 1.388, 0.008], [0.19, 1.372, 0.016], [0.2, 1.345, 0.016]], 0.0026],
-  ['cord_medial', 'Medial cord (brachial plexus)', [[0.172, 1.372, 0.002], [0.186, 1.358, 0.004], [0.2, 1.34, 0.002]], 0.0026],
-  ['cord_posterior', 'Posterior cord (brachial plexus)', [[0.172, 1.381, -0.007], [0.19, 1.365, -0.009], [0.2, 1.34, -0.012]], 0.0026],
-  ['musculocutaneous', 'Musculocutaneous nerve', [[0.2, 1.345, 0.016], [0.208, 1.31, 0.022], [0.222, 1.22, 0.026], [0.233, 1.12, 0.024], [0.24, 1.07, 0.02], [0.255, 1.0, 0.026], [0.268, 0.93, 0.03], [0.272, 0.88, 0.03]], 0.0022],
-  ['axillary', 'Axillary nerve', [[0.2, 1.34, -0.012], [0.21, 1.35, -0.03], [0.228, 1.37, -0.02], [0.236, 1.35, 0], [0.226, 1.32, 0.022]], 0.0022],
-  ['radial', 'Radial nerve', [[0.2, 1.34, -0.012], [0.21, 1.3, -0.022], [0.226, 1.24, -0.026], [0.236, 1.18, -0.016], [0.246, 1.12, 0.002], [0.252, 1.08, 0.014]], 0.0028],
+  ['div_ant_upper', 'Anterior division, upper trunk (brachial plexus)', [[0.118, 1.418, 0], [0.145, 1.404, 0.008], [0.156, 1.396, 0.018]], 0.0019],
+  ['div_ant_middle', 'Anterior division, middle trunk (brachial plexus)', [[0.118, 1.404, 0], [0.145, 1.398, 0.008], [0.156, 1.396, 0.018]], 0.0019],
+  ['div_ant_lower', 'Anterior division, lower trunk (brachial plexus)', [[0.118, 1.388, 0], [0.13, 1.378, 0.002], [0.14, 1.374, 0.004]], 0.0019],
+  ['div_post_upper', 'Posterior division, upper trunk (brachial plexus)', [[0.118, 1.418, 0], [0.138, 1.4, -0.008], [0.15, 1.382, -0.014]], 0.0019],
+  ['div_post_middle', 'Posterior division, middle trunk (brachial plexus)', [[0.118, 1.404, 0], [0.136, 1.392, -0.01], [0.15, 1.382, -0.014]], 0.0019],
+  ['div_post_lower', 'Posterior division, lower trunk (brachial plexus)', [[0.118, 1.388, 0], [0.134, 1.384, -0.01], [0.15, 1.382, -0.014]], 0.0019],
+  ['cord_lateral', 'Lateral cord (brachial plexus)', [[0.156, 1.396, 0.018], [0.182, 1.374, 0.03], [0.196, 1.346, 0.026]], 0.0026],
+  ['cord_medial', 'Medial cord (brachial plexus)', [[0.14, 1.374, 0.004], [0.158, 1.352, 0.006], [0.176, 1.344, 0.014]], 0.0026],
+  ['cord_posterior', 'Posterior cord (brachial plexus)', [[0.15, 1.382, -0.014], [0.168, 1.362, -0.012], [0.186, 1.342, -0.004]], 0.0026],
+  ['musculocutaneous', 'Musculocutaneous nerve', [[0.196, 1.346, 0.026], [0.21, 1.31, 0.034], [0.224, 1.22, 0.028], [0.236, 1.12, 0.03], [0.25, 1.07, 0.032], [0.258, 1.0, 0.034], [0.268, 0.93, 0.038], [0.274, 0.88, 0.036]], 0.0022],
+  ['axillary', 'Axillary nerve', [[0.186, 1.342, -0.004], [0.196, 1.35, -0.026], [0.21, 1.352, -0.034], [0.228, 1.37, -0.02], [0.236, 1.35, 0], [0.226, 1.32, 0.022]], 0.0022],
+  ['radial', 'Radial nerve', [[0.186, 1.342, -0.004], [0.198, 1.31, -0.022], [0.21, 1.3, -0.026], [0.226, 1.24, -0.026], [0.236, 1.18, -0.016], [0.246, 1.12, 0.002], [0.252, 1.08, 0.014]], 0.0028],
   ['radial_superficial', 'Superficial branch of radial nerve', [[0.252, 1.08, 0.014], [0.262, 1.0, 0.02], [0.272, 0.93, 0.016], [0.278, 0.87, 0.006], [0.285, 0.8, 0.002], [0.3, 0.76, 0.03]], 0.0019],
   ['radial_deep', 'Deep branch of radial nerve (posterior interosseous)', [[0.252, 1.08, 0.014], [0.258, 1.05, 0.003], [0.258, 1.0, -0.012], [0.262, 0.92, -0.016], [0.268, 0.87, -0.014]], 0.0018],
   ['dorsal_scapular', 'Dorsal scapular nerve', [[0.05, 1.452, -0.02], [0.055, 1.44, -0.05], [0.058, 1.38, -0.092], [0.06, 1.3, -0.1]], 0.0014],
@@ -632,21 +639,21 @@ const PL = [ // [name, label, pts (right side positive x), radius]
   ['inferior_lateral_cutaneous_arm', 'Inferior lateral cutaneous nerve of arm (radial)', [[0.236, 1.18, -0.016], [0.248, 1.165, -0.014], [0.258, 1.14, -0.006], [0.262, 1.11, 0.004]], 0.001],
   ['posterior_cutaneous_forearm', 'Posterior cutaneous nerve of forearm (radial)', [[0.238, 1.172, -0.014], [0.252, 1.13, -0.018], [0.26, 1.08, -0.022], [0.264, 1.02, -0.024], [0.268, 0.95, -0.022]], 0.001],
   ['nerve_to_subclavius', 'Nerve to subclavius', [[0.1, 1.425, -0.002], [0.108, 1.41, 0.028], [0.114, 1.402, 0.04]], 0.001],
-  ['lateral_pectoral', 'Lateral pectoral nerve', [[0.19, 1.372, 0.016], [0.18, 1.37, 0.045], [0.16, 1.36, 0.072]], 0.0013],
-  ['medial_pectoral', 'Medial pectoral nerve', [[0.186, 1.358, 0.004], [0.18, 1.345, 0.035], [0.165, 1.33, 0.066]], 0.0013],
-  ['superior_subscapular', 'Superior subscapular nerve', [[0.185, 1.373, -0.008], [0.17, 1.36, -0.04], [0.15, 1.34, -0.062]], 0.0012],
-  ['thoracodorsal', 'Thoracodorsal nerve', [[0.195, 1.355, -0.01], [0.18, 1.31, -0.05], [0.17, 1.24, -0.07], [0.165, 1.18, -0.078]], 0.0013],
-  ['inferior_subscapular', 'Inferior subscapular nerve', [[0.198, 1.35, -0.011], [0.185, 1.32, -0.05], [0.18, 1.29, -0.07]], 0.0012],
-  ['medial_cutaneous_arm', 'Medial cutaneous nerve of arm', [[0.2, 1.34, 0.002], [0.198, 1.3, -0.012], [0.205, 1.22, -0.02], [0.212, 1.14, -0.02]], 0.001],
-  ['medial_cutaneous_forearm', 'Medial cutaneous nerve of forearm', [[0.2, 1.34, 0.002], [0.202, 1.3, 0.006], [0.21, 1.2, 0.01], [0.218, 1.1, 0.012], [0.225, 1.05, 0.022], [0.24, 0.95, 0.032]], 0.0011],
-  ['intercostobrachial', 'Intercostobrachial nerve (lateral cutaneous branch of T2)', [[0.13, 1.335, 0.03], [0.16, 1.33, 0.02], [0.195, 1.31, 0.0], [0.205, 1.25, -0.015]], 0.0011],
-  ['anterior_interosseous', 'Anterior interosseous nerve', [[0.236, 1.075, 0.014], [0.246, 1.03, 0.01], [0.254, 0.95, 0.006], [0.262, 0.88, 0.01]], 0.0014],
+  ['lateral_pectoral', 'Lateral pectoral nerve', [[0.182, 1.374, 0.03], [0.18, 1.37, 0.05], [0.16, 1.36, 0.072]], 0.0013],
+  ['medial_pectoral', 'Medial pectoral nerve', [[0.158, 1.352, 0.006], [0.17, 1.345, 0.035], [0.165, 1.33, 0.066]], 0.0013],
+  ['superior_subscapular', 'Superior subscapular nerve', [[0.168, 1.362, -0.012], [0.16, 1.35, -0.04], [0.15, 1.34, -0.062]], 0.0012],
+  ['thoracodorsal', 'Thoracodorsal nerve', [[0.18, 1.348, -0.007], [0.178, 1.31, -0.05], [0.17, 1.24, -0.07], [0.165, 1.18, -0.078]], 0.0013],
+  ['inferior_subscapular', 'Inferior subscapular nerve', [[0.182, 1.346, -0.006], [0.18, 1.32, -0.05], [0.18, 1.29, -0.07]], 0.0012],
+  ['medial_cutaneous_arm', 'Medial cutaneous nerve of arm', [[0.176, 1.344, 0.014], [0.186, 1.3, 0.002], [0.2, 1.22, -0.02], [0.212, 1.14, -0.02]], 0.001],
+  ['medial_cutaneous_forearm', 'Medial cutaneous nerve of forearm', [[0.176, 1.344, 0.014], [0.19, 1.3, 0.03], [0.196, 1.2, 0.034], [0.205, 1.1, 0.034], [0.222, 1.05, 0.036], [0.24, 0.95, 0.04]], 0.0011],
+  ['intercostobrachial', 'Intercostobrachial nerve (lateral cutaneous branch of T2)', [[0.13, 1.335, 0.03], [0.16, 1.33, 0.012], [0.186, 1.31, -0.002], [0.192, 1.27, -0.014], [0.2, 1.23, -0.026]], 0.0011],
+  ['anterior_interosseous', 'Anterior interosseous nerve', [[0.237, 1.02, 0.03], [0.242, 0.99, 0.012], [0.246, 0.955, 0.008], [0.247, 0.93, 0.008]], 0.0014],
   ['palmar_median', 'Palmar branch of median nerve', [[0.262, 0.88, 0.028], [0.266, 0.85, 0.036], [0.268, 0.825, 0.04]], 0.0009],
-  ['dorsal_ulnar', 'Dorsal branch of ulnar nerve', [[0.248, 0.92, 0.002], [0.254, 0.88, -0.01], [0.258, 0.845, -0.014], [0.255, 0.81, -0.008]], 0.0011],
-  ['palmar_ulnar', 'Palmar branch of ulnar nerve', [[0.254, 0.88, 0.012], [0.258, 0.85, 0.03], [0.26, 0.835, 0.036]], 0.0009],
-  ['median', 'Median nerve', [[0.2, 1.345, 0.016], [0.206, 1.325, 0.008], [0.208, 1.28, 0.012], [0.216, 1.2, 0.016], [0.226, 1.12, 0.014], [0.236, 1.075, 0.014], [0.248, 1.0, 0.02], [0.26, 0.92, 0.026], [0.268, 0.86, 0.03], [0.272, 0.835, 0.034]], 0.0029],
-  ['median_medial_root', 'Median nerve, medial root', [[0.2, 1.34, 0.002], [0.206, 1.325, 0.008]], 0.002],
-  ['ulnar', 'Ulnar nerve', [[0.2, 1.34, 0.002], [0.197, 1.3, -0.004], [0.2, 1.22, -0.008], [0.21, 1.14, -0.01], [0.218, 1.082, -0.016], [0.23, 1.02, -0.004], [0.244, 0.95, 0], [0.254, 0.89, 0.008], [0.258, 0.846, 0.022], [0.26, 0.83, 0.034]], 0.0028],
+  ['dorsal_ulnar', 'Dorsal branch of ulnar nerve', [[0.238, 0.92, 0.013], [0.241, 0.9, 0.004], [0.2415, 0.88, -0.006], [0.246, 0.86, -0.016], [0.255, 0.835, -0.014]], 0.0011],
+  ['palmar_ulnar', 'Palmar branch of ulnar nerve', [[0.246, 0.88, 0.017], [0.258, 0.85, 0.03], [0.26, 0.835, 0.036]], 0.0009],
+  ['median', 'Median nerve', [[0.2, 1.325, 0.026], [0.206, 1.28, 0.03], [0.216, 1.2, 0.034], [0.2175, 1.12, 0.028], [0.226, 1.075, 0.024], [0.23, 1.04, 0.031], [0.244, 1.0, 0.03], [0.247, 0.95, 0.026], [0.254, 0.9, 0.026], [0.263, 0.86, 0.029], [0.272, 0.835, 0.034]], 0.0029],
+  ['median_medial_root', 'Median nerve, medial root', [[0.176, 1.344, 0.014], [0.1855, 1.336, 0.0214], [0.2, 1.325, 0.026]], 0.002],
+  ['ulnar', 'Ulnar nerve', [[0.176, 1.344, 0.014], [0.19, 1.3, 0.016], [0.195, 1.25, 0.012], [0.198, 1.22, 0.006], [0.21, 1.14, -0.01], [0.213, 1.1, -0.022], [0.206, 1.07, -0.028], [0.221, 1.04, -0.002], [0.226, 1.02, 0.012], [0.232, 0.95, 0.012], [0.244, 0.89, 0.014], [0.254, 0.846, 0.026], [0.26, 0.83, 0.034]], 0.0028],
 ];
 function scapW(x, y, z) { return [0.055 + 0.93937 * x - 0.3429 * z, 1.292 + y, -0.106 + 0.3429 * x + 0.93937 * z]; }
 const FT = [[0.31, 0.775, 0.045], [0.292, 0.7, 0.022], [0.274, 0.685, 0.022], [0.258, 0.695, 0.022], [0.246, 0.72, 0.022]];
@@ -681,7 +688,7 @@ for (const s of [-1, 1]) { const sd = SD(s), sc = SC(s); LL.forEach(([name, labe
 // Source: tpl-mni_T1w (skull-stripped T1 template), surfaces built by scripts/mni_brain_to_glb.py. If the GLB is missing the procedural brain stays.
 {
   let G3 = null;
-  try { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const gl = await new GLTFLoader().loadAsync('assets/mni_brain.glb'); G3 = {}; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.deleteAttribute('color'); if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); G3[o.name] = o.geometry; } }); if (!G3.cortex_left || !G3.cerebellum) G3 = null; } catch (er) { G3 = null; }
+  try { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const gl = await new GLTFLoader().loadAsync('assets/mni_brain.glb', window.__load && window.__load.span(15, 35, 'Loading brain')); G3 = {}; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.deleteAttribute('color'); if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); G3[o.name] = o.geometry; } }); if (!G3.cortex_left || !G3.cerebellum) G3 = null; } catch (er) { G3 = null; }
   if (G3) {
     const gone = []; G[NS].traverse(o => { if (o.isMesh && /^(cortex_|insula_|central_sulcus_|lateral_sulcus_|cerebellum_)/.test(o.name)) gone.push(o); });
     gone.forEach(o => o.parent.remove(o));
@@ -698,6 +705,8 @@ for (const s of [-1, 1]) { const sd = SD(s), sc = SC(s); LL.forEach(([name, labe
     window.__mniLoaded = true;
   }
 }
+// size correction (research/part1-organ-size): cerebrum, cerebellum and deep nuclei widen and lengthen together; the brainstem, vessels and nerves stay
+reshapeGroup(G[NS], /^(cortex_|cerebral_white_matter|cerebellum$|thalamus|pulvinar|lateral_geniculate|caudate|putamen|globus|internal_capsule|amygdala|hippocampus|fornix|corpus_callosum|septum_pellucidum|lateral_ventricle|third_ventricle|interthalamic|interventricular_foramen|choroid_plexus|anterior_commissure|hypothalamus|mammillary|subthalamic|pineal)/, RESCALE.brain.k, RESCALE.brain.pivot);
 window.__brain = { cortexMats, classify, lobeCol, C0, B, CL };
 // ───────── HEAD AND NECK DETAIL: eye, ear, nose and sinuses, larynx muscles, thyroid, face vessels and nerves ─────────
 {
@@ -715,13 +724,11 @@ window.__brain = { cortexMats, classify, lobeCol, C0, B, CL };
   const mreg = (label, g, mt, pos) => mesh(MS, 'muscle_' + __nextMcount(), g, mt, label, pos);
   const face = (m, n) => { m.quaternion.setFromUnitVectors(V(0, 0, 1), n.clone().normalize()); return m; };
   const lumpy = (g, amp, f) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + amp * Math.sin(x * f + 1.3) * Math.sin(y * f * 0.8 + 0.4) * Math.sin(z * f * 1.1 + 2.1); p.setXYZ(i, x * k, y * k, z * k); } g.computeVertexNormals(); return g; };
-  // Eye meshes from feelpp/mesh.eye v1.1 (Zenodo 10.5281/zenodo.15630998, GPL-3.0-only); the spheres below are the fallback if the file is missing.
+  // Eye built from spheres, partial shells and rings (procedural, no external mesh). Local axes: +z points forward through the pupil.
   HN.chor = M('choroid', 0x5b2b25, 0.6, { side: DS }); HN.ret = M('retina', 0xd98f7a, 0.6, { side: DS }); HN.zon = M('suspensory_ligament', 0xeadfd0, 0.5, { side: DS });
   [HN.sclera, HN.vit, HN.cornea, HN.lens].forEach(m => { m.side = DS; });
   // The sclera and vitreous shells touch the choroid, retina and ciliary body; a small depth offset stops the depth test flipping per pixel (patchy shading).
   [HN.sclera, HN.vit].forEach(m => { m.polygonOffset = true; m.polygonOffsetFactor = -6; m.polygonOffsetUnits = -12; });
-  let EYE = null;
-  try { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const gl = await new GLTFLoader().loadAsync('assets/eye.glb'); EYE = {}; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.deleteAttribute('color'); o.geometry.deleteAttribute('normal'); o.geometry.computeVertexNormals(); EYE[o.name] = o.geometry; } }); if (!EYE.Sclera) EYE = null; } catch (er) { EYE = null; }
   for (const s of [-1, 1]) {
     const sd = s < 0 ? 'right' : 'left', T = s < 0 ? 'R' : 'L', P = p => [s * p[0], p[1], p[2]], lb = x => x + ' (' + sd + ')', n = x => x + '_' + sd;
     const art = (nm, l, pts, r = 0.0009) => tube(CSY, n(nm), pts.map(P), r, mat.artery, { label: lb(l) });
@@ -730,20 +737,17 @@ window.__brain = { cortexMats, classify, lobeCol, C0, B, CL };
     const mus = (l, pts, r, o = {}) => belly(lb(l), pts.map(P), r, { ...o, up: o.up && [s * o.up[0], o.up[1], o.up[2]] });
     // ── eye ──
     const E = V(s * 0.033, 1.639, 0.072), R = 0.0115, on = (x, y, z, k = 1) => E.clone().add(V(s * x, y, z).normalize().multiplyScalar(R * k));
-    if (EYE) {
-      const EK = R / 0.0125, em = (key, name, label, mt, ro) => { const m = new THREE.Mesh(EYE[key], mt); m.position.copy(E); m.scale.set(s * EK, EK, EK); const r = reg(SE, n(name), m, { label: lb(label) }); r.renderOrder = ro; return r; };
-      em('Sclera', 'sclera', 'Sclera (eyeball)', HN.sclera, 3); em('Choroid', 'choroid', 'Choroid', HN.chor, 2); em('Retina', 'retina', 'Retina', HN.ret, 2);
-      em('Vitreous_humor', 'vitreous_body', 'Vitreous body', HN.vit, 2); em('Cornea', 'cornea', 'Cornea', HN.cornea, 4); em('Iris_and_ciliary_body', 'iris', 'Iris', HN.iris, 1);
-      em('Lens', 'lens', 'Lens', HN.lens, 1); em('Suspensory_ligament', 'suspensory_ligament', 'Suspensory ligament of lens', HN.zon, 1);
-      mesh(SE, n('pupil'), new THREE.CircleGeometry(0.00168 * EK, 24), HN.pupil, lb('Pupil'), V(E.x, E.y, E.z + 0.0099 * EK));
-    } else {
     sph(SE, n('sclera'), R, E.toArray(), HN.sclera, { label: lb('Sclera (eyeball)') }).renderOrder = 3;
     sph(SE, n('vitreous_body'), R * 0.92, E.toArray(), HN.vit, { label: lb('Vitreous body') }).renderOrder = 2;
     sph(SE, n('cornea'), 0.0075, [E.x, E.y, E.z + R - 0.0053], HN.cornea, { label: lb('Cornea') }).renderOrder = 4;
     mesh(SE, n('iris'), new THREE.RingGeometry(0.0019, 0.0058, 36), HN.iris, lb('Iris'), V(E.x, E.y, E.z + 0.0098));
     mesh(SE, n('pupil'), new THREE.CircleGeometry(0.0019, 24), HN.pupil, lb('Pupil'), V(E.x, E.y, E.z + 0.0096));
     sph(SE, n('lens'), 0.0045, [E.x, E.y, E.z + 0.0083], HN.lens, { scale: [1, 1, 0.45], label: lb('Lens') });
-    }
+    // Choroid and retina are open shells over the back of the eye (pole turned to +z, so theta counts from the pupil axis); the ligament is a ring between lens equator and ciliary body.
+    const cup = (r, t0) => new THREE.SphereGeometry(r, 32, 20, 0, Math.PI * 2, t0, Math.PI - t0).rotateX(Math.PI / 2);
+    mesh(SE, n('choroid'), cup(R * 0.955, 1.05), HN.chor, lb('Choroid'), E).renderOrder = 2;
+    mesh(SE, n('retina'), cup(R * 0.935, 1.2), HN.ret, lb('Retina'), E).renderOrder = 2;
+    mesh(SE, n('suspensory_ligament'), new THREE.RingGeometry(0.0045, 0.0068, 36), HN.zon, lb('Suspensory ligament of lens'), V(E.x, E.y, E.z + 0.0083));
     sph(SE, n('lacrimal_gland'), 1, [s * 0.044, 1.649, 0.077], HN.lacr, { scale: [0.0045, 0.0022, 0.0035], label: lb('Lacrimal gland') });
     const AP = [0.024, 1.634, 0.05];
     mesh(SE, n('common_tendinous_ring'), new THREE.TorusGeometry(0.0028, 0.0006, 8, 20), mm.ten, lb('Common tendinous ring'), V(...P(AP)));
@@ -1062,9 +1066,12 @@ const FATG = { male: new THREE.Group(), female: new THREE.Group() }; FATG.male.n
     g.computeVertexNormals();
     F('uterus', new THREE.Mesh(g, FM.wall), 'Uterus (womb)');
   }
+  const UK = RESCALE.uterus.k, UP = RESCALE.uterus.pivot;
   F('endometrium', new THREE.Mesh(hollowEllipsoid(0.013, 0.02, 0.009, 1), FM.endo), 'Endometrium').position.copy(uc).add(V(0, -0.002, 0.001));
   F('myometrium', new THREE.Mesh(hollowEllipsoid(0.016, 0.024, 0.012, 1), FM.wall), 'Myometrium').position.copy(uc);
   F('perimetrium', new THREE.Mesh(hollowEllipsoid(0.019, 0.027, 0.014, 1), FM.wall), 'Perimetrium').position.copy(uc).setZ(uc.z - 0.001);
+  // size correction (research/part1-organ-size): the body of the uterus grows about the isthmus, the cervix stays
+  ['uterus', 'endometrium', 'myometrium', 'perimetrium'].forEach(nm => reshape(G.reproductive.getObjectByName(nm), UK, UP));
   const cervix = new THREE.CylinderGeometry(0.008, 0.006, 0.019, 28, 1);
   cervix.rotateX(Math.PI / 2); cervix.translate(0, 0.807, 0.033);
   F('cervix', new THREE.Mesh(cervix, FM.soft), 'Cervix');
@@ -1079,7 +1086,7 @@ const FATG = { male: new THREE.Group(), female: new THREE.Group() }; FATG.male.n
     ov.scale(0.0095, 0.012, 0.008);
     ov.translate(s * 0.055, 0.842, 0.016);
     F('ovary_' + sd, new THREE.Mesh(ov, FM.soft), 'Ovary (' + sd + ')');
-    tubeF('fallopian_tube_' + sd, [[s * 0.017, 0.858, 0.016], [s * 0.03, 0.86, 0.012], [s * 0.044, 0.852, 0.011], [s * 0.054, 0.844, 0.014]], 0.0022, FM.duct, 'Fallopian tube (' + sd + ')');
+    tubeF('fallopian_tube_' + sd, [mapPoint([s * 0.017, 0.858, 0.016], UK, UP), [s * 0.03, 0.86, 0.012], [s * 0.044, 0.852, 0.011], [s * 0.054, 0.844, 0.014]], 0.0022, FM.duct, 'Fallopian tube (' + sd + ')');
     const fim = new THREE.ConeGeometry(0.0048, 0.007, 14, 1, true);
     fim.rotateZ(-s * Math.PI / 2); fim.translate(s * 0.059, 0.844, 0.015);
     F('fimbriae_' + sd, new THREE.Mesh(fim, FM.duct), 'Fimbriae (' + sd + ')');
@@ -1188,9 +1195,9 @@ let femaleOK = false;
   model.updateMatrixWorld(true);
   const mb = new THREE.Box3().setFromObject(SEXG.male), GEN = new Set(['scrotum_skin', 'penis_shaft_skin', 'penis_glans_skin']);
   // occupancy grid of every structure under the skin (5 mm voxels), tagged by body region
-  const VX = 0.005, X0 = -0.8, Y0 = -0.05, Z0 = -0.35, NX = 320, NY = 400, NZ = 140, OCC = new Uint8Array(NX * NY * NZ);
+  const VX = 0.005, X0 = -0.8, Y0 = -0.05, Z0 = -0.35, NX = 320, NY = 400, NZ = 140, OCC = new Uint8Array(NX * NY * NZ), OCC2 = new Uint8Array(NX * NY * NZ); let VES = false; // OCC2: vessels, nerves, lymphatics and bones, for the surface check
   const regOf = (x, y) => { const ax = Math.abs(x), bd = y > 1.36 ? 0.2 : y < 1.0 ? 0.21 : 0.19; if (ax > bd && y > 0.6) return x > 0 ? 2 : 3; if (y < 0.8) return x > 0 ? 4 : 5; return 1; };
-  const mark = (x, y, z) => { const i = Math.floor((x - X0) / VX), j = Math.floor((y - Y0) / VX), k = Math.floor((z - Z0) / VX); if (i < 0 || j < 0 || k < 0 || i >= NX || j >= NY || k >= NZ) return; OCC[(j * NZ + k) * NX + i] = regOf(x, y); };
+  const mark = (x, y, z) => { const i = Math.floor((x - X0) / VX), j = Math.floor((y - Y0) / VX), k = Math.floor((z - Z0) / VX); if (i < 0 || j < 0 || k < 0 || i >= NX || j >= NY || k >= NZ) return; OCC[(j * NZ + k) * NX + i] = regOf(x, y); if (VES) OCC2[(j * NZ + k) * NX + i] = 1; };
   const occ = (x, y, z) => { const i = Math.floor((x - X0) / VX), j = Math.floor((y - Y0) / VX), k = Math.floor((z - Z0) / VX); return (i < 0 || j < 0 || k < 0 || i >= NX || j >= NY || k >= NZ) ? 0 : OCC[(j * NZ + k) * NX + i]; };
   const skipP = new Set(Object.values(planes)), t3 = V(0, 0, 0);
   model.traverse(o => {
@@ -1198,6 +1205,7 @@ let femaleOK = false;
     for (let p = o; p; p = p.parent) if (p === G.skin || p === G.reproductive || p === window.__alvG) return;
     if (/^Magnified/.test(o.userData.label || '')) return;
     const pos = o.geometry.attributes.position; if (!pos) return;
+    VES = false; for (let p = o; p; p = p.parent) if (p === G.circulatory || p === G.nervous || p === G.lymphatic || p === G.skeletal) VES = true;
     const n = pos.count, W = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { t3.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); W[i * 3] = t3.x; W[i * 3 + 1] = t3.y; W[i * 3 + 2] = t3.z; mark(t3.x, t3.y, t3.z); }
     const ix = o.geometry.index, tc = ix ? ix.count / 3 : Math.floor(n / 3);
@@ -1208,9 +1216,9 @@ let femaleOK = false;
       for (let u = 0; u <= K; u++) for (let v = 0; v <= K - u; v++) { const p = u / K, q = v / K, r = 1 - p - q; mark(W[A] * r + W[B] * p + W[C] * q, W[A + 1] * r + W[B + 1] * p + W[C + 1] * q, W[A + 2] * r + W[B + 2] * p + W[C + 2] * q); }
     }
   });
-  // joint targets on the skeleton (left side; mirrored for the right)
+  // joint targets on the skeleton (left side; mirrored for the right); the hand ends at the middle fingertip and the foot at the longest toe, matching the skeleton's extents
   const TG = { clavicle: [[0.025, 1.4, 0.03], [0.188, 1.388, 0]], upper_arm: [[0.188, 1.388, 0], [0.232, 1.075, 0]], forearm: [[0.232, 1.075, 0], [0.262, 0.847, 0.008]],
-    hand: [[0.262, 0.847, 0.008], [0.272, 0.752, 0.012]], thigh: [[0.083, 0.862, 0], [0.098, 0.46, 0]], shin: [[0.098, 0.46, 0], [0.1, 0.06, -0.004]], foot: [[0.1, 0.06, -0.004], [0.1, 0.013, 0.122]] };
+    hand: [[0.262, 0.847, 0.008], [0.272, 0.668, 0.018]], thigh: [[0.083, 0.862, 0], [0.098, 0.46, 0]], shin: [[0.098, 0.46, 0], [0.1, 0.06, -0.004]], foot: [[0.1, 0.06, -0.004], [0.1, 0.009, 0.181]] };
   const clean = s => s.replace(/[.\s]/g, '');
   let loader = null;
   const fatMat = M('subcutaneous_fat', 0xe8c96a, 0.7, { transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
@@ -1240,9 +1248,38 @@ let femaleOK = false;
         if (sd <= -MG || sd > 0.08) continue; const k = sd + MG; w3.x -= nx * k; w3.y -= ny * k; w3.z -= nz * k; w3.applyMatrix4(inv); p.setXYZ(i, w3.x, w3.y, w3.z); ch = true; }
       if (ch) { p.needsUpdate = true; o.geometry.computeVertexNormals(); o.geometry.computeBoundingSphere(); o.geometry.computeBoundingBox(); moved++; } });
     return moved; };
-  const fitBody = async (url, label) => {
+  // The Realistic base meshes have no skeleton. Joints measured on each mesh (metres, left side; x is mirrored for the right) define capsule bones,
+  // and each vertex takes soft weights from its distance to every capsule surface, so the same retarget and fit as a rigged mesh can run.
+  const RIGS = {
+    male: { neckA: [0, 1.405, 0], neckB: [0, 1.48, 0.03], crown: [0, 1.684, 0.03], trunkA: [0, 0.93, 0], trunkB: [0, 1.36, 0], rt: 0.15, clav: [0.03, 1.4, 0.03], sh: [0.17, 1.34, 0], el: [0.295, 1.07, 0.01], wr: [0.385, 0.84, 0.07], hd: [0.43, 0.7, 0.115],
+      hip: [0.095, 0.87, 0], kn: [0.145, 0.43, -0.01], an: [0.165, 0.085, -0.04], toe: [0.18, 0.015, 0.12], hoff: [0.007, 0, 0.02], foff: [-0.03, 0, 0], r: { clav: 0.05, ua: 0.055, fa: 0.045, hand: 0.045, th: 0.085, sh: 0.055, ft: 0.05, neck: 0.07, head: 0.07 } },
+    female: { neckA: [0, 1.39, 0], neckB: [0, 1.46, 0.04], crown: [0, 1.641, 0.03], trunkA: [0, 0.92, 0], trunkB: [0, 1.34, 0], rt: 0.125, clav: [0.03, 1.38, 0.03], sh: [0.15, 1.31, 0], el: [0.235, 1.03, -0.02], wr: [0.335, 0.8, 0.035], hd: [0.41, 0.68, 0.07],
+      hip: [0.085, 0.85, 0], kn: [0.115, 0.42, -0.025], an: [0.12, 0.075, -0.03], toe: [0.13, 0.015, 0.13], hoff: [0, 0, 0.035], foff: [-0.012, 0, 0], r: { clav: 0.045, ua: 0.045, fa: 0.038, hand: 0.04, th: 0.085, sh: 0.05, ft: 0.045, neck: 0.07, head: 0.07 } } };
+  const makeRig = (root, J) => {
+    let body = null; root.traverse(o => { if (o.isMesh && (!body || o.geometry.attributes.position.count > body.geometry.attributes.position.count)) body = o; });
+    if (!body) throw new Error('no body mesh');
+    root.traverse(o => { if (o.isMesh && o !== body) o.visible = false; });
+    const r = J.r, mir = (p, s) => [p[0] * s, p[1], p[2]], D = []; // [name, parent, head, tail, capsule radius]
+    D.push(['root', null, J.trunkA, J.trunkA, 0], ['spine_01', 'root', J.trunkA, J.trunkB, J.rt], ['neck', 'spine_01', J.neckA, J.neckB, r.neck], ['head', 'neck', J.neckB, J.crown, r.head]);
+    for (const s of [1, -1]) { const x = s > 0 ? '.L' : '.R', m = p => mir(p, s);
+      D.push(['clavicle' + x, 'spine_01', m(J.clav), m(J.sh), r.clav], ['upper_arm' + x, 'clavicle' + x, m(J.sh), m(J.el), r.ua], ['forearm' + x, 'upper_arm' + x, m(J.el), m(J.wr), r.fa], ['hand' + x, 'forearm' + x, m(J.wr), m(J.hd), r.hand], ['middle_01' + x, 'hand' + x, m(J.hd), m(J.hd), 0],
+        ['thigh' + x, 'root', m(J.hip), m(J.kn), r.th], ['shin' + x, 'thigh' + x, m(J.kn), m(J.an), r.sh], ['foot' + x, 'shin' + x, m(J.an), m(J.toe), r.ft], ['toe' + x, 'foot' + x, m(J.toe), m(J.toe), 0]); }
+    const bones = [], byName = {};
+    for (const [nm, par, h] of D) { const b = new THREE.Bone(); b.name = nm; const ph = par ? D.find(d => d[0] === par)[2] : [0, 0, 0]; b.position.set(h[0] - ph[0], h[1] - ph[1], h[2] - ph[2]); (par ? byName[par] : root).add(b); byName[nm] = b; bones.push(b); }
+    const caps = D.map((d, i) => ({ i, a: V(...d[2]), ab: V(...d[3]).sub(V(...d[2])), r: d[4] })).filter(c => c.r > 0);
+    const src = body.geometry, pa = src.attributes.position, N = pa.count, SI = new Uint16Array(N * 4), SW = new Float32Array(N * 4), q = V(0, 0, 0), t = V(0, 0, 0), dd = new Float32Array(caps.length), TAU = 0.012;
+    for (let i = 0; i < N; i++) { q.fromBufferAttribute(pa, i); let mn = 1e9;
+      caps.forEach((c, k) => { const u = Math.min(1, Math.max(0, t.copy(q).sub(c.a).dot(c.ab) / c.ab.lengthSq())); dd[k] = t.copy(c.a).addScaledVector(c.ab, u).distanceTo(q) - c.r; if (dd[k] < mn) mn = dd[k]; });
+      const w = caps.map((c, k) => [c.i, Math.exp(-(dd[k] - mn) / TAU)]).sort((u, v) => v[1] - u[1]).slice(0, 4), sum = w.reduce((u, v) => u + v[1], 0);
+      w.forEach((e, k) => { SI[i * 4 + k] = e[0]; SW[i * 4 + k] = e[1] / sum; }); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', pa); g.setIndex(src.index); g.setAttribute('skinIndex', new THREE.BufferAttribute(SI, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
+    if (src.attributes.uv) g.setAttribute('uv', src.attributes.uv);
+    return { skeleton: { bones }, geometry: g, matrixWorld: root.matrixWorld, getVertexPosition: (i, out) => out.fromBufferAttribute(pa, i) };
+  };
+  const fitBody = async (url, label, J) => {
     if (!loader) { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); loader = new GLTFLoader(); }
-    const root = (await loader.loadAsync(url)).scene; let sk = null; root.traverse(o => { if (o.isSkinnedMesh && !sk) sk = o; });
+    const root = (await loader.loadAsync(url, window.__load && window.__load.span(...(label === 'male_body' ? [35, 65] : [65, 95]), 'Loading ' + (label === 'male_body' ? 'male' : 'female') + ' body'))).scene; let sk = null; root.traverse(o => { if (o.isSkinnedMesh && !sk) sk = o; });
+    if (!sk && J) sk = makeRig(root, J);
     root.updateMatrixWorld(true);
     const fb = new THREE.Box3().setFromObject(root), k = (mb.max.y - mb.min.y) / (fb.max.y - fb.min.y);
     root.scale.setScalar(k); root.position.set(0, mb.min.y - fb.min.y * k, 0); root.updateMatrixWorld(true);
@@ -1256,14 +1293,17 @@ let femaleOK = false;
       const ch = b.children.find(c => c.isBone && /forearm|hand|middle_01|upper_arm|shin|foot|toe/.test(c.name) && !/thumb/.test(c.name)) || b.children.find(c => c.isBone); if (!ch) return;
       const H = BW[i], T = BW[bones.indexOf(ch)], H2 = V(s * tg[0][0], tg[0][1], tg[0][2]), T2 = V(s * tg[1][0], tg[1][1], tg[1][2]);
       const u = T.clone().sub(H), L = u.length(); u.normalize(); const u2 = T2.clone().sub(H2), L2 = u2.length(); u2.normalize();
-      XF[i] = { H, u, H2, sc: L2 / L, q: new THREE.Quaternion().setFromUnitVectors(u, u2) }; });
+      // the sculpted hand rests with the palm facing the thigh (thumb forward); the skeleton is in anatomical position (thumb out to the side). The forearm ramps a twist about its axis that the hand then keeps.
+      let tw = 0; if (nm === 'forearm' || nm === 'hand') { const ta = V(0, 0, 1).addScaledVector(u, -u.z), tb = V(s, 0, 0).addScaledVector(u, -u.x * s); tw = Math.atan2(u.dot(ta.clone().cross(tb)), ta.dot(tb)); }
+      XF[i] = { H, u, H2, sc: L2 / L, q: new THREE.Quaternion().setFromUnitVectors(u, u2), tw, L, ramp: nm === 'forearm' || nm === 'foot', off: (nm === 'forearm' || nm === 'hand') && J && J.hoff ? V(s * J.hoff[0], J.hoff[1], J.hoff[2]) : nm === 'foot' && J && J.foff ? V(s * J.foff[0], J.foff[1], J.foff[2]) : null }; });
     const hi = bones.findIndex(b => base(b.name) === 'head');
     if (hi >= 0) { const hb = new THREE.Box3(); for (let i = 0; i < N; i++) if (dom[i] === hi) hb.expandByPoint(t3.fromArray(P, i * 3));
       const c = hb.getCenter(V(0, 0, 0)); XF[hi] = { tr: V(0, 1.642, 0.004).sub(c) }; }
     const isTrunk = b => /^(root|pelvis|spine_0\d|chest|neck)$/.test(base(b.name));
     bones.forEach((b, i) => { if (XF[i] || isTrunk(b)) return; for (let p = b.parent; p && p.isBone; p = p.parent) { const j = bones.indexOf(p); if (XF[j]) { XF[i] = XF[j]; return; } if (isTrunk(p)) return; } });
     const app = (X, p, out) => { if (!X) return out.copy(p); if (X.tr) return out.copy(p).add(X.tr); const d = p.clone().sub(X.H), al = d.dot(X.u), pe = d.addScaledVector(X.u, -al);
-      return out.copy(X.u).multiplyScalar(al * X.sc).add(pe).applyQuaternion(X.q).add(X.H2); };
+      const f = X.ramp ? Math.min(1, Math.max(0, al / X.L)) : 1, g = f * f * (3 - 2 * f); if (X.tw) pe.applyAxisAngle(X.u, X.tw * g);
+      out.copy(X.u).multiplyScalar(al * X.sc).add(pe).applyQuaternion(X.q).add(X.H2); if (X.off) out.addScaledVector(X.off, g); return out; };
     const Q = new Float32Array(N * 3), acc = V(0, 0, 0), tmp = V(0, 0, 0);
     for (let i = 0; i < N; i++) { t3.fromArray(P, i * 3); acc.set(0, 0, 0); let ws = 0;
       for (let c = 0; c < 4; c++) { const w = sW.getComponent(i, c); if (w <= 0) continue; app(XF[sI.getComponent(i, c)], t3, tmp); acc.addScaledVector(tmp, w); ws += w; }
@@ -1323,6 +1363,21 @@ let femaleOK = false;
     { if (FEM) TOT.fill(0); for (let w = 0; w < U; w++) if (HAND[w] || DB[w] === 'head' || DB[w] === 'neck') TOT[w] = 0;
       let T2 = TOT; for (let k = 0; k < 3; k++) { const Wn = Float32Array.from(T2, () => 1); T2 = gauss(T2, Wn); } T2 = lap1(T2, 120, 0.6);
       for (let w = 0; w < U; w++) { if (HAND[w]) T2[w] = 0; for (let c = 0; c < 3; c++) X[w * 3 + c] = PU[w * 3 + c] + NR[w * 3 + c] * T2[w]; } }
+    // surface check: vessels and nerves are 4 to 8 mm across, too thin for the three-sample depth test above, and bones near the surface can slip past it, so any of their voxels at or beyond the surface raises the skin over it (broad muscle bulk is left to show through)
+    { const need = new Float32Array(U), elig = w => { const nm = DB[w]; return nm === 'shin' || nm === 'forearm' || nm === 'upper_arm' || nm === 'foot' || nm === 'hand' || (nm === 'thigh' && PU[w * 3 + 1] < 0.6); };
+      for (let k = 0; k < NZ; k++) for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { if (!OCC2[(j * NZ + k) * NX + i]) continue;
+        const cx = X0 + (i + 0.5) * VX, cy = Y0 + (j + 0.5) * VX, cz = Z0 + (k + 0.5) * VX; if (cy > 1.4 || cy < 0.02 || Math.abs(cx) < 0.03) continue;
+        const gx = Math.floor(cx / R4), gy = Math.floor(cy / R4), gz = Math.floor(cz / R4); let bw = -1, bd = 0.0016;
+        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) { const arr = hmap.get(ck(gx + a, gy + b, gz + c)); if (!arr) continue;
+          for (const w of arr) { if (!elig(w)) continue; const dx = X[w * 3] - cx, dy = X[w * 3 + 1] - cy, dz = X[w * 3 + 2] - cz, d2 = dx * dx + dy * dy + dz * dz; if (d2 < bd) { bd = d2; bw = w; } } }
+        if (bw < 0) continue; const sd = (cx - X[bw * 3]) * NR[bw * 3] + (cy - X[bw * 3 + 1]) * NR[bw * 3 + 1] + (cz - X[bw * 3 + 2]) * NR[bw * 3 + 2];
+        if (sd > -0.004) need[bw] = Math.max(need[bw], Math.min(DB[bw] === 'foot' ? 0.04 : 0.03, sd + 0.0045)); }
+      // spread each requirement over its neighbours with a gentle falloff, then blur, so the skin rises as a smooth swell
+      let ND = need; for (let it = 0; it < 6; it++) { const Rn = ND.slice(); for (let w = 0; w < U; w++) { let mx = ND[w]; for (const q of nb[w]) if (elig(q)) mx = Math.max(mx, ND[q] - 0.0015); Rn[w] = mx; } ND = Rn; }
+      ND = lap1(ND, 6, 0.5); for (let w = 0; w < U; w++) { const v = Math.max(ND[w], need[w]); if (v > 0 && elig(w)) for (let c = 0; c < 3; c++) X[w * 3 + c] += NR[w * 3 + c] * v; } }
+    // the calcaneus reaches 6 mm (male) and 11 mm (female) behind the sculpted heel: ease the heel back by that plus the dermis
+    { const hb = FEM ? 0.016 : 0.011; for (let w = 0; w < U; w++) { const x = X[w * 3], y = X[w * 3 + 1], z = X[w * 3 + 2]; if (Math.abs(x) < 0.04 || y > 0.1) continue;
+        const bz = Math.min(1, Math.max(0, (-0.03 - z) / 0.03)), by = Math.min(1, Math.max(0, (0.1 - y) / 0.05)); X[w * 3 + 2] -= hb * bz * bz * (3 - 2 * bz) * by * by * (3 - 2 * by); } }
     let DER = new Float32Array(U); for (let w = 0; w < U; w++) DER[w] = band(w)[0]; DER = lap1(DER, 12, 0.6);
     // Taubin smoothing (shrink-free) to take out any remaining ripples
     for (let it = 0; it < 20; it++) for (const f of [0.5, -0.53]) { const Y = new Float32Array(X); for (let w = 0; w < U; w++) { const Lw = nb[w]; if (!Lw.length) continue; let ax = 0, ay = 0, az = 0; for (const q of Lw) { ax += X[q * 3]; ay += X[q * 3 + 1]; az += X[q * 3 + 2]; } const n = Lw.length;
@@ -1353,6 +1408,8 @@ let femaleOK = false;
     const p = head.geometry.attributes.position, ix = head.geometry.index.array, used = new Uint8Array(p.count); for (const i of ix) used[i] = 1;
     const front = (x0, x1, y0, y1) => { let best = null; for (let i = 0; i < p.count; i++) { if (!used[i]) continue; const x = p.getX(i), y = p.getY(i), z = p.getZ(i); if (x < x0 || x > x1 || y < y0 || y > y1) continue; if (!best || z > best.z) best = V(x, y, z); } return best; };
     const T = front(-0.012, 0.012, 1.585, 1.64), Mo = front(-0.008, 0.008, 1.548, 1.564);
+    // the frontmost point in that band is the lower-lip peak, so the opening is raised onto the lip crease (about 3 mm on the male mesh, 4.5 mm on the female)
+    if (Mo) Mo.y += tag === 'female' ? 0.0045 : 0.003;
     if (Mo) { punch(head, (c, n) => (c.x / 0.019) ** 2 + ((c.y - Mo.y) / 0.0032) ** 2 < 1 && c.z > Mo.z - 0.014 && n.z > 0.2);
       const L = Math.max(0.01, Mo.z + 0.002 - 0.075), og = new THREE.CylinderGeometry(1, 1, L, 24, 1, true); og.rotateX(Math.PI / 2); og.scale(0.0175, 0.0034, 1); og.translate(0, Mo.y, Mo.z + 0.002 - L / 2);
       grp.add(reg('skin', tag + '_oral_vestibule', new THREE.Mesh(og, liningMat), { label: 'Oral fissure and vestibule (opening)' })); }
@@ -1373,10 +1430,10 @@ let femaleOK = false;
         const ps = g.attributes.position, ns = g.attributes.normal; for (let i = 0; i < ps.count; i++) ps.setXYZ(i, ps.getX(i) + ns.getX(i) * 0.0012, ps.getY(i) + ns.getY(i) * 0.0012, ps.getZ(i) + ns.getZ(i) * 0.0012); g.computeVertexNormals();
         const m = reg('skin', tag + '_auricle_skin_' + sd, new THREE.Mesh(g, mat.skin), { label: 'Head' }); punch(m, c => (c.y - ey) ** 2 + (c.z - ez) ** 2 < 0.0038 ** 2); grp.add(m); });
       const xi = Math.min(HX - 0.006, 0.07); lining(tag + '_meatus_' + sd, 'External acoustic meatus (opening)', [[s * 0.096, ey, ez], [s * (0.096 + xi) / 2, ey + 0.001, ez - 0.0005], [s * xi, ey + 0.002, ez - 0.001]], 0.0036, grp); } };
-  try { const ms = await fitBody('uploads/Male_Muscular_BaseMesh/Male/Male_Muscular_BaseMesh.glb', 'male_body');
+  try { const ms = await fitBody('assets/Male_Realistic_BaseMesh.glb', 'male_body', RIGS.male);
     SEXG.male.children.slice().forEach(o => { if (!GEN.has(o.name)) SEXG.male.remove(o); }); ms.skin.forEach(m => SEXG.male.add(m)); coverMuscles(ms.skin); coverMuscles(ms.skin); ms.fat.forEach(m => FATG.male.add(m)); openings(ms.skin, SEXG.male, 'male');
   } catch (e) { console.warn('Male body could not be loaded; keeping the built skin', e); }
-  try { const fs = await fitBody('uploads/Female_Muscular_BaseMesh/Female/Female_Muscular_BaseMesh.glb', 'female_body'); fs.skin.forEach(m => SEXG.female.add(m)); fs.fat.forEach(m => FATG.female.add(m)); openings(fs.skin, SEXG.female, 'female'); femaleOK = true;
+  try { const fs = await fitBody('assets/Female_Realistic_BaseMesh.glb', 'female_body', RIGS.female); fs.skin.forEach(m => SEXG.female.add(m)); fs.fat.forEach(m => FATG.female.add(m)); openings(fs.skin, SEXG.female, 'female'); femaleOK = true;
   } catch (e) { console.warn('Female body could not be loaded', e); }
 }
 buildHead();
@@ -1384,6 +1441,7 @@ buildOral();
 buildNeck();
 window.__anat = { G, SEXG, model, THREE, ready: true };
 stage.setObject(model);
+window.__load && window.__load.set(95, 'Starting tools');
 const vis = o => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
 model.traverse(o => { if (o.isMesh) { o.castShadow = o.userData.sys === 'skin'; o.receiveShadow = false; } });
 for (const k in mat) if (mat[k].transparent) { /* transparent materials draw after opaques */ }
@@ -1732,7 +1790,8 @@ const AX = {
   sagittal: { v: x => -0.3 + x * 0.6, ends: ['Right lateral', 'Left lateral'], x: 0.5 },
 };
 let axis = 'transverse';
-const LEG = [['Fat', '#e8c96a'], ['Bone', '#e6d8b8'], ['Muscle', '#a5473b'], ['Artery', '#b3322b'], ['Vein', '#3f5f8f'], ['Lung', '#d89a98'], ['Digestive', '#d68d81'], ['Kidney', '#9a4a3c'], ['Reproductive', '#c9866f'], ['Nerve', '#e8c452'], ['Brain and cord', '#d9b3ae'], ['Selected', '#e8801a']];
+const SLC = { c0: null, rt: null, up: null };
+const LEG = [['Fat', '#e8c96a'], ['Other tissue', '#f1e6cf'], ['Bone', '#e6d8b8'], ['Muscle', '#a5473b'], ['Artery', '#b3322b'], ['Vein', '#3f5f8f'], ['Lung', '#d89a98'], ['Digestive', '#d68d81'], ['Kidney', '#9a4a3c'], ['Reproductive', '#c9866f'], ['Nerve', '#e8c452'], ['Brain and cord', '#d9b3ae'], ['Selected', '#e8801a']];
 $('legend').innerHTML = LEG.map(([n, c]) => '<span><i style="background:' + c + '"></i>' + n + '</span>').join('');
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 0.008);
 let sliceOpen = true;
@@ -1751,8 +1810,101 @@ const fitBig = () => { const b = $('slicebox').classList.contains('big'); SZ.w =
   r2.setSize(SZ.w, SZ.h, false); $('slice').style.width = SZ.w + 'px'; $('slice').style.height = SZ.h + 'px'; $('slicebox').style.width = (SZ.w + 26) + 'px'; };
 addEventListener('resize', () => { if ($('slicebox').classList.contains('big')) { fitBig(); renderSlice(); } });
 $('slicebig').onclick = () => { const b = $('slicebox').classList.toggle('big'); fitBig(); $('slicebig').title = b ? 'Make smaller' : 'Enlarge'; renderSlice(); };
-$('sliceclose').onclick = () => { sliceOpen = false; $('slicebox').style.display = 'none'; $('sliceopen').style.display = 'block'; Object.values(planes).forEach(p => { p.visible = false; }); };
+$('sliceclose').onclick = () => { $('cutmodel').checked = false; CUT.on = false; syncClip(); sliceOpen = false; $('slicebox').style.display = 'none'; $('sliceopen').style.display = 'block'; Object.values(planes).forEach(p => { p.visible = false; }); };
 $('sliceopen').onclick = () => { sliceOpen = true; $('slicebox').style.display = 'block'; $('sliceopen').style.display = 'none'; renderSlice(); };
+// Filled cut faces. The model is built from surface meshes, so a plain cut shows only thin outlines. Each mesh is intersected with the cut plane,
+// the segments are chained into closed loops and the loops are filled flat, drawn back to front: base tissue, muscle, bone, organs, nerves, vessels (larger loops first).
+const SEC_PRI = { skin: 0, fat: 0, muscular: 1, skeletal: 2, nervous: 4, circulatory: 5 }, SEC_BASE = 0xf1e6cf;
+const secPl = new THREE.Plane(), secInv = new THREE.Matrix4(), secP = new THREE.Vector3();
+let secLoops = [], secOpen = [];
+// join open chains end to end (tolerance 3 mm) into closed loops
+function stitch(chains) {
+  const T2 = 9e-6, ends = c => [[c.uv[0], c.uv[1]], [c.uv[c.uv.length - 2], c.uv[c.uv.length - 1]]], d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, rev = uv => { const r = new Float32Array(uv.length); for (let i = 0; i < uv.length; i += 2) { r[i] = uv[uv.length - 2 - i]; r[i + 1] = uv[uv.length - 1 - i]; } return r; };
+  const cat = (a, b) => { const r = new Float32Array(a.length + b.length); r.set(a); r.set(b, a.length); return r; };
+  const list = chains.slice(), loops = [];
+  for (let guard = 0; guard < 400 && list.length; guard++) {
+    const c = list[0], [h, t] = ends(c);
+    if (c.uv.length > 6 && d2(h, t) < T2) { loops.push(c); list.shift(); continue; }
+    let best = null;
+    for (let j = 1; j < list.length; j++) { const [h2, t2] = ends(list[j]); for (const [e, k, f] of [[t, h2, 0], [t, t2, 1], [h, t2, 2], [h, h2, 3]]) { const dd = d2(e, k); if (dd < T2 && (!best || dd < best.dd)) best = { j, f, dd }; } }
+    if (!best) { list.shift(); continue; } // no partner: drop it
+    const o2 = list[best.j]; list.splice(best.j, 1);
+    const u2 = o2.uv, uv = best.f === 0 ? cat(c.uv, u2) : best.f === 1 ? cat(c.uv, rev(u2)) : best.f === 2 ? cat(u2, c.uv) : cat(rev(u2), c.uv);
+    list[0] = { uv, o: c.o };
+  }
+  return loops;
+}
+function cutLoops(o, plane, c0, rt, up) {
+  const g = o.geometry, pa = g.attributes.position; if (!pa || pa.isInterleavedBufferAttribute) return [];
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  secP.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);
+  if (Math.abs(plane.distanceToPoint(secP)) > g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis()) return [];
+  secInv.copy(o.matrixWorld).invert(); secPl.copy(plane).applyMatrix4(secInv);
+  const nx = secPl.normal.x, ny = secPl.normal.y, nz = secPl.normal.z, k = secPl.constant, P = pa.array, cnt = pa.count, d = new Float32Array(cnt), ix = g.index ? g.index.array : null, T = (ix ? ix.length : cnt) / 3;
+  let lo = 1e9, hi = -1e9;
+  for (let i = 0; i < cnt; i++) { const v = nx * P[3 * i] + ny * P[3 * i + 1] + nz * P[3 * i + 2] + k; d[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+  if (lo >= 0 || hi < 0) return [];
+  const ids = new Map(), pts = [], nb0 = [], nb1 = [];
+  const pt = (i, j) => { // crossing point on edge i (d >= 0) to j (d < 0); computed from the positive end so shared edges give identical numbers
+    const t = d[i] / (d[i] - d[j]), x = P[3 * i] + t * (P[3 * j] - P[3 * i]), y = P[3 * i + 1] + t * (P[3 * j + 1] - P[3 * i + 1]), z = P[3 * i + 2] + t * (P[3 * j + 2] - P[3 * i + 2]);
+    const key = Math.round(x * 1e6) + ',' + Math.round(y * 1e6) + ',' + Math.round(z * 1e6); let id = ids.get(key);
+    if (id === undefined) { id = nb0.length; ids.set(key, id); pts.push(x, y, z); nb0.push(-1); nb1.push(-1); } return id; };
+  const link = (a, b) => { if (a === b) return; if (nb0[a] < 0) nb0[a] = b; else if (nb1[a] < 0) nb1[a] = b; if (nb0[b] < 0) nb0[b] = a; else if (nb1[b] < 0) nb1[b] = a; };
+  for (let t = 0; t < T; t++) {
+    const a = ix ? ix[3 * t] : 3 * t, b = ix ? ix[3 * t + 1] : 3 * t + 1, c = ix ? ix[3 * t + 2] : 3 * t + 2, pa_ = d[a] >= 0, pb = d[b] >= 0, pc = d[c] >= 0;
+    if (pa_ === pb && pb === pc) continue;
+    const e = []; if (pa_ !== pb) e.push(pa_ ? pt(a, b) : pt(b, a)); if (pb !== pc) e.push(pb ? pt(b, c) : pt(c, b)); if (pc !== pa_) e.push(pc ? pt(c, a) : pt(a, c));
+    link(e[0], e[1]);
+  }
+  const out = [], seen = new Uint8Array(nb0.length), m = o.matrixWorld, skin = o.userData.sys === 'skin';
+  const toUV = chain => { const uv = new Float32Array(chain.length * 2); chain.forEach((id, q) => { secP.set(pts[3 * id], pts[3 * id + 1], pts[3 * id + 2]).applyMatrix4(m).sub(c0); uv[2 * q] = secP.dot(rt); uv[2 * q + 1] = secP.dot(up); }); return uv; };
+  const walk = s0 => { const chain = []; let prev = -1, cur = s0, closed = false;
+    for (let guard = 0; guard <= seen.length; guard++) {
+      seen[cur] = 1; chain.push(cur);
+      const nx_ = nb0[cur] !== prev ? nb0[cur] : nb1[cur]; if (nx_ < 0) break;
+      if (nx_ === s0 && chain.length > 2) { closed = true; break; }
+      if (seen[nx_]) break; prev = cur; cur = nx_;
+    }
+    return { chain, closed }; };
+  // open chains start at their free ends so that they are collected whole; the body-surface pieces (torso, arms) are open at the joints and get stitched in buildCaps
+  if (skin) for (let s0 = 0; s0 < seen.length; s0++) if (!seen[s0] && nb0[s0] >= 0 && nb1[s0] < 0) { const w = walk(s0); if (w.chain.length > 1) secOpen.push({ uv: toUV(w.chain), o }); }
+  for (let s0 = 0; s0 < seen.length; s0++) {
+    if (seen[s0] || nb0[s0] < 0 || nb1[s0] < 0) continue;
+    const { chain, closed } = walk(s0);
+    if (!closed || chain.length < 3) continue;
+    const uv = toUV(chain); let ar = 0;
+    for (let q = 0; q < chain.length; q++) { const r = (q + 1) % chain.length; ar += uv[2 * q] * uv[2 * r + 1] - uv[2 * r] * uv[2 * q + 1]; }
+    if (Math.abs(ar) / 2 > 3e-8) out.push({ uv, area: Math.abs(ar) / 2, o });
+  }
+  return out;
+}
+function collectLoops(plane, c0, rt, up) {
+  const loops = []; secOpen = [];
+  // the skin is hidden while the cut is drawn, but its outline is the base fill; the other layers count only when shown
+  const skinVis = o => { while (o && o !== G.skin) { if (!o.visible) return false; o = o.parent; } return true; };
+  model.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const sk = o.userData.sys === 'skin'; if (sk ? !skinVis(o) : !vis(o)) return; cutLoops(o, plane, c0, rt, up).forEach(l => loops.push(l)); });
+  stitch(secOpen).forEach(c => { let ar = 0; const n2 = c.uv.length / 2; for (let q = 0; q < n2; q++) { const r = (q + 1) % n2; ar += c.uv[2 * q] * c.uv[2 * r + 1] - c.uv[2 * r] * c.uv[2 * q + 1]; } if (Math.abs(ar) / 2 > 3e-8) loops.push({ uv: c.uv, area: Math.abs(ar) / 2, o: c.o }); });
+  const pri = l => { const sy = l.o.userData.sys; return sy in SEC_PRI ? SEC_PRI[sy] : 3; };
+  loops.sort((a, b) => pri(a) - pri(b) || b.area - a.area); return loops;
+}
+function capMesh(loops, c0, n, rt, up, selLab, shift) {
+  const pos = [], col = [], cc = new THREE.Color();
+  for (const l of loops) {
+    const hex = l.o.userData.sys === 'fat' || l.o.userData.sys === 'skin' ? SEC_BASE : selLab && l.o.userData.label === selLab ? 0xe8801a : l.o.material.color.getHex(); cc.setHex(hex);
+    const n2 = l.uv.length / 2, ring = []; for (let q = 0; q < n2; q++) ring.push(new THREE.Vector2(l.uv[2 * q], l.uv[2 * q + 1]));
+    let tri; try { tri = THREE.ShapeUtils.triangulateShape(ring, []); } catch (e) { tri = []; }
+    for (const f3 of tri) for (const q of f3) { const u = ring[q].x, v = ring[q].y; pos.push(c0.x + rt.x * u + up.x * v + n.x * shift, c0.y + rt.y * u + up.y * v + n.y * shift, c0.z + rt.z * u + up.z * v + n.z * shift); col.push(cc.r, cc.g, cc.b); }
+  }
+  if (!pos.length) return null;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
+  mesh.renderOrder = -1000; mesh.frustumCulled = false; mesh.name = 'slice_caps'; return mesh;
+}
+function buildCaps(plane, c0, n, rt, up, selLab) { secLoops = collectLoops(plane, c0, rt, up); return capMesh(secLoops, c0, n, rt, up, selLab, 4e-4); }
+// The slider can also cut the model in the main view: the renderer clips one half. Region views keep their own plane in window.__regionClip.
+const CUT = { on: false, plane: new THREE.Plane() };
+function syncClip() { const r = stage._renderer; if (r) r.clippingPlanes = [...(window.__regionClip || []), ...(CUT.on ? [CUT.plane] : [])]; }
+window.__syncClip = syncClip;
 function renderSlice() {
   if (!sliceOpen) return;
   const A = AX[axis], v = A.v(A.x); model.updateMatrixWorld(true);
@@ -1762,7 +1914,7 @@ function renderSlice() {
   else if (axis === 'coronal') { n = V(0, 0, -1); c = V(0, 0.86, v); up = V(0, 1, 0); hh = 0.93; }
   else { n = V(1, 0, 0); c = V(v, 0.86, -0.02); up = V(0, 1, 0); hh = 0.93; }
   c.add(off); clip.setFromNormalAndCoplanarPoint(n, c); hh /= VW.z; VW.hh = hh;
-  const rt = new THREE.Vector3().crossVectors(n, up).normalize(); c.addScaledVector(rt, VW.x).addScaledVector(up, VW.y);
+  const rt = new THREE.Vector3().crossVectors(n, up).normalize(), c0 = c.clone(); SLC.c0 = c0; SLC.rt = rt; SLC.up = up.clone(); c.addScaledVector(rt, VW.x).addScaledVector(up, VW.y);
   cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.up.copy(up); cam.position.copy(c); cam.lookAt(c.clone().add(n)); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
   const scene = stage._scene, hid = [], swap = [], bg = scene.background, skinV = G.skin.visible;
   scene.children.forEach(o => { if (o !== model && o.visible) { o.visible = false; hid.push(o); } });
@@ -1771,15 +1923,24 @@ function renderSlice() {
   // the structure selected in the 3D view (its tab is open) is drawn in amber on the cut as well
   const selTab = $('sbar'), selLab = selTab && selTab.classList.contains('open') ? $('sbname').textContent : '';
   model.traverse(o => { if (o.isMesh) { swap.push([o, o.material]); o.material = bmat(selLab && o.userData.label === selLab ? 0xe8801a : o.material.color.getHex()); } });
+  const caps = buildCaps(clip, c0, n, rt, up, selLab); if (caps) scene.add(caps);
   r2.render(scene, cam);
+  if (caps) { scene.remove(caps); caps.geometry.dispose(); caps.material.dispose(); }
   swap.forEach(([o, m]) => { o.material = m; }); hid.forEach(o => { o.visible = true; }); G.skin.visible = skinV; scene.background = bg;
-  Object.entries(planes).forEach(([k, p]) => { p.visible = $('showplane').checked && k === axis; });
+  Object.entries(planes).forEach(([k, p]) => { p.visible = $('showplane').checked && k === axis && !CUT.on; });
+  // keep the lower part for a transverse cut so the cut looks up at the viewer, otherwise the half behind the plane; the 3D cut stays open, only the panel is filled
+  if (CUT.on) { CUT.plane.copy(clip); if (axis === 'transverse') CUT.plane.negate(); }
+  syncClip();
   if (axis === 'transverse') planes.transverse.position.y = v; else if (axis === 'coronal') planes.coronal.position.z = v; else planes.sagittal.position.x = v;
 }
-function setAxis(a) { axis = a; VW.x = 0; VW.y = 0; VW.z = 1; $('zlab').textContent = '100%'; $('sl').value = AX[a].x; const e = AX[a].ends; $('slends').innerHTML = '<span>' + e[0] + '</span><span>' + e[1] + '</span>'; renderSlice(); }
+function setAxis(a) { const was = axis; axis = a; VW.x = 0; VW.y = 0; VW.z = 1; $('zlab').textContent = '100%'; $('sl').value = AX[a].x; const e = AX[a].ends; $('slends').innerHTML = '<span>' + e[0] + '</span><span>' + e[1] + '</span>'; renderSlice(); if (CUT.on && was !== a) viewCut(); }
 $('axis').onchange = e => setAxis(e.target.value);
 $('sl').addEventListener('input', e => { AX[axis].x = +e.target.value; renderSlice(); });
 $('showplane').onchange = () => renderSlice();
+// fly to the side the cut face looks out of
+const CUTDIR = { transverse: [0, 1, 0.3], coronal: [0, 0.15, 1], sagittal: [-1, 0.15, 0.3] };
+function viewCut() { const go = window.__camFly; if (!go || !SLC.c0) return; const t = SLC.c0.clone(), d = Math.min(1.3, Math.max(0.8, stage._camera.position.distanceTo(stage._controls.target))); go(t.clone().addScaledVector(new THREE.Vector3(...CUTDIR[axis]).normalize(), d), t, 700); }
+$('cutmodel').onchange = () => { CUT.on = $('cutmodel').checked; if (!CUT.on) syncClip(); renderSlice(); if (CUT.on) viewCut(); };
 // click a coloured region of the cut to select that structure in the 3D view.
 // The slice camera looks along the cut normal and sees 8 mm past the plane, so a ray from the click, limited to that depth, finds the surface drawn there.
 window.requestSliceNow = requestSlice;
@@ -1978,37 +2139,54 @@ cv.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
 }
 
 // ───────── anatomical directions overlay ─────────
+// Each colour is one family: blue = transverse plane (up/down), green = coronal plane (front/back), orange = sagittal plane (left/right),
+// purple = limb axis, teal = depth, pink = nerve signal. The panel legend, the arrows, the labels and the plane sheets share these colours.
 {
   const DG = new THREE.Group(); DG.name = 'direction_arrows'; DG.visible = false; stage._scene.add(DG);
-  const AC = 0x3f6489;
-  const label = (txt, pos) => { const c = document.createElement('canvas'), x = c.getContext('2d'), f = '600 44px "Barlow Condensed", sans-serif'; x.font = f;
-    const w = Math.ceil(x.measureText(txt).width) + 28, hh = 64; c.width = w; c.height = hh; x.font = f;
-    x.fillStyle = 'rgba(242,242,243,0.94)'; x.fillRect(0, 0, w, hh); x.strokeStyle = '#5980a6'; x.lineWidth = 2; x.strokeRect(1, 1, w - 2, hh - 2);
-    x.fillStyle = '#1d1f20'; x.textBaseline = 'middle'; x.fillText(txt, 14, hh / 2 + 2);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(0.034 * w / hh, 0.034, 1); s.position.copy(pos); s.renderOrder = 1001; DG.add(s); };
-  const AM = new THREE.MeshBasicMaterial({ color: AC, depthTest: false, transparent: true });
-  const arrow = (o, d, len, txt, lo = 0.03) => { const D = V(...d).normalize(), O = V(...o), a = new THREE.Group(), hl = 0.035, q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), D);
+  const COL = { transverse: 0x2f6fb5, coronal: 0x2e9d5f, sagittal: 0xd9822b, limb: 0x8a5cc2, depth: 0x1f9ba8, neural: 0xc8457a };
+  const GR = {}; for (const k in COL) { GR[k] = new THREE.Group(); GR[k].name = 'dir_' + k; DG.add(GR[k]); }
+  const hex = c => '#' + c.toString(16).padStart(6, '0');
+  // with a Chinese pack on, the language pack translates the text before it is drawn onto the label
+  const T = s => { try { return (document.body.classList.contains('zh-on') && window.__zhUi && window.__zhUi.tr(s)) || s; } catch (e) { return s; } };
+  const label = (g, c, txt, pos) => { txt = T(txt); const cv = document.createElement('canvas'), x = cv.getContext('2d'), f = '600 44px "Barlow Condensed", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", "Noto Sans SC", sans-serif'; x.font = f;
+    const w = Math.ceil(x.measureText(txt).width) + 46, hh = 64; cv.width = w; cv.height = hh; x.font = f;
+    x.fillStyle = 'rgba(250,250,251,0.96)'; x.fillRect(0, 0, w, hh); x.fillStyle = hex(c); x.fillRect(0, 0, 18, hh);
+    x.strokeStyle = hex(c); x.lineWidth = 3; x.strokeRect(1.5, 1.5, w - 3, hh - 3);
+    x.fillStyle = '#1d1f20'; x.textBaseline = 'middle'; x.fillText(txt, 30, hh / 2 + 2);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(0.034 * w / hh, 0.034, 1); s.position.copy(pos); s.renderOrder = 1001; g.add(s); };
+  const arrow = (k, o, d, len, txt, lo = 0.03) => { const g = GR[k], c = COL[k], D = V(...d).normalize(), O = V(...o), a = new THREE.Group(), hl = 0.035, q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), D);
+    const AM = new THREE.MeshBasicMaterial({ color: c, depthTest: false, transparent: true });
     const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, len - hl, 12), AM); sh.position.copy(O).addScaledVector(D, (len - hl) / 2); sh.quaternion.copy(q);
     const hd = new THREE.Mesh(new THREE.ConeGeometry(0.014, hl, 16), AM); hd.position.copy(O).addScaledVector(D, len - hl / 2); hd.quaternion.copy(q);
-    [sh, hd].forEach(m => { m.renderOrder = 1000; a.add(m); }); DG.add(a);
-    label(txt, O.clone().addScaledVector(D, len + lo)); };
-  const pair = (mid, d, len, plus, minus, lo) => { arrow(mid, d, len, plus, lo); arrow(mid, d.map(c => -c), len, minus, lo); };
+    [sh, hd].forEach(m => { m.renderOrder = 1000; a.add(m); }); g.add(a);
+    label(g, c, txt, O.clone().addScaledVector(D, len + lo)); };
+  const pair = (k, mid, d, len, plus, minus, lo) => { arrow(k, mid, d, len, plus, lo); arrow(k, mid, d.map(c => -c), len, minus, lo); };
+  // a translucent sheet with an outline, so the plane that splits the body in two can be seen
+  const sheet = (k, w, h, pos, rot, txt, tp) => { const c = COL[k], g = new THREE.PlaneGeometry(w, h);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthTest: false, depthWrite: false })); m.renderOrder = 990;
+    const ln = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: c, depthTest: false, transparent: true, opacity: 0.95 })); ln.renderOrder = 991;
+    const gp = new THREE.Group(); gp.add(m, ln); gp.position.copy(pos); gp.rotation.set(...rot); GR[k].add(gp); label(GR[k], c, txt, tp); };
   const build = () => {
-    pair([-0.62, 0.95, 0], [0, 1, 0], 0.72, 'Superior · Cranial', 'Inferior · Caudal', 0.04);
-    pair([0, 1.2, 0], [0, 0, 1], 0.42, 'Anterior · Ventral', 'Posterior · Dorsal', 0.05);
-    pair([0.28, 0.55, 0.12], [1, 0, 0], 0.15, 'Lateral', 'Medial', 0.05);
-    pair([0.31, 1.08, 0.05], [0.09, -0.996, 0], 0.22, 'Distal', 'Proximal', 0.025);
-    { const ml = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 1.85, 8), new THREE.MeshBasicMaterial({ color: 0x1d1f20, depthTest: false, transparent: true, opacity: 0.85 }));
-      model.updateMatrixWorld(true); const mo = new THREE.Vector3().setFromMatrixPosition(model.matrixWorld); ml.position.set(mo.x, 0.93 + mo.y, mo.z); ml.renderOrder = 999; DG.add(ml); label('Midline (median axis)', V(mo.x, 1.9 + mo.y, mo.z)); }
-    pair([-0.13, 0.95, 0.2], [0, 0, 1], 0.12, 'Superficial', 'Deep', 0.04);
-    arrow([-0.37, 0.86, 0.06], [-0.12, 0.99, 0], 0.42, 'Afferent (toward CNS)', 0.03);
-    arrow([-0.44, 1.28, 0.06], [-0.12, -0.99, 0], 0.42, 'Efferent (away from CNS)', 0.03);
+    model.updateMatrixWorld(true); const mo = new THREE.Vector3().setFromMatrixPosition(model.matrixWorld);
+    sheet('transverse', 0.62, 0.46, V(mo.x, 1.2 + mo.y, mo.z), [-Math.PI / 2, 0, 0], 'Transverse plane', V(mo.x - 0.31, 1.2 + mo.y, mo.z + 0.28));
+    sheet('coronal', 0.62, 1.85, V(mo.x, 0.93 + mo.y, mo.z), [0, 0, 0], 'Coronal plane', V(mo.x + 0.31, 1.86 + mo.y, mo.z));
+    sheet('sagittal', 0.46, 1.85, V(mo.x, 0.93 + mo.y, mo.z), [0, Math.PI / 2, 0], 'Median (sagittal) plane', V(mo.x, 1.9 + mo.y, mo.z - 0.23));
+    pair('transverse', [-0.62, 0.95, 0], [0, 1, 0], 0.72, 'Superior · Cranial', 'Inferior · Caudal', 0.04);
+    pair('coronal', [0.5, 1.2, 0], [0, 0, 1], 0.42, 'Anterior · Ventral', 'Posterior · Dorsal', 0.05);
+    pair('sagittal', [0.28, 0.55, 0.12], [1, 0, 0], 0.15, 'Lateral', 'Medial', 0.05);
+    pair('limb', [0.31, 1.08, 0.05], [0.09, -0.996, 0], 0.22, 'Distal', 'Proximal', 0.025);
+    pair('depth', [-0.13, 0.95, 0.2], [0, 0, 1], 0.12, 'Superficial', 'Deep', 0.04);
+    arrow('neural', [-0.37, 0.86, 0.06], [-0.12, 0.99, 0], 0.42, 'Afferent (toward CNS)', 0.03);
+    arrow('neural', [-0.44, 1.28, 0.06], [-0.12, -0.99, 0], 0.42, 'Efferent (away from CNS)', 0.03);
   };
   let built = false, saved = null;
+  const rows = () => [...document.querySelectorAll('#dirlist [data-g]')];
+  const applyGroups = () => rows().forEach(cb => { const g = GR[cb.dataset.g]; if (g) g.visible = cb.checked; cb.closest('li').classList.toggle('off', !cb.checked); });
+  rows().forEach(cb => cb.addEventListener('change', applyGroups));
   $('dirshow').addEventListener('change', async e => { const on = e.target.checked, cam = stage._camera, ctl = stage._controls;
     if (on && !built) { try { await document.fonts.load('600 44px "Barlow Condensed"'); } catch (er) { } build(); built = true; }
-    DG.visible = on; $('dirlist').style.display = on ? 'block' : 'none';
+    DG.visible = on; $('dirlist').style.display = on ? 'block' : 'none'; applyGroups();
     if (on) { saved = { p: cam.position.clone(), t: ctl.target.clone() }; cam.position.set(1.35, 1.25, 2.1); ctl.target.set(0, 0.92, 0); ctl.update(); }
     else if (saved) { cam.position.copy(saved.p); ctl.target.copy(saved.t); ctl.update(); saved = null; }
   });

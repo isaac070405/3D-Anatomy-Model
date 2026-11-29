@@ -20,7 +20,7 @@ All notable changes to this project are listed here, newest first. Dates are in 
 
 ## 2026-11-01 to 2026-11-02
 
-- Add the TotalSegmentator and mesh.eye conversion scripts, and the eye and MNI brain meshes.
+- Add the TotalSegmentator conversion scripts, and the eye and MNI brain meshes.
 
 ## 2026-10-31
 

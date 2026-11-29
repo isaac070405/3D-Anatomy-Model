@@ -35,7 +35,7 @@
   h1{font-family:var(--font-heading);font-weight:400;font-size:32px;line-height:1.05;margin:6px 0 8px}
   .lede{font-size:13px;line-height:1.5;margin:0 0 14px;text-align:justify;hyphens:auto}
   h2{font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-700);margin:0 0 6px}
-  .disc{font-size:11px;line-height:1.4;color:var(--color-neutral-700);margin:-4px 0 10px}
+  .disc{font-size:11px;line-height:1.4;color:var(--color-neutral-700);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--color-neutral-200,#ddd)}
   .disc a{color:var(--color-accent-600);text-decoration:underline}
   .sec{border-top:1px solid var(--color-divider);padding:12px 0}
   #layerssec.hl{outline:2px solid var(--color-accent-200);outline-offset:4px;border-radius:6px}
@@ -135,6 +135,26 @@
   #viewsec .vb{margin-bottom:8px} #viewsec .vb .b{flex:1}
   .sx{display:flex;gap:6px} .sx .b{flex:1} .sx .b.on{background:var(--color-accent-200)}
   .tones{display:flex;gap:6px;flex-wrap:wrap} .tones .t{width:30px;height:30px;padding:0;border:1px solid var(--color-neutral-700);border-radius:2px;cursor:pointer} .tones .t:hover{border-color:var(--color-accent-600)} .tones .t.on{outline:2px solid var(--color-accent);outline-offset:2px}
+  .vlegend{margin-top:8px;font-size:12px;line-height:1.4;display:flex;flex-direction:column;gap:4px}
+  .vlegend div{display:flex;gap:8px;align-items:flex-start} .vlegend i{flex:none;width:12px;height:12px;border-radius:50%;margin-top:2px;border:1px solid rgba(0,0,0,.2)}
+  .dlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .dlist li{border-left:5px solid var(--gc);background:color-mix(in oklab,var(--gc) 9%,transparent);border-radius:2px;padding:6px 8px;font-size:12px;line-height:1.4}
+  .dlist li.off{opacity:.45}
+  .dlist .dh{display:flex;gap:8px;align-items:center;cursor:pointer;margin-bottom:3px}
+  .dlist .dh b{font-size:13px;color:var(--gc);filter:brightness(.8)} .dlist .dh em{font-style:normal;color:var(--color-neutral-700)}
+  .dlist input{accent-color:var(--gc)}
+  .dlist .dt{display:block;padding-left:24px}
+  .sx .b .gs{font-size:16px;line-height:1;margin-right:4px;vertical-align:-1px}
+  .sx .b[data-v=male] .gs{color:#2f6fb5} .sx .b[data-v=female] .gs{color:#c8457a}
+  #privgate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:color-mix(in oklab,var(--color-bg) 97%,transparent);backdrop-filter:blur(6px)}
+  #privgate[hidden]{display:none}
+  #privgate .card{max-width:460px;background:var(--color-bg);border:1px solid var(--color-divider);border-radius:var(--radius-md,4px);padding:24px 24px 18px;box-shadow:var(--shadow-sm)}
+  #privgate h2{font-size:22px;letter-spacing:.06em;margin:0 0 10px;color:var(--color-text)}
+  #privgate p{font-size:13px;line-height:1.55;margin:0 0 10px}
+  #privgate ul{font-size:13px;line-height:1.5;margin:0 0 12px;padding-left:20px}
+  #privgate .opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px} #privgate .opts .b{flex:1;padding:10px 8px;min-width:150px}
+  #privgate .opts .b.pri{background:var(--color-accent-200)}
+  #privgate .sm{font-size:11.5px;color:var(--color-neutral-700);margin:10px 0 0}
   #sexnote{font-size:12px;line-height:1.45;color:var(--color-neutral-700);margin:6px 0 0}
   /* phones and small tablets: the side panel becomes a drawer opened from a bottom dock, so the 3D view keeps the whole screen */
   #dock{display:none;position:fixed;left:0;right:0;bottom:0;z-index:7;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:color-mix(in oklab,var(--color-bg) 96%,transparent);border-top:1px solid var(--color-divider)}
@@ -148,15 +168,34 @@
     #sliceopen{display:none!important}
     #slicebox{left:8px;right:8px;bottom:62px;width:auto!important;max-height:calc(100vh - 150px)}
     #slice{margin-left:auto;margin-right:auto}
-    #camtools{top:8px!important;right:8px!important;max-width:calc(100vw - 16px)!important}
+    #langsw{top:8px!important;right:8px!important;width:200px!important}
     #exbar{left:8px!important;right:8px!important;top:128px!important}
     #sbar{left:8px!important;right:8px;width:auto!important;bottom:62px!important}
     #brainbox{left:8px;right:8px;max-height:calc(100vh - 80px)}
     #tip{display:none!important}
   }
+  #loadbar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:8px 24px 10px;box-sizing:border-box;background:color-mix(in oklab,var(--color-bg) 94%,transparent);border-top:1px solid var(--color-divider);font-family:var(--font-heading);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-neutral-700);transition:opacity .4s}
+  #loadbar.done{opacity:0;pointer-events:none}
+  #loadbar .lt{display:flex;justify-content:space-between;margin-bottom:5px;font-feature-settings:"tnum"}
+  #loadbar .tr{height:4px;background:var(--color-divider);border-radius:2px;overflow:hidden}
+  #loadbar .fl{height:100%;width:0;background:var(--color-accent-700);transition:width .25s}
 </style>
 </head>
 <body>
+<div id="privgate" role="dialog" aria-modal="true" aria-labelledby="pg-t">
+  <div class="card">
+    <h2 id="pg-t">Before you begin</h2>
+    <p>This atlas shows the whole body, including the external genitalia and the breast. Choose whether to show these regions.</p>
+    <p style="margin-bottom:4px"><b>Treated as private parts:</b></p>
+    <ul>
+      <li>The external genitalia (penis and scrotum, or vulva) and the buttocks.</li>
+      <li>The female breast, including nipple and areola. The male chest is not treated as private.</li>
+    </ul>
+    <p class="sm" style="margin-top:0">Hidden regions are covered by a neutral swimwear shape. The internal organs, such as the uterus, ovaries and prostate, stay available.</p>
+    <div class="opts"><button class="b pri" id="pg-hide" type="button">Hide private parts</button><button class="b" id="pg-show" type="button">Show everything</button></div>
+    <p class="sm">You can change this later under Body.</p>
+  </div>
+</div>
 <three-d-stage name="human-anatomy" data-comment-anchor="bb154c8264-three-d-stage"></three-d-stage>
 <div id="tweaks" role="dialog" aria-label="Tweaks">
   <div class="hd"><b>Tweaks</b><button class="b" id="twx" aria-label="Close tweaks" style="padding:3px 8px">×</button></div>
@@ -171,27 +210,26 @@
   <h1>Human anatomy</h1>
   <p class="lede">A simplified model in anatomical position. Search for a part, peel the layers from skin to bone, explode the body into systems, click a structure to isolate it, and cut through the body with the slice view.</p>
 
-  <p class="disc">This model does not exactly reflect the real body arrangement; <a href="known-limitations.html" target="_blank" rel="noopener">a few positional or displacement errors</a> may exist.</p>
-
-  <div class="sec">
-    <h2>Body</h2>
-    <div class="sx" id="p-sex" role="group" aria-label="Sex of the body"><button class="b on" data-v="male" aria-pressed="true">Male</button><button class="b" data-v="female" aria-pressed="false">Female</button></div>
-    <p id="sexnote" style="display:none"></p>
-    <h2 style="margin-top:12px">Skin tone</h2>
-    <div class="tones" id="p-tone" role="group" aria-label="Skin tone"><button class="t on" data-v="plate" title="Plate (atlas)" aria-label="Plate (atlas)" style="background:#e7ddd2"></button><button class="t" data-v="3b2219" title="#3B2219" aria-label="Skin tone 1, darkest" style="background:#3b2219"></button><button class="t" data-v="8d5524" title="#8D5524" aria-label="Skin tone 2" style="background:#8d5524"></button><button class="t" data-v="c68642" title="#C68642" aria-label="Skin tone 3" style="background:#c68642"></button><button class="t" data-v="e0ac69" title="#E0AC69" aria-label="Skin tone 4" style="background:#e0ac69"></button><button class="t" data-v="f1c27d" title="#F1C27D" aria-label="Skin tone 5" style="background:#f1c27d"></button><button class="t" data-v="ffdbac" title="#FFDBAC" aria-label="Skin tone 6, lightest" style="background:#ffdbac"></button></div>
-  </div>
-
   <div class="sec">
     <h2>Anatomical directions</h2>
     <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="dirshow"> Show direction arrows on the body</label>
-    <ul class="plist" id="dirlist" style="display:none;columns:1;margin-top:8px">
-      <li><b>Superior / Cranial</b> <span>toward the head.</span> <b>Inferior / Caudal</b> <span>toward the feet.</span></li>
-      <li><b>Anterior / Ventral</b> <span>toward the front.</span> <b>Posterior / Dorsal</b> <span>toward the back.</span></li>
-      <li><b>Medial</b> <span>toward the midline.</span> <b>Lateral</b> <span>away from the midline.</span></li>
-      <li><b>Proximal</b> <span>nearer the limb's attachment.</span> <b>Distal</b> <span>farther from it.</span></li>
-      <li><b>Superficial</b> <span>toward the surface.</span> <b>Deep</b> <span>away from the surface.</span></li>
-      <li><b>Afferent</b> <span>carried toward a centre, such as sensory nerves to the CNS.</span> <b>Efferent</b> <span>carried away from it, such as motor nerves.</span></li>
+    <ul class="dlist" id="dirlist" style="display:none">
+      <li style="--gc:#2f6fb5"><label class="dh"><input type="checkbox" data-g="transverse" checked><i class="dsw"></i><span><b>Transverse plane</b> <em>splits top from bottom</em></span></label><span class="dt"><b>Superior / Cranial</b> toward the head.</span><span class="dt"><b>Inferior / Caudal</b> toward the feet.</span></li>
+      <li style="--gc:#2e9d5f"><label class="dh"><input type="checkbox" data-g="coronal" checked><i class="dsw"></i><span><b>Coronal plane</b> <em>splits front from back</em></span></label><span class="dt"><b>Anterior / Ventral</b> toward the front.</span><span class="dt"><b>Posterior / Dorsal</b> toward the back.</span></li>
+      <li style="--gc:#d9822b"><label class="dh"><input type="checkbox" data-g="sagittal" checked><i class="dsw"></i><span><b>Sagittal plane</b> <em>splits right from left</em></span></label><span class="dt"><b>Medial</b> toward the midline.</span><span class="dt"><b>Lateral</b> away from the midline.</span></li>
+      <li style="--gc:#8a5cc2"><label class="dh"><input type="checkbox" data-g="limb" checked><i class="dsw"></i><span><b>Limbs</b></span></label><span class="dt"><b>Proximal</b> nearer the limb's attachment.</span><span class="dt"><b>Distal</b> farther from it.</span></li>
+      <li style="--gc:#1f9ba8"><label class="dh"><input type="checkbox" data-g="depth" checked><i class="dsw"></i><span><b>Depth</b></span></label><span class="dt"><b>Superficial</b> toward the surface.</span><span class="dt"><b>Deep</b> away from the surface.</span></li>
+      <li style="--gc:#c8457a"><label class="dh"><input type="checkbox" data-g="neural" checked><i class="dsw"></i><span><b>Nerve signals</b></span></label><span class="dt"><b>Afferent</b> toward a centre, such as sensory nerves to the CNS.</span><span class="dt"><b>Efferent</b> away from it, such as motor nerves.</span></li>
     </ul>
+  </div>
+
+  <div class="sec">
+    <h2>Body</h2>
+    <div class="sx" id="p-sex" role="group" aria-label="Sex of the body"><button class="b on" data-v="male" aria-pressed="true"><span class="gs" aria-hidden="true">&#9794;</span>Male</button><button class="b" data-v="female" aria-pressed="false"><span class="gs" aria-hidden="true">&#9792;</span>Female</button></div>
+    <p id="sexnote" style="display:none"></p>
+    <label class="chk" style="display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer;margin-top:8px"><input type="checkbox" id="privhide"> Hide private parts</label>
+    <h2 style="margin-top:12px">Skin tone</h2>
+    <div class="tones" id="p-tone" role="group" aria-label="Skin tone"><button class="t on" data-v="plate" title="Plate (atlas)" aria-label="Plate (atlas)" style="background:#e7ddd2"></button><button class="t" data-v="3b2219" title="#3B2219" aria-label="Skin tone 1, darkest" style="background:#3b2219"></button><button class="t" data-v="8d5524" title="#8D5524" aria-label="Skin tone 2" style="background:#8d5524"></button><button class="t" data-v="c68642" title="#C68642" aria-label="Skin tone 3" style="background:#c68642"></button><button class="t" data-v="e0ac69" title="#E0AC69" aria-label="Skin tone 4" style="background:#e0ac69"></button><button class="t" data-v="f1c27d" title="#F1C27D" aria-label="Skin tone 5" style="background:#f1c27d"></button><button class="t" data-v="ffdbac" title="#FFDBAC" aria-label="Skin tone 6, lightest" style="background:#ffdbac"></button></div>
   </div>
 
   <div class="sec">
@@ -209,6 +247,11 @@
   <div class="sec">
     <h2>Systems</h2>
     <div id="systems"></div>
+    <div class="vlegend" aria-label="Vessel colour key">
+      <div><i style="background:#3f5f8f"></i><span><b>Blue</b> vein, carries deoxygenated blood.</span></div>
+      <div><i style="background:#b3322b"></i><span><b>Red</b> artery, carries oxygenated blood.</span></div>
+      <div><i style="background:#8a63c9"></i><span><b>Purple</b> special case: pulmonary artery and vein, and the umbilical vessels. Their oxygen content is the reverse of the usual rule.</span></div>
+    </div>
     <div class="btns"><button class="b" id="all">Show all</button><button class="b" id="none">Clear</button></div>
     <div class="rowl" style="margin-top:12px"><span>Skin opacity</span></div>
     <input type="range" id="skinop" min="0" max="1" step="0.01" value="0.12" aria-label="Skin opacity">
@@ -325,6 +368,7 @@
   <div class="foot">Left and right are the figure's own. Drag to turn, scroll to zoom. Downloads include the systems currently shown, minus removed parts.</div>
   <div class="foot" style="border-top:0;padding-top:4px"><b>Keys:</b> Space resets the view, H hides the selected part, U undoes, X toggles X-ray, 1 2 3 set the cut to transverse, coronal or sagittal. Double-click a surface to leave a note on it.</div>
   <nav class="foot" style="border-top:0;padding-top:4px" aria-label="Project documents"><a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/ACCESSIBILITY.md" target="_blank" rel="noopener">Accessibility</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/CITATION.cff" target="_blank" rel="noopener">Cite</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">Code of conduct</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/LICENSE" target="_blank" rel="noopener">Licence</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/SECURITY.md" target="_blank" rel="noopener">Security</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/SUPPORT.md" target="_blank" rel="noopener">Support</a> · <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-party notices</a></nav>
+  <p class="disc" id="disc">This model does not exactly reflect the real body arrangement; <a href="known-limitations.html" target="_blank" rel="noopener">a few positional or displacement errors</a> may exist.</p>
 </aside>
 
 <div id="slicebox">
@@ -337,6 +381,7 @@
   <div class="tick" id="slends" data-comment-anchor="a243fc1359-div"><span>Head</span><span>Foot</span></div>
   <div id="legend"></div>
   <label class="chk"><input type="checkbox" id="showplane" checked> Show cutting plane in the model</label>
+  <label class="chk"><input type="checkbox" id="cutmodel"> Cut the model with this plane</label>
   </div>
 </div>
 <svg id="pinsvg"><line id="pinline" stroke="currentColor" stroke-width="1.2" style="color:var(--color-accent-700)"/><circle id="pindot" r="4" fill="var(--color-bg)" stroke="currentColor" stroke-width="1.5" style="color:var(--color-accent-700)"/></svg>
@@ -350,6 +395,32 @@
   <div class="bxkey"><span><i style="background:#a9d9c0"></i>Frontal</span><span><i style="background:#e8e5b4"></i>Parietal</span><span><i style="background:#a9c4de"></i>Temporal</span><span><i style="background:#e9b3bf"></i>Occipital</span><span><i style="background:#d4b6a2"></i>Limbic</span><span><i style="background:#a07aa4"></i>Insula</span><span style="margin-left:auto">Anterior up · patient's right on the left</span></div>
 </div>
 
+<div id="loadbar" role="progressbar" aria-label="Loading model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="lt"><span id="loadmsg">Loading…</span><span id="loadpct">0%</span></div><div class="tr"><div class="fl" id="loadfl"></div></div></div>
+<script>
+(function(){var b=document.getElementById('loadbar'),f=document.getElementById('loadfl'),m=document.getElementById('loadmsg'),n=document.getElementById('loadpct'),cur=0,fin=false;
+// Labels follow the language pack: zh-Hant (the default pack) shows Traditional Chinese, zh-Hans Simplified Chinese, zh-Yue Cantonese, other packs keep English.
+var lang='zh-Hant';try{var sv=localStorage.getItem('anatomy-lang');if(sv)lang=sv}catch(e){}
+var ZH={'Loading…':'載入中…','Loading 3D engine':'正在載入 3D 引擎','Building anatomy':'正在建構解剖模型','Loading brain':'正在載入大腦','Loading male body':'正在載入男性身體','Loading female body':'正在載入女性身體','Starting tools':'正在啟動工具','Finishing':'即將完成','Ready':'載入完成','Loading model':'正在載入模型'};
+var CN={'Loading…':'加载中…','Loading 3D engine':'正在加载 3D 引擎','Building anatomy':'正在构建解剖模型','Loading brain':'正在加载大脑','Loading male body':'正在加载男性身体','Loading female body':'正在加载女性身体','Starting tools':'正在启动工具','Finishing':'即将完成','Ready':'加载完成','Loading model':'正在加载模型'};
+var YU={'Loading…':'載入緊…','Loading 3D engine':'載入緊 3D 引擎','Building anatomy':'建構緊解剖模型','Loading brain':'載入緊大腦','Loading male body':'載入緊男性身體','Loading female body':'載入緊女性身體','Starting tools':'啟動緊工具','Finishing':'就快完成','Ready':'載入完成','Loading model':'載入緊模型'};
+function tr(t){var d=lang==='zh-Hant'?ZH:lang==='zh-Hans'?CN:lang==='zh-Yue'?YU:null;return d&&d[t]?d[t]:t}
+function set(p,t){if(fin)return;p=Math.max(cur,Math.min(99,Math.round(p)));cur=p;f.style.width=p+'%';n.textContent=p+'%';b.setAttribute('aria-valuenow',p);if(t)m.textContent=tr(t)}
+function done(){if(fin)return;fin=true;f.style.width='100%';n.textContent='100%';m.textContent=tr('Ready');b.setAttribute('aria-valuenow',100);setTimeout(function(){b.classList.add('done')},400);setTimeout(function(){b.remove()},1200)}
+function fail(t){if(fin)return;fin=true;f.style.background='#b3261e';m.textContent=t}
+m.textContent=tr('Loading…');b.setAttribute('aria-label',tr('Loading model'));
+window.__load={set:set,done:done,fail:fail};
+// bytes-to-percent helper: lo..hi is this file's share of the bar
+window.__load.span=function(lo,hi,t){return function(e){if(e&&e.lengthComputable&&e.total)set(lo+(hi-lo)*e.loaded/e.total,t)}};
+// Start after parsing: an earlier import() would evaluate the page modules before three-d-stage.js defines the element.
+function watch(){var mods=['anatomy-part1.js','anatomy-part2.js','layers.js','explode.js','camera-tools.js','explode-slider.js','shortcuts.js','perf.js','search.js','tree.js','regions.js','dock.js','snapshot.js','pins.js','privacy.js'],left=mods.length;
+// Re-importing a module already on the page returns its own evaluation promise, so this resolves once each script (top-level await included) has finished.
+mods.forEach(function(u){import('./'+u).catch(function(){}).then(function(){left--;if(window.__anat&&window.__anat.ready)set(95+4*(mods.length-left)/mods.length,left?'Starting tools':'Finishing')})});
+var pl=new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',r)});
+var bad=0;Promise.all([Promise.all(mods.map(function(u){return import('./'+u).catch(function(){bad++})})),pl,document.fonts?document.fonts.ready:0]).then(function(){bad?fail(lang==='zh-Hans'?'加载失败：'+mods.length+' 个脚本中有 '+bad+' 个未能启动。请检查网络连接后重新加载页面。':lang==='zh-Yue'?'載入失敗：'+mods.length+' 個腳本入面有 '+bad+' 個啟動唔到。請檢查網絡連線後重新載入頁面。':lang==='zh-Hant'?'載入失敗：'+mods.length+' 個腳本中有 '+bad+' 個未能啟動。請檢查網絡連線後重新載入頁面。':'Load failed: '+bad+' of '+mods.length+' scripts did not start. Check your connection and reload.'):done()});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
+setTimeout(done,60000);})();
+</script>
 <script src="three-d-stage.js"></script>
 <script src="lang/loader.js"></script>
 <script type="module" src="anatomy-part1.js"></script>
@@ -366,5 +437,6 @@
 <script type="module" src="dock.js"></script>
 <script type="module" src="snapshot.js"></script>
 <script type="module" src="pins.js"></script>
+<script type="module" src="privacy.js"></script>
 </body>
 </html>
