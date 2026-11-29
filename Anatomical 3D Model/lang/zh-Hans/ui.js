@@ -409,6 +409,38 @@ Special senses|特殊感官
 Endocrine|内分泌
 three.js failed to load.|three.js 加载失败。
 View|视角
+Explore Anatomy|探索解剖
+Close-ups|特写
+Pages|页面
+Plate III · Single structures|图版三 · 单一结构
+Each focus shows one structure on its own, magnified or cut open. The page has no sex setting: every focus is the same for any body.|每个焦点只显示单一结构，经放大或剖开。此页没有性别设置，所有焦点对任何身体都相同。
+Choose a focus|选择观察焦点
+Single alveolar unit, in three parts|单一肺泡单位（分为三部分）
+1. Airway to duct|1. 气道至肺泡管
+2. Alveolar sac|2. 肺泡囊
+3. Wall and barrier|3. 肺泡壁与气血屏障
+Menstrual cycle|月经周期
+Ovaries and uterus|卵巢与子宫
+Pregnancy|妊娠
+Placenta|胎盘
+Close-ups page|特写页面
+Explore Anatomy page|探索解剖页面
+Heart: chambers and valves|心脏：心腔与瓣膜
+Ovaries and uterus: the menstrual cycle|卵巢与子宫：月经周期
+The heart is cut open at the depth set below. The right atrium and ventricle (blue side) send blood to the lungs through the pulmonary valve. The left atrium and ventricle (red side) send it to the body through the aortic valve. The tricuspid and mitral valves sit between atrium and ventricle on each side, held by chordae tendineae and papillary muscles.|心脏按下方设置的深度剖开。右心房和右心室（蓝色一侧）经肺动脉瓣把血液送往肺部；左心房和左心室（红色一侧）经主动脉瓣把血液送往全身。每侧心房与心室之间有瓣膜（右侧为三尖瓣，左侧为二尖瓣），由腱索和乳头肌固定。
+Move the day slider (day 1 to 28). The uterine lining sheds over days 1 to 5, regrows as a follicle matures in the ovary, ovulation releases the oocyte on day 14, and the corpus luteum keeps the lining thick in the luteal phase.|拖动天数滑杆（第 1 至 28 天）。子宫内膜在第 1 至 5 天脱落，随后在卵巢卵泡成熟期间重新增厚；第 14 天排卵，释出卵母细胞；黄体期由黄体维持内膜厚度。
+Alveolar unit 1 of 3: terminal bronchiole to alveolar duct|肺泡单位 1／3：终末细支气管至肺泡管
+Alveolar unit 2 of 3: atrium and alveolar sac|肺泡单位 2／3：肺泡前庭与肺泡囊
+Alveolar unit 3 of 3: wall and blood-air barrier|肺泡单位 3／3：肺泡壁与气血屏障
+Eye (bisected, magnified about 3 times)|眼（剖半，放大约 3 倍）
+Ear (right, coronal section, magnified about 2 times)|耳（右耳，冠状切面，放大约 2 倍）
+Placenta (block section, term)|胎盘（立方切面，足月）
+Air flows from the terminal bronchiole (smooth muscle and ciliated lining, no gas exchange) into the respiratory bronchiole, where the first alveoli open off the wall, and on into the alveolar duct, a tube made of alveolar mouths. The pulmonary arteriole (blue) feeds each alveolus and the venule (red) drains it.|空气由终末细支气管（有平滑肌与纤毛上皮，不进行气体交换）流入呼吸性细支气管，管壁上开始出现肺泡，再进入肺泡管，即由多个肺泡开口组成的管道。肺小动脉（蓝色）为每个肺泡供血，肺小静脉（红色）负责引流。
+The duct ends in an atrium and an alveolar sac, a cluster of alveoli that open into one space. Pores of Kohn in the shared walls let air pass between neighbours when an airway is blocked. Each alveolus is wrapped in one capillary network.|肺泡管末端连接肺泡前庭与肺泡囊，即多个肺泡开向同一空间的肺泡群。相邻肺泡共用壁上的 Kohn 孔，可在气道阻塞时让空气在肺泡之间流通。每个肺泡都被一张毛细血管网包绕。
+A cutaway alveolus shows surfactant over type I pneumocytes (about 95% of the wall), type II pneumocytes that make surfactant, an alveolar macrophage, and the capillary network. The inset stacks the blood-air barrier, 0.2 to 0.6 micrometres thick, with its thickness exaggerated: oxygen diffuses in and carbon dioxide out.|剖开的肺泡显示：表面活性物质覆盖在 I 型肺泡细胞（约占肺泡壁 95%）上，II 型肺泡细胞负责制造表面活性物质，另有肺泡巨噬细胞和毛细血管网。插图逐层叠出气血屏障（厚 0.2 至 0.6 微米，图中已夸大厚度）：氧气扩散入血，二氧化碳扩散出肺泡。
+A horizontal section through the right eye. Light passes the cornea, aqueous humour, pupil, lens and vitreous body to the retina. The wall has three layers: retina inside, choroid in the middle, sclera outside. The retina has a macula with a central fovea, and an optic disc where the optic nerve leaves. Two of the six extraocular muscles lie in the cut.|右眼的水平切面。光线依次穿过角膜、房水、瞳孔、晶状体和玻璃体，到达视网膜。眼球壁分三层：内层视网膜、中层脉络膜、外层巩膜。视网膜有带中央凹的黄斑，以及视神经离开眼球的视神经盘。六条眼外肌中有两条位于切面上。
+Outer ear: the auricle and the external acoustic meatus, ending at the tympanic membrane. Middle ear: an air-filled cavity with the malleus, incus and stapes, joined to the nasopharynx by the pharyngotympanic tube. Inner ear: the vestibule and semicircular canals (balance) and the cochlea (hearing), served by CN VIII.|外耳：耳廓和外耳道，止于鼓膜。中耳：充满空气的鼓室，内有锤骨、砧骨和镫骨，并以咽鼓管连通鼻咽。内耳：前庭与半规管（平衡）和耳蜗（听觉），由第八对脑神经（CN VIII）支配。
+Maternal spiral arteries open into the intervillous space and bathe the chorionic villi, which carry fetal blood in capillaries. The two bloods never mix: oxygen, nutrients and antibodies cross the villous barrier to the fetus, and carbon dioxide and wastes cross back. The umbilical cord carries two arteries (deoxygenated) and one vein (oxygenated).|母体螺旋动脉开口于绒毛间隙，血液浸浴绒毛膜绒毛；绒毛内的毛细血管载有胎儿血液。两种血液不会混合：氧气、营养物质和抗体穿过绒毛屏障进入胎儿，二氧化碳和废物则反向穿回。脐带内有两条动脉（含氧量低）和一条静脉（含氧量高）。
 `;
   const map = new Map();
   TEXT.split('\n').forEach(l => { const i = l.indexOf('|'); if (i > 0) map.set(l.slice(0, i).trim(), l.slice(i + 1).trim()); });

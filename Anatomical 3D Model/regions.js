@@ -8,7 +8,8 @@ const S = (sys, rx) => it => it.sys === sys && (!rx || rx.test(it.label));
 const any = (...f) => it => f.some(g => g(it));
 const Y = (y0, y1, xm = 9) => it => it.c.y >= y0 && it.c.y <= y1 && Math.abs(it.c.x) <= xm;
 const and = (...f) => it => f.every(g => g(it));
-const rightSide = it => it.c.x < 0.006;   // the figure's right is -x; the midline counts
+const rightSide = it => it.c.x < 0.006;
+const inG = name => it => { for (let p = it.o; p; p = p.parent) if (p.name === name) return true; return false; };   // the mesh sits inside the named group   // the figure's right is -x; the midline counts
 
 const HEART_PARTS = /ventricle|atrium|atrial|valve|papillary|chordae|trabecul|Interventricular septum|Interatrial septum|Fossa ovalis|Crista terminalis|pectinati|Conus arteriosus|Aortic vestibule|annulus|Coronary sinus|auricle|Sinoatrial|Atrioventricular \(AV\)/i;
 const HEART_MUSCLE = /myocardium/i;
@@ -38,6 +39,19 @@ const VIEWS = {
   oralall: { name: 'Oral cavity with teeth (right half)', cut: true, dir: [1, 0.12, 0.25], test: any(and(Y(1.5, 1.62), S('digestive', /Gingiva|palate|Palatoglossal|Palatopharyngeal|Palatine|Uvula|Tongue|Sulcus terminalis|Foramen cecum|papilla|Lingual|Sublingual|Submandibular|(Upper|Lower) lip|Labial|Alveolar|Floor of the mouth|Retromolar|Median sulcus|Foliate|Plica|Tonsillar|Supratonsillar|Triangular fold|Semilunar fold|glossoepiglottic|Epiglottic vallecula|Incisive|Median palatine|Transverse palatine/i)), S('skeletal', /incisor|Canine|premolar|molar/i), S('muscular', /Genioglossus|Hyoglossus|Mylohyoid|Geniohyoid|tongue|Palatoglossus|Palatopharyngeus|Tensor veli|Levator veli|Musculus uvulae|Pterygomandibular|Orbicularis oris/), and(S('skeletal', /Mandible|Maxilla|Hard palate|Hyoid/), Y(1.5, 1.6))) },
   tooth: { name: 'Single tooth (magnified, cut lengthwise)', dir: [-1, 0.06, 0.16], test: re(/^Magnified tooth/), group: 'toothG', pad: 1.15 },
   skull: { name: 'Skull and teeth', dir: [0.55, 0.15, 1], test: and(S('skeletal'), Y(1.52, 1.8), it => !/Vertebra|disc|Clavicle/.test(it.label)) },
+  // ───── close-ups (the Close-ups page): one group each, built in anatomy-closeups.js and anatomy-alveolus.js ─────
+  alvairway: { name: 'Alveolar unit 1 of 3: terminal bronchiole to alveolar duct', dir: [0.15, 0.35, 1], group: 'alvAirway', test: inG('magnified_alveolar_airway'), pad: 1.12,
+    blurb: 'Air flows from the terminal bronchiole (smooth muscle and ciliated lining, no gas exchange) into the respiratory bronchiole, where the first alveoli open off the wall, and on into the alveolar duct, a tube made of alveolar mouths. The pulmonary arteriole (blue) feeds each alveolus and the venule (red) drains it.' },
+  alvsac: { name: 'Alveolar unit 2 of 3: atrium and alveolar sac', dir: [0.15, 0.45, 1], group: 'alvSac', test: inG('magnified_alveolar_sac'), pad: 1.12,
+    blurb: 'The duct ends in an atrium and an alveolar sac, a cluster of alveoli that open into one space. Pores of Kohn in the shared walls let air pass between neighbours when an airway is blocked. Each alveolus is wrapped in one capillary network.' },
+  alvwall: { name: 'Alveolar unit 3 of 3: wall and blood-air barrier', dir: [0.1, 0.6, 1], group: 'alvWall', test: inG('magnified_alveolar_wall_part'), pad: 1.1,
+    blurb: 'A cutaway alveolus shows surfactant over type I pneumocytes (about 95% of the wall), type II pneumocytes that make surfactant, an alveolar macrophage, and the capillary network. The inset stacks the blood-air barrier, 0.2 to 0.6 micrometres thick, with its thickness exaggerated: oxygen diffuses in and carbon dioxide out.' },
+  closeeye: { name: 'Eye (bisected, magnified about 3 times)', dir: [0, 0, 1], group: 'eyeG', test: inG('magnified_eye'), pad: 1.08,
+    blurb: 'A horizontal section through the right eye. Light passes the cornea, aqueous humour, pupil, lens and vitreous body to the retina. The wall has three layers: retina inside, choroid in the middle, sclera outside. The retina has a macula with a central fovea, and an optic disc where the optic nerve leaves. Two of the six extraocular muscles lie in the cut.' },
+  closeear: { name: 'Ear (right, coronal section, magnified about 2 times)', dir: [0, 0.04, 1], group: 'earG', test: inG('magnified_ear'), pad: 1.05,
+    blurb: 'Outer ear: the auricle and the external acoustic meatus, ending at the tympanic membrane. Middle ear: an air-filled cavity with the malleus, incus and stapes, joined to the nasopharynx by the pharyngotympanic tube. Inner ear: the vestibule and semicircular canals (balance) and the cochlea (hearing), served by CN VIII.' },
+  placenta: { name: 'Placenta (block section, term)', dir: [0.12, 0.42, 1], group: 'placentaG', test: inG('magnified_placenta'), pad: 1.05,
+    blurb: 'Maternal spiral arteries open into the intervillous space and bathe the chorionic villi, which carry fetal blood in capillaries. The two bloods never mix: oxygen, nutrients and antibodies cross the villous barrier to the fetus, and carbon dioxide and wastes cross back. The umbilical cord carries two arteries (deoxygenated) and one vein (oxygenated).' },
   // ───── neck ─────
   neck: { name: 'Neck: organs, vessels and nerves', dir: [0.2, 0.1, 1], skin: true, test: any(
     and(S('respiratory', /Thyroid cartilage|Cricoid|Arytenoid|Vocal|Vestibular|Epiglottis|Aryepiglottic|Thyrohyoid|Cricothyroid|Trachea|Tracheal|Trachealis/), Y(1.38, 1.6)),
@@ -94,7 +108,7 @@ function init() {
     saved.sys.forEach((on, k) => { G[k].visible = on; const cb = document.querySelector(`#systems [data-k="${k}"] input`); if (cb) cb.checked = on; });
     saved.mesh.forEach((v, o) => { o.visible = v; });
     if (saved.hcut !== undefined && $('hcut').checked !== saved.hcut) { $('hcut').checked = saved.hcut; $('hcut').onchange && $('hcut').onchange(); }
-    if (saved.group) saved.group.visible = false;
+    saved.groups.forEach((v, g) => { g.visible = v; });
     saved = null; window.__regionClip = []; window.__syncClip && window.__syncClip();
   }
   function reset(flyHome) {
@@ -102,8 +116,9 @@ function init() {
     document.querySelectorAll('[data-r]').forEach(b => b.classList.remove('on'));
     if ($('alvshow').checked) { $('alvshow').checked = false; $('alvshow').onchange({ target: $('alvshow') }); }
     plane(false);
-    $('alvbtn').setAttribute('aria-pressed', 'false');
+    { const ab = $('alvbtn'); if (ab) ab.setAttribute('aria-pressed', 'false'); }
     if (flyHome && window.__camHome) window.__camHome();
+    document.dispatchEvent(new CustomEvent('regionchange', { detail: { key: null } }));
   }
   // the large cutting-plane slab would hide a magnified page, so it is switched off while one is open
   let planeWas = null;
@@ -117,9 +132,11 @@ function init() {
     if (saved) restore();
     if ($('alvshow').checked) { $('alvshow').checked = false; $('alvshow').onchange({ target: $('alvshow') }); }
     const grp = v.group ? A.G[v.group] || (window.__groups && window.__groups[v.group]) : null;
-    saved = { sys: new Map(SYS.map(s => [s.k, G[s.k].visible])), mesh: new Map(), hcut: v.hcut ? $('hcut').checked : undefined, group: grp || null };
+    saved = { sys: new Map(SYS.map(s => [s.k, G[s.k].visible])), mesh: new Map(), hcut: v.hcut ? $('hcut').checked : undefined, groups: new Map() };
     const on = new Set(), box = new THREE.Box3(), tmp = new THREE.Box3(); let n = 0;
-    if (grp) grp.visible = true;
+    // a magnified group and every hidden container above it are switched on, and the sibling groups of the alveolar unit are switched off; reset puts them back
+    const flip = (g, v) => { if (g && g.visible !== v) { if (!saved.groups.has(g)) saved.groups.set(g, g.visible); g.visible = v; } };
+    if (grp) { for (let p = grp.parent; p && p !== model; p = p.parent) flip(p, true); flip(grp, true); (v.hide || []).forEach(k => flip(A.G[k] || (window.__groups && window.__groups[k]), false)); }
     items.forEach(it => {
       if (it.sys === 'skin') return;
       const want = !!v.test(it) && (LYMPH_VIEWS.has(key) || !LYMPH_VESSEL(it));
@@ -131,7 +148,7 @@ function init() {
     if (v.hcut && !$('hcut').checked) { $('hcut').checked = true; $('hcut').onchange && $('hcut').onchange(); }
     window.__regionClip = v.cut ? [cutPlane] : []; window.__syncClip && window.__syncClip();
     if (!n) { say(v.name + ' has no structures in this model yet'); note.style.display = 'block'; note.textContent = v.name + ': no structures found for this view.'; return; }
-    plane(!!v.group); current = key; frame(box, v);
+    plane(!!v.group); current = key; document.dispatchEvent(new CustomEvent('regionchange', { detail: { key, view: v } })); frame(box, v);
     note.style.display = 'block'; note.textContent = 'Showing: ' + v.name + '. Choose Reset to bring everything back.';
     document.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === key));
     say('Showing ' + v.name);
@@ -162,7 +179,7 @@ function init() {
     if (e.target.closest('.vb .b[data-v]:not([data-v=reset])') && (saved || current)) reset(false);
   }, true);
 
-  window.__regions = { VIEWS, show, reset, items };
+  window.__regions = { VIEWS, show, reset, items, current: () => current };
 }
 
 const wait = setInterval(() => {
