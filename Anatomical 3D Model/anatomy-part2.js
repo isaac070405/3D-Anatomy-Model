@@ -1939,7 +1939,7 @@ $('sl').addEventListener('input', e => { AX[axis].x = +e.target.value; renderSli
 $('showplane').onchange = () => renderSlice();
 // fly to the side the cut face looks out of
 const CUTDIR = { transverse: [0, 1, 0.3], coronal: [0, 0.15, 1], sagittal: [-1, 0.15, 0.3] };
-function viewCut() { const go = window.__camFly; if (!go || !SLC.c0) return; const t = SLC.c0.clone(), d = Math.min(2, Math.max(0.8, stage._camera.position.distanceTo(stage._controls.target))); go(t.clone().addScaledVector(new THREE.Vector3(...CUTDIR[axis]).normalize(), d), t, 700); }
+function viewCut() { const go = window.__camFly; if (!go || !SLC.c0) return; const t = SLC.c0.clone(), d = Math.min(1.3, Math.max(0.8, stage._camera.position.distanceTo(stage._controls.target))); go(t.clone().addScaledVector(new THREE.Vector3(...CUTDIR[axis]).normalize(), d), t, 700); }
 $('cutmodel').onchange = () => { CUT.on = $('cutmodel').checked; if (!CUT.on) syncClip(); renderSlice(); if (CUT.on) viewCut(); };
 // click a coloured region of the cut to select that structure in the 3D view.
 // The slice camera looks along the cut normal and sees 8 mm past the plane, so a ray from the click, limited to that depth, finds the surface drawn there.
