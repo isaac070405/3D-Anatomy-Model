@@ -53,9 +53,8 @@ function init() {
   const css = document.createElement('style');
   css.textContent = `
   #camtools{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:12px 0 10px}
-  #camtools h2{margin:0}
-  #camtools .row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px}
-  #camtools .row .b{padding:5px 10px;font-size:11px}
+  #camtools .row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px;padding:6px;background:color-mix(in oklab,var(--color-bg) 94%,transparent);border:1px solid var(--color-divider);border-radius:var(--radius-md,4px);box-shadow:var(--shadow-sm)}
+  #camtools .row .b{padding:5px 8px;font-size:11px}
   #camtools .row .b.on{background:var(--color-accent-200)}
   #camtools .chk{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--color-neutral-700);cursor:pointer;background:color-mix(in oklab,var(--color-bg) 94%,transparent);padding:3px 8px;border-radius:var(--radius-md,4px)}
   #camtools .chk input{width:14px;height:14px}
