@@ -13,20 +13,25 @@ const tint = (base, hex, name) => { const m = base.clone(); m.name = name; m.col
 // the old placeholder meshes are made later in anatomy-part2.js, so this runs from there just before the model is handed to the stage
 export function buildHead() {
 model.updateMatrixWorld(true);
-// ───────── pharynx: three regions cut from the existing wall ─────────
+// ───────── pharynx: three regions of an open-fronted funnel ─────────
+// The old wall was a round tube from y 1.575 to 1.52, so the nasopharynx was a 6 mm sliver and the tonsil, tubal torus and auditory tube structures above it had no wall.
+// The new wall keeps the old centre line and radius (0.0155) but runs up to the skull base (y 1.6035) with a domed roof, and it is open at the front,
+// where the choanae, the oropharyngeal isthmus and the laryngeal inlet lie, so the cut views look into one continuous airway and food passage.
 { let src = null; model.traverse(o => { if (o.isMesh && o.userData.sys === DG && o.userData.label === 'Pharynx') src = o; });
   if (src) {
-    const g = src.geometry, pos = g.attributes.position, nor = g.attributes.normal, idx = g.index, n = idx ? idx.count : pos.count, w = new THREE.Vector3();
-    const bands = [{ k: 'nasopharynx', label: 'Nasopharynx (behind the nose, above the soft palate; holds the pharyngeal tonsil and the auditory tube openings)', hex: 0xd7a4a6, min: 1.5685, max: 9 },
-      { k: 'oropharynx', label: 'Oropharynx (behind the mouth, from the soft palate to the tip of the epiglottis; holds the palatine tonsils)', hex: 0xd98f86, min: 1.548, max: 1.5685 },
-      { k: 'laryngopharynx', label: 'Laryngopharynx (hypopharynx, from the epiglottis to the cricoid cartilage; the piriform recesses lie beside the larynx)', hex: 0xc57a6c, min: -9, max: 1.548 }];
-    const out = bands.map(() => ({ p: [], n: [] }));
-    for (let t = 0; t < n; t += 3) { const ids = [0, 1, 2].map(i => idx ? idx.getX(t + i) : t + i); let y = 0; ids.forEach(i => { w.fromBufferAttribute(pos, i).applyMatrix4(src.matrixWorld); y += w.y / 3; });
-      const b = bands.findIndex(bd => y >= bd.min && y < bd.max); if (b < 0) continue; ids.forEach(i => { out[b].p.push(pos.getX(i), pos.getY(i), pos.getZ(i)); out[b].n.push(nor.getX(i), nor.getY(i), nor.getZ(i)); }); }
-    const parent = src.parent, mt = src.material;
-    bands.forEach((bd, i) => { if (!out[i].p.length) return; const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(out[i].p, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(out[i].n, 3));
-      const m = new THREE.Mesh(geo, tint(mt, bd.hex, bd.k)); m.material.side = DS; m.position.copy(src.position); m.quaternion.copy(src.quaternion); m.scale.copy(src.scale); reg(DG, bd.k, m, { label: bd.label }); });
-    parent.remove(src);
+    const cs = new THREE.CatmullRomCurve3([V(0, 1.575, 0), V(0, 1.545, -0.012), V(0, 1.52, -0.012)]).getSpacedPoints(60);
+    const zc = y => { if (y >= 1.575) return 0; for (let i = 1; i < cs.length; i++) if (cs[i].y <= y) { const a = cs[i - 1], b = cs[i], t = (a.y - y) / ((a.y - b.y) || 1); return a.z + (b.z - a.z) * t; } return cs[cs.length - 1].z; };
+    const radius = y => 0.0155 * (y > 1.595 ? Math.sqrt(Math.max(0.02, 1 - ((y - 1.595) / 0.0085) ** 2)) : 1), PHI = 2.5;
+    const shell = (y0, y1) => { const nu = Math.max(6, Math.round((y1 - y0) / 0.0025)), nv = 30, P = [], I = [];
+      for (let i = 0; i <= nu; i++) { const y = y1 - (y1 - y0) * i / nu, r = radius(y), z0 = zc(y); for (let j = 0; j <= nv; j++) { const ph = -PHI + 2 * PHI * j / nv; P.push(r * Math.sin(ph), y, z0 - r * Math.cos(ph)); } }
+      for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+    const bands = [{ k: 'nasopharynx', label: 'Nasopharynx (behind the nose, above the soft palate; holds the pharyngeal tonsil and the auditory tube openings)', hex: 0xd7a4a6, y0: 1.5685, y1: 1.6035 },
+      { k: 'oropharynx', label: 'Oropharynx (behind the mouth, from the soft palate to the tip of the epiglottis; holds the palatine tonsils)', hex: 0xd98f86, y0: 1.548, y1: 1.5685 },
+      { k: 'laryngopharynx', label: 'Laryngopharynx (hypopharynx, from the epiglottis to the cricoid cartilage; the piriform recesses lie beside the larynx)', hex: 0xc57a6c, y0: 1.52, y1: 1.548 }];
+    const mt = src.material;
+    bands.forEach(bd => { const m = new THREE.Mesh(shell(bd.y0, bd.y1), tint(mt, bd.hex, bd.k)); m.material.side = DS; reg(DG, bd.k, m, { label: bd.label }); });
+    src.parent.remove(src);
   } }
 
 // ───────── nasal cavity ─────────
