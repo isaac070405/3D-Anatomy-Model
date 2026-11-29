@@ -63,6 +63,7 @@ Body layers, skin to bone|身體層次，由皮膚至骨骼
 Body region|身體區域
 Bone|骨骼
 Brain and cord|腦同脊髓
+Other tissue|其他組織
 Brain axial|腦部橫切面
 Brain axial series|腦部橫切面系列
 Breast (female)|乳房（女性）
@@ -226,6 +227,7 @@ Show Visceral coverings|顯示內臟被覆
 Show all|全部顯示
 Show all layers|顯示所有層次
 Show cutting plane in the model|喺模型中顯示切割平面
+Cut the model with this plane|用呢個切面切開模型
 Show direction arrows on the body|喺身體上顯示方向箭頭
 Show only this system|只顯示此系統
 Show selected structure only|只顯示所選結構

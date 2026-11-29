@@ -471,6 +471,12 @@ External iliac vein|髂外静脉
 Internal iliac vein|髂内静脉
 Popliteal artery|腘动脉
 Popliteal vein|腘静脉
+Anterior tibial artery|胫前动脉
+Posterior tibial artery|胫后动脉
+Fibular artery|腓动脉
+Dorsalis pedis artery|足背动脉
+Anterior tibial veins|胫前静脉
+Posterior tibial veins|胫后静脉
 Great saphenous vein|大隐静脉
 Small saphenous vein|小隐静脉
 Lymphatic|淋巴

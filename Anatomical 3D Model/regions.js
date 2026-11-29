@@ -95,7 +95,7 @@ function init() {
     saved.mesh.forEach((v, o) => { o.visible = v; });
     if (saved.hcut !== undefined && $('hcut').checked !== saved.hcut) { $('hcut').checked = saved.hcut; $('hcut').onchange && $('hcut').onchange(); }
     if (saved.group) saved.group.visible = false;
-    saved = null; rend.clippingPlanes = [];
+    saved = null; window.__regionClip = []; window.__syncClip && window.__syncClip();
   }
   function reset(flyHome) {
     restore(); current = null; note.style.display = 'none';
@@ -129,7 +129,7 @@ function init() {
     SYS.forEach(s => { const k = s.k, vis = on.has(k) || (k === 'skin' && v.skin); G[k].visible = !!vis; const cb = document.querySelector(`#systems [data-k="${k}"] input`); if (cb) cb.checked = !!vis; });
     items.forEach(it => { if (it.sys !== 'skin' && it.o.visible && isVis(it.o)) { it.o.updateWorldMatrix(true, false); if (!it.o.geometry.boundingBox) it.o.geometry.computeBoundingBox(); box.union(tmp.copy(it.o.geometry.boundingBox).applyMatrix4(it.o.matrixWorld)); n++; } });
     if (v.hcut && !$('hcut').checked) { $('hcut').checked = true; $('hcut').onchange && $('hcut').onchange(); }
-    rend.clippingPlanes = v.cut ? [cutPlane] : [];
+    window.__regionClip = v.cut ? [cutPlane] : []; window.__syncClip && window.__syncClip();
     if (!n) { say(v.name + ' has no structures in this model yet'); note.style.display = 'block'; note.textContent = v.name + ': no structures found for this view.'; return; }
     plane(!!v.group); current = key; frame(box, v);
     note.style.display = 'block'; note.textContent = 'Showing: ' + v.name + '. Choose Reset to bring everything back.';
