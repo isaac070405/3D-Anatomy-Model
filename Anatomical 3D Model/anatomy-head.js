@@ -13,20 +13,25 @@ const tint = (base, hex, name) => { const m = base.clone(); m.name = name; m.col
 // the old placeholder meshes are made later in anatomy-part2.js, so this runs from there just before the model is handed to the stage
 export function buildHead() {
 model.updateMatrixWorld(true);
-// ───────── pharynx: three regions cut from the existing wall ─────────
+// ───────── pharynx: three regions of an open-fronted funnel ─────────
+// The old wall was a round tube from y 1.575 to 1.52, so the nasopharynx was a 6 mm sliver and the tonsil, tubal torus and auditory tube structures above it had no wall.
+// The new wall keeps the old centre line and radius (0.0155) but runs up to the skull base (y 1.6035) with a domed roof, and it is open at the front,
+// where the choanae, the oropharyngeal isthmus and the laryngeal inlet lie, so the cut views look into one continuous airway and food passage.
 { let src = null; model.traverse(o => { if (o.isMesh && o.userData.sys === DG && o.userData.label === 'Pharynx') src = o; });
   if (src) {
-    const g = src.geometry, pos = g.attributes.position, nor = g.attributes.normal, idx = g.index, n = idx ? idx.count : pos.count, w = new THREE.Vector3();
-    const bands = [{ k: 'nasopharynx', label: 'Nasopharynx (behind the nose, above the soft palate; holds the pharyngeal tonsil and the auditory tube openings)', hex: 0xd7a4a6, min: 1.5685, max: 9 },
-      { k: 'oropharynx', label: 'Oropharynx (behind the mouth, from the soft palate to the tip of the epiglottis; holds the palatine tonsils)', hex: 0xd98f86, min: 1.548, max: 1.5685 },
-      { k: 'laryngopharynx', label: 'Laryngopharynx (hypopharynx, from the epiglottis to the cricoid cartilage; the piriform recesses lie beside the larynx)', hex: 0xc57a6c, min: -9, max: 1.548 }];
-    const out = bands.map(() => ({ p: [], n: [] }));
-    for (let t = 0; t < n; t += 3) { const ids = [0, 1, 2].map(i => idx ? idx.getX(t + i) : t + i); let y = 0; ids.forEach(i => { w.fromBufferAttribute(pos, i).applyMatrix4(src.matrixWorld); y += w.y / 3; });
-      const b = bands.findIndex(bd => y >= bd.min && y < bd.max); if (b < 0) continue; ids.forEach(i => { out[b].p.push(pos.getX(i), pos.getY(i), pos.getZ(i)); out[b].n.push(nor.getX(i), nor.getY(i), nor.getZ(i)); }); }
-    const parent = src.parent, mt = src.material;
-    bands.forEach((bd, i) => { if (!out[i].p.length) return; const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(out[i].p, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(out[i].n, 3));
-      const m = new THREE.Mesh(geo, tint(mt, bd.hex, bd.k)); m.material.side = DS; m.position.copy(src.position); m.quaternion.copy(src.quaternion); m.scale.copy(src.scale); reg(DG, bd.k, m, { label: bd.label }); });
-    parent.remove(src);
+    const cs = new THREE.CatmullRomCurve3([V(0, 1.575, 0), V(0, 1.545, -0.012), V(0, 1.52, -0.012)]).getSpacedPoints(60);
+    const zc = y => { if (y >= 1.575) return 0; for (let i = 1; i < cs.length; i++) if (cs[i].y <= y) { const a = cs[i - 1], b = cs[i], t = (a.y - y) / ((a.y - b.y) || 1); return a.z + (b.z - a.z) * t; } return cs[cs.length - 1].z; };
+    const radius = y => 0.0155 * (y > 1.595 ? Math.sqrt(Math.max(0.02, 1 - ((y - 1.595) / 0.0085) ** 2)) : 1), PHI = 2.5;
+    const shell = (y0, y1) => { const nu = Math.max(6, Math.round((y1 - y0) / 0.0025)), nv = 30, P = [], I = [];
+      for (let i = 0; i <= nu; i++) { const y = y1 - (y1 - y0) * i / nu, r = radius(y), z0 = zc(y); for (let j = 0; j <= nv; j++) { const ph = -PHI + 2 * PHI * j / nv; P.push(r * Math.sin(ph), y, z0 - r * Math.cos(ph)); } }
+      for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+    const bands = [{ k: 'nasopharynx', label: 'Nasopharynx (behind the nose, above the soft palate; holds the pharyngeal tonsil and the auditory tube openings)', hex: 0xd7a4a6, y0: 1.5685, y1: 1.6035 },
+      { k: 'oropharynx', label: 'Oropharynx (behind the mouth, from the soft palate to the tip of the epiglottis; holds the palatine tonsils)', hex: 0xd98f86, y0: 1.548, y1: 1.5685 },
+      { k: 'laryngopharynx', label: 'Laryngopharynx (hypopharynx, from the epiglottis to the cricoid cartilage; the piriform recesses lie beside the larynx)', hex: 0xc57a6c, y0: 1.52, y1: 1.548 }];
+    const mt = src.material;
+    bands.forEach(bd => { const m = new THREE.Mesh(shell(bd.y0, bd.y1), tint(mt, bd.hex, bd.k)); m.material.side = DS; reg(DG, bd.k, m, { label: bd.label }); });
+    src.parent.remove(src);
   } }
 
 // ───────── nasal cavity ─────────
@@ -39,7 +44,17 @@ drop(RS, /nasal concha/i); drop(SK, /^Inferior nasal concha/);
   // a curled plate: the polyline [a, y] (a = distance from the midline) thickened by th and extruded along z
   const scroll = (s, pts, th, z0, len) => { const L = [], R = [];
     pts.forEach(([a, y], i) => { const p = pts[Math.max(0, i - 1)], q = pts[Math.min(pts.length - 1, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l; L.push(new THREE.Vector2(s * (a + nx * th / 2), y + ny * th / 2)); R.push(new THREE.Vector2(s * (a - nx * th / 2), y - ny * th / 2)); });
-    const g = new THREE.ExtrudeGeometry(new THREE.Shape([...L, ...R.reverse()]), { depth: len, bevelEnabled: false, curveSegments: 4 }); g.translate(0, 0, z0); return g; };
+    // the curled outline is lofted along z and squeezed in height towards both ends, so the concha is a leaf with tapering tips and not a straight slab
+    const ring = [...L, ...R.reverse()], m = ring.length, yc = ring.reduce((a, p) => a + p.y, 0) / m, N = 16, P = [], I = [];
+    for (let j = 0; j <= N; j++) { const u = j / N, k = Math.max(0.1, Math.pow(Math.sin(Math.PI * u), 0.7)); ring.forEach(p => P.push(p.x, yc + (p.y - yc) * k, z0 + len * u)); }
+    for (let j = 0; j < N; j++) for (let i = 0; i < m; i++) { const a = j * m + i, b = j * m + (i + 1) % m, c = (j + 1) * m + i, d = (j + 1) * m + (i + 1) % m; I.push(a, b, c, b, d, c); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+  // a thin lens (flattened ellipsoid) for the meatuses and recess, with rounded ends
+  const lens = (w, h, l) => { const e = new THREE.SphereGeometry(1, 18, 12); e.scale(w / 2, h / 2, l / 2); return e; };
+  // the lateral wall follows the sagittal outline of the cavity: floor, choana behind, sloping roof, nostril in front
+  const wallShape = () => { const sh = new THREE.Shape(); sh.moveTo(0.078, 1.5815); sh.lineTo(0.008, 1.5815); sh.quadraticCurveTo(0.002, 1.584, 0.003, 1.598); sh.lineTo(0.004, 1.616); sh.quadraticCurveTo(0.006, 1.6265, 0.016, 1.6272);
+    sh.lineTo(0.038, 1.6283); sh.quadraticCurveTo(0.060, 1.6275, 0.070, 1.617); sh.quadraticCurveTo(0.080, 1.607, 0.080, 1.596); sh.quadraticCurveTo(0.080, 1.5835, 0.078, 1.5815);
+    const g = new THREE.ShapeGeometry(sh, 10), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, 0, p.getY(i), p.getX(i)); g.computeVertexNormals(); return g; };
   const prof = {
     inf: [[A, 1.5985], [0.0113, 1.5960], [0.0095, 1.5925], [0.0085, 1.5890], [0.0092, 1.5858], [0.0108, 1.5855], [0.0118, 1.5872]],
     mid: [[A, 1.6125], [0.0115, 1.6105], [0.0100, 1.6075], [0.0092, 1.6045], [0.0100, 1.6025], [0.0112, 1.6028]],
@@ -50,16 +65,16 @@ drop(RS, /nasal concha/i); drop(SK, /^Inferior nasal concha/);
     add(RS, 'inferior_concha_' + sd(s), scroll(s, prof.inf, 0.0016, 0.020, 0.042), mucosa, 'Inferior nasal concha (mucosa)' + tg(s));
     add(RS, 'middle_concha_' + sd(s), scroll(s, prof.mid, 0.0014, 0.026, 0.032), mucosa, 'Middle nasal concha' + tg(s));
     add(RS, 'superior_concha_' + sd(s), scroll(s, prof.sup, 0.0012, 0.026, 0.017), mucosa, 'Superior nasal concha' + tg(s));
-    add(RS, 'lateral_nasal_wall_' + sd(s), new THREE.BoxGeometry(0.0006, 0.046, 0.074), wallM, 'Lateral nasal wall (mucosa)' + tg(s), [s * (A + 0.0013), 1.603, 0.042]);
+    add(RS, 'lateral_nasal_wall_' + sd(s), wallShape(), wallM, 'Lateral nasal wall (mucosa)' + tg(s), [s * (A + 0.0013), 0, 0]);
     // meatuses lie under their conchae
-    add(RS, 'superior_meatus_' + sd(s), new THREE.BoxGeometry(0.0016, 0.0040, 0.017), meatM, 'Superior meatus (posterior ethmoid cells open here)' + tg(s), [s * (A - 0.0004), 1.6130, 0.0345]);
-    add(RS, 'middle_meatus_' + sd(s), new THREE.BoxGeometry(0.0016, 0.0042, 0.032), meatM, 'Middle meatus (frontal, maxillary and anterior ethmoid sinuses open here)' + tg(s), [s * (A - 0.0004), 1.6000, 0.042]);
-    add(RS, 'inferior_meatus_' + sd(s), new THREE.BoxGeometry(0.0016, 0.0048, 0.042), meatM, 'Inferior meatus (nasolacrimal duct opens here)' + tg(s), [s * (A - 0.0004), 1.5835, 0.041]);
+    add(RS, 'superior_meatus_' + sd(s), lens(0.0016, 0.0040, 0.017), meatM, 'Superior meatus (posterior ethmoid cells open here)' + tg(s), [s * (A - 0.0004), 1.6130, 0.0345]);
+    add(RS, 'middle_meatus_' + sd(s), lens(0.0016, 0.0042, 0.032), meatM, 'Middle meatus (frontal, maxillary and anterior ethmoid sinuses open here)' + tg(s), [s * (A - 0.0004), 1.6000, 0.042]);
+    add(RS, 'inferior_meatus_' + sd(s), lens(0.0016, 0.0048, 0.042), meatM, 'Inferior meatus (nasolacrimal duct opens here)' + tg(s), [s * (A - 0.0004), 1.5835, 0.041]);
     const tor = (nm, label, r, p, mtl) => { const t = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.35, 8, 16), mtl); t.rotation.y = Math.PI / 2; reg(RS, nm + '_' + sd(s), t, { label: label + tg(s) }); t.position.set(s * (A - 0.0008), p[0], p[1]); };
     const dark = M('ostium', 0x5a2f33, 0.7, { side: DS });
     tor('nasolacrimal_opening', 'Opening of the nasolacrimal duct', 0.0008, [1.5842, 0.058], dark); tor('maxillary_ostium', 'Maxillary sinus opening (ostium)', 0.0011, [1.6015, 0.034], dark);
     add(RS, 'ethmoid_bulla_' + sd(s), new THREE.SphereGeometry(0.0027, 14, 10), M('ethmoid_bulla', 0xe7b0a8, 0.5), 'Ethmoid bulla' + tg(s), [s * 0.0112, 1.6080, 0.0405]);
-    add(RS, 'sphenoethmoidal_recess_' + sd(s), new THREE.BoxGeometry(0.0016, 0.0042, 0.011), meatM, 'Sphenoethmoidal recess (sphenoid sinus opens here)' + tg(s), [s * (A - 0.0004), 1.6262, 0.0185]);
+    add(RS, 'sphenoethmoidal_recess_' + sd(s), lens(0.0016, 0.0042, 0.011), meatM, 'Sphenoethmoidal recess (sphenoid sinus opens here)' + tg(s), [s * (A - 0.0004), 1.6262, 0.0185]);
     add(RS, 'olfactory_epithelium_' + sd(s), new THREE.BoxGeometry(0.0078, 0.0006, 0.022), M('olfactory_epithelium', 0xd9b25a, 0.6), 'Olfactory region (olfactory epithelium on the roof)' + tg(s), [s * 0.0052, 1.6268, 0.048]);
     add(SK, 'cribriform_plate_' + sd(s), new THREE.BoxGeometry(0.0095, 0.0008, 0.020), boneM, 'Cribriform plate of ethmoid' + tg(s), [s * 0.0056, 1.6283, 0.048]);
     add(RS, 'nasal_floor_' + sd(s), new THREE.BoxGeometry(A - 0.0004, 0.0008, 0.074), mucosa, 'Floor of the nasal cavity (mucosa over the hard palate)' + tg(s), [s * (A / 2), 1.5810, 0.044]);

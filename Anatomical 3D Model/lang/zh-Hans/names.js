@@ -270,7 +270,7 @@ Plantaris|跖肌
 Calcaneal (Achilles) tendon|跟腱（阿基里斯腱）
 Tibialis anterior|胫骨前肌
 Extensor digitorum longus|趾长伸肌
-Extensor hallucis longus|拇长伸肌
+Extensor hallucis longus|姆长伸肌
 Fibularis longus|腓骨长肌
 Fibularis brevis|腓骨短肌
 Fibularis tertius|第三腓骨肌
@@ -278,7 +278,7 @@ Extensor digitorum brevis|趾短伸肌
 Popliteus|腘肌
 Tibialis posterior|胫骨后肌
 Flexor digitorum longus|趾长屈肌
-Flexor hallucis longus|拇长屈肌（足）
+Flexor hallucis longus|姆长屈肌
 Deep fasciae|深筋膜
 Fascia lata (thigh)|阔筋膜（大腿）
 Crural fascia (leg)|小腿筋膜
@@ -471,6 +471,12 @@ External iliac vein|髂外静脉
 Internal iliac vein|髂内静脉
 Popliteal artery|腘动脉
 Popliteal vein|腘静脉
+Anterior tibial artery|胫前动脉
+Posterior tibial artery|胫后动脉
+Fibular artery|腓动脉
+Dorsalis pedis artery|足背动脉
+Anterior tibial veins|胫前静脉
+Posterior tibial veins|胫后静脉
 Great saphenous vein|大隐静脉
 Small saphenous vein|小隐静脉
 Lymphatic|淋巴
@@ -521,7 +527,7 @@ Pulmonary veins, intrapulmonary|肺内肺静脉
 Alveoli|肺泡
 Hilar lymph node|肺门淋巴结
 Pulmonary ligament|肺韧带
-Diaphragm|横膈膜
+Diaphragm|膈
 Central tendon|中心腱
 Right crus|右膈脚
 Left crus|左膈脚
@@ -544,16 +550,16 @@ Alveolus|肺泡
 Pore of Kohn|肺泡孔（科恩孔）
 Pulmonary arteriole|肺小动脉
 Pulmonary venule|肺小静脉
-Pulmonary capillary network|肺微血管网
+Pulmonary capillary network|肺毛细血管网
 Elastic fibres|弹性纤维
 Surfactant layer|表面活性物质层
-Type I pneumocyte|第一型肺泡细胞
-Type II pneumocyte|第二型肺泡细胞
+Type I pneumocyte|I型肺泡细胞
+Type II pneumocyte|II型肺泡细胞
 Lamellar bodies|板层小体
 Basement membrane|基底膜
-Capillary endothelium|微血管内皮
+Capillary endothelium|毛细血管内皮
 Alveolar macrophage|肺泡巨噬细胞
-Red blood cell|红血球
+Red blood cell|红细胞
 Oxygen diffuses|氧气扩散
 Carbon dioxide diffuses|二氧化碳扩散
 Lips and vestibule|唇及口腔前庭
@@ -686,7 +692,7 @@ Jejunum|空肠
 Jejunum mucosa (plicae circulares)|空肠黏膜（环状襞）
 Ileum|回肠
 Ileum mucosa|回肠黏膜
-Peyer's patch|培氏斑（集合淋巴小结）
+Peyer's patch|派尔斑（集合淋巴小结）
 Ileocecal valve|回盲瓣
 Root of mesentery|肠系膜根
 Jejunal arteries (simple arcades, long vasa recta)|空肠动脉（单层动脉弓，长直血管）
@@ -724,7 +730,7 @@ Dentinal tubules|牙本质小管
 Pulp chamber|牙髓腔
 Root canal|根管
 Cementum|牙骨质
-Periodontal ligament|牙周韧带
+Periodontal ligament|牙周膜
 Alveolar bone|牙槽骨
 Cementoenamel junction|牙骨质釉质交界
 Apical foramen|根尖孔
@@ -782,10 +788,10 @@ Mediastinum testis|睾丸纵隔
 Seminiferous tubules|曲细精管
 Rete testis|睾丸网
 Efferent ductules|输出小管
-Epididymis and spermatic cord|副睾及精索
-Epididymis, head|副睾头
-Epididymis, body|副睾体
-Epididymis, tail|副睾尾
+Epididymis and spermatic cord|附睾及精索
+Epididymis, head|附睾头
+Epididymis, body|附睾体
+Epididymis, tail|附睾尾
 Spermatic cord|精索
 Testicular artery|睾丸动脉
 Pampiniform venous plexus|蔓状静脉丛
@@ -922,13 +928,13 @@ Caudate nucleus|尾状核
 Putamen|壳核
 Globus pallidus|苍白球
 Amygdala|杏仁核
-Hippocampus|海马体
+Hippocampus|海马
 Internal capsule|内囊
 Ventricular system|脑室系统
 Lateral ventricle|侧脑室
 3rd ventricle|第三脑室
 Interventricular foramen|室间孔
-Cerebral aqueduct|中脑导水管
+Cerebral aqueduct|中脑水管
 4th ventricle|第四脑室
 Choroid plexus|脉络丛
 Central canal|中央管
@@ -1128,8 +1134,8 @@ proximal|近节
 middle|中节
 distal|远节
 thumb|拇指
-index|食指
-ring|无名指
+index|示指
+ring|环指
 little|小指
 great toe|大趾
 second toe|第二趾
@@ -1270,9 +1276,9 @@ Vaginal opening|阴道口
 Ovary|卵巢
 Fallopian tube|输卵管
 Fimbriae|输卵管伞
-Ovarian follicle|卵巢滤泡
+Ovarian follicle|卵巢卵泡
 Ovarian vessels|卵巢血管
-Dominant (Graafian) follicle|优势（格拉夫）滤泡
+Dominant (Graafian) follicle|优势（格拉夫）卵泡
 Corpus luteum|黄体
 Released oocyte|排出的卵母细胞
 Labia majora|大阴唇
@@ -1282,7 +1288,7 @@ Urethral opening (female)|尿道口（女性）
 Breast adipose tissue|乳房脂肪组织
 Lactiferous ducts|输乳管
 Breast lobe and lobule|乳腺叶及小叶
-Acini (milk-producing alveoli)|腺泡（分泌乳汁的肺泡）
+Acini (milk-producing alveoli)|腺泡（分泌乳汁）
 Fibrous connective tissue (breast, right)|纤维结缔组织（右乳）
 Fibrous connective tissue (breast, left)|纤维结缔组织（左乳）
 Retromammary space and pectoral fascia|乳房后间隙及胸筋膜
@@ -1314,10 +1320,10 @@ Dorsal root ganglion Co1|背根神经节 Co1
 root|神经根
 medial root|内侧根
 digital branch to thumb|拇指指支
-digital branch to index finger|食指指支
+digital branch to index finger|示指指支
 digital branch to middle finger|中指指支
-digital branch to ring finger (lateral half)|无名指指支（外侧半）
-digital branch to ring finger (medial half)|无名指指支（内侧半）
+digital branch to ring finger (lateral half)|环指指支（外侧半）
+digital branch to ring finger (medial half)|环指指支（内侧半）
 digital branch to little finger|小指指支
 L4–L5 roots|L4–L5 神经根
 S1–S3 roots|S1–S3 神经根
@@ -1420,13 +1426,9 @@ Bones and cartilage|骨骼及软骨
   #langsw [role=radiogroup]{display:flex;flex-direction:column;border:1px solid var(--color-accent-500);border-radius:var(--radius-md,4px);overflow:hidden}
   #langsw .lo{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;font:inherit;font-size:13px;color:var(--color-accent-700);background:transparent;border:0;padding:6px 10px 6px 26px;cursor:pointer;position:relative}
   #langsw .lo+.lo{border-top:1px solid var(--color-accent-200)}
-  #langsw .lo::before{content:"";position:absolute;left:9px;top:50%;width:9px;height:9px;margin-top:-5px;border:1px solid var(--color-accent-500);border-radius:50%;box-sizing:border-box}
-  #langsw .lo:hover:not(:disabled){background:var(--color-accent-100)}
+  #langsw .lo:hover{background:var(--color-accent-100)}
   #langsw .lo.on{background:var(--color-accent-200);font-weight:600}
-  #langsw .lo.on::before{background:var(--color-accent-700);border-color:var(--color-accent-700)}
-  #langsw .lo:disabled{cursor:not-allowed;color:var(--color-neutral-700,#6b6458);opacity:.6}
-  #langsw .lz{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans HK",sans-serif;font-size:.94em}
-  #langsw .lp{margin-left:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase}`;
+  #langsw .lz{font-family:inherit;font-size:.94em}`;
   document.head.appendChild(style);
   document.body.classList.toggle('zh-on', on);
 
@@ -1448,23 +1450,28 @@ Bones and cartilage|骨骼及软骨
       { id: 'zh-Hant', label: 'Traditional Chinese', native: '繁體中文' },
       { id: 'en', label: 'English' },
       { id: 'zh-Hans', label: 'Simplified Chinese', native: '简体中文' },
+      { id: 'zh-Yue', label: 'Cantonese', native: '廣東話' },
       { id: 'es', label: 'Spanish', native: 'Español' },
       { id: 'la', label: 'Latin', native: 'Latina' },
     ];
     // LANGS-END
     const box = document.createElement('div'); box.id = 'langsw';
-    box.innerHTML = '<div class="lh" id="langsw-h">Language</div><div role="radiogroup" aria-labelledby="langsw-h">' +
+    box.innerHTML = '<button type="button" class="lbtn" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="langcur"></span></button><div class="lm" id="langmenu" role="radiogroup" aria-label="Language" hidden>' +
       LANGS.map(l => '<button type="button" role="radio" class="lo" data-l="' + l.id + '" aria-checked="false"' + (l.planning ? ' disabled' : '') + '>' +
         '<span class="ln">' + l.label + '</span>' +
-        (l.native ? '<span class="lz" lang="' + l.id + '">' + l.native + '</span>' : '') +
-        (l.planning ? '<span class="lp">Planning</span>' : '') + '</button>').join('') + '</div>';
-    const paint = () => { const cur = document.body.classList.contains('zh-on') ? PACK : 'en'; box.querySelectorAll('.lo').forEach(o => { const v = o.dataset.l === cur; o.classList.toggle('on', v); o.setAttribute('aria-checked', v); }); };
+        (l.native ? '<span class="lz" lang="' + l.id + '">' + l.native + '</span>' : '') + '</button>').join('') + '</div>';
+    const btn = box.querySelector('#langbtn'), menu = box.querySelector('#langmenu');
+    const setOpen = v => { menu.hidden = !v; btn.setAttribute('aria-expanded', v); };
+    btn.addEventListener('click', () => setOpen(menu.hidden));
+    document.addEventListener('click', e => { if (!box.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
+    const paint = () => { const cur = document.body.classList.contains('zh-on') ? PACK : 'en'; box.querySelectorAll('.lo').forEach(o => { const v = o.dataset.l === cur; o.classList.toggle('on', v); o.setAttribute('aria-checked', v); if (v) box.querySelector('#langcur').textContent = o.querySelector('.ln').textContent; }); };
     box.addEventListener('click', e => {
       const o = e.target.closest('.lo'); if (!o || o.disabled) return;
       const id = o.dataset.l;
       try { localStorage.setItem(KEY, id); } catch (err) { }
       if (id !== 'en' && id !== PACK) { location.reload(); return; }
-      document.body.classList.toggle('zh-on', id === PACK); paint();
+      document.body.classList.toggle('zh-on', id === PACK); paint(); setOpen(false);
     });
     paint(); document.body.appendChild(box);
   }

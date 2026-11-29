@@ -1,6 +1,9 @@
+import { RESCALE } from './anatomy-rescale.js';
 
 const stage = document.querySelector('three-d-stage');
+window.__load && window.__load.set(3, 'Loading 3D engine');
 const { THREE } = await stage.ready;
+window.__load && window.__load.set(15, 'Building anatomy');
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const model = new THREE.Group(); model.name = 'human_anatomy';
 
@@ -162,13 +165,15 @@ seg(SK, 'coccyx', [0, 0.855, -0.066], [0, 0.825, -0.05], 0.007, 0.003, mat.bone)
 
 // thoracic cage: 12 rib pairs with head, neck, tubercle, angle; costal cartilage; sternum
 const RW = [0.07, 0.098, 0.122, 0.139, 0.148, 0.155, 0.155, 0.148, 0.136, 0.122, 0.1, 0.08];
-const RD = [0.058, 0.072, 0.083, 0.09, 0.093, 0.095, 0.095, 0.093, 0.088, 0.081, 0.063, 0.045];
+// The rib arcs deepen backwards only (RESCALE.ribcage.back x the per-rib weight): the centre moves back by half the extra depth, so the front, where the sternum sits, stays put.
+const RBK = RESCALE.ribcage.weight.map(w => RESCALE.ribcage.back * w), ZC = RBK.map(b => -0.002 - b / 2);
+const RD = [0.058, 0.072, 0.083, 0.09, 0.093, 0.095, 0.095, 0.093, 0.088, 0.081, 0.063, 0.045].map((d, i) => d + RBK[i] / 2);
 const RDR = [0.03, 0.04, 0.05, 0.06, 0.07, 0.085, 0.095, 0.1, 0.1, 0.095, 0.07, 0.04];
 const RA1 = [2.2, 2.35, 2.35, 2.35, 2.35, 2.35, 2.35, 2.35, 2.35, 2.3, 1.7, 1.3];
 const YS = [1.352, 1.322, 1.3, 1.278, 1.256, 1.234, 1.214];
 const PM = [[0.034, 1.19, 0.09], [0.052, 1.168, 0.087], [0.07, 1.148, 0.082]];
 for (let n = 1; n <= 12; n++) for (const s of [-1, 1]) {
-  const sd = s < 0 ? 'right' : 'left', v = VD['T' + n], W = RW[n - 1], D = RD[n - 1], DR = RDR[n - 1], A1 = RA1[n - 1], zcen = -0.002;
+  const sd = s < 0 ? 'right' : 'left', v = VD['T' + n], W = RW[n - 1], D = RD[n - 1], DR = RDR[n - 1], A1 = RA1[n - 1], zcen = ZC[n - 1];
   const pts = [[s * v.r * 0.95, v.y + 0.003, v.zb - 0.002], [s * (v.r * 0.95 + 0.012), v.y, v.zb - 0.014], [s * (v.cR + v.tpLen - 0.003), v.y - 0.004, v.zcan - v.tpBack + 0.006]];
   [0.55, 0.95, 1.35, 1.75, 2.1].filter(a => a < A1 - 0.12).concat([A1]).forEach(a => pts.push([s * W * Math.sin(a), v.y - DR * Math.pow(a / A1, 1.3), zcen - D * Math.cos(a)]));
   const rr = n === 1 ? 0.0058 : 0.0046, o = { label: `Rib ${n} (${sd})` };
@@ -480,8 +485,8 @@ const BL = [ // [label, pts, rmax, opts]  right-side coordinates, x mirrored for
   ['Deltoid, acromial part', [[0.176, 1.418, 0.0], [0.222, 1.375, 0.0], [0.23, 1.31, 0.0], [0.226, 1.272, 0.004]], 0.026, { w: 1, d: 0.7, mt: SU }],
   ['Deltoid, spinal part', [[0.12, 1.37, -0.095], [0.19, 1.39, -0.04], [0.226, 1.32, -0.02], [0.224, 1.272, -0.002]], 0.02, { w: 1.2, d: 0.6, mt: SU }],
   ['Coracobrachialis', [[0.162, 1.388, 0.022], [0.19, 1.32, 0.024], [0.212, 1.25, 0.018]], 0.008, { mt: mm.mid }],
-  ['Biceps brachii, long head', [[0.2, 1.37, 0.026], [0.218, 1.28, 0.03], [0.225, 1.18, 0.028], [0.23, 1.12, 0.02]], 0.014, { peak: 0.5, mt: SU }],
-  ['Biceps brachii, short head', [[0.162, 1.388, 0.022], [0.19, 1.33, 0.034], [0.215, 1.25, 0.038], [0.226, 1.17, 0.03], [0.23, 1.12, 0.02]], 0.0135, { peak: 0.55, mt: SU }],
+  ['Biceps brachii, long head', [[0.2, 1.37, 0.026], [0.218, 1.28, 0.03], [0.225, 1.18, 0.028], [0.242, 1.12, 0.018]], 0.014, { peak: 0.5, mt: SU }],
+  ['Biceps brachii, short head', [[0.162, 1.388, 0.022], [0.19, 1.33, 0.034], [0.215, 1.25, 0.038], [0.226, 1.17, 0.03], [0.242, 1.12, 0.018]], 0.0135, { peak: 0.55, mt: SU }],
   ['Brachialis', [[0.215, 1.22, 0.012], [0.226, 1.15, 0.02], [0.232, 1.1, 0.02], [0.238, 1.07, 0.012]], 0.013, { w: 1.4, d: 0.7, mt: DP }],
   ['Triceps brachii, long head', [[0.172, 1.36, -0.03], [0.205, 1.3, -0.032], [0.225, 1.2, -0.03], [0.232, 1.12, -0.02]], 0.016, { peak: 0.5, mt: SU, up: [0, 0, -1] }],
   ['Triceps brachii, lateral head', [[0.208, 1.35, -0.012], [0.228, 1.25, -0.03], [0.236, 1.15, -0.028], [0.234, 1.11, -0.02]], 0.013, { peak: 0.5, mt: SU, up: [0, 0, -1] }],
@@ -490,7 +495,7 @@ const BL = [ // [label, pts, rmax, opts]  right-side coordinates, x mirrored for
   ['Pronator teres', [[0.214, 1.08, 0.006], [0.232, 1.05, 0.022], [0.25, 1.0, 0.022], [0.258, 0.97, 0.016]], 0.011, { mt: mm.mid }],
   ['Flexor carpi radialis', [[0.214, 1.078, 0.008], [0.236, 1.03, 0.024], [0.252, 0.96, 0.025], [0.262, 0.9, 0.025]], 0.009, { peak: 0.3, mt: SU }],
   ['Palmaris longus', [[0.214, 1.078, 0.004], [0.232, 1.03, 0.026], [0.246, 0.97, 0.028], [0.256, 0.92, 0.03]], 0.0065, { peak: 0.25, mt: SU }],
-  ['Flexor carpi ulnaris', [[0.212, 1.078, -0.01], [0.226, 1.03, -0.006], [0.242, 0.95, -0.003], [0.252, 0.89, -0.003]], 0.011, { peak: 0.35, mt: SU }],
+  ['Flexor carpi ulnaris', [[0.212, 1.078, -0.01], [0.226, 1.03, -0.006], [0.242, 0.95, -0.003], [0.246, 0.89, 0.004]], 0.011, { peak: 0.35, mt: SU }],
   ['Flexor digitorum superficialis', [[0.22, 1.07, 0.002], [0.238, 1.02, 0.012], [0.252, 0.95, 0.014], [0.262, 0.89, 0.016]], 0.013, { peak: 0.4, mt: mm.mid }],
   ['Flexor digitorum profundus', [[0.234, 1.05, 0.0], [0.25, 0.97, 0.004], [0.258, 0.9, 0.008]], 0.011, { mt: DP }],
   ['Flexor pollicis longus', [[0.254, 1.0, 0.014], [0.262, 0.93, 0.018], [0.268, 0.88, 0.02]], 0.0075, { mt: DP }],
@@ -541,15 +546,15 @@ const BL = [ // [label, pts, rmax, opts]  right-side coordinates, x mirrored for
   ['Pronator quadratus', [[0.255, 0.876, 0.011], [0.262, 0.873, 0.016], [0.27, 0.876, 0.019]], 0.0048, { w: 1.6, d: 0.4, mt: DP }],
 ];
 const TD = [ // tendons and ligaments [label, pts, radius]
-  ['Biceps brachii, tendon of long head', [[0.172, 1.39, 0.0], [0.19, 1.4, 0.02], [0.2, 1.37, 0.026]], 0.0032],
-  ['Biceps brachii, tendon of insertion', [[0.23, 1.12, 0.02], [0.238, 1.08, 0.012], [0.246, 1.06, 0.004]], 0.0045],
-  ['Triceps brachii, tendon', [[0.232, 1.12, -0.022], [0.233, 1.09, -0.016], [0.232, 1.078, -0.013]], 0.0045],
-  ['Brachioradialis, tendon', [[0.268, 0.93, 0.024], [0.272, 0.89, 0.026], [0.274, 0.855, 0.024]], 0.0035],
-  ['Flexor carpi radialis, tendon', [[0.262, 0.9, 0.025], [0.266, 0.86, 0.03], [0.272, 0.82, 0.034]], 0.0035],
-  ['Palmaris longus, tendon', [[0.256, 0.92, 0.03], [0.262, 0.87, 0.034], [0.268, 0.838, 0.037]], 0.0032],
-  ['Flexor carpi ulnaris, tendon', [[0.252, 0.89, -0.003], [0.256, 0.86, 0.0], [0.258, 0.836, 0.004]], 0.0035],
-  ['Flexor pollicis longus, tendon', [[0.268, 0.88, 0.02], [0.28, 0.83, 0.036], [0.304, 0.78, 0.048], [0.33, 0.745, 0.044]], 0.0028],
-  ['Abductor pollicis longus, tendon', [[0.274, 0.88, 0.02], [0.28, 0.86, 0.028], [0.29, 0.83, 0.03]], 0.0028],
+  ['Biceps brachii, tendon of long head', [[0.171, 1.395, -0.012], [0.184, 1.413, 0.004], [0.198, 1.398, 0.02], [0.2, 1.37, 0.026]], 0.0032],
+  ['Biceps brachii, tendon of insertion', [[0.242, 1.12, 0.018], [0.248, 1.085, 0.02], [0.2495, 1.06, 0.016], [0.249, 1.04, 0.0135]], 0.0045],
+  ['Triceps brachii, tendon', [[0.232, 1.12, -0.022], [0.2325, 1.103, -0.025], [0.232, 1.09, -0.023]], 0.0045],
+  ['Brachioradialis, tendon', [[0.268, 0.93, 0.024], [0.283, 0.89, 0.022], [0.288, 0.856, 0.018]], 0.0035],
+  ['Flexor carpi radialis, tendon', [[0.262, 0.9, 0.025], [0.268, 0.862, 0.034], [0.275, 0.82, 0.034]], 0.0035],
+  ['Palmaris longus, tendon', [[0.256, 0.92, 0.03], [0.25, 0.87, 0.042], [0.258, 0.838, 0.04]], 0.0032],
+  ['Flexor carpi ulnaris, tendon', [[0.246, 0.89, 0.004], [0.248, 0.86, 0.014], [0.256, 0.836, 0.022]], 0.0035],
+  ['Flexor pollicis longus, tendon', [[0.268, 0.88, 0.03], [0.28, 0.83, 0.04], [0.304, 0.78, 0.048], [0.33, 0.745, 0.044]], 0.0028],
+  ['Abductor pollicis longus, tendon', [[0.274, 0.88, 0.016], [0.284, 0.858, 0.02], [0.292, 0.83, 0.024]], 0.0028],
   ['Quadriceps tendon', [[0.098, 0.55, 0.044], [0.098, 0.5, 0.044], [0.098, 0.485, 0.042]], 0.011],
   ['Patellar ligament', [[0.098, 0.447, 0.044], [0.098, 0.436, 0.038], [0.098, 0.425, 0.028]], 0.0075],
   ['Calcaneal (Achilles) tendon', [[0.102, 0.22, -0.022], [0.103, 0.14, -0.026], [0.104, 0.07, -0.034], [0.104, 0.04, -0.04]], 0.0075],
@@ -567,8 +572,8 @@ const TD = [ // tendons and ligaments [label, pts, radius]
 [[0.1015, 0.16], [0.112, 0.154], [0.122, 0.144], [0.133, 0.137]].forEach(([x, z]) => TD.push(['Flexor digitorum longus, tendon', [[0.098, 0.008, 0.04], [x - 0.004, 0.004, 0.09], [x, 0.004, z]], 0.0017]));
 // finger tendons [x, tip y]
 [[0.282, 0.74, 0.69], [0.272, 0.735, 0.685], [0.262, 0.74, 0.695], [0.252, 0.75, 0.715]].forEach(([x, ys, yd], i) => {
-  TD.push(['Flexor digitorum superficialis, tendon', [[0.262, 0.89, 0.016], [0.266, 0.85, 0.026], [x - 0.004 + (i - 1.5) * -0.002, 0.8, 0.034], [x, ys, 0.032]], 0.0024]);
-  TD.push(['Flexor digitorum profundus, tendon', [[0.258, 0.9, 0.008], [0.264, 0.85, 0.02], [x - 0.003, 0.78, 0.028], [x, yd, 0.026]], 0.0021]);
+  TD.push(['Flexor digitorum superficialis, tendon', [[0.262, 0.89, 0.032], [0.266, 0.85, 0.035], [x - 0.004 + (i - 1.5) * -0.002, 0.8, 0.034], [x, ys, 0.032]], 0.0024]);
+  TD.push(['Flexor digitorum profundus, tendon', [[0.258, 0.9, 0.027], [0.264, 0.85, 0.032], [x - 0.003, 0.78, 0.028], [x, yd, 0.026]], 0.0021]);
 });
 [[0.12, 0.02, 0.108], [0.116, 0.02, 0.1], [0.112, 0.02, 0.092], [0.108, 0.02, 0.084]].forEach(([x0, _, xe], i) => TD.push(['Extensor digitorum longus, tendon', [[0.108, 0.17, 0.026], [0.106, 0.1, 0.034], [0.096 + i * 0.01, 0.045, 0.07], [0.09 + i * 0.012, 0.022, 0.125]], 0.0022]));
 const SH = [ // aponeuroses and retinacula [label, edgeA, edgeB]
@@ -635,7 +640,7 @@ box(MS, 'linea_alba', [0.006, 0.42, 0.004], [0, 1.05, 0.094], mm.ten, { label: '
   fan('Transversus abdominis', [[125, 1.12], [125, 1.02], [125, 0.93]], [[30, 1.15], [30, 1.03], [30, 0.9]], { h: -.002, t: .004, mt: DP, nu: 20 });
   fan('Rectus abdominis', [P3(.006, .838, .075), P3(.03, .842, .072)], [P3(.012, 1.235, .1), P3(.045, 1.24, .1), P3(.075, 1.22, .092)], { h: 0, t: .009, mt: SU, nu: 10, nv: 24, taper: 0 });
   // intercostals between consecutive ribs
-  const ribP = (n, a, k) => { const v = VD['T' + n], A1 = RA1[n - 1]; a = Math.min(a, A1); return V(RW[n - 1] * Math.sin(a) + Math.sin(a) * k, v.y - RDR[n - 1] * Math.pow(a / A1, 1.3), -0.002 - RD[n - 1] * Math.cos(a) - Math.cos(a) * k); };
+  const ribP = (n, a, k) => { const v = VD['T' + n], A1 = RA1[n - 1]; a = Math.min(a, A1); return V(RW[n - 1] * Math.sin(a) + Math.sin(a) * k, v.y - RDR[n - 1] * Math.pow(a / A1, 1.3), ZC[n - 1] - RD[n - 1] * Math.cos(a) - Math.cos(a) * k); };
   for (let n = 1; n <= 11; n++) for (const [lab, a0, k, mt, cut] of [['External intercostal', 0.5, 0.0025, mm.mid, 0.12], ['Internal intercostal', 1.0, -0.0025, DP, 0]]) {
     const a1 = Math.min(RA1[n - 1], RA1[n]) - cut; if (a1 <= a0) continue; const rows = [];
     for (let i = 0; i <= 16; i++) { const a = a0 + (a1 - a0) * i / 16, row = []; for (let j = 0; j <= 3; j++) { const f = 0.15 + 0.7 * j / 3; row.push(ribP(n, a, k).lerp(ribP(n + 1, a, k), f)); } rows.push(row); }
@@ -663,7 +668,7 @@ const CS = 'circulatory', RS = 'respiratory', sstep = (a, b, x) => { const t = M
 const rnd = i => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
 const HM = { clip: new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.05), mats: [] }; window.__heart = HM;
 const hm = (name, color, o = {}) => { const m = M(name, color, 0.6, { side: THREE.DoubleSide, ...o }); HM.mats.push(m); return m; };
-const art = mat.artery, vein = mat.vein, pArt = M('pulmonary_artery', 0x8a63c9, 0.5), pVein = M('pulmonary_vein', 0xd8554f, 0.5);
+const art = mat.artery, vein = mat.vein, pArt = M('pulmonary_artery', 0x8a63c9, 0.5), pVein = M('pulmonary_vein', 0xa583d6, 0.5);
 function vt(sys, name, pts, rf, mt, label, R = 14) {
   const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p))), S = Math.max(10, pts.length * 12), g = new THREE.TubeGeometry(c, S, 1, R, false), pos = g.attributes.position;
   for (let i = 0; i <= S; i++) { const ct = c.getPointAt(i / S), r = typeof rf === 'function' ? rf(i / S) : rf; for (let j = 0; j <= R; j++) { const k = i * (R + 1) + j; pos.setXYZ(k, ct.x + (pos.getX(k) - ct.x) * r, ct.y + (pos.getY(k) - ct.y) * r, ct.z + (pos.getZ(k) - ct.z) * r); } }
@@ -769,7 +774,7 @@ for (const s of [-1, 1]) {
   vt(CS, nl('common_carotid'), CCA, 0.0045, art, lb('Common carotid artery'), 10);
   vt(CS, nl('internal_carotid'), P([[0.026, 1.527, 0.026], [0.026, 1.55, 0.018], [0.026, 1.568, 0.01], [0.022, 1.585, 0.022], [0.016, 1.605, 0.032], [0.012, 1.615, 0.03]]), 0.0035, art, lb('Internal carotid artery'), 8);
   vt(CS, nl('external_carotid'), P([[0.026, 1.527, 0.026], [0.034, 1.55, 0.024], [0.048, 1.575, 0.002], [0.058, 1.6, -0.008]]), 0.0025, art, lb('External carotid artery'), 8);
-  vt(CS, nl('subclavian_artery'), s < 0 ? [[-0.008, 1.42, 0.022], [-0.04, 1.43, 0.012], [-0.09, 1.425, 0.012], [-0.15, 1.42, 0.012]] : [[0.034, 1.384, 0.002], [0.05, 1.41, 0], [0.1, 1.426, 0.01], [0.15, 1.42, 0.012]], 0.005, art, lb('Subclavian artery'), 10);
+  vt(CS, nl('subclavian_artery'), s < 0 ? [[-0.008, 1.42, 0.022], [-0.04, 1.43, 0.012], [-0.09, 1.425, 0.012], [-0.15, 1.402, 0]] : [[0.034, 1.384, 0.002], [0.05, 1.41, 0], [0.1, 1.426, 0.01], [0.15, 1.402, 0]], 0.005, art, lb('Subclavian artery'), 10);
   {
     // upper limb vessels (left-side coords, mirrored by P). W: scapula-local -> world (left)
     const W = (x, y, z) => [0.055 + 0.93937 * x - 0.3429 * z, 1.292 + y, -0.106 + 0.3429 * x + 0.93937 * z];
@@ -795,43 +800,43 @@ for (const s of [-1, 1]) {
     vt('skeletal', nl('sup_transverse_scapular_lig'), P([W(0.066, 0.05, 0), W(0.074, 0.0515, 0.001), W(0.082, 0.05, 0)]), 0.0011, lig, lb('Superior transverse ligament of scapula'), 6);
     vt('skeletal', nl('inf_transverse_scapular_lig'), P([W(0.092, 0.048, -0.015), W(0.1, 0.043, -0.018), W(0.108, 0.036, -0.013)]), 0.001, lig, lb('Inferior transverse ligament of scapula (spinoglenoid ligament)'), 6);
     // axillary artery and branches
-    A('axillary_artery', 'Axillary artery', [[0.15, 1.42, 0.012], [0.165, 1.396, 0.012], [0.18, 1.37, 0.014], [0.196, 1.34, 0.012], [0.204, 1.31, 0.02]], 0.0055);
-    A('superior_thoracic', 'Superior thoracic artery', [[0.157, 1.41, 0.012], [0.145, 1.395, 0.03], [0.13, 1.38, 0.05]], 0.0012);
-    A('thoracoacromial', 'Thoracoacromial artery', [[0.165, 1.396, 0.012], [0.166, 1.4, 0.022], [0.166, 1.402, 0.03]], 0.002);
+    A('axillary_artery', 'Axillary artery', [[0.15, 1.402, 0], [0.146, 1.386, 0.012], [0.172, 1.368, 0.022], [0.19, 1.34, 0.016], [0.204, 1.31, 0.02]], 0.0055);
+    A('superior_thoracic', 'Superior thoracic artery', [[0.148, 1.394, 0.006], [0.14, 1.392, 0.03], [0.13, 1.38, 0.05]], 0.0012);
+    A('thoracoacromial', 'Thoracoacromial artery', [[0.146, 1.386, 0.012], [0.155, 1.388, 0.02], [0.166, 1.402, 0.03]], 0.002);
     A('acromial_branch', 'Acromial branch (thoracoacromial artery)', [[0.166, 1.402, 0.03], [0.178, 1.406, 0.028], [0.19, 1.406, 0.02], [0.2, 1.41, 0.008]], 0.0012);
     A('deltoid_branch', 'Deltoid branch (thoracoacromial artery)', [[0.166, 1.402, 0.03], [0.174, 1.392, 0.033], [0.186, 1.372, 0.033], [0.2, 1.345, 0.03]], 0.0012);
     A('pectoral_branch_1', 'Pectoral branches (thoracoacromial artery)', [[0.166, 1.402, 0.03], [0.155, 1.395, 0.042], [0.14, 1.38, 0.058], [0.125, 1.36, 0.068]], 0.0013);
     A('pectoral_branch_2', 'Pectoral branches (thoracoacromial artery)', [[0.155, 1.395, 0.042], [0.148, 1.37, 0.05], [0.14, 1.34, 0.06]], 0.001);
-    A('lateral_thoracic', 'Lateral thoracic artery', [[0.18, 1.37, 0.014], [0.17, 1.35, 0.022], [0.162, 1.3, 0.03], [0.156, 1.24, 0.036]], 0.0014);
-    A('subscapular_artery', 'Subscapular artery', [[0.196, 1.34, 0.012], [0.186, 1.325, 0.0], [0.178, 1.31, -0.02], [0.165, 1.3, -0.04]], 0.003);
+    A('lateral_thoracic', 'Lateral thoracic artery', [[0.172, 1.368, 0.022], [0.17, 1.35, 0.022], [0.162, 1.3, 0.03], [0.156, 1.24, 0.036]], 0.0014);
+    A('subscapular_artery', 'Subscapular artery', [[0.19, 1.34, 0.016], [0.186, 1.325, 0.0], [0.178, 1.31, -0.02], [0.165, 1.3, -0.04]], 0.003);
     A('circumflex_scapular', 'Circumflex scapular artery', [[0.165, 1.3, -0.04], [0.157, 1.305, -0.058], W(0.092, 0.012, -0.006), W(0.075, 0.004, -0.008), W(0.055, -0.006, -0.008), W(0.03, -0.016, -0.008)], 0.0018);
     A('circumflex_scapular_br', 'Circumflex scapular artery', [W(0.075, 0.004, -0.008), W(0.06, -0.025, -0.008), W(0.045, -0.045, -0.008)], 0.001);
     A('thoracodorsal_artery', 'Thoracodorsal artery', [[0.165, 1.3, -0.04], [0.168, 1.27, -0.056], [0.164, 1.23, -0.068], [0.158, 1.18, -0.076]], 0.002);
     A('ant_circumflex_humeral', 'Anterior circumflex humeral artery', [[0.204, 1.315, 0.018], [0.212, 1.322, 0.016], [0.219, 1.33, 0.01], [0.222, 1.336, 0.0]], 0.0013);
-    A('post_circumflex_humeral', 'Posterior circumflex humeral artery', [[0.2, 1.322, 0.016], [0.19, 1.318, -0.006], [0.198, 1.326, -0.02], [0.214, 1.335, -0.02], [0.226, 1.342, -0.006]], 0.0018);
+    A('post_circumflex_humeral', 'Posterior circumflex humeral artery', [[0.2, 1.322, 0.016], [0.191, 1.32, 0.013], [0.189, 1.318, -0.006], [0.198, 1.326, -0.02], [0.214, 1.335, -0.02], [0.226, 1.342, -0.006]], 0.0018);
     // brachial artery and branches
     const BR = [[0.204, 1.31, 0.02], [0.21, 1.26, 0.022], [0.214, 1.2, 0.025], [0.224, 1.14, 0.025], [0.232, 1.09, 0.026], [0.237, 1.058, 0.027]];
     A('brachial_artery', 'Brachial artery', BR, 0.0052);
-    A('deep_artery_arm', 'Deep artery of arm (profunda brachii)', [[0.208, 1.285, 0.022], [0.196, 1.268, 0.004], [0.204, 1.25, -0.016], [0.222, 1.22, -0.022], [0.23, 1.19, -0.026]], 0.0032);
+    A('deep_artery_arm', 'Deep artery of arm (profunda brachii)', [[0.208, 1.285, 0.022], [0.194, 1.279, 0.014], [0.194, 1.266, -0.004], [0.204, 1.25, -0.016], [0.222, 1.22, -0.022], [0.23, 1.19, -0.026]], 0.0032);
     A('middle_collateral', 'Middle collateral artery', [[0.23, 1.19, -0.026], [0.234, 1.16, -0.026], [0.238, 1.12, -0.024], [0.242, 1.095, -0.02]], 0.0016);
     A('radial_collateral', 'Radial collateral artery', [[0.23, 1.19, -0.026], [0.242, 1.168, -0.008], [0.251, 1.14, 0.0], [0.256, 1.115, 0.01]], 0.0018);
-    A('superior_ulnar_collateral', 'Superior ulnar collateral artery', [[0.212, 1.25, 0.022], [0.206, 1.22, 0.008], [0.206, 1.18, -0.002], [0.213, 1.14, -0.006], [0.216, 1.095, -0.012]], 0.0018);
+    A('superior_ulnar_collateral', 'Superior ulnar collateral artery', [[0.212, 1.25, 0.022], [0.202, 1.22, 0.01], [0.206, 1.18, -0.002], [0.213, 1.14, -0.006], [0.216, 1.095, -0.012]], 0.0018);
     A('inferior_ulnar_collateral', 'Inferior ulnar collateral artery', [[0.23, 1.1, 0.026], [0.222, 1.1, 0.02], [0.214, 1.095, 0.012], [0.208, 1.088, 0.004], [0.206, 1.09, -0.006]], 0.0015);
     // forearm
-    const RA = [[0.237, 1.058, 0.027], [0.244, 1.02, 0.026], [0.25, 0.98, 0.024], [0.257, 0.93, 0.025], [0.264, 0.89, 0.028], [0.272, 0.862, 0.031], [0.282, 0.85, 0.03], [0.294, 0.84, 0.022], [0.296, 0.828, 0.01], [0.29, 0.814, 0.002], [0.29, 0.804, 0.006], [0.29, 0.798, 0.014]];
-    const UA = [[0.237, 1.058, 0.027], [0.234, 1.035, 0.022], [0.234, 1.0, 0.018], [0.24, 0.95, 0.018], [0.248, 0.9, 0.02], [0.256, 0.866, 0.026], [0.262, 0.848, 0.033], [0.264, 0.832, 0.036]];
+    const RA = [[0.237, 1.058, 0.027], [0.244, 1.02, 0.026], [0.25, 0.98, 0.024], [0.257, 0.93, 0.025], [0.274, 0.89, 0.028], [0.279, 0.862, 0.031], [0.285, 0.85, 0.03], [0.294, 0.84, 0.022], [0.296, 0.828, 0.01], [0.29, 0.814, 0.002], [0.29, 0.804, 0.006], [0.29, 0.798, 0.014]];
+    const UA = [[0.237, 1.058, 0.027], [0.234, 1.035, 0.022], [0.234, 1.0, 0.018], [0.24, 0.95, 0.018], [0.248, 0.9, 0.02], [0.256, 0.866, 0.026], [0.262, 0.848, 0.04], [0.264, 0.832, 0.036]];
     A('radial_artery', 'Radial artery', RA, 0.0038);
     A('ulnar_artery', 'Ulnar artery', UA, 0.0042);
     A('radial_recurrent', 'Radial recurrent artery', [[0.242, 1.04, 0.026], [0.252, 1.05, 0.026], [0.258, 1.075, 0.02], [0.258, 1.1, 0.014], [0.256, 1.115, 0.01]], 0.0016);
-    A('ulnar_recurrent_ant', 'Ulnar recurrent artery (anterior branch)', [[0.234, 1.035, 0.022], [0.226, 1.045, 0.02], [0.218, 1.07, 0.012], [0.214, 1.095, 0.012]], 0.0015);
-    A('ulnar_recurrent_post', 'Ulnar recurrent artery (posterior branch)', [[0.233, 1.04, 0.02], [0.224, 1.048, 0.006], [0.216, 1.068, -0.012], [0.216, 1.095, -0.012]], 0.0015);
+    A('ulnar_recurrent_ant', 'Ulnar recurrent artery (anterior branch)', [[0.234, 1.035, 0.022], [0.226, 1.045, 0.02], [0.216, 1.07, 0.02], [0.214, 1.095, 0.012]], 0.0015);
+    A('ulnar_recurrent_post', 'Ulnar recurrent artery (posterior branch)', [[0.233, 1.04, 0.02], [0.224, 1.048, 0.006], [0.214, 1.068, -0.022], [0.216, 1.095, -0.012]], 0.0015);
     A('common_interosseous', 'Common interosseous artery', [[0.234, 1.035, 0.022], [0.238, 1.025, 0.016], [0.242, 1.02, 0.012]], 0.0026);
     A('anterior_interosseous', 'Anterior interosseous artery', [[0.242, 1.02, 0.012], [0.237, 0.995, 0.01], [0.2394, 0.95, 0.0104], [0.2475, 0.88, 0.0137], [0.252, 0.866, 0.012]], 0.0016);
     A('posterior_interosseous', 'Posterior interosseous artery', [[0.242, 1.02, 0.012], [0.246, 1.012, 0.0], [0.252, 1.0, -0.009], [0.2576, 0.95, -0.0054], [0.2684, 0.88, 0.0005], [0.27, 0.845, 0.0], [0.27, 0.832, 0.001]], 0.0016);
     A('interosseous_recurrent', 'Interosseous recurrent artery', [[0.252, 1.0, -0.009], [0.252, 1.03, -0.016], [0.25, 1.06, -0.02], [0.246, 1.085, -0.018]], 0.0012);
     A('palmar_carpal', 'Palmar carpal branches', [[0.27, 0.866, 0.03], [0.264, 0.858, 0.03], [0.258, 0.862, 0.026]], 0.0009);
     // hand
-    A('superficial_palmar_branch', 'Superficial palmar branch of radial artery', [[0.276, 0.856, 0.031], [0.284, 0.84, 0.034], [0.288, 0.822, 0.034], [0.29, 0.808, 0.032]], 0.0014);
+    A('superficial_palmar_branch', 'Superficial palmar branch of radial artery', [[0.2815, 0.856, 0.031], [0.287, 0.84, 0.034], [0.288, 0.822, 0.034], [0.29, 0.808, 0.032]], 0.0014);
     A('superficial_palmar_arch', 'Superficial palmar arch', [[0.264, 0.832, 0.036], [0.263, 0.815, 0.036], [0.266, 0.8, 0.035], [0.274, 0.793, 0.034], [0.283, 0.797, 0.034], [0.29, 0.808, 0.032]], 0.0024);
     A('deep_palmar_arch', 'Deep palmar arch', [[0.29, 0.798, 0.014], [0.285, 0.796, 0.025], [0.274, 0.797, 0.027], [0.264, 0.799, 0.026], [0.256, 0.802, 0.024]], 0.0022);
     A('deep_palmar_branch_ulnar', 'Deep palmar branch of ulnar artery', [[0.264, 0.826, 0.036], [0.259, 0.812, 0.031], [0.256, 0.802, 0.024]], 0.0016);
@@ -841,7 +846,7 @@ for (const s of [-1, 1]) {
     const side = (k, sg, dz, t0, t1, n = 5) => Array.from({ length: n }, (_, i) => fp(k, t0 + (t1 - t0) * i / (n - 1), sg * 0.005, dz));
     for (let k = 1; k <= 3; k++) {
       const web = avg(fp(k, f0(k) + 0.004, -0.005, 0.008), fp(k + 1, f0(k + 1) + 0.004, 0.005, 0.008));
-      A('common_palmar_digital_' + k, 'Common palmar digital artery', [[web[0], 0.794 + (k === 3 ? 0.004 : 0), 0.035], [web[0], 0.772, 0.032], web], 0.0016);
+      A('common_palmar_digital_' + k, 'Common palmar digital artery', [k === 3 ? [0.2635, 0.812, 0.036] : k === 2 ? [0.2665, 0.8, 0.035] : [web[0], 0.794, 0.035], k === 3 ? [web[0] + 0.005, 0.784, 0.032] : [web[0], 0.772, 0.032], web], 0.0016);
       A('proper_palmar_digital_' + k + 'a', 'Proper palmar digital artery', [web, ...side(k, -1, 0.005, f0(k) + 0.012, fl(k) - 0.004)], 0.0011);
       A('proper_palmar_digital_' + k + 'b', 'Proper palmar digital artery', [web, ...side(k + 1, 1, 0.005, f0(k + 1) + 0.012, fl(k + 1) - 0.004)], 0.0011);
       const a = avg(fp(k, 0.02, -0.005, -0.009), fp(k + 1, 0.02, 0.005, -0.009)), w = avg(fp(k, f0(k), -0.005, -0.009), fp(k + 1, f0(k + 1), 0.005, -0.009));
@@ -859,18 +864,18 @@ for (const s of [-1, 1]) {
     A('dorsal_metacarpal_0', 'Dorsal metacarpal artery', [[0.29, 0.814, 0.003], fp(1, 0.02, 0.006, -0.009), fp(1, f0(1), 0.005, -0.009), ...side(1, 1, -0.005, f0(1) + 0.008, f0(1) + 0.04, 4)], 0.001);
     A('dorsal_digital_thumb', 'Dorsal digital artery', [[0.29, 0.814, 0.003], fp(0, 0.02, -0.005, -0.009), ...side(0, -1, -0.005, 0.045, 0.07, 3)], 0.0009);
     // veins: deep (venae comitantes) and superficial (projected onto the muscle surface)
-    Vn('axillary_vein', 'Axillary vein', [[0.15, 1.416, 0.0], [0.158, 1.402, 0.022], [0.172, 1.372, 0.022], [0.184, 1.345, 0.02], [0.194, 1.31, 0.016]], 0.0055);
+    Vn('axillary_vein', 'Axillary vein', [[0.15, 1.394, 0.02], [0.158, 1.388, 0.03], [0.166, 1.372, 0.032], [0.178, 1.345, 0.03], [0.194, 1.31, 0.016]], 0.0055);
     Vn('brachial_vein', 'Brachial vein', [[0.194, 1.31, 0.016], ...off(BR.slice(1), [-0.006, 0, -0.001])], 0.0022);
-    Vn('brachial_vein_2', 'Brachial vein', [[0.194, 1.31, 0.016], ...off(BR.slice(1), [0.005, 0, -0.004])], 0.0022);
+    Vn('brachial_vein_2', 'Brachial vein', [[0.194, 1.31, 0.016], [0.199, 1.3, 0.03], [0.213, 1.28, 0.03], [0.219, 1.26, 0.021], ...off(BR.slice(2), [0.006, 0, -0.004])], 0.0022);
     Vn('radial_veins', 'Radial veins', off(RA.slice(0, 7), [0.004, 0, -0.003]), 0.0016);
     Vn('ulnar_veins', 'Ulnar veins', off(UA.slice(0, 7), [-0.004, 0, -0.003]), 0.0016);
-    Vn('cephalic_vein', 'Cephalic vein', [[0.296, 0.8, 0.0, 1], [0.296, 0.82, 0.006, 1], [0.29, 0.86, 0.02, 1], [0.282, 0.92, 0.03, 1], [0.27, 0.98, 0.035, 1], [0.262, 1.03, 0.035, 1], [0.256, 1.08, 0.035, 1], [0.248, 1.14, 0.035, 1], [0.24, 1.2, 0.04, 1], [0.228, 1.27, 0.045, 1], [0.205, 1.34, 0.05, 1], [0.185, 1.385, 0.045], [0.17, 1.398, 0.032], [0.158, 1.402, 0.022]], 0.0025);
-    Vn('basilic_vein', 'Basilic vein', [[0.25, 0.8, 0.0, 1], [0.248, 0.83, 0.0, 1], [0.238, 0.9, 0.012, 1], [0.232, 0.96, 0.02, 1], [0.226, 1.02, 0.02, 1], [0.218, 1.08, 0.018, 1], [0.21, 1.13, 0.018, 1], [0.204, 1.18, 0.014], [0.2, 1.24, 0.012], [0.196, 1.29, 0.012], [0.194, 1.31, 0.016]], 0.0026);
-    Vn('median_cubital_vein', 'Median cubital vein', [[0.262, 1.025, 0.035, 1], [0.25, 1.05, 0.035, 1], [0.236, 1.07, 0.03, 1], [0.222, 1.085, 0.022, 1]], 0.002);
-    Vn('median_antebrachial_vein', 'Median antebrachial vein', [[0.27, 0.85, 0.035, 1], [0.262, 0.91, 0.04, 1], [0.254, 0.97, 0.04, 1], [0.246, 1.03, 0.038, 1], [0.24, 1.05, 0.035, 1]], 0.0016);
+    Vn('cephalic_vein', 'Cephalic vein', [[0.296, 0.8, 0.0, 1], [0.296, 0.82, 0.006, 1], [0.29, 0.86, 0.02, 1], [0.282, 0.92, 0.03, 1], [0.27, 0.98, 0.035, 1], [0.262, 1.03, 0.035, 1], [0.256, 1.08, 0.035, 1], [0.248, 1.14, 0.035, 1], [0.24, 1.2, 0.04, 1], [0.228, 1.27, 0.045, 1], [0.205, 1.34, 0.05, 1], [0.185, 1.385, 0.045], [0.17, 1.398, 0.032], [0.158, 1.388, 0.03]], 0.0025);
+    Vn('basilic_vein', 'Basilic vein', [[0.25, 0.8, 0.0, 1], [0.248, 0.83, 0.0, 1], [0.238, 0.9, 0.012, 1], [0.232, 0.96, 0.02, 1], [0.226, 1.02, 0.02, 1], [0.218, 1.08, 0.018, 1], [0.21, 1.13, 0.018, 1], [0.204, 1.18, 0.014], [0.197, 1.24, 0.016], [0.192, 1.29, 0.018], [0.194, 1.31, 0.016]], 0.0026);
+    Vn('median_cubital_vein', 'Median cubital vein', [[0.262, 1.025, 0.035, 1], [0.25, 1.05, 0.035, 1], [0.236, 1.07, 0.03, 1], [0.218, 1.08, 0.018, 1]], 0.002);
+    Vn('median_antebrachial_vein', 'Median antebrachial vein', [[0.27, 0.85, 0.035, 1], [0.262, 0.91, 0.04, 1], [0.254, 0.97, 0.04, 1], [0.246, 1.03, 0.038, 1], [0.25, 1.05, 0.035, 1]], 0.0016);
     Vn('dorsal_venous_network_hand', 'Dorsal venous network of hand', [[0.296, 0.8, 0.0, 1], [0.285, 0.786, -0.004, 1], [0.272, 0.782, -0.004, 1], [0.26, 0.786, -0.004, 1], [0.25, 0.8, 0.0, 1]], 0.0016);
   }
-  vt(CS, nl('subclavian_vein'), P([[0.032, 1.43, 0.016], [0.1, 1.423, 0.006], [0.15, 1.416, 0]]), 0.0055, vein, lb('Subclavian vein'), 8);
+  vt(CS, nl('subclavian_vein'), P([[0.032, 1.43, 0.016], [0.07, 1.412, 0.026], [0.11, 1.4, 0.02], [0.15, 1.394, 0.02]]), 0.0055, vein, lb('Subclavian vein'), 8);
   vt(CS, nl('internal_jugular'), P([[0.032, 1.43, 0.016], [0.038, 1.5, 0.006], [0.03, 1.545, -0.01], [0.026, 1.565, -0.022]]), 0.0065, vein, lb('Internal jugular vein'), 10);
   vt(CS, nl('vertebral_artery'), P([[0.05, 1.42, 0.005], [0.03, 1.43, -0.02], [0.022, 1.5, -0.04], [0.02, 1.545, -0.045], [0.012, 1.565, -0.04], [0.006, 1.585, -0.012], [0, 1.592, -0.004]]), 0.0025, art, lb('Vertebral artery'), 8);
   vt(CS, nl('pca'), P([[0, 1.619, 0.012], [0.008, 1.621, 0.006], [0.016, 1.624, -0.004], [0.022, 1.63, -0.016]]), 0.0016, art, lb('Posterior cerebral artery'), 6);
@@ -882,10 +887,10 @@ for (const s of [-1, 1]) {
 }
 vt(CS, 'left_brachiocephalic_vein', [[0.04, 1.43, 0.016], [0.03, 1.422, 0.026], [0.01, 1.414, 0.034], [-0.012, 1.41, 0.034], [-0.024, 1.405, 0.03]], 0.0065, vein, 'Left brachiocephalic vein', 10);
 vt(CS, 'right_brachiocephalic_vein', [[-0.032, 1.43, 0.018], [-0.028, 1.41, 0.026], [-0.024, 1.4, 0.03]], 0.0065, vein, 'Right brachiocephalic vein', 10);
-vt(CS, 'femoral_artery_right', [[0, 0.9, -0.02], [-0.04, 0.87, 0], [-0.085, 0.8, 0.022], [-0.092, 0.6, 0.022], [-0.098, 0.45, 0.002], [-0.1, 0.25, 0.002], [-0.1, 0.08, 0.012]], 0.007, art, 'Femoral artery (right)', 8);
-vt(CS, 'femoral_artery_left', [[0, 0.9, -0.02], [0.04, 0.87, 0], [0.085, 0.8, 0.022], [0.092, 0.6, 0.022], [0.098, 0.45, 0.002], [0.1, 0.25, 0.002], [0.1, 0.08, 0.012]], 0.007, art, 'Femoral artery (left)', 8);
-vt(CS, 'femoral_vein_right', [[0, 0.9, -0.025], [-0.035, 0.87, -0.012], [-0.074, 0.8, 0.008], [-0.082, 0.6, 0.008], [-0.088, 0.45, -0.012], [-0.09, 0.25, -0.012], [-0.092, 0.08, 0]], 0.0085, vein, 'Femoral vein (right)', 8);
-vt(CS, 'femoral_vein_left', [[0, 0.9, -0.025], [0.035, 0.87, -0.012], [0.074, 0.8, 0.008], [0.082, 0.6, 0.008], [0.088, 0.45, -0.012], [0.09, 0.25, -0.012], [0.092, 0.08, 0]], 0.0085, vein, 'Femoral vein (left)', 8);
+vt(CS, 'femoral_artery_right', [[0, 0.9, -0.02], [-0.04, 0.87, 0], [-0.085, 0.8, 0.022], [-0.086, 0.7, 0.024], [-0.08, 0.62, 0.006], [-0.084, 0.58, -0.01]], 0.007, art, 'Femoral artery (right)', 8);
+vt(CS, 'femoral_artery_left', [[0, 0.9, -0.02], [0.04, 0.87, 0], [0.085, 0.8, 0.022], [0.086, 0.7, 0.024], [0.08, 0.62, 0.006], [0.084, 0.58, -0.01]], 0.007, art, 'Femoral artery (left)', 8);
+vt(CS, 'femoral_vein_right', [[0, 0.9, -0.025], [-0.03, 0.872, -0.026], [-0.074, 0.8, 0.008], [-0.074, 0.7, 0.01], [-0.07, 0.62, -0.004], [-0.074, 0.58, -0.022]], 0.0085, vein, 'Femoral vein (right)', 8);
+vt(CS, 'femoral_vein_left', [[0, 0.9, -0.025], [0.03, 0.872, -0.026], [0.074, 0.8, 0.008], [0.074, 0.7, 0.01], [0.07, 0.62, -0.004], [0.074, 0.58, -0.022]], 0.0085, vein, 'Femoral vein (left)', 8);
 vt(CS, 'basilar_artery', [[0, 1.592, -0.004], [0, 1.605, 0.004], [0, 1.618, 0.01]], 0.003, art, 'Basilar artery', 8);
 vt(CS, 'acom', [[-0.006, 1.622, 0.04], [0.006, 1.622, 0.04]], 0.0012, art, 'Anterior communicating artery', 6);
 vt(CS, 'superior_sagittal_sinus', [[0, 1.712, 0.074], [0, 1.716, 0.04], [0, 1.716, 0], [0, 1.712, -0.04], [0, 1.7, -0.07], [0, 1.682, -0.086]], 0.003, vein, 'Superior sagittal sinus', 8);
@@ -948,20 +953,22 @@ const cylG = (a, b, r1, r2) => { const d = b.clone().sub(a), len = d.length(), g
 const merge = list => { let nv = 0; const pos = [], nor = [], idx = []; list.forEach(g => { const p = g.attributes.position.array, n = g.attributes.normal.array, ix = g.index.array; for (let i = 0; i < p.length; i++) { pos.push(p[i]); nor.push(n[i]); } for (let i = 0; i < ix.length; i++) idx.push(ix[i] + nv); nv += p.length / 3; g.dispose(); }); const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); o.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); o.setIndex(idx); return o; };
 const airM = M('bronchial_tree', 0xd9d4cf, 0.5), nodeM = M('hilar_lymph_node', 0x2a2a2a, 0.6), alvM = M('alveoli', 0xe8b0ae, 0.6, { transparent: true, opacity: 0.9 });
 // inner rib-cage envelope at each height: half-width and depth from the rib arcs, used to keep the lungs inside the ribs
-const cageL = []; for (let n = 1; n <= 12; n++) cageL.push([VD['T' + n].y - RDR[n - 1] * Math.pow(Math.min(1, 1.5708 / RA1[n - 1]), 1.3), RW[n - 1], RD[n - 1]]);
+const cageL = []; for (let n = 1; n <= 12; n++) cageL.push([VD['T' + n].y - RDR[n - 1] * Math.pow(Math.min(1, 1.5708 / RA1[n - 1]), 1.3), RW[n - 1], RD[n - 1], ZC[n - 1]]);
 cageL.sort((a, b) => b[0] - a[0]);
 const cageAt = y => {
-  if (y >= cageL[0][0]) { const k = Math.min(1, (y - cageL[0][0]) / 0.05); return [cageL[0][1] * (1 - 0.3 * k), cageL[0][2] * (1 - 0.25 * k)]; }
-  for (let i = 1; i < cageL.length; i++) if (y >= cageL[i][0]) { const k = (y - cageL[i][0]) / (cageL[i - 1][0] - cageL[i][0]); return [cageL[i][1] + (cageL[i - 1][1] - cageL[i][1]) * k, cageL[i][2] + (cageL[i - 1][2] - cageL[i][2]) * k]; }
-  return [cageL[11][1], cageL[11][2]];
+  if (y >= cageL[0][0]) { const k = Math.min(1, (y - cageL[0][0]) / 0.05); return [cageL[0][1] * (1 - 0.3 * k), cageL[0][2] * (1 - 0.25 * k), cageL[0][3]]; }
+  for (let i = 1; i < cageL.length; i++) if (y >= cageL[i][0]) { const k = (y - cageL[i][0]) / (cageL[i - 1][0] - cageL[i][0]); return [cageL[i][1] + (cageL[i - 1][1] - cageL[i][1]) * k, cageL[i][2] + (cageL[i - 1][2] - cageL[i][2]) * k, cageL[i][3] + (cageL[i - 1][3] - cageL[i][3]) * k]; }
+  return [cageL[11][1], cageL[11][2], cageL[11][3]];
 };
-const inCage = (x, y, z) => { const [cw, cd] = cageAt(y), ex = x / (cw - 0.011), ez = (z + 0.002) / (cd - 0.01), rr = Math.hypot(ex, ez); return rr > 1 ? [x / rr, (z + 0.002) / rr - 0.002] : [x, z]; };
+const inCage = (x, y, z) => { const [cw, cd, zc] = cageAt(y), ex = x / (cw - 0.011), ez = (z - zc) / (cd - 0.01), rr = Math.hypot(ex, ez); return rr > 1 ? [x / rr, (z - zc) / rr + zc] : [x, z]; };
 for (const s of [-1, 1]) {
-  const sd = s < 0 ? 'right' : 'left', cx = s * 0.092, cy = 1.27, cz = -0.012, rx = 0.056, ry = 0.118, rz = 0.088;
+  const sd = s < 0 ? 'right' : 'left', cx = s * 0.092, cy = 1.27 + RESCALE.lung.dy, cz = -0.012, rx = 0.056 * RESCALE.lung.k[0], ry = 0.118 * RESCALE.lung.k[1], rz = 0.088 * RESCALE.lung.k[2];
   // lung surface
   const g = new THREE.SphereGeometry(1, 80, 60), pa = g.attributes.position, n = pa.count, U = new Float32Array(n * 3), HC = s > 0 ? [0.035, 1.22, 0.04, 0.045, 0.075, 0.06, 0.03] : [-0.03, 1.26, 0.04, 0.035, 0.06, 0.05, 0.012];
   for (let i = 0; i < n; i++) {
-    const ux = pa.getX(i), uy = pa.getY(i), uz = pa.getZ(i); U[i * 3] = ux; U[i * 3 + 1] = uy; U[i * 3 + 2] = uz;
+    const ux0 = pa.getX(i), uy = pa.getY(i), uz0 = pa.getZ(i); U[i * 3] = ux0; U[i * 3 + 1] = uy; U[i * 3 + 2] = uz0;
+    // fuller lung: a superellipsoid profile (exponent LN, 2 = ellipsoid) keeps the width up toward the apex and the base
+    const rh = Math.hypot(ux0, uz0), fl = rh > 1e-6 ? Math.pow(Math.max(0, 1 - Math.pow(Math.abs(uy), RESCALE.lung.n)), 1 / RESCALE.lung.n) / rh : 1, ux = ux0 * fl, uz = uz0 * fl;
     const top = sstep(0.5, 1, uy); let px = ux * rx * (1 - 0.35 * top), py = uy * ry, pz = uz * rz * (1 - 0.3 * top);
     py += 0.03 * sstep(-0.5, -1, uy) * (1 - Math.min(1, Math.hypot(ux, uz)));
     let med = -s * px; if (med > 0.02) med = 0.02 + (med - 0.02) * 0.25; px = -s * med;
@@ -985,7 +992,7 @@ for (const s of [-1, 1]) {
   { const pg = g.clone(), pp = pg.attributes.position; for (let i = 0; i < pp.count; i++) pp.setXYZ(i, pp.getX(i) + na.getX(i) * 0.003, pp.getY(i) + na.getY(i) * 0.003, pp.getZ(i) + na.getZ(i) * 0.003);
     reg(RS, 'pleura_' + sd, new THREE.Mesh(pg, M('pleura', 0xbfd4e4, 0.4, { transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide })), { label: 'Pleura (parietal, ' + sd + ')' }); }
   // bronchial tree
-  const H = V(s * 0.05, 1.283, -0.012), inside = p => { const [cw, cd] = cageAt(p.y); return ((p.x - cx) / (rx * 0.86)) ** 2 + ((p.y - cy) / (ry * 0.9)) ** 2 + ((p.z - cz) / (rz * 0.86)) ** 2 < 1 && Math.hypot(p.x / (cw - 0.02), (p.z + 0.002) / (cd - 0.018)) < 1; };
+  const H = V(s * 0.05, 1.283, -0.012), inside = p => { const [cw, cd, zc] = cageAt(p.y); return ((p.x - cx) / (rx * 0.86)) ** 2 + ((p.y - cy) / (ry * 0.9)) ** 2 + ((p.z - cz) / (rz * 0.86)) ** 2 < 1 && Math.hypot(p.x / (cw - 0.02), (p.z - zc) / (cd - 0.018)) < 1; };
   const lists = { sup: [], mid: [], inf: [] }, aL = [], vL = [], terms = [];
   const grow = (key, st, dir, len, r, depth, id) => {
     let L = len, en = st.clone().addScaledVector(dir, L); while (!inside(en) && L > 0.004) { L *= 0.7; en = st.clone().addScaledVector(dir, L); }
@@ -1200,7 +1207,7 @@ const SS = (u, th, k = 1) => { const f = stoF(u), r = sR(u) * k * (1 - 0.38 * ga
 sph(DG, 'liver_right_lobe', 0.075, [-0.07, 1.075, 0.025], dm.liver, { scale: [1.15, 0.62, 0.8], rot: [0, 0, 0.12], label: 'Liver' });
 sph(DG, 'liver_left_lobe', 0.05, [0.02, 1.097, 0.045], dm.liver, { scale: [1.5, 0.5, 0.7], rot: [0, 0, -0.15], label: 'Liver' });
 sph(DG, 'liver_caudate_lobe', 0.02, [-0.015, 1.07, -0.02], dm.liver, { label: 'Liver' });
-sph(DG, 'gallbladder', 0.013, [-0.052, 1.028, 0.066], dm.gall, { scale: [0.8, 1.6, 0.8], rot: [0, 0, 0.2] });
+sph(DG, 'gallbladder', 0.013, [-0.0561 + 0.0208 * RESCALE.gallbladder.k[1] * 0.1987, 1.0484 - 0.0208 * RESCALE.gallbladder.k[1] * 0.9801, 0.066], dm.gall, { scale: [0.8 * RESCALE.gallbladder.k[0], 1.6 * RESCALE.gallbladder.k[1], 0.8 * RESCALE.gallbladder.k[2]], rot: [0, 0, 0.2] });
 const Dp = [[-0.012, 1.03, 0.047], [-0.03, 1.04, 0.036], [-0.046, 1.032, 0.016], [-0.052, 1.005, 0.002], [-0.05, 0.978, -0.004], [-0.03, 0.966, 0.004], [-0.005, 0.965, 0.005], [0.016, 0.969, 0.0], [0.03, 0.985, -0.008], [0.036, 1.004, -0.012]];
 const Dc = new THREE.CatmullRomCurve3(Dp.map(p => V(...p))), Dl = Dc.getLength(), DCt = V(-0.03, 1.0, 0.01);
 const papilla = (u, k, up = 0) => { const p = Dc.getPointAt(u), d = DCt.clone().sub(p).setY(0).normalize().add(V(0, up, -0.35)).normalize(); return p.addScaledVector(d, 0.0135 * k); };
@@ -1208,12 +1215,12 @@ const MAJ = papilla(0.34, 0.78), MIN = papilla(0.27, 0.8, 0.2).add(V(0, 0, 0.005
 tube(DG, 'cystic_duct', [[-0.05, 1.047, 0.06], [-0.047, 1.052, 0.05], [-0.044, 1.055, 0.04]], 0.0022, dm.bile, { label: 'Cystic duct' });
 tube(DG, 'common_hepatic_duct', [[-0.038, 1.068, 0.03], [-0.041, 1.062, 0.035], [-0.044, 1.055, 0.04]], 0.0026, dm.bile, { label: 'Common hepatic duct' });
 tube(DG, 'common_bile_duct', [[-0.044, 1.055, 0.04], [-0.04, 1.048, 0.022], [-0.04, 1.026, 0.006], MAJ.clone().add(V(0.004, 0.006, -0.004)).toArray(), MAJ.toArray()], 0.0028, dm.bile, { label: 'Common bile duct' });
-varTube('pancreas', [[-0.028, 0.996, 0.002], [-0.026, 1.008, 0.0], [-0.012, 1.018, -0.012], [0.01, 1.03, -0.028], [0.05, 1.05, -0.04], [0.095, 1.07, -0.045]], u => 0.0135 * (1 - 0.45 * ss(0.2, 0.6, u)), dm.pancreas, { label: 'Pancreas (head, neck, body, tail)' });
-varTube('uncinate_process', [[-0.03, 0.992, 0.0], [-0.02, 0.986, -0.004], [-0.008, 0.986, -0.008]], u => 0.0065 * (1 - 0.4 * u), dm.pancreas, { label: 'Uncinate process (pancreas)' });
+varTube('pancreas', [[-0.028, 0.996, 0.002], [-0.026, 1.008, 0.0], [-0.012, 1.018, -0.012], [0.01, 1.03, -0.028], [0.05, 1.05, -0.04], [0.095, 1.07, -0.045]], u => RESCALE.pancreas.radius * 0.0135 * (1 - 0.45 * ss(0.2, 0.6, u)), dm.pancreas, { label: 'Pancreas (head, neck, body, tail)' });
+varTube('uncinate_process', [[-0.03, 0.992, 0.0], [-0.02, 0.986, -0.004], [-0.008, 0.986, -0.008]], u => RESCALE.pancreas.radius * 0.0065 * (1 - 0.4 * u), dm.pancreas, { label: 'Uncinate process (pancreas)' });
 const pdm = M('pancreatic_duct', 0xf3e3b8, 0.5);
 tube(DG, 'pancreatic_duct', [[0.09, 1.068, -0.045], [0.05, 1.049, -0.04], [0.01, 1.029, -0.028], [-0.012, 1.016, -0.012], [-0.03, 1.004, -0.003], MAJ.toArray()], 0.0018, pdm, { label: 'Pancreatic duct (of Wirsung)' });
 tube(DG, 'accessory_pancreatic_duct', [[-0.012, 1.016, -0.012], [-0.028, 1.018, 0.002], MIN.toArray()], 0.0011, pdm, { label: 'Accessory pancreatic duct (of Santorini)' });
-sph(DG, 'spleen', 0.04, [0.123, 1.075, -0.04], dm.spleen, { scale: [0.45, 1, 0.65], rot: [0, 0, 0.2] });
+sph(DG, 'spleen', 0.04, [0.128, 1.06, -0.046], dm.spleen, { scale: [0.45 * RESCALE.spleen.k[0], RESCALE.spleen.k[1], 0.65 * RESCALE.spleen.k[2]], rot: [0, 0, 0.2] });
 
 // ── duodenum: C-loop around the pancreatic head ──
 {

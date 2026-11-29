@@ -61,7 +61,7 @@ function init() {
   body.present #camtools,body.exploded #camtools{display:none}`;
   document.head.appendChild(css);
   const box = document.createElement('div'); box.id = 'camtools';
-  box.innerHTML = `<div class="row" role="group" aria-label="Camera views">${PR.map(p => `<button class="b" data-p="${p.k}" title="${p.title || p.name} view" aria-label="${p.title || p.name} view">${p.name}</button>`).join('')}</div>
+  box.innerHTML = `<h2 id="camtools-h">View</h2><div class="row" role="group" aria-labelledby="camtools-h">${PR.map(p => `<button class="b" data-p="${p.k}" title="${p.title || p.name} view" aria-label="${p.title || p.name} view">${p.name}</button>`).join('')}</div>
     <label class="chk"><input type="checkbox" id="camfocus" checked> Zoom to a structure when clicked</label>`;
   // sits in the left panel, under the skin tone section (where the language switch used to be)
   const tone = document.getElementById('p-tone'), anchor = tone && tone.closest('.sec');

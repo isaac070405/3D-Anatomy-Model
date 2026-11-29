@@ -1,4 +1,5 @@
 import { stage, THREE, V, model, SYS, G, M, mat, reg, xf, sph, box, Y, seg, tube, SK, zc, skPt, MS, mm, belly, SU, DP, __nextMcount } from './anatomy-part1.js';
+import { RESCALE, reshape, reshapeGroup, mapPoint } from './anatomy-rescale.js';
 import './anatomy-extras.js';
 import './anatomy-alveolus.js';
 import './anatomy-tooth.js';
@@ -25,7 +26,9 @@ function uTube(name, pts, rf, mt, label, R = 14, sys = UR) {
 }
 const orient = (m, p, dir, axis = Y) => { m.position.copy(p); m.quaternion.setFromUnitVectors(axis, dir.clone().normalize()); return m; };
 // bladder (moderately filled), ellipsoid frame
-const Bc = V(0, 0.85, 0.038), BR = V(0.034, 0.028, 0.027);
+const BR = V(0.034 * RESCALE.bladder.k[0], 0.028 * RESCALE.bladder.k[1], 0.027 * RESCALE.bladder.k[2]);
+// the neck stays where the prostatic urethra starts (y 0.8242, z 0.0485); the centre moves up and back so the bladder grows upward and outward
+const Bc = V(0, 0.8242 + 0.9206 * BR.y, 0.0485 - 0.3902 * BR.z);
 const BW = (n, k = 1) => { const d = V(...n).normalize(); return Bc.clone().add(V(d.x * BR.x * k, d.y * BR.y * k, d.z * BR.z * k)); };
 const UO = s => BW([s * 0.4, -0.6, -0.69], 0.89), IUO = BW([0, -0.92, 0.39], 0.89), NECK = BW([0, -0.92, 0.39], 1.0);
 for (const s of [-1, 1]) {
@@ -214,7 +217,8 @@ for (const s of [-1, 1]) {
   rt(n('testicular_vein_cord'), cs(0.5, 1, 8, V(-s * 0.0022, 0, 0.0012)), 0.0016, mat.vein, lb('Testicular vein'), 8);
   tube('circulatory', n('testicular_artery_abdominal'), [[s * 0.055, 0.86, 0.066], [s * 0.061, 0.872, 0.045], [s * 0.057, 0.9, 0.012], [s * 0.049, 0.95, -0.022], [s * 0.035, 1.0, -0.03], [0.015 + s * 0.0045, 1.035, -0.024]], 0.0008, mat.artery, { label: lb('Testicular artery') });
   tube('circulatory', n('testicular_vein_abdominal'), [[s * 0.056, 0.859, 0.064], [s * 0.064, 0.871, 0.044], [s * 0.06, 0.9, 0.01], [s * 0.052, 0.95, -0.021], ...(s < 0 ? [[-0.03, 0.99, -0.026], [-0.022, 1.02, -0.022]] : [[0.036, 1.0, -0.028], [0.036, 1.046, -0.026]])], 0.0014, mat.vein, { label: lb('Testicular vein') });
-  tube('circulatory', n('inferior_epigastric_artery'), [[s * 0.066, 0.856, 0.056], [s * 0.05, 0.868, 0.074], [s * 0.045, 0.92, 0.09], [s * 0.04, 0.98, 0.096]], 0.0012, mat.artery, { label: lb('Inferior epigastric artery') });
+  const eiA = model.getObjectByName(n('external_iliac_artery')), eiP = eiA && eiA.geometry.parameters.path.getPoints(60).reduce((b, q) => q.distanceTo(V(s * 0.066, 0.856, 0.056)) < b.distanceTo(V(s * 0.066, 0.856, 0.056)) ? q : b); // origin sits on the external iliac artery
+  tube('circulatory', n('inferior_epigastric_artery'), [...(eiP ? [eiP.toArray()] : []), [s * 0.066, 0.856, 0.056], [s * 0.05, 0.868, 0.074], [s * 0.045, 0.92, 0.09], [s * 0.04, 0.98, 0.096]], 0.0012, mat.artery, { label: lb('Inferior epigastric artery') });
   // seminal vesicle: coiled blind sac slanting down and in on the back of the bladder
   const A = V(s * 0.03, 0.84, 0.006), B = V(s * 0.012, 0.824, 0.024), d = B.clone().sub(A), L = d.length(); d.normalize();
   const e1 = new THREE.Vector3().crossVectors(d, Y).normalize(), e2 = new THREE.Vector3().crossVectors(d, e1).normalize(), sv = [];
@@ -259,6 +263,8 @@ for (const s of [-1, 1]) {
   for (let i = 0; i < 6; i++) sph(RP, 'prostatic_ductule_opening_' + i, 0.00022, [(i % 2 ? 1 : -1) * 0.0022, 0.811 - 0.0025 * (i >> 1), 0.0468], rm.dark, { label: 'Prostatic ductule openings' });
   grid('rectoprostatic_fascia', 10, 10, (a, b) => V((b * 2 - 1) * (0.03 - 0.01 * a), 0.846 - 0.049 * a, -0.006 + 0.038 * a + 0.004 * Math.sin(Math.PI * a)), rm.fascia, 'Rectoprostatic fascia (Denonvilliers)').renderOrder = 3;
   grid('perineal_membrane', 10, 12, (a, b) => V((b * 2 - 1) * 0.05 * (1 - a), 0.782 + 0.024 * a, 0.028 + 0.046 * a), rm.memb, 'Perineal membrane').renderOrder = 3;
+  // size correction (research/part1-organ-size): the gland and its zones grow together about the base
+  reshapeGroup(G[RP], /^(prostat|anterior_fibromuscular|urethral_crest|seminal_colliculus)/, RESCALE.prostate.k, RESCALE.prostate.pivot);
 }
 // root and body of the penis, glans, spongy urethra
 {
@@ -295,7 +301,8 @@ for (const s of [-1, 1]) {
 {
   const dia = G.respiratory.getObjectByName('diaphragm');
   const ss = (a, b, x) => { const q = Math.min(1, Math.max(0, (x - a) / (b - a))); return q * q * (3 - 2 * q); }, ga = (x, c, w) => Math.exp(-(((x - c) / w) ** 2));
-  const A = 0.158, Bz = 0.094, z0 = -0.004, rOf = (x, z) => Math.hypot(x / A, (z - z0) / Bz);
+  // the dome ellipse is wider on the left (AL) and deeper behind (BzP) so the spleen, which lies against the left posterior ribs, sits under the dome instead of at its rim
+  const A = 0.158, AL = 0.176, Bz = 0.094, BzP = 0.106, z0 = -0.004, rOf = (x, z) => Math.hypot(x / (x > 0 ? AL : A), (z - z0) / (z < z0 ? BzP : Bz));
   const y0 = (x, z) => { const r = rOf(x, z), rc = Math.min(1, r), Ad = 0.0875 - 0.0075 * Math.tanh(x / 0.02); return 1.05 + 0.065 * (z - z0) / Bz / Math.max(1, r) + Ad * Math.pow(Math.max(0, 1 - rc * rc), 0.9) - 0.012 * ga(x, 0, 0.03) * ga(z, 0.03, 0.05); };
   const X0 = -0.17, Z0 = -0.11, D = 0.004, NX = 86, NZ = 56, N = NX * NZ;
   let top = new Float32Array(N).fill(-9), cap = new Float32Array(N).fill(9);
@@ -611,18 +618,18 @@ const PL = [ // [name, label, pts (right side positive x), radius]
   ['trunk_upper', 'Upper trunk (brachial plexus)', [[0.078, 1.432, -0.004], [0.1, 1.425, -0.002], [0.118, 1.418, 0]], 0.0028],
   ['trunk_middle', 'Middle trunk (brachial plexus)', [[0.078, 1.408, -0.004], [0.1, 1.406, -0.002], [0.118, 1.404, 0]], 0.0028],
   ['trunk_lower', 'Lower trunk (brachial plexus)', [[0.078, 1.384, -0.004], [0.1, 1.386, -0.002], [0.118, 1.388, 0]], 0.0028],
-  ['div_ant_upper', 'Anterior division, upper trunk (brachial plexus)', [[0.118, 1.418, 0], [0.145, 1.404, 0.008], [0.172, 1.388, 0.008]], 0.0019],
-  ['div_ant_middle', 'Anterior division, middle trunk (brachial plexus)', [[0.118, 1.404, 0], [0.145, 1.396, 0.007], [0.172, 1.388, 0.008]], 0.0019],
-  ['div_ant_lower', 'Anterior division, lower trunk (brachial plexus)', [[0.118, 1.388, 0], [0.145, 1.38, 0.004], [0.172, 1.372, 0.002]], 0.0019],
-  ['div_post_upper', 'Posterior division, upper trunk (brachial plexus)', [[0.118, 1.418, 0], [0.145, 1.398, -0.008], [0.172, 1.381, -0.007]], 0.0019],
-  ['div_post_middle', 'Posterior division, middle trunk (brachial plexus)', [[0.118, 1.404, 0], [0.145, 1.392, -0.008], [0.172, 1.381, -0.007]], 0.0019],
-  ['div_post_lower', 'Posterior division, lower trunk (brachial plexus)', [[0.118, 1.388, 0], [0.145, 1.384, -0.008], [0.172, 1.381, -0.007]], 0.0019],
-  ['cord_lateral', 'Lateral cord (brachial plexus)', [[0.172, 1.388, 0.008], [0.19, 1.372, 0.016], [0.2, 1.345, 0.016]], 0.0026],
-  ['cord_medial', 'Medial cord (brachial plexus)', [[0.172, 1.372, 0.002], [0.186, 1.358, 0.004], [0.2, 1.34, 0.002]], 0.0026],
-  ['cord_posterior', 'Posterior cord (brachial plexus)', [[0.172, 1.381, -0.007], [0.19, 1.365, -0.009], [0.2, 1.34, -0.012]], 0.0026],
-  ['musculocutaneous', 'Musculocutaneous nerve', [[0.2, 1.345, 0.016], [0.208, 1.31, 0.022], [0.222, 1.22, 0.026], [0.233, 1.12, 0.024], [0.24, 1.07, 0.02], [0.255, 1.0, 0.026], [0.268, 0.93, 0.03], [0.272, 0.88, 0.03]], 0.0022],
-  ['axillary', 'Axillary nerve', [[0.2, 1.34, -0.012], [0.21, 1.35, -0.03], [0.228, 1.37, -0.02], [0.236, 1.35, 0], [0.226, 1.32, 0.022]], 0.0022],
-  ['radial', 'Radial nerve', [[0.2, 1.34, -0.012], [0.21, 1.3, -0.022], [0.226, 1.24, -0.026], [0.236, 1.18, -0.016], [0.246, 1.12, 0.002], [0.252, 1.08, 0.014]], 0.0028],
+  ['div_ant_upper', 'Anterior division, upper trunk (brachial plexus)', [[0.118, 1.418, 0], [0.145, 1.404, 0.008], [0.156, 1.396, 0.018]], 0.0019],
+  ['div_ant_middle', 'Anterior division, middle trunk (brachial plexus)', [[0.118, 1.404, 0], [0.145, 1.398, 0.008], [0.156, 1.396, 0.018]], 0.0019],
+  ['div_ant_lower', 'Anterior division, lower trunk (brachial plexus)', [[0.118, 1.388, 0], [0.13, 1.378, 0.002], [0.14, 1.374, 0.004]], 0.0019],
+  ['div_post_upper', 'Posterior division, upper trunk (brachial plexus)', [[0.118, 1.418, 0], [0.138, 1.4, -0.008], [0.15, 1.382, -0.014]], 0.0019],
+  ['div_post_middle', 'Posterior division, middle trunk (brachial plexus)', [[0.118, 1.404, 0], [0.136, 1.392, -0.01], [0.15, 1.382, -0.014]], 0.0019],
+  ['div_post_lower', 'Posterior division, lower trunk (brachial plexus)', [[0.118, 1.388, 0], [0.134, 1.384, -0.01], [0.15, 1.382, -0.014]], 0.0019],
+  ['cord_lateral', 'Lateral cord (brachial plexus)', [[0.156, 1.396, 0.018], [0.182, 1.374, 0.03], [0.196, 1.346, 0.026]], 0.0026],
+  ['cord_medial', 'Medial cord (brachial plexus)', [[0.14, 1.374, 0.004], [0.158, 1.352, 0.006], [0.176, 1.344, 0.014]], 0.0026],
+  ['cord_posterior', 'Posterior cord (brachial plexus)', [[0.15, 1.382, -0.014], [0.168, 1.362, -0.012], [0.186, 1.342, -0.004]], 0.0026],
+  ['musculocutaneous', 'Musculocutaneous nerve', [[0.196, 1.346, 0.026], [0.21, 1.31, 0.034], [0.224, 1.22, 0.028], [0.236, 1.12, 0.03], [0.25, 1.07, 0.032], [0.258, 1.0, 0.034], [0.268, 0.93, 0.038], [0.274, 0.88, 0.036]], 0.0022],
+  ['axillary', 'Axillary nerve', [[0.186, 1.342, -0.004], [0.196, 1.35, -0.026], [0.21, 1.352, -0.034], [0.228, 1.37, -0.02], [0.236, 1.35, 0], [0.226, 1.32, 0.022]], 0.0022],
+  ['radial', 'Radial nerve', [[0.186, 1.342, -0.004], [0.198, 1.31, -0.022], [0.21, 1.3, -0.026], [0.226, 1.24, -0.026], [0.236, 1.18, -0.016], [0.246, 1.12, 0.002], [0.252, 1.08, 0.014]], 0.0028],
   ['radial_superficial', 'Superficial branch of radial nerve', [[0.252, 1.08, 0.014], [0.262, 1.0, 0.02], [0.272, 0.93, 0.016], [0.278, 0.87, 0.006], [0.285, 0.8, 0.002], [0.3, 0.76, 0.03]], 0.0019],
   ['radial_deep', 'Deep branch of radial nerve (posterior interosseous)', [[0.252, 1.08, 0.014], [0.258, 1.05, 0.003], [0.258, 1.0, -0.012], [0.262, 0.92, -0.016], [0.268, 0.87, -0.014]], 0.0018],
   ['dorsal_scapular', 'Dorsal scapular nerve', [[0.05, 1.452, -0.02], [0.055, 1.44, -0.05], [0.058, 1.38, -0.092], [0.06, 1.3, -0.1]], 0.0014],
@@ -632,21 +639,21 @@ const PL = [ // [name, label, pts (right side positive x), radius]
   ['inferior_lateral_cutaneous_arm', 'Inferior lateral cutaneous nerve of arm (radial)', [[0.236, 1.18, -0.016], [0.248, 1.165, -0.014], [0.258, 1.14, -0.006], [0.262, 1.11, 0.004]], 0.001],
   ['posterior_cutaneous_forearm', 'Posterior cutaneous nerve of forearm (radial)', [[0.238, 1.172, -0.014], [0.252, 1.13, -0.018], [0.26, 1.08, -0.022], [0.264, 1.02, -0.024], [0.268, 0.95, -0.022]], 0.001],
   ['nerve_to_subclavius', 'Nerve to subclavius', [[0.1, 1.425, -0.002], [0.108, 1.41, 0.028], [0.114, 1.402, 0.04]], 0.001],
-  ['lateral_pectoral', 'Lateral pectoral nerve', [[0.19, 1.372, 0.016], [0.18, 1.37, 0.045], [0.16, 1.36, 0.072]], 0.0013],
-  ['medial_pectoral', 'Medial pectoral nerve', [[0.186, 1.358, 0.004], [0.18, 1.345, 0.035], [0.165, 1.33, 0.066]], 0.0013],
-  ['superior_subscapular', 'Superior subscapular nerve', [[0.185, 1.373, -0.008], [0.17, 1.36, -0.04], [0.15, 1.34, -0.062]], 0.0012],
-  ['thoracodorsal', 'Thoracodorsal nerve', [[0.195, 1.355, -0.01], [0.18, 1.31, -0.05], [0.17, 1.24, -0.07], [0.165, 1.18, -0.078]], 0.0013],
-  ['inferior_subscapular', 'Inferior subscapular nerve', [[0.198, 1.35, -0.011], [0.185, 1.32, -0.05], [0.18, 1.29, -0.07]], 0.0012],
-  ['medial_cutaneous_arm', 'Medial cutaneous nerve of arm', [[0.2, 1.34, 0.002], [0.198, 1.3, -0.012], [0.205, 1.22, -0.02], [0.212, 1.14, -0.02]], 0.001],
-  ['medial_cutaneous_forearm', 'Medial cutaneous nerve of forearm', [[0.2, 1.34, 0.002], [0.202, 1.3, 0.006], [0.21, 1.2, 0.01], [0.218, 1.1, 0.012], [0.225, 1.05, 0.022], [0.24, 0.95, 0.032]], 0.0011],
-  ['intercostobrachial', 'Intercostobrachial nerve (lateral cutaneous branch of T2)', [[0.13, 1.335, 0.03], [0.16, 1.33, 0.02], [0.195, 1.31, 0.0], [0.205, 1.25, -0.015]], 0.0011],
-  ['anterior_interosseous', 'Anterior interosseous nerve', [[0.236, 1.075, 0.014], [0.246, 1.03, 0.01], [0.254, 0.95, 0.006], [0.262, 0.88, 0.01]], 0.0014],
+  ['lateral_pectoral', 'Lateral pectoral nerve', [[0.182, 1.374, 0.03], [0.18, 1.37, 0.05], [0.16, 1.36, 0.072]], 0.0013],
+  ['medial_pectoral', 'Medial pectoral nerve', [[0.158, 1.352, 0.006], [0.17, 1.345, 0.035], [0.165, 1.33, 0.066]], 0.0013],
+  ['superior_subscapular', 'Superior subscapular nerve', [[0.168, 1.362, -0.012], [0.16, 1.35, -0.04], [0.15, 1.34, -0.062]], 0.0012],
+  ['thoracodorsal', 'Thoracodorsal nerve', [[0.18, 1.348, -0.007], [0.178, 1.31, -0.05], [0.17, 1.24, -0.07], [0.165, 1.18, -0.078]], 0.0013],
+  ['inferior_subscapular', 'Inferior subscapular nerve', [[0.182, 1.346, -0.006], [0.18, 1.32, -0.05], [0.18, 1.29, -0.07]], 0.0012],
+  ['medial_cutaneous_arm', 'Medial cutaneous nerve of arm', [[0.176, 1.344, 0.014], [0.186, 1.3, 0.002], [0.2, 1.22, -0.02], [0.212, 1.14, -0.02]], 0.001],
+  ['medial_cutaneous_forearm', 'Medial cutaneous nerve of forearm', [[0.176, 1.344, 0.014], [0.19, 1.3, 0.03], [0.196, 1.2, 0.034], [0.205, 1.1, 0.034], [0.222, 1.05, 0.036], [0.24, 0.95, 0.04]], 0.0011],
+  ['intercostobrachial', 'Intercostobrachial nerve (lateral cutaneous branch of T2)', [[0.13, 1.335, 0.03], [0.16, 1.33, 0.012], [0.186, 1.31, -0.002], [0.192, 1.27, -0.014], [0.2, 1.23, -0.026]], 0.0011],
+  ['anterior_interosseous', 'Anterior interosseous nerve', [[0.237, 1.02, 0.03], [0.242, 0.99, 0.012], [0.246, 0.955, 0.008], [0.247, 0.93, 0.008]], 0.0014],
   ['palmar_median', 'Palmar branch of median nerve', [[0.262, 0.88, 0.028], [0.266, 0.85, 0.036], [0.268, 0.825, 0.04]], 0.0009],
-  ['dorsal_ulnar', 'Dorsal branch of ulnar nerve', [[0.248, 0.92, 0.002], [0.254, 0.88, -0.01], [0.258, 0.845, -0.014], [0.255, 0.81, -0.008]], 0.0011],
-  ['palmar_ulnar', 'Palmar branch of ulnar nerve', [[0.254, 0.88, 0.012], [0.258, 0.85, 0.03], [0.26, 0.835, 0.036]], 0.0009],
-  ['median', 'Median nerve', [[0.2, 1.345, 0.016], [0.206, 1.325, 0.008], [0.208, 1.28, 0.012], [0.216, 1.2, 0.016], [0.226, 1.12, 0.014], [0.236, 1.075, 0.014], [0.248, 1.0, 0.02], [0.26, 0.92, 0.026], [0.268, 0.86, 0.03], [0.272, 0.835, 0.034]], 0.0029],
-  ['median_medial_root', 'Median nerve, medial root', [[0.2, 1.34, 0.002], [0.206, 1.325, 0.008]], 0.002],
-  ['ulnar', 'Ulnar nerve', [[0.2, 1.34, 0.002], [0.197, 1.3, -0.004], [0.2, 1.22, -0.008], [0.21, 1.14, -0.01], [0.218, 1.082, -0.016], [0.23, 1.02, -0.004], [0.244, 0.95, 0], [0.254, 0.89, 0.008], [0.258, 0.846, 0.022], [0.26, 0.83, 0.034]], 0.0028],
+  ['dorsal_ulnar', 'Dorsal branch of ulnar nerve', [[0.238, 0.92, 0.013], [0.241, 0.9, 0.004], [0.2415, 0.88, -0.006], [0.246, 0.86, -0.016], [0.255, 0.835, -0.014]], 0.0011],
+  ['palmar_ulnar', 'Palmar branch of ulnar nerve', [[0.246, 0.88, 0.017], [0.258, 0.85, 0.03], [0.26, 0.835, 0.036]], 0.0009],
+  ['median', 'Median nerve', [[0.2, 1.325, 0.026], [0.206, 1.28, 0.03], [0.216, 1.2, 0.034], [0.2175, 1.12, 0.028], [0.226, 1.075, 0.024], [0.23, 1.04, 0.031], [0.244, 1.0, 0.03], [0.247, 0.95, 0.026], [0.254, 0.9, 0.026], [0.263, 0.86, 0.029], [0.272, 0.835, 0.034]], 0.0029],
+  ['median_medial_root', 'Median nerve, medial root', [[0.176, 1.344, 0.014], [0.1855, 1.336, 0.0214], [0.2, 1.325, 0.026]], 0.002],
+  ['ulnar', 'Ulnar nerve', [[0.176, 1.344, 0.014], [0.19, 1.3, 0.016], [0.195, 1.25, 0.012], [0.198, 1.22, 0.006], [0.21, 1.14, -0.01], [0.213, 1.1, -0.022], [0.206, 1.07, -0.028], [0.221, 1.04, -0.002], [0.226, 1.02, 0.012], [0.232, 0.95, 0.012], [0.244, 0.89, 0.014], [0.254, 0.846, 0.026], [0.26, 0.83, 0.034]], 0.0028],
 ];
 function scapW(x, y, z) { return [0.055 + 0.93937 * x - 0.3429 * z, 1.292 + y, -0.106 + 0.3429 * x + 0.93937 * z]; }
 const FT = [[0.31, 0.775, 0.045], [0.292, 0.7, 0.022], [0.274, 0.685, 0.022], [0.258, 0.695, 0.022], [0.246, 0.72, 0.022]];
@@ -681,7 +688,7 @@ for (const s of [-1, 1]) { const sd = SD(s), sc = SC(s); LL.forEach(([name, labe
 // Source: tpl-mni_T1w (skull-stripped T1 template), surfaces built by scripts/mni_brain_to_glb.py. If the GLB is missing the procedural brain stays.
 {
   let G3 = null;
-  try { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const gl = await new GLTFLoader().loadAsync('assets/mni_brain.glb'); G3 = {}; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.deleteAttribute('color'); if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); G3[o.name] = o.geometry; } }); if (!G3.cortex_left || !G3.cerebellum) G3 = null; } catch (er) { G3 = null; }
+  try { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); const gl = await new GLTFLoader().loadAsync('assets/mni_brain.glb', window.__load && window.__load.span(15, 35, 'Loading brain')); G3 = {}; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.deleteAttribute('color'); if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); G3[o.name] = o.geometry; } }); if (!G3.cortex_left || !G3.cerebellum) G3 = null; } catch (er) { G3 = null; }
   if (G3) {
     const gone = []; G[NS].traverse(o => { if (o.isMesh && /^(cortex_|insula_|central_sulcus_|lateral_sulcus_|cerebellum_)/.test(o.name)) gone.push(o); });
     gone.forEach(o => o.parent.remove(o));
@@ -698,6 +705,8 @@ for (const s of [-1, 1]) { const sd = SD(s), sc = SC(s); LL.forEach(([name, labe
     window.__mniLoaded = true;
   }
 }
+// size correction (research/part1-organ-size): cerebrum, cerebellum and deep nuclei widen and lengthen together; the brainstem, vessels and nerves stay
+reshapeGroup(G[NS], /^(cortex_|cerebral_white_matter|cerebellum$|thalamus|pulvinar|lateral_geniculate|caudate|putamen|globus|internal_capsule|amygdala|hippocampus|fornix|corpus_callosum|septum_pellucidum|lateral_ventricle|third_ventricle|interthalamic|interventricular_foramen|choroid_plexus|anterior_commissure|hypothalamus|mammillary|subthalamic|pineal)/, RESCALE.brain.k, RESCALE.brain.pivot);
 window.__brain = { cortexMats, classify, lobeCol, C0, B, CL };
 // ───────── HEAD AND NECK DETAIL: eye, ear, nose and sinuses, larynx muscles, thyroid, face vessels and nerves ─────────
 {
@@ -1057,9 +1066,12 @@ const FATG = { male: new THREE.Group(), female: new THREE.Group() }; FATG.male.n
     g.computeVertexNormals();
     F('uterus', new THREE.Mesh(g, FM.wall), 'Uterus (womb)');
   }
+  const UK = RESCALE.uterus.k, UP = RESCALE.uterus.pivot;
   F('endometrium', new THREE.Mesh(hollowEllipsoid(0.013, 0.02, 0.009, 1), FM.endo), 'Endometrium').position.copy(uc).add(V(0, -0.002, 0.001));
   F('myometrium', new THREE.Mesh(hollowEllipsoid(0.016, 0.024, 0.012, 1), FM.wall), 'Myometrium').position.copy(uc);
   F('perimetrium', new THREE.Mesh(hollowEllipsoid(0.019, 0.027, 0.014, 1), FM.wall), 'Perimetrium').position.copy(uc).setZ(uc.z - 0.001);
+  // size correction (research/part1-organ-size): the body of the uterus grows about the isthmus, the cervix stays
+  ['uterus', 'endometrium', 'myometrium', 'perimetrium'].forEach(nm => reshape(G.reproductive.getObjectByName(nm), UK, UP));
   const cervix = new THREE.CylinderGeometry(0.008, 0.006, 0.019, 28, 1);
   cervix.rotateX(Math.PI / 2); cervix.translate(0, 0.807, 0.033);
   F('cervix', new THREE.Mesh(cervix, FM.soft), 'Cervix');
@@ -1074,7 +1086,7 @@ const FATG = { male: new THREE.Group(), female: new THREE.Group() }; FATG.male.n
     ov.scale(0.0095, 0.012, 0.008);
     ov.translate(s * 0.055, 0.842, 0.016);
     F('ovary_' + sd, new THREE.Mesh(ov, FM.soft), 'Ovary (' + sd + ')');
-    tubeF('fallopian_tube_' + sd, [[s * 0.017, 0.858, 0.016], [s * 0.03, 0.86, 0.012], [s * 0.044, 0.852, 0.011], [s * 0.054, 0.844, 0.014]], 0.0022, FM.duct, 'Fallopian tube (' + sd + ')');
+    tubeF('fallopian_tube_' + sd, [mapPoint([s * 0.017, 0.858, 0.016], UK, UP), [s * 0.03, 0.86, 0.012], [s * 0.044, 0.852, 0.011], [s * 0.054, 0.844, 0.014]], 0.0022, FM.duct, 'Fallopian tube (' + sd + ')');
     const fim = new THREE.ConeGeometry(0.0048, 0.007, 14, 1, true);
     fim.rotateZ(-s * Math.PI / 2); fim.translate(s * 0.059, 0.844, 0.015);
     F('fimbriae_' + sd, new THREE.Mesh(fim, FM.duct), 'Fimbriae (' + sd + ')');
@@ -1266,7 +1278,7 @@ let femaleOK = false;
   };
   const fitBody = async (url, label, J) => {
     if (!loader) { const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'); loader = new GLTFLoader(); }
-    const root = (await loader.loadAsync(url)).scene; let sk = null; root.traverse(o => { if (o.isSkinnedMesh && !sk) sk = o; });
+    const root = (await loader.loadAsync(url, window.__load && window.__load.span(...(label === 'male_body' ? [35, 65] : [65, 95]), 'Loading ' + (label === 'male_body' ? 'male' : 'female') + ' body'))).scene; let sk = null; root.traverse(o => { if (o.isSkinnedMesh && !sk) sk = o; });
     if (!sk && J) sk = makeRig(root, J);
     root.updateMatrixWorld(true);
     const fb = new THREE.Box3().setFromObject(root), k = (mb.max.y - mb.min.y) / (fb.max.y - fb.min.y);
@@ -1429,6 +1441,7 @@ buildOral();
 buildNeck();
 window.__anat = { G, SEXG, model, THREE, ready: true };
 stage.setObject(model);
+window.__load && window.__load.set(95, 'Starting tools');
 const vis = o => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
 model.traverse(o => { if (o.isMesh) { o.castShadow = o.userData.sys === 'skin'; o.receiveShadow = false; } });
 for (const k in mat) if (mat[k].transparent) { /* transparent materials draw after opaques */ }
@@ -1777,7 +1790,8 @@ const AX = {
   sagittal: { v: x => -0.3 + x * 0.6, ends: ['Right lateral', 'Left lateral'], x: 0.5 },
 };
 let axis = 'transverse';
-const LEG = [['Fat', '#e8c96a'], ['Bone', '#e6d8b8'], ['Muscle', '#a5473b'], ['Artery', '#b3322b'], ['Vein', '#3f5f8f'], ['Lung', '#d89a98'], ['Digestive', '#d68d81'], ['Kidney', '#9a4a3c'], ['Reproductive', '#c9866f'], ['Nerve', '#e8c452'], ['Brain and cord', '#d9b3ae'], ['Selected', '#e8801a']];
+const SLC = { c0: null, rt: null, up: null };
+const LEG = [['Fat', '#e8c96a'], ['Other tissue', '#f1e6cf'], ['Bone', '#e6d8b8'], ['Muscle', '#a5473b'], ['Artery', '#b3322b'], ['Vein', '#3f5f8f'], ['Lung', '#d89a98'], ['Digestive', '#d68d81'], ['Kidney', '#9a4a3c'], ['Reproductive', '#c9866f'], ['Nerve', '#e8c452'], ['Brain and cord', '#d9b3ae'], ['Selected', '#e8801a']];
 $('legend').innerHTML = LEG.map(([n, c]) => '<span><i style="background:' + c + '"></i>' + n + '</span>').join('');
 const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 0.008);
 let sliceOpen = true;
@@ -1796,8 +1810,101 @@ const fitBig = () => { const b = $('slicebox').classList.contains('big'); SZ.w =
   r2.setSize(SZ.w, SZ.h, false); $('slice').style.width = SZ.w + 'px'; $('slice').style.height = SZ.h + 'px'; $('slicebox').style.width = (SZ.w + 26) + 'px'; };
 addEventListener('resize', () => { if ($('slicebox').classList.contains('big')) { fitBig(); renderSlice(); } });
 $('slicebig').onclick = () => { const b = $('slicebox').classList.toggle('big'); fitBig(); $('slicebig').title = b ? 'Make smaller' : 'Enlarge'; renderSlice(); };
-$('sliceclose').onclick = () => { sliceOpen = false; $('slicebox').style.display = 'none'; $('sliceopen').style.display = 'block'; Object.values(planes).forEach(p => { p.visible = false; }); };
+$('sliceclose').onclick = () => { $('cutmodel').checked = false; CUT.on = false; syncClip(); sliceOpen = false; $('slicebox').style.display = 'none'; $('sliceopen').style.display = 'block'; Object.values(planes).forEach(p => { p.visible = false; }); };
 $('sliceopen').onclick = () => { sliceOpen = true; $('slicebox').style.display = 'block'; $('sliceopen').style.display = 'none'; renderSlice(); };
+// Filled cut faces. The model is built from surface meshes, so a plain cut shows only thin outlines. Each mesh is intersected with the cut plane,
+// the segments are chained into closed loops and the loops are filled flat, drawn back to front: base tissue, muscle, bone, organs, nerves, vessels (larger loops first).
+const SEC_PRI = { skin: 0, fat: 0, muscular: 1, skeletal: 2, nervous: 4, circulatory: 5 }, SEC_BASE = 0xf1e6cf;
+const secPl = new THREE.Plane(), secInv = new THREE.Matrix4(), secP = new THREE.Vector3();
+let secLoops = [], secOpen = [];
+// join open chains end to end (tolerance 3 mm) into closed loops
+function stitch(chains) {
+  const T2 = 9e-6, ends = c => [[c.uv[0], c.uv[1]], [c.uv[c.uv.length - 2], c.uv[c.uv.length - 1]]], d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, rev = uv => { const r = new Float32Array(uv.length); for (let i = 0; i < uv.length; i += 2) { r[i] = uv[uv.length - 2 - i]; r[i + 1] = uv[uv.length - 1 - i]; } return r; };
+  const cat = (a, b) => { const r = new Float32Array(a.length + b.length); r.set(a); r.set(b, a.length); return r; };
+  const list = chains.slice(), loops = [];
+  for (let guard = 0; guard < 400 && list.length; guard++) {
+    const c = list[0], [h, t] = ends(c);
+    if (c.uv.length > 6 && d2(h, t) < T2) { loops.push(c); list.shift(); continue; }
+    let best = null;
+    for (let j = 1; j < list.length; j++) { const [h2, t2] = ends(list[j]); for (const [e, k, f] of [[t, h2, 0], [t, t2, 1], [h, t2, 2], [h, h2, 3]]) { const dd = d2(e, k); if (dd < T2 && (!best || dd < best.dd)) best = { j, f, dd }; } }
+    if (!best) { list.shift(); continue; } // no partner: drop it
+    const o2 = list[best.j]; list.splice(best.j, 1);
+    const u2 = o2.uv, uv = best.f === 0 ? cat(c.uv, u2) : best.f === 1 ? cat(c.uv, rev(u2)) : best.f === 2 ? cat(u2, c.uv) : cat(rev(u2), c.uv);
+    list[0] = { uv, o: c.o };
+  }
+  return loops;
+}
+function cutLoops(o, plane, c0, rt, up) {
+  const g = o.geometry, pa = g.attributes.position; if (!pa || pa.isInterleavedBufferAttribute) return [];
+  if (!g.boundingSphere) g.computeBoundingSphere();
+  secP.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);
+  if (Math.abs(plane.distanceToPoint(secP)) > g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis()) return [];
+  secInv.copy(o.matrixWorld).invert(); secPl.copy(plane).applyMatrix4(secInv);
+  const nx = secPl.normal.x, ny = secPl.normal.y, nz = secPl.normal.z, k = secPl.constant, P = pa.array, cnt = pa.count, d = new Float32Array(cnt), ix = g.index ? g.index.array : null, T = (ix ? ix.length : cnt) / 3;
+  let lo = 1e9, hi = -1e9;
+  for (let i = 0; i < cnt; i++) { const v = nx * P[3 * i] + ny * P[3 * i + 1] + nz * P[3 * i + 2] + k; d[i] = v; if (v < lo) lo = v; if (v > hi) hi = v; }
+  if (lo >= 0 || hi < 0) return [];
+  const ids = new Map(), pts = [], nb0 = [], nb1 = [];
+  const pt = (i, j) => { // crossing point on edge i (d >= 0) to j (d < 0); computed from the positive end so shared edges give identical numbers
+    const t = d[i] / (d[i] - d[j]), x = P[3 * i] + t * (P[3 * j] - P[3 * i]), y = P[3 * i + 1] + t * (P[3 * j + 1] - P[3 * i + 1]), z = P[3 * i + 2] + t * (P[3 * j + 2] - P[3 * i + 2]);
+    const key = Math.round(x * 1e6) + ',' + Math.round(y * 1e6) + ',' + Math.round(z * 1e6); let id = ids.get(key);
+    if (id === undefined) { id = nb0.length; ids.set(key, id); pts.push(x, y, z); nb0.push(-1); nb1.push(-1); } return id; };
+  const link = (a, b) => { if (a === b) return; if (nb0[a] < 0) nb0[a] = b; else if (nb1[a] < 0) nb1[a] = b; if (nb0[b] < 0) nb0[b] = a; else if (nb1[b] < 0) nb1[b] = a; };
+  for (let t = 0; t < T; t++) {
+    const a = ix ? ix[3 * t] : 3 * t, b = ix ? ix[3 * t + 1] : 3 * t + 1, c = ix ? ix[3 * t + 2] : 3 * t + 2, pa_ = d[a] >= 0, pb = d[b] >= 0, pc = d[c] >= 0;
+    if (pa_ === pb && pb === pc) continue;
+    const e = []; if (pa_ !== pb) e.push(pa_ ? pt(a, b) : pt(b, a)); if (pb !== pc) e.push(pb ? pt(b, c) : pt(c, b)); if (pc !== pa_) e.push(pc ? pt(c, a) : pt(a, c));
+    link(e[0], e[1]);
+  }
+  const out = [], seen = new Uint8Array(nb0.length), m = o.matrixWorld, skin = o.userData.sys === 'skin';
+  const toUV = chain => { const uv = new Float32Array(chain.length * 2); chain.forEach((id, q) => { secP.set(pts[3 * id], pts[3 * id + 1], pts[3 * id + 2]).applyMatrix4(m).sub(c0); uv[2 * q] = secP.dot(rt); uv[2 * q + 1] = secP.dot(up); }); return uv; };
+  const walk = s0 => { const chain = []; let prev = -1, cur = s0, closed = false;
+    for (let guard = 0; guard <= seen.length; guard++) {
+      seen[cur] = 1; chain.push(cur);
+      const nx_ = nb0[cur] !== prev ? nb0[cur] : nb1[cur]; if (nx_ < 0) break;
+      if (nx_ === s0 && chain.length > 2) { closed = true; break; }
+      if (seen[nx_]) break; prev = cur; cur = nx_;
+    }
+    return { chain, closed }; };
+  // open chains start at their free ends so that they are collected whole; the body-surface pieces (torso, arms) are open at the joints and get stitched in buildCaps
+  if (skin) for (let s0 = 0; s0 < seen.length; s0++) if (!seen[s0] && nb0[s0] >= 0 && nb1[s0] < 0) { const w = walk(s0); if (w.chain.length > 1) secOpen.push({ uv: toUV(w.chain), o }); }
+  for (let s0 = 0; s0 < seen.length; s0++) {
+    if (seen[s0] || nb0[s0] < 0 || nb1[s0] < 0) continue;
+    const { chain, closed } = walk(s0);
+    if (!closed || chain.length < 3) continue;
+    const uv = toUV(chain); let ar = 0;
+    for (let q = 0; q < chain.length; q++) { const r = (q + 1) % chain.length; ar += uv[2 * q] * uv[2 * r + 1] - uv[2 * r] * uv[2 * q + 1]; }
+    if (Math.abs(ar) / 2 > 3e-8) out.push({ uv, area: Math.abs(ar) / 2, o });
+  }
+  return out;
+}
+function collectLoops(plane, c0, rt, up) {
+  const loops = []; secOpen = [];
+  // the skin is hidden while the cut is drawn, but its outline is the base fill; the other layers count only when shown
+  const skinVis = o => { while (o && o !== G.skin) { if (!o.visible) return false; o = o.parent; } return true; };
+  model.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const sk = o.userData.sys === 'skin'; if (sk ? !skinVis(o) : !vis(o)) return; cutLoops(o, plane, c0, rt, up).forEach(l => loops.push(l)); });
+  stitch(secOpen).forEach(c => { let ar = 0; const n2 = c.uv.length / 2; for (let q = 0; q < n2; q++) { const r = (q + 1) % n2; ar += c.uv[2 * q] * c.uv[2 * r + 1] - c.uv[2 * r] * c.uv[2 * q + 1]; } if (Math.abs(ar) / 2 > 3e-8) loops.push({ uv: c.uv, area: Math.abs(ar) / 2, o: c.o }); });
+  const pri = l => { const sy = l.o.userData.sys; return sy in SEC_PRI ? SEC_PRI[sy] : 3; };
+  loops.sort((a, b) => pri(a) - pri(b) || b.area - a.area); return loops;
+}
+function capMesh(loops, c0, n, rt, up, selLab, shift) {
+  const pos = [], col = [], cc = new THREE.Color();
+  for (const l of loops) {
+    const hex = l.o.userData.sys === 'fat' || l.o.userData.sys === 'skin' ? SEC_BASE : selLab && l.o.userData.label === selLab ? 0xe8801a : l.o.material.color.getHex(); cc.setHex(hex);
+    const n2 = l.uv.length / 2, ring = []; for (let q = 0; q < n2; q++) ring.push(new THREE.Vector2(l.uv[2 * q], l.uv[2 * q + 1]));
+    let tri; try { tri = THREE.ShapeUtils.triangulateShape(ring, []); } catch (e) { tri = []; }
+    for (const f3 of tri) for (const q of f3) { const u = ring[q].x, v = ring[q].y; pos.push(c0.x + rt.x * u + up.x * v + n.x * shift, c0.y + rt.y * u + up.y * v + n.y * shift, c0.z + rt.z * u + up.z * v + n.z * shift); col.push(cc.r, cc.g, cc.b); }
+  }
+  if (!pos.length) return null;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
+  mesh.renderOrder = -1000; mesh.frustumCulled = false; mesh.name = 'slice_caps'; return mesh;
+}
+function buildCaps(plane, c0, n, rt, up, selLab) { secLoops = collectLoops(plane, c0, rt, up); return capMesh(secLoops, c0, n, rt, up, selLab, 4e-4); }
+// The slider can also cut the model in the main view: the renderer clips one half. Region views keep their own plane in window.__regionClip.
+const CUT = { on: false, plane: new THREE.Plane() };
+function syncClip() { const r = stage._renderer; if (r) r.clippingPlanes = [...(window.__regionClip || []), ...(CUT.on ? [CUT.plane] : [])]; }
+window.__syncClip = syncClip;
 function renderSlice() {
   if (!sliceOpen) return;
   const A = AX[axis], v = A.v(A.x); model.updateMatrixWorld(true);
@@ -1807,7 +1914,7 @@ function renderSlice() {
   else if (axis === 'coronal') { n = V(0, 0, -1); c = V(0, 0.86, v); up = V(0, 1, 0); hh = 0.93; }
   else { n = V(1, 0, 0); c = V(v, 0.86, -0.02); up = V(0, 1, 0); hh = 0.93; }
   c.add(off); clip.setFromNormalAndCoplanarPoint(n, c); hh /= VW.z; VW.hh = hh;
-  const rt = new THREE.Vector3().crossVectors(n, up).normalize(); c.addScaledVector(rt, VW.x).addScaledVector(up, VW.y);
+  const rt = new THREE.Vector3().crossVectors(n, up).normalize(), c0 = c.clone(); SLC.c0 = c0; SLC.rt = rt; SLC.up = up.clone(); c.addScaledVector(rt, VW.x).addScaledVector(up, VW.y);
   cam.left = -hh * asp; cam.right = hh * asp; cam.top = hh; cam.bottom = -hh; cam.up.copy(up); cam.position.copy(c); cam.lookAt(c.clone().add(n)); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
   const scene = stage._scene, hid = [], swap = [], bg = scene.background, skinV = G.skin.visible;
   scene.children.forEach(o => { if (o !== model && o.visible) { o.visible = false; hid.push(o); } });
@@ -1816,15 +1923,24 @@ function renderSlice() {
   // the structure selected in the 3D view (its tab is open) is drawn in amber on the cut as well
   const selTab = $('sbar'), selLab = selTab && selTab.classList.contains('open') ? $('sbname').textContent : '';
   model.traverse(o => { if (o.isMesh) { swap.push([o, o.material]); o.material = bmat(selLab && o.userData.label === selLab ? 0xe8801a : o.material.color.getHex()); } });
+  const caps = buildCaps(clip, c0, n, rt, up, selLab); if (caps) scene.add(caps);
   r2.render(scene, cam);
+  if (caps) { scene.remove(caps); caps.geometry.dispose(); caps.material.dispose(); }
   swap.forEach(([o, m]) => { o.material = m; }); hid.forEach(o => { o.visible = true; }); G.skin.visible = skinV; scene.background = bg;
-  Object.entries(planes).forEach(([k, p]) => { p.visible = $('showplane').checked && k === axis; });
+  Object.entries(planes).forEach(([k, p]) => { p.visible = $('showplane').checked && k === axis && !CUT.on; });
+  // keep the lower part for a transverse cut so the cut looks up at the viewer, otherwise the half behind the plane; the 3D cut stays open, only the panel is filled
+  if (CUT.on) { CUT.plane.copy(clip); if (axis === 'transverse') CUT.plane.negate(); }
+  syncClip();
   if (axis === 'transverse') planes.transverse.position.y = v; else if (axis === 'coronal') planes.coronal.position.z = v; else planes.sagittal.position.x = v;
 }
-function setAxis(a) { axis = a; VW.x = 0; VW.y = 0; VW.z = 1; $('zlab').textContent = '100%'; $('sl').value = AX[a].x; const e = AX[a].ends; $('slends').innerHTML = '<span>' + e[0] + '</span><span>' + e[1] + '</span>'; renderSlice(); }
+function setAxis(a) { const was = axis; axis = a; VW.x = 0; VW.y = 0; VW.z = 1; $('zlab').textContent = '100%'; $('sl').value = AX[a].x; const e = AX[a].ends; $('slends').innerHTML = '<span>' + e[0] + '</span><span>' + e[1] + '</span>'; renderSlice(); if (CUT.on && was !== a) viewCut(); }
 $('axis').onchange = e => setAxis(e.target.value);
 $('sl').addEventListener('input', e => { AX[axis].x = +e.target.value; renderSlice(); });
 $('showplane').onchange = () => renderSlice();
+// fly to the side the cut face looks out of
+const CUTDIR = { transverse: [0, 1, 0.3], coronal: [0, 0.15, 1], sagittal: [-1, 0.15, 0.3] };
+function viewCut() { const go = window.__camFly; if (!go || !SLC.c0) return; const t = SLC.c0.clone(), d = Math.min(1.3, Math.max(0.8, stage._camera.position.distanceTo(stage._controls.target))); go(t.clone().addScaledVector(new THREE.Vector3(...CUTDIR[axis]).normalize(), d), t, 700); }
+$('cutmodel').onchange = () => { CUT.on = $('cutmodel').checked; if (!CUT.on) syncClip(); renderSlice(); if (CUT.on) viewCut(); };
 // click a coloured region of the cut to select that structure in the 3D view.
 // The slice camera looks along the cut normal and sees 8 mm past the plane, so a ray from the click, limited to that depth, finds the surface drawn there.
 window.requestSliceNow = requestSlice;
@@ -2023,37 +2139,54 @@ cv.addEventListener('pointerleave', () => { tip.style.display = 'none'; });
 }
 
 // ───────── anatomical directions overlay ─────────
+// Each colour is one family: blue = transverse plane (up/down), green = coronal plane (front/back), orange = sagittal plane (left/right),
+// purple = limb axis, teal = depth, pink = nerve signal. The panel legend, the arrows, the labels and the plane sheets share these colours.
 {
   const DG = new THREE.Group(); DG.name = 'direction_arrows'; DG.visible = false; stage._scene.add(DG);
-  const AC = 0x3f6489;
-  const label = (txt, pos) => { const c = document.createElement('canvas'), x = c.getContext('2d'), f = '600 44px "Barlow Condensed", sans-serif'; x.font = f;
-    const w = Math.ceil(x.measureText(txt).width) + 28, hh = 64; c.width = w; c.height = hh; x.font = f;
-    x.fillStyle = 'rgba(242,242,243,0.94)'; x.fillRect(0, 0, w, hh); x.strokeStyle = '#5980a6'; x.lineWidth = 2; x.strokeRect(1, 1, w - 2, hh - 2);
-    x.fillStyle = '#1d1f20'; x.textBaseline = 'middle'; x.fillText(txt, 14, hh / 2 + 2);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(0.034 * w / hh, 0.034, 1); s.position.copy(pos); s.renderOrder = 1001; DG.add(s); };
-  const AM = new THREE.MeshBasicMaterial({ color: AC, depthTest: false, transparent: true });
-  const arrow = (o, d, len, txt, lo = 0.03) => { const D = V(...d).normalize(), O = V(...o), a = new THREE.Group(), hl = 0.035, q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), D);
+  const COL = { transverse: 0x2f6fb5, coronal: 0x2e9d5f, sagittal: 0xd9822b, limb: 0x8a5cc2, depth: 0x1f9ba8, neural: 0xc8457a };
+  const GR = {}; for (const k in COL) { GR[k] = new THREE.Group(); GR[k].name = 'dir_' + k; DG.add(GR[k]); }
+  const hex = c => '#' + c.toString(16).padStart(6, '0');
+  // with a Chinese pack on, the language pack translates the text before it is drawn onto the label
+  const T = s => { try { return (document.body.classList.contains('zh-on') && window.__zhUi && window.__zhUi.tr(s)) || s; } catch (e) { return s; } };
+  const label = (g, c, txt, pos) => { txt = T(txt); const cv = document.createElement('canvas'), x = cv.getContext('2d'), f = '600 44px "Barlow Condensed", "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", "Noto Sans SC", sans-serif'; x.font = f;
+    const w = Math.ceil(x.measureText(txt).width) + 46, hh = 64; cv.width = w; cv.height = hh; x.font = f;
+    x.fillStyle = 'rgba(250,250,251,0.96)'; x.fillRect(0, 0, w, hh); x.fillStyle = hex(c); x.fillRect(0, 0, 18, hh);
+    x.strokeStyle = hex(c); x.lineWidth = 3; x.strokeRect(1.5, 1.5, w - 3, hh - 3);
+    x.fillStyle = '#1d1f20'; x.textBaseline = 'middle'; x.fillText(txt, 30, hh / 2 + 2);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(0.034 * w / hh, 0.034, 1); s.position.copy(pos); s.renderOrder = 1001; g.add(s); };
+  const arrow = (k, o, d, len, txt, lo = 0.03) => { const g = GR[k], c = COL[k], D = V(...d).normalize(), O = V(...o), a = new THREE.Group(), hl = 0.035, q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), D);
+    const AM = new THREE.MeshBasicMaterial({ color: c, depthTest: false, transparent: true });
     const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, len - hl, 12), AM); sh.position.copy(O).addScaledVector(D, (len - hl) / 2); sh.quaternion.copy(q);
     const hd = new THREE.Mesh(new THREE.ConeGeometry(0.014, hl, 16), AM); hd.position.copy(O).addScaledVector(D, len - hl / 2); hd.quaternion.copy(q);
-    [sh, hd].forEach(m => { m.renderOrder = 1000; a.add(m); }); DG.add(a);
-    label(txt, O.clone().addScaledVector(D, len + lo)); };
-  const pair = (mid, d, len, plus, minus, lo) => { arrow(mid, d, len, plus, lo); arrow(mid, d.map(c => -c), len, minus, lo); };
+    [sh, hd].forEach(m => { m.renderOrder = 1000; a.add(m); }); g.add(a);
+    label(g, c, txt, O.clone().addScaledVector(D, len + lo)); };
+  const pair = (k, mid, d, len, plus, minus, lo) => { arrow(k, mid, d, len, plus, lo); arrow(k, mid, d.map(c => -c), len, minus, lo); };
+  // a translucent sheet with an outline, so the plane that splits the body in two can be seen
+  const sheet = (k, w, h, pos, rot, txt, tp) => { const c = COL[k], g = new THREE.PlaneGeometry(w, h);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthTest: false, depthWrite: false })); m.renderOrder = 990;
+    const ln = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: c, depthTest: false, transparent: true, opacity: 0.95 })); ln.renderOrder = 991;
+    const gp = new THREE.Group(); gp.add(m, ln); gp.position.copy(pos); gp.rotation.set(...rot); GR[k].add(gp); label(GR[k], c, txt, tp); };
   const build = () => {
-    pair([-0.62, 0.95, 0], [0, 1, 0], 0.72, 'Superior · Cranial', 'Inferior · Caudal', 0.04);
-    pair([0, 1.2, 0], [0, 0, 1], 0.42, 'Anterior · Ventral', 'Posterior · Dorsal', 0.05);
-    pair([0.28, 0.55, 0.12], [1, 0, 0], 0.15, 'Lateral', 'Medial', 0.05);
-    pair([0.31, 1.08, 0.05], [0.09, -0.996, 0], 0.22, 'Distal', 'Proximal', 0.025);
-    { const ml = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 1.85, 8), new THREE.MeshBasicMaterial({ color: 0x1d1f20, depthTest: false, transparent: true, opacity: 0.85 }));
-      model.updateMatrixWorld(true); const mo = new THREE.Vector3().setFromMatrixPosition(model.matrixWorld); ml.position.set(mo.x, 0.93 + mo.y, mo.z); ml.renderOrder = 999; DG.add(ml); label('Midline (median axis)', V(mo.x, 1.9 + mo.y, mo.z)); }
-    pair([-0.13, 0.95, 0.2], [0, 0, 1], 0.12, 'Superficial', 'Deep', 0.04);
-    arrow([-0.37, 0.86, 0.06], [-0.12, 0.99, 0], 0.42, 'Afferent (toward CNS)', 0.03);
-    arrow([-0.44, 1.28, 0.06], [-0.12, -0.99, 0], 0.42, 'Efferent (away from CNS)', 0.03);
+    model.updateMatrixWorld(true); const mo = new THREE.Vector3().setFromMatrixPosition(model.matrixWorld);
+    sheet('transverse', 0.62, 0.46, V(mo.x, 1.2 + mo.y, mo.z), [-Math.PI / 2, 0, 0], 'Transverse plane', V(mo.x - 0.31, 1.2 + mo.y, mo.z + 0.28));
+    sheet('coronal', 0.62, 1.85, V(mo.x, 0.93 + mo.y, mo.z), [0, 0, 0], 'Coronal plane', V(mo.x + 0.31, 1.86 + mo.y, mo.z));
+    sheet('sagittal', 0.46, 1.85, V(mo.x, 0.93 + mo.y, mo.z), [0, Math.PI / 2, 0], 'Median (sagittal) plane', V(mo.x, 1.9 + mo.y, mo.z - 0.23));
+    pair('transverse', [-0.62, 0.95, 0], [0, 1, 0], 0.72, 'Superior · Cranial', 'Inferior · Caudal', 0.04);
+    pair('coronal', [0.5, 1.2, 0], [0, 0, 1], 0.42, 'Anterior · Ventral', 'Posterior · Dorsal', 0.05);
+    pair('sagittal', [0.28, 0.55, 0.12], [1, 0, 0], 0.15, 'Lateral', 'Medial', 0.05);
+    pair('limb', [0.31, 1.08, 0.05], [0.09, -0.996, 0], 0.22, 'Distal', 'Proximal', 0.025);
+    pair('depth', [-0.13, 0.95, 0.2], [0, 0, 1], 0.12, 'Superficial', 'Deep', 0.04);
+    arrow('neural', [-0.37, 0.86, 0.06], [-0.12, 0.99, 0], 0.42, 'Afferent (toward CNS)', 0.03);
+    arrow('neural', [-0.44, 1.28, 0.06], [-0.12, -0.99, 0], 0.42, 'Efferent (away from CNS)', 0.03);
   };
   let built = false, saved = null;
+  const rows = () => [...document.querySelectorAll('#dirlist [data-g]')];
+  const applyGroups = () => rows().forEach(cb => { const g = GR[cb.dataset.g]; if (g) g.visible = cb.checked; cb.closest('li').classList.toggle('off', !cb.checked); });
+  rows().forEach(cb => cb.addEventListener('change', applyGroups));
   $('dirshow').addEventListener('change', async e => { const on = e.target.checked, cam = stage._camera, ctl = stage._controls;
     if (on && !built) { try { await document.fonts.load('600 44px "Barlow Condensed"'); } catch (er) { } build(); built = true; }
-    DG.visible = on; $('dirlist').style.display = on ? 'block' : 'none';
+    DG.visible = on; $('dirlist').style.display = on ? 'block' : 'none'; applyGroups();
     if (on) { saved = { p: cam.position.clone(), t: ctl.target.clone() }; cam.position.set(1.35, 1.25, 2.1); ctl.target.set(0, 0.92, 0); ctl.update(); }
     else if (saved) { cam.position.copy(saved.p); ctl.target.copy(saved.t); ctl.update(); saved = null; }
   });
