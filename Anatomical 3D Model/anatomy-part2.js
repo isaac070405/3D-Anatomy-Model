@@ -1814,7 +1814,7 @@ $('sliceclose').onclick = () => { sliceOpen = false; $('slicebox').style.display
 $('sliceopen').onclick = () => { sliceOpen = true; $('slicebox').style.display = 'block'; $('sliceopen').style.display = 'none'; renderSlice(); };
 // Filled cut faces. The model is built from surface meshes, so a plain cut shows only thin outlines. Each mesh is intersected with the cut plane,
 // the segments are chained into closed loops and the loops are filled flat, drawn back to front: base tissue, muscle, bone, organs, nerves, vessels (larger loops first).
-const SEC_PRI = { fat: 0, muscular: 1, skeletal: 2, nervous: 4, circulatory: 5 }, SEC_BASE = 0xf1e6cf;
+const SEC_PRI = { skin: 0, fat: 0, muscular: 1, skeletal: 2, nervous: 4, circulatory: 5 }, SEC_BASE = 0xf1e6cf;
 const secPl = new THREE.Plane(), secInv = new THREE.Matrix4(), secP = new THREE.Vector3();
 let secLoops = [];
 function cutLoops(o, plane, c0, rt, up) {
@@ -1859,12 +1859,14 @@ function cutLoops(o, plane, c0, rt, up) {
 }
 function buildCaps(plane, c0, n, rt, up, selLab) {
   const loops = [];
-  model.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.userData.sys === 'skin' || !vis(o)) return; cutLoops(o, plane, c0, rt, up).forEach(l => loops.push(l)); });
+  // the skin is hidden while the cut is drawn, but its outline is the base fill; the other layers count only when shown
+  const skinVis = o => { while (o && o !== G.skin) { if (!o.visible) return false; o = o.parent; } return true; };
+  model.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const sk = o.userData.sys === 'skin'; if (sk ? !skinVis(o) : !vis(o)) return; cutLoops(o, plane, c0, rt, up).forEach(l => loops.push(l)); });
   const pri = l => { const sy = l.o.userData.sys; return sy in SEC_PRI ? SEC_PRI[sy] : 3; };
   loops.sort((a, b) => pri(a) - pri(b) || b.area - a.area); secLoops = loops;
   const pos = [], col = [], cc = new THREE.Color();
   for (const l of loops) {
-    const hex = l.o.userData.sys === 'fat' ? SEC_BASE : selLab && l.o.userData.label === selLab ? 0xe8801a : l.o.material.color.getHex(); cc.setHex(hex);
+    const hex = l.o.userData.sys === 'fat' || l.o.userData.sys === 'skin' ? SEC_BASE : selLab && l.o.userData.label === selLab ? 0xe8801a : l.o.material.color.getHex(); cc.setHex(hex);
     const n2 = l.uv.length / 2, ring = []; for (let q = 0; q < n2; q++) ring.push(new THREE.Vector2(l.uv[2 * q], l.uv[2 * q + 1]));
     let tri; try { tri = THREE.ShapeUtils.triangulateShape(ring, []); } catch (e) { tri = []; }
     for (const f3 of tri) for (const q of f3) { const u = ring[q].x, v = ring[q].y; pos.push(c0.x + rt.x * u + up.x * v + n.x * 4e-4, c0.y + rt.y * u + up.y * v + n.y * 4e-4, c0.z + rt.z * u + up.z * v + n.z * 4e-4); col.push(cc.r, cc.g, cc.b); }
