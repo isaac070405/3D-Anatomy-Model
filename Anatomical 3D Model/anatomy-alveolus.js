@@ -127,4 +127,20 @@ const WC = P(0.088, -0.095), WR = 0.034;
   const arrow = (xo, dir, c, l) => { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, 0.012, 8), M('gas_arrow', c, 0.4)); const h = new THREE.Mesh(new THREE.ConeGeometry(0.0017, 0.0035, 10), M('gas_arrow', c, 0.4)); s.position.set(B0[0] + X + xo, B0[1] + base + 0.012, B0[2]); h.position.set(B0[0] + X + xo, B0[1] + base + 0.012 + (dir > 0 ? -0.0073 : 0.0073), B0[2]); if (dir > 0) h.rotation.z = Math.PI; reg(RS, 'magnified_gas_shaft_' + xo, s, { label: lbl(l) }); reg(RS, 'magnified_gas_head_' + xo, h, { label: lbl(l) }); };
   arrow(-0.009, 1, 0x2f7fd0, 'Oxygen diffuses from the alveolus into the blood'); arrow(0.009, -1, 0x7d7d7d, 'Carbon dioxide diffuses from the blood into the alveolus'); }
 
-const alvG = new THREE.Group(); alvG.name = 'magnified_alveolar_unit'; alvG.visible = false; G[RS].children.slice(n0).forEach(o => alvG.add(o)); G[RS].add(alvG); window.__alvG = alvG;
+// The unit is split into three parts that the Close-ups page shows one at a time. All three sit inside one hidden container (the whole unit,
+// still used by pins and search). Airway: terminal bronchiole to alveolar duct, with the vessels that feed them. Sac: atrium, sac alveoli and pores of Kohn.
+// Wall: the cutaway alveolus and the blood-air barrier inset. Each part carries its own copy of the arteriole and venule it needs.
+const alvG = new THREE.Group(); alvG.name = 'magnified_alveolar_unit'; alvG.visible = false;
+const alvParts = { airway: new THREE.Group(), sac: new THREE.Group(), wall: new THREE.Group() };
+alvParts.airway.name = 'magnified_alveolar_airway'; alvParts.sac.name = 'magnified_alveolar_sac'; alvParts.wall.name = 'magnified_alveolar_wall_part';
+const partOf = o => {
+  const c = /^magnified_(capillaries|feed|drain)_(\d+)$/.exec(o.name);
+  if (c) return +c[2] >= 28 ? 'sac' : 'airway';                      // units 0 to 27 open off the airway, units 28 and up are the sac alveoli
+  if (/^magnified_(atrium|sac_alveolus_\d+|pore_\d+_\d+)$/.test(o.name)) return 'sac';
+  if (/^(magnified_(surfactant|type1|basement|wall_capillaries|type2_|lamellar_|macrophage|barrier|gas_)|macrophage_spike_)/.test(o.name)) return 'wall';
+  return 'airway';
+};
+G[RS].children.slice(n0).forEach(o => alvParts[partOf(o)].add(o));
+['magnified_arteriole', 'magnified_venule'].forEach(nm => { const o = alvParts.airway.getObjectByName(nm); if (o) { const c = o.clone(); c.name = nm; alvParts.sac.add(c); } });
+Object.values(alvParts).forEach(g => alvG.add(g)); G[RS].add(alvG); window.__alvG = alvG;
+window.__groups = Object.assign(window.__groups || {}, { alvAirway: alvParts.airway, alvSac: alvParts.sac, alvWall: alvParts.wall });

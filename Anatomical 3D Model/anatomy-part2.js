@@ -3,6 +3,7 @@ import { RESCALE, reshape, reshapeGroup, mapPoint } from './anatomy-rescale.js';
 import './anatomy-extras.js';
 import './anatomy-alveolus.js';
 import './anatomy-tooth.js';
+import './anatomy-closeups.js';
 import './anatomy-lymph.js';
 import { buildHead } from './anatomy-head.js';
 import { buildOral } from './anatomy-oral.js';
