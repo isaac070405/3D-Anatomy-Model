@@ -31,6 +31,7 @@ Body layers, skin to bone|Capas del cuerpo, de la piel al hueso
 Body region|Región del cuerpo
 Bone|Hueso
 Brain and cord|Cerebro y médula
+Other tissue|Otros tejidos
 Brain axial|Cerebro axial
 Brain axial series|Serie axial del cerebro
 Breast (female)|Mama (femenina)

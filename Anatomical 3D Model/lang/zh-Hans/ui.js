@@ -63,6 +63,7 @@ Body layers, skin to bone|身体层次，由皮肤至骨骼
 Body region|身体区域
 Bone|骨骼
 Brain and cord|脑与脊髓
+Other tissue|其他组织
 Brain axial|脑部横切面
 Brain axial series|脑部横切面系列
 Breast (female)|乳房（女性）
