@@ -1831,7 +1831,7 @@ function cutLoops(o, plane, c0, rt, up) {
   const pt = (i, j) => { // crossing point on edge i (d >= 0) to j (d < 0); computed from the positive end so shared edges give identical numbers
     const t = d[i] / (d[i] - d[j]), x = P[3 * i] + t * (P[3 * j] - P[3 * i]), y = P[3 * i + 1] + t * (P[3 * j + 1] - P[3 * i + 1]), z = P[3 * i + 2] + t * (P[3 * j + 2] - P[3 * i + 2]);
     const key = Math.round(x * 1e6) + ',' + Math.round(y * 1e6) + ',' + Math.round(z * 1e6); let id = ids.get(key);
-    if (id === undefined) { id = pts.length; ids.set(key, id); pts.push(x, y, z); nb0.push(-1); nb1.push(-1); } return id; };
+    if (id === undefined) { id = nb0.length; ids.set(key, id); pts.push(x, y, z); nb0.push(-1); nb1.push(-1); } return id; };
   const link = (a, b) => { if (a === b) return; if (nb0[a] < 0) nb0[a] = b; else if (nb1[a] < 0) nb1[a] = b; if (nb0[b] < 0) nb0[b] = a; else if (nb1[b] < 0) nb1[b] = a; };
   for (let t = 0; t < T; t++) {
     const a = ix ? ix[3 * t] : 3 * t, b = ix ? ix[3 * t + 1] : 3 * t + 1, c = ix ? ix[3 * t + 2] : 3 * t + 2, pa_ = d[a] >= 0, pb = d[b] >= 0, pc = d[c] >= 0;
