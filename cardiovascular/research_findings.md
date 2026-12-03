@@ -1,7 +1,7 @@
 # Adult cardiovascular measurements for the vessel graph
 
 **Status: interim.** This review covers Sections A–D of the brief. Of the 129 register items,
-101 measurement rows were extracted from 40 papers and
+102 measurement rows were extracted from 41 papers and
 44 items returned no usable adult human measurement. Every value in `research_findings.csv`
 was read from the source text and carries its DOI or PMID.
 
@@ -45,11 +45,11 @@ coronary numbers are **visualised segment lengths** from CT angiography, not ana
 they are lower bounds. Two independent series give left anterior descending lengths of 65 ± 26 mm and
 112 ± 34 mm, circumflex 45 ± 20 mm and 80 ± 29 mm, and right coronary 58 ± 24 mm and 116 ± 33 mm. Against
 these the model's paths of 150.0, 141.6 and 178.6 mm are long by factors of roughly 1.3 to 2.3, consistent
-with the mismatch the repository already documents for the great cardiac vein. No adult length
-was found for the abdominal aorta (model 236.3 mm), the common or external iliac arteries or veins, or the
-ascending aorta despite targeted searching. An earlier draft quoted an angiographic abdominal aorta length of
-177.1 mm. That figure has no row, DOI or PMID in `research_findings.csv`, so it is withdrawn. The model's iliac
-shortening and its abdominal aorta length remain undocumented rather than resolved.
+with the mismatch the repository already documents for the great cardiac vein. One 1975 angiographic series of living subjects
+(PMID 1217982, Russian-language, no DOI) gives the abdominal aorta a mean length of 177.1 mm, rising from
+172.1 mm below 40 years to 203.7 mm at 71 to 75 years, against the model's 236.3 mm, a ratio of 1.33. No adult
+length was found for the common or external iliac arteries or veins, or the ascending aorta, despite targeted
+searching, so the model's iliac shortening remains undocumented rather than resolved.
 
 ## Section C — veins not yet modelled
 
@@ -171,7 +171,6 @@ These 44 items returned no adult human measurement. The exact queries tried are 
 - **common and external iliac vein length** (VLGL02-03) — Section B
 - **great cardiac vein length (second source)** (VCV01) — Section B
 - **ascending aorta length (independent source)** (AOE02) — Section B
-- **abdominal aorta length** (AOE07 to AOE11) — Section B. The 177.1 mm figure in an earlier draft had no source and is withdrawn.
 - **inferior mesenteric vein** ((not modelled)) — Section C
 - **superficial middle cerebral vein** ((not modelled)) — Section C
 - **basal vein of Rosenthal** ((not modelled)) — Section C
@@ -231,3 +230,4 @@ These 44 items returned no adult human measurement. The exact queries tried are 
 38. Yamaguchi K; Tanabe K; Tani T; Yagi T; Fujii Y; Konda T (2006). Left atrial volume in normal Japanese adults. *Circulation journal : official journal of the Japanese Circulation Society*. https://doi.org/10.1253/circj.70.285
 39. Zhan Y; Friedrich MG; Dendukuri N; Lu Y; Chetrit M; Schiller I (2024). Meta-Analysis of Normal Reference Values for Right and Left Ventricular Quantification by Cardiovascular Magnetic Resonance. *Circulation. Cardiovascular imaging*. https://doi.org/10.1161/CIRCIMAGING.123.016090
 40. de la Peña-Salcedo JA; López-Monjardin H (2000). Sleeve anastomosis in head and neck reconstruction. *Microsurgery*. https://doi.org/10.1002/1098-2752(2000)20:4<193::aid-micr9>3.0.co;2-u
+41. Shendrik IuG (1975). [X-ray anatomy of the abdominal aorta and its branches according to angiographic findings in living subjects]. *Arkhiv anatomii, gistologii i embriologii*, 69(12), 42-47. PMID: 1217982
