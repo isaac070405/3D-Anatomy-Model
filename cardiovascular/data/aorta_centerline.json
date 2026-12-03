@@ -1,7 +1,7 @@
 {
  "directed": true,
  "metadata": {
-  "system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins), edges directed with blood flow",
+  "system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins) and the pulmonary trunk, arteries and veins, edges directed with blood flow",
   "units": "mm, mL/s",
   "coordinate_space": "world_mm",
   "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending thoracic and abdominal aorta from Hager 2002 and Ezenwugo 2020, arch branch origins from Chassin-Trubert 2020, other findings from cardiovascular/research_findings.md; remaining radii are estimates",
@@ -12,6 +12,9 @@
    "10.1067/mtc.2002.122310",
    "10.4103/njcp.njcp_33_19",
    "10.1177/1526602820931787",
+   "10.1371/journal.pone.0126646",
+   "10.1016/j.ejrad.2018.01.014",
+   "10.1016/j.acra.2006.11.004",
    "10.1080/00015458.2022.2092962"
   ]
  },
@@ -3404,6 +3407,138 @@
     10.49,
     1257.81,
     -5.2
+   ]
+  },
+  {
+   "id": "PV_VALVE",
+   "label": "Pulmonary Valve",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    12.0,
+    1286.0,
+    70.0
+   ]
+  },
+  {
+   "id": "PT_BIF",
+   "label": "Pulmonary Trunk Bifurcation",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    22.0,
+    1345.0,
+    18.0
+   ]
+  },
+  {
+   "id": "PA_HILUM_R",
+   "label": "Pulmonary Artery, Right Lung Hilum",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    -50.0,
+    1304.0,
+    -8.0
+   ]
+  },
+  {
+   "id": "RSPV_HILUM",
+   "label": "Superior Pulmonary Vein, Right Lung Hilum",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    -50.0,
+    1275.0,
+    -6.0
+   ]
+  },
+  {
+   "id": "LA_RSPV_ORIFICE",
+   "label": "Left Atrium, Right Superior Pulmonary Vein Orifice",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    -10.0,
+    1290.0,
+    0.0
+   ]
+  },
+  {
+   "id": "RIPV_HILUM",
+   "label": "Inferior Pulmonary Vein, Right Lung Hilum",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    -50.0,
+    1261.0,
+    -12.0
+   ]
+  },
+  {
+   "id": "LA_RIPV_ORIFICE",
+   "label": "Left Atrium, Right Inferior Pulmonary Vein Orifice",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    -12.0,
+    1280.0,
+    -4.0
+   ]
+  },
+  {
+   "id": "PA_HILUM_L",
+   "label": "Pulmonary Artery, Left Lung Hilum",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    50.0,
+    1304.0,
+    -12.0
+   ]
+  },
+  {
+   "id": "LSPV_HILUM",
+   "label": "Superior Pulmonary Vein, Left Lung Hilum",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    50.0,
+    1275.0,
+    -8.0
+   ]
+  },
+  {
+   "id": "LA_LSPV_ORIFICE",
+   "label": "Left Atrium, Left Superior Pulmonary Vein Orifice",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    30.0,
+    1290.0,
+    0.0
+   ]
+  },
+  {
+   "id": "LIPV_HILUM",
+   "label": "Inferior Pulmonary Vein, Left Lung Hilum",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    50.0,
+    1261.0,
+    -14.0
+   ]
+  },
+  {
+   "id": "LA_LIPV_ORIFICE",
+   "label": "Left Atrium, Left Inferior Pulmonary Vein Orifice",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    32.0,
+    1280.0,
+    -4.0
    ]
   },
   {
@@ -25736,6 +25871,524 @@
      1257.81,
      -5.2,
      0.9
+    ]
+   ]
+  },
+  {
+   "id": "PUL01",
+   "source": "PV_VALVE",
+   "target": "PT_BIF",
+   "vessel_name": "Pulmonary Trunk",
+   "circuit": "pulmonary",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 83.05,
+   "radius_mm": 12.95,
+   "oxygenated": false,
+   "centerline": [
+    [
+     12.0,
+     1286.0,
+     70.0,
+     12.95
+    ],
+    [
+     13.43,
+     1294.53,
+     66.78,
+     12.95
+    ],
+    [
+     14.85,
+     1303.05,
+     63.5,
+     12.95
+    ],
+    [
+     16.19,
+     1311.16,
+     59.31,
+     12.95
+    ],
+    [
+     17.41,
+     1318.85,
+     54.34,
+     12.95
+    ],
+    [
+     18.56,
+     1326.16,
+     48.83,
+     12.95
+    ],
+    [
+     19.63,
+     1332.84,
+     42.55,
+     12.95
+    ],
+    [
+     20.57,
+     1338.12,
+     35.07,
+     12.95
+    ],
+    [
+     21.3,
+     1341.67,
+     26.58,
+     12.95
+    ],
+    [
+     22.0,
+     1345.0,
+     18.0,
+     12.95
+    ]
+   ]
+  },
+  {
+   "id": "PUL02",
+   "source": "PT_BIF",
+   "target": "PA_HILUM_R",
+   "vessel_name": "Pulmonary Artery (right)",
+   "circuit": "pulmonary",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 92.78,
+   "radius_mm": 10.15,
+   "oxygenated": false,
+   "centerline": [
+    [
+     22.0,
+     1345.0,
+     18.0,
+     10.15
+    ],
+    [
+     12.39,
+     1345.62,
+     14.3,
+     10.15
+    ],
+    [
+     2.7,
+     1345.51,
+     10.81,
+     10.15
+    ],
+    [
+     -6.96,
+     1342.84,
+     8.45,
+     10.15
+    ],
+    [
+     -16.3,
+     1338.73,
+     6.98,
+     10.15
+    ],
+    [
+     -25.11,
+     1333.6,
+     5.39,
+     10.15
+    ],
+    [
+     -32.9,
+     1327.37,
+     2.83,
+     10.15
+    ],
+    [
+     -39.11,
+     1319.89,
+     -0.6,
+     10.15
+    ],
+    [
+     -44.48,
+     1311.91,
+     -4.32,
+     10.15
+    ],
+    [
+     -50.0,
+     1304.0,
+     -8.0,
+     10.15
+    ]
+   ]
+  },
+  {
+   "id": "PUL04",
+   "source": "RSPV_HILUM",
+   "target": "LA_RSPV_ORIFICE",
+   "vessel_name": "Superior Pulmonary Vein (right)",
+   "circuit": "pulmonary",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.16,
+   "radius_mm": 8.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -50.0,
+     1275.0,
+     -6.0,
+     8.8
+    ],
+    [
+     -45.6,
+     1276.78,
+     -5.29,
+     8.8
+    ],
+    [
+     -41.21,
+     1278.57,
+     -4.57,
+     8.8
+    ],
+    [
+     -36.82,
+     1280.36,
+     -3.85,
+     8.8
+    ],
+    [
+     -32.43,
+     1282.14,
+     -3.14,
+     8.8
+    ],
+    [
+     -28.01,
+     1283.87,
+     -2.45,
+     8.8
+    ],
+    [
+     -23.55,
+     1285.52,
+     -1.79,
+     8.8
+    ],
+    [
+     -19.05,
+     1287.06,
+     -1.17,
+     8.8
+    ],
+    [
+     -14.53,
+     1288.53,
+     -0.59,
+     8.8
+    ],
+    [
+     -10.0,
+     1290.0,
+     0.0,
+     8.8
+    ]
+   ]
+  },
+  {
+   "id": "PUL05",
+   "source": "RIPV_HILUM",
+   "target": "LA_RIPV_ORIFICE",
+   "vessel_name": "Inferior Pulmonary Vein (right)",
+   "circuit": "pulmonary",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.6,
+   "radius_mm": 8.55,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -50.0,
+     1261.0,
+     -12.0,
+     8.55
+    ],
+    [
+     -45.47,
+     1262.47,
+     -11.1,
+     8.55
+    ],
+    [
+     -40.92,
+     1263.87,
+     -10.21,
+     8.55
+    ],
+    [
+     -36.39,
+     1265.35,
+     -9.31,
+     8.55
+    ],
+    [
+     -31.96,
+     1267.08,
+     -8.41,
+     8.55
+    ],
+    [
+     -27.71,
+     1269.22,
+     -7.51,
+     8.55
+    ],
+    [
+     -23.67,
+     1271.74,
+     -6.63,
+     8.55
+    ],
+    [
+     -19.77,
+     1274.48,
+     -5.75,
+     8.55
+    ],
+    [
+     -15.91,
+     1277.27,
+     -4.88,
+     8.55
+    ],
+    [
+     -12.0,
+     1280.0,
+     -4.0,
+     8.55
+    ]
+   ]
+  },
+  {
+   "id": "PUL03",
+   "source": "PT_BIF",
+   "target": "PA_HILUM_L",
+   "vessel_name": "Pulmonary Artery (left)",
+   "circuit": "pulmonary",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 72.95,
+   "radius_mm": 9.85,
+   "oxygenated": false,
+   "centerline": [
+    [
+     22.0,
+     1345.0,
+     18.0,
+     9.85
+    ],
+    [
+     29.46,
+     1345.64,
+     14.83,
+     9.85
+    ],
+    [
+     36.88,
+     1345.81,
+     11.57,
+     9.85
+    ],
+    [
+     43.64,
+     1343.1,
+     8.08,
+     9.85
+    ],
+    [
+     49.46,
+     1338.48,
+     4.82,
+     9.85
+    ],
+    [
+     53.91,
+     1332.61,
+     1.43,
+     9.85
+    ],
+    [
+     55.47,
+     1325.63,
+     -2.24,
+     9.85
+    ],
+    [
+     54.14,
+     1318.36,
+     -5.61,
+     9.85
+    ],
+    [
+     51.93,
+     1311.2,
+     -8.77,
+     9.85
+    ],
+    [
+     50.0,
+     1304.0,
+     -12.0,
+     9.85
+    ]
+   ]
+  },
+  {
+   "id": "PUL06",
+   "source": "LSPV_HILUM",
+   "target": "LA_LSPV_ORIFICE",
+   "vessel_name": "Superior Pulmonary Vein (left)",
+   "circuit": "pulmonary",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 26.63,
+   "radius_mm": 8.3,
+   "oxygenated": true,
+   "centerline": [
+    [
+     50.0,
+     1275.0,
+     -8.0,
+     8.3
+    ],
+    [
+     47.57,
+     1276.59,
+     -7.4,
+     8.3
+    ],
+    [
+     45.12,
+     1278.15,
+     -6.86,
+     8.3
+    ],
+    [
+     42.67,
+     1279.72,
+     -6.32,
+     8.3
+    ],
+    [
+     40.23,
+     1281.29,
+     -5.75,
+     8.3
+    ],
+    [
+     37.84,
+     1282.9,
+     -5.09,
+     8.3
+    ],
+    [
+     35.54,
+     1284.57,
+     -4.25,
+     8.3
+    ],
+    [
+     33.48,
+     1286.34,
+     -3.08,
+     8.3
+    ],
+    [
+     31.72,
+     1288.17,
+     -1.56,
+     8.3
+    ],
+    [
+     30.0,
+     1290.0,
+     0.0,
+     8.3
+    ]
+   ]
+  },
+  {
+   "id": "PUL07",
+   "source": "LIPV_HILUM",
+   "target": "LA_LIPV_ORIFICE",
+   "vessel_name": "Inferior Pulmonary Vein (left)",
+   "circuit": "pulmonary",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 28.03,
+   "radius_mm": 7.4,
+   "oxygenated": true,
+   "centerline": [
+    [
+     50.0,
+     1261.0,
+     -14.0,
+     7.4
+    ],
+    [
+     48.07,
+     1263.14,
+     -12.83,
+     7.4
+    ],
+    [
+     46.14,
+     1265.29,
+     -11.64,
+     7.4
+    ],
+    [
+     44.22,
+     1267.43,
+     -10.46,
+     7.4
+    ],
+    [
+     42.27,
+     1269.57,
+     -9.3,
+     7.4
+    ],
+    [
+     40.3,
+     1271.69,
+     -8.16,
+     7.4
+    ],
+    [
+     38.26,
+     1273.79,
+     -7.08,
+     7.4
+    ],
+    [
+     36.19,
+     1275.86,
+     -6.04,
+     7.4
+    ],
+    [
+     34.09,
+     1277.93,
+     -5.02,
+     7.4
+    ],
+    [
+     32.0,
+     1280.0,
+     -4.0,
+     7.4
     ]
    ]
   },

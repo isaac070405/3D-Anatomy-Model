@@ -799,6 +799,41 @@ vein_edge("VCV02", "Coronary Sinus", [[50, 1256, -4], [20, 1260, -8], [-10, 1248
 split_edge("VCV02", [12, 1252, -6], "MCV_JOIN", "Coronary Sinus at the Middle Cardiac Vein", "thorax")
 vein_edge("VCV03", "Middle Cardiac Vein", [[30, 1165, 20], [20, 1200, -4], [12, 1250, -6]], "MCV_START", "MCV_JOIN", "thorax", 0.9, 0.9)
 
+# ---- pulmonary circuit (viewer paths, anatomy-part1.js lines 753 to 795, mm) ----
+# Radii from cardiovascular/research_findings.csv, Section D. Pulmonary trunk D 25.9 mm, CT of healthy participants, Lee 2015 (PMID 25955036, doi 10.1371/journal.pone.0126646).
+# Right and left pulmonary artery D 20.3 and 19.7 mm, CT of normal subjects, Chung 2018 (PMID 29496074, doi 10.1016/j.ejrad.2018.01.014); the abstract prints "cm", and the same abstract prints chest diameters of 172 and 247 "cm", so mm is assumed.
+# Pulmonary vein ostial D 17.6 (right superior), 16.6 (left superior), 17.1 (right inferior) and 14.8 mm (left inferior), multidetector CT of pre-ablation patients, Cronin 2007 (PMID 17236990, doi 10.1016/j.acra.2006.11.004).
+# The same series gives ostium to first bifurcation distances of 14.5, 17.6, 7.0 and 13.5 mm (not drawn). Each vein keeps its ostial radius along its whole path.
+# The right ventricle, the lung capillary bed and the left atrium are not modelled: the trunk starts at a pulmonary valve node, the arteries end at the hila, the veins start at the hila and end at left atrium orifice nodes.
+
+
+def pul_edge(eid, name, ctrl, src, tgt, vtype, r, oxy):
+    d = centripetal_catmull_rom(np.array(ctrl, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    cl = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r] for t in np.linspace(0.0, a[-1], 10)]
+    cl[0][:3], cl[-1][:3] = pos_of[src], pos_of[tgt]
+    ln = sum(np.linalg.norm(np.array(cl[j][:3]) - np.array(cl[j - 1][:3])) for j in range(1, len(cl)))
+    edges.append({"id": eid, "source": src, "target": tgt, "vessel_name": name, "circuit": "pulmonary", "vessel_type": vtype,
+                  "depth_layer": "deep_visceral", "length_mm": r2(ln), "radius_mm": r, "oxygenated": oxy, "centerline": cl})
+
+
+vein_node("PV_VALVE", "Pulmonary Valve", "junction", "thorax", [12, 1286, 70])
+vein_node("PT_BIF", "Pulmonary Trunk Bifurcation", "bifurcation", "thorax", [22, 1345, 18])
+pul_edge("PUL01", "Pulmonary Trunk", [[12, 1286, 70], [16, 1310, 60], [20, 1335, 40], [22, 1345, 18]], "PV_VALVE", "PT_BIF", "artery", 12.95, False)
+PUL_SIDES = (
+    ("right", "R", [[22, 1345, 18], [0, 1345, 10], [-30, 1330, 4], [-50, 1304, -8]], 10.15,
+     (("RSPV", "Superior", [[-50, 1275, -6], [-25, 1285, -2], [-10, 1290, 0]], 8.8), ("RIPV", "Inferior", [[-50, 1261, -12], [-30, 1268, -8], [-12, 1280, -4]], 8.55))),
+    ("left", "L", [[22, 1345, 18], [40, 1345, 10], [55, 1330, 0], [50, 1304, -12]], 9.85,
+     (("LSPV", "Superior", [[50, 1275, -8], [35, 1285, -4], [30, 1290, 0]], 8.3), ("LIPV", "Inferior", [[50, 1261, -14], [40, 1272, -8], [32, 1280, -4]], 7.4))))
+for k, (sd, sx, pa, pr, veins) in enumerate(PUL_SIDES, start=2):
+    vein_node(f"PA_HILUM_{sx}", f"Pulmonary Artery, {sd.capitalize()} Lung Hilum", "junction", "thorax", pa[-1])
+    pul_edge(f"PUL{k:02d}", f"Pulmonary Artery ({sd})", pa, "PT_BIF", f"PA_HILUM_{sx}", "artery", pr, False)
+    for j, (vid, lvl, vc, vr) in enumerate(veins):
+        vein_node(f"{vid}_HILUM", f"{lvl} Pulmonary Vein, {sd.capitalize()} Lung Hilum", "junction", "thorax", vc[0])
+        vein_node(f"LA_{vid}_ORIFICE", f"Left Atrium, {sd.capitalize()} {lvl} Pulmonary Vein Orifice", "junction", "thorax", vc[-1])
+        pul_edge(f"PUL{4 + (k - 2) * 2 + j:02d}", f"{lvl} Pulmonary Vein ({sd})", vc, f"{vid}_HILUM", f"LA_{vid}_ORIFICE", "vein", vr, True)
+
+
 
 # ---- veins, stage 6: hepatic and deep cerebral veins (hand-drawn inside the viewer's liver and brain, which have no vein paths) ----
 # The hepatic vein entry on the IVC (node IVC_HEPATIC) sits at y 1140, just above the viewer liver dome (about y 1122).
@@ -828,11 +863,11 @@ vein_edge("VCB03", "Great Cerebral Vein (Vein of Galen)", [[0, 1650, -22], [0, 1
           "ICV_CONFLUENCE", "STRAIGHT_START", "head_neck", 1.03, 2.0)
 
 out = {"directed": True,
-       "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins), edges directed with blood flow", "units": "mm, mL/s",
+       "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins) and the pulmonary trunk, arteries and veins, edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
                     "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending thoracic and abdominal aorta from Hager 2002 and Ezenwugo 2020, arch branch origins from Chassin-Trubert 2020, other findings from cardiovascular/research_findings.md; remaining radii are estimates",
                     "length_notes": "Path lengths follow the viewer splines and are not rescaled. Literature lengths are visualised CT segments (lower bounds): left anterior descending 65 and 112 mm against 150.0 mm here, circumflex 45 and 80 against 141.6, right coronary 58 and 116 against 178.6 (PMIDs 9207507, 11104739; research_findings.csv). No adult length was found for the common or external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta.",
-                    "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120", "10.1067/mtc.2002.122310", "10.4103/njcp.njcp_33_19", "10.1177/1526602820931787", "10.1080/00015458.2022.2092962"]},
+                    "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120", "10.1067/mtc.2002.122310", "10.4103/njcp.njcp_33_19", "10.1177/1526602820931787", "10.1371/journal.pone.0126646", "10.1016/j.ejrad.2018.01.014", "10.1016/j.acra.2006.11.004", "10.1080/00015458.2022.2092962"]},
        "nodes": nodes, "edges": edges}
 dest = Path(__file__).parent / "data" / "aorta_centerline.json"
 dest.write_text(json.dumps(out, indent=1))
