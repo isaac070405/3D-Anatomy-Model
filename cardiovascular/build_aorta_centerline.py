@@ -393,7 +393,7 @@ for sdn, sg, pre in (("left", 1, "L"), ("right", -1, "R")):
 # ---- shoulder and arm branches: left paths from anatomy-part1.js (viewer metres x1000), right side mirrored in x ----
 # Sourced radii: subscapular origin D 3.86 mm, circumflex scapular origin 2.41, thoracodorsal origin 2.29 (MDCT angiography, 92 patients, 10.1002/micr.22499);
 # posterior circumflex humeral D 3.38 mm (CT angiography, 54 shoulders, 10.1055/s-0044-1787774); radial recurrent D 1.84 mm at 20 mm from its origin (18 cadavers, 10.1055/s-0031-1301071).
-# Every other radius here is an estimate (the viewer draws these vessels thicker than adult anatomy, so its radii are not used).
+# Thoracoacromial artery mean D 4.2 mm, 12 fixed cadavers (PMID 31018692), gives radius 2.1 (used as 2.2 to 2.0). # Every other radius here is an estimate (the viewer draws these vessels thicker than adult anatomy, so its radii are not used).
 Wv = lambda x, y, z: [1000 * (0.055 + 0.93937 * x - 0.3429 * z), 1000 * (1.292 + y), 1000 * (-0.106 + 0.3429 * x + 0.93937 * z)]  # scapula-local (m) to world (mm), left
 
 
@@ -421,7 +421,7 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     wp = lambda *a: Wv(*a)
     AXB = [  # (name, source, target, target label, target type, control points after the source, r0, r1)
         ("Superior Thoracic Artery", "AX_STA", "SUPTHOR_END", "Superior Thoracic Artery, Chest Wall", "junction", [[140, 1392, 30], [130, 1380, 50]], 1.2, 1.0),
-        ("Thoracoacromial Artery", "AX_TAA", "TAA_BIF", "Thoracoacromial Artery, Branching", "bifurcation", [[155, 1388, 20], [166, 1402, 30]], 2.0, 1.7),
+        ("Thoracoacromial Artery", "AX_TAA", "TAA_BIF", "Thoracoacromial Artery, Branching", "bifurcation", [[155, 1388, 20], [166, 1402, 30]], 2.2, 2.0),
         ("Acromial Branch", "TAA_BIF", "ACR_END", "Acromial Branch, Acromion", "junction", [[178, 1406, 28], [190, 1406, 20], [200, 1410, 8]], 1.2, 0.9),
         ("Deltoid Branch", "TAA_BIF", "DELT_END", "Deltoid Branch, Deltoid", "junction", [[174, 1392, 33], [186, 1372, 33], [200, 1345, 30]], 1.2, 0.9),
         ("Pectoral Branch", "TAA_BIF", "PECT_END", "Pectoral Branch, Pectoralis", "junction", [[155, 1395, 42], [140, 1380, 58], [125, 1360, 68]], 1.3, 0.9),
@@ -477,7 +477,7 @@ add_branches(COR, "COR", "thorax")
 
 # ---- thyrocervical trunk and branches: left paths from anatomy-part1.js, right side mirrored ----
 # Sourced: transverse cervical artery D 2.65 mm (72 cadaver necks, 10.1097/PRS.0000000000003085) and 2.5 mm (22 necks, 10.1177/01945998211000432), length 4 to 7 cm.
-# Trunk, inferior thyroid, suprascapular and dorsal scapular radii are estimates (the viewer radii are thicker than adult anatomy).
+# Suprascapular radius 1.4 to 1.0 brackets the cadaver values D 2.2 mm (PMID 12973471, n=18) and D 2.48 mm at the notch, unchanged. Trunk, inferior thyroid and dorsal scapular radii are estimates (the viewer radii are thicker than adult anatomy).
 for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     N_ = lambda nid: f"{nid}_{sx}"
     M_ = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
