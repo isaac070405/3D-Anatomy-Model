@@ -142,6 +142,7 @@ ARCH = [
 ]
 ABD = [
     # ostial radii (start of celiac, SMA, renals) = half the median ostial diameters of 50 non-dilated aortas, Mazzaccaro 2015 (10.1016/j.ejvs.2014.10.005) Table 2: CT 7.2, SMA 7.3, RRA 5.4, LRA 5.4 mm
+    # renal end radii = half the divisional artery diameters (right 4.4, left 4.8 mm), Thatipelli 2007 (10.1016/j.jvir.2007.04.030) Table 2
     # celiac trunk (Adachi Type I: common hepatic, splenic and left gastric arteries arise together), paths from the viewer
     ("Celiac Trunk", "AO_CELIAC", "CELIAC_BIF", "Celiac Trifurcation", "bifurcation",
      [[26, 1113, -20], [30, 1108, -8]], 3.6, 3.2),
@@ -155,9 +156,9 @@ ABD = [
      [[8, 1030, -18], [5, 990, 0], [4, 965, 24], [2, 940, 32]], 3.65, 2.5),
     # renal arteries end at the hilum of the viewer's kidney model (anatomy-part2.js)
     ("Right Renal Artery", "AO_RENAL", "RENAL_HILUM_R", "Right Renal Hilum", "junction",
-     [[-8, 1058, -45], [-30, 1054, -47], [-53.6, 1051.5, -50.7]], 2.7, 2.6),
+     [[-8, 1058, -45], [-30, 1054, -47], [-53.6, 1051.5, -50.7]], 2.7, 2.2),
     ("Left Renal Artery", "AO_RENAL", "RENAL_HILUM_L", "Left Renal Hilum", "junction",
-     [[34, 1061, -36], [53.6, 1065.5, -50.7]], 2.7, 2.6),
+     [[34, 1061, -36], [53.6, 1065.5, -50.7]], 2.7, 2.4),
     ("Inferior Mesenteric Artery", "AO_IMA", "IMA_END", "Inferior Mesenteric Artery, Sigmoid End", "junction",
      [[20, 930, -12], [30, 915, -10]], 1.8, 1.5),
 ]
