@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds data/aorta_centerline.json: the thoracic and abdominal aorta as graph edges with 4D centerlines.
+"""Builds src/anatomy_cardiovasc_network/data/aorta_centerline.json: the thoracic and abdominal aorta as graph edges with 4D centerlines.
 
 Path: the aorta spline of the viewer (AP in "Anatomical 3D Model/anatomy-part1.js", metres) so the centerline
 sits inside the existing heart and spine. Coordinates are converted to mm, the schema unit of this project.
@@ -281,7 +281,7 @@ add_branches([("Anterior Communicating Artery", "ACOM_JUNC_R", "ACOM_JUNC_L", "A
 
 # ---- upper-limb arteries beyond the subclavians: left-arm paths from anatomy-part1.js (viewer metres x1000), right arm mirrored in x ----
 # (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates unless named here
-# Findings 2026 (cardiovascular/research_findings.md): radial lumen D 2.2 mm, healthy anaesthetised adults n=195 (PMID 26013978) and ulnar D 2.2 mm, healthy men (PMID 9842685) give the wrist radius 1.1;
+# Findings 2026 (research/research_findings.md): radial lumen D 2.2 mm, healthy anaesthetised adults n=195 (PMID 26013978) and ulnar D 2.2 mm, healthy men (PMID 9842685) give the wrist radius 1.1;
 # axillary mean D 6.79 mm, CT of 48 patients (PMID 40094171) gives 3.4; brachial mean D 3.8 mm, 94 dialysis patients (PMID 32389064) gives 1.9; superficial palmar arch D 1.86 mm, cadavers n=40 (PMID 38167619) gives 0.93.
 ARM = [
     # wrist radii = half the mean internal diameters of 24 cadaver casts, Riekkinen 2003 (10.1016/S0003-4975(02)04557-5) Table 2: radial 3.2 right, 3.0 left (3.1 used); ulnar 2.5 and 2.4 (2.45 used)
@@ -512,7 +512,7 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
 #   Axillary vein: 8.4 mm, CT, arm without fistula (10.5301/jva.5000035).
 #   Internal jugular vein: 9.2 mm supine neutral, ultrasound (10.1007/BF03018243). Other series give 6.3 mm open at 0 degrees on low-field MRI (10.1002/jmri.28182) and 13.5 mm (10.1136/emj.2004.019257).
 #   Azygos vein at its origin: 3.86 mm, meta-analysis of 40 studies (10.5603/fm.101166).
-# Findings 2026 (cardiovascular/research_findings.md): superior sagittal sinus 3.2, transverse 3.1, sigmoid 3.85, inferior petrosal 0.7 (PMIDs 40656806, 34101849, 41469204); subclavian vein 4.74 (PMID 42034986, patients);
+# Findings 2026 (research/research_findings.md): superior sagittal sinus 3.2, transverse 3.1, sigmoid 3.85, inferior petrosal 0.7 (PMIDs 40656806, 34101849, 41469204); subclavian vein 4.74 (PMID 42034986, patients);
 # brachiocephalic vein 6.5 (PMID 17377181, patients); azygos arch end 3.19 (PMID 41256082, CT n=300). Every other vein radius here is an estimate. Lengths follow the viewer paths, so they differ from adult dissection values.
 def vein_edge(eid, name, pts, src, tgt, region, r0, r1, vtype="vein", circuit="systemic", layer="deep_visceral"):
     pts = [list(map(float, q)) for q in pts]
@@ -815,7 +815,7 @@ split_edge("VCV02", [12, 1252, -6], "MCV_JOIN", "Coronary Sinus at the Middle Ca
 vein_edge("VCV03", "Middle Cardiac Vein", [[30, 1165, 20], [20, 1200, -4], [12, 1250, -6]], "MCV_START", "MCV_JOIN", "thorax", 0.9, 0.9)
 
 # ---- pulmonary circuit (viewer paths, anatomy-part1.js lines 753 to 795, mm) ----
-# Radii from cardiovascular/research_findings.csv, Section D. Pulmonary trunk D 25.9 mm, CT of healthy participants, Lee 2015 (PMID 25955036, doi 10.1371/journal.pone.0126646).
+# Radii from research/research_findings.csv, Section D. Pulmonary trunk D 25.9 mm, CT of healthy participants, Lee 2015 (PMID 25955036, doi 10.1371/journal.pone.0126646).
 # Right and left pulmonary artery D 20.3 and 19.7 mm, CT of normal subjects, Chung 2018 (PMID 29496074, doi 10.1016/j.ejrad.2018.01.014); the abstract prints "cm", and the same abstract prints chest diameters of 172 and 247 "cm", so mm is assumed.
 # Pulmonary vein ostial D 17.6 (right superior), 16.6 (left superior), 17.1 (right inferior) and 14.8 mm (left inferior), multidetector CT of pre-ablation patients, Cronin 2007 (PMID 17236990, doi 10.1016/j.acra.2006.11.004).
 # The same series gives ostium to first bifurcation distances of 14.5, 17.6, 7.0 and 13.5 mm (not drawn). Each vein keeps its ostial radius along its whole path.
@@ -878,7 +878,7 @@ vein_edge("VCB03", "Great Cerebral Vein (Vein of Galen)", [[0, 1650, -22], [0, 1
           "ICV_CONFLUENCE", "STRAIGHT_START", "head_neck", 1.03, 2.0)
 
 # ---- heart chambers: one reference node each, no edges (viewer chamber centres, anatomy-part1.js lines 709 to 716, mm) ----
-# Values are adult reference data from cardiovascular/research_findings.csv, Section D, stored under "reference" and not used for geometry.
+# Values are adult reference data from research/research_findings.csv, Section D, stored under "reference" and not used for geometry.
 # Ventricular volume indices: cardiac MRI meta-analysis of 52 studies, healthy adults, Zhan 2024 (PMID 38377242), papillary muscles and trabeculations counted in the volume.
 # Septum, left ventricular internal diameter and posterior wall: echocardiography, 202 men and 284 women, Vandroux 2023 (PMID 37354384); West African cohort, median [IQR].
 # Left atrium: mean volume 37 +/- 8 mL, healthy adults, Yamaguchi 2006 (PMID 16501294); indexed upper limit 38 mL/m2 (PMID 37354384).
@@ -905,7 +905,7 @@ for cid, clabel, cpos, cref in CHAMBERS:
 out = {"directed": True,
        "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins) and the pulmonary trunk, arteries and veins, edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
-                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending thoracic and abdominal aorta from Hager 2002 and Ezenwugo 2020, arch branch origins from Chassin-Trubert 2020, other findings from cardiovascular/research_findings.md; remaining radii are estimates",
+                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending thoracic and abdominal aorta from Hager 2002 and Ezenwugo 2020, arch branch origins from Chassin-Trubert 2020, other findings from research/research_findings.md; remaining radii are estimates",
                     "length_notes": "Path lengths follow the viewer splines and are not rescaled. Literature lengths are visualised CT segments (lower bounds): left anterior descending 65 and 112 mm against 150.0 mm here, circumflex 45 and 80 against 141.6, right coronary 58 and 116 against 178.6 (PMIDs 9207507, 11104739; research_findings.csv). No adult length was found for the common or external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta.",
                     "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120", "10.1067/mtc.2002.122310", "10.4103/njcp.njcp_33_19", "10.1177/1526602820931787", "10.1371/journal.pone.0126646", "10.1016/j.ejrad.2018.01.014", "10.1016/j.acra.2006.11.004", "10.1080/00015458.2022.2092962"]},
        "nodes": nodes, "edges": edges}

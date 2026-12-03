@@ -4,9 +4,9 @@ Task: find published adult human measurements that replace the estimated values 
 
 ## Context
 
-- The model is a directed vessel graph in `cardiovascular/data/aorta_centerline.json` (331 nodes, 341 edges). Each edge carries `radius_mm` as a start and end pair.
-- `cardiovascular/build_aorta_centerline.py` generates the JSON. Every radius is set per edge in that file, and each unsourced one is labelled "estimate" in a code comment.
-- `cardiovascular/README.md` lists the sources already used, with DOIs. Do not re-research those (section "Sources" and the "Vein sources" subsections).
+- The model is a directed vessel graph in `anatomy-cardiovasc-network/src/anatomy_cardiovasc_network/data/aorta_centerline.json` (331 nodes, 341 edges). Each edge carries `radius_mm` as a start and end pair.
+- `anatomy-cardiovasc-network/src/anatomy_cardiovasc_network/build_centerline.py` generates the JSON. Every radius is set per edge in that file, and each unsourced one is labelled "estimate" in a code comment.
+- `anatomy-cardiovasc-network/README.md` lists the sources already used, with DOIs. Do not re-research those (section "Sources" and the "Vein sources" subsections).
 - The reader is a Year 3 Bachelor of Science student (Nutrition Sciences and Marine Science, University of Sydney), so the write-up uses an academic register.
 
 ## Rules
@@ -22,7 +22,7 @@ Task: find published adult human measurements that replace the estimated values 
 
 ## Output
 
-Create `cardiovascular/research_findings.csv` with these columns:
+Create `anatomy-cardiovasc-network/research/research_findings.csv` with these columns:
 
 `edge_or_item, vessel, side, measure, value, unit, radius_mm, method, n, population, evidence_level, doi, pmid, note`
 
@@ -30,7 +30,7 @@ Create `cardiovascular/research_findings.csv` with these columns:
 - `evidence_level`: "abstract", "full text" or "none found".
 - One row per measurement. Several papers for one vessel get several rows. Recommend one value per vessel in the `note` column ("recommended").
 
-Then create `cardiovascular/research_findings.md`: a short academic summary per section (150 words each), with APA 7 references from the `bibliography` tool and a list of vessels where nothing was found.
+Then create `anatomy-cardiovasc-network/research/research_findings.md`: a short academic summary per section (150 words each), with APA 7 references from the `bibliography` tool and a list of vessels where nothing was found.
 
 ## Section A: replace estimated radii (highest priority)
 

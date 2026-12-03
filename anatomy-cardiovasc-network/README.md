@@ -1,15 +1,43 @@
-# Cardiovascular System: Procedural 3D Vascular Network
+# anatomy-cardiovasc-network: Procedural 3D Vascular Network
 
 A graph-driven cardiovascular module for **3D Anatomy Model** (`isaac070405.github.io/3D-Anatomy-Model`). Vessels are stored as a directed graph (`nodes` + `edges`) with 4D centerlines (`[x, y, z, radius_mm]`). The viewer builds tapered tubes, layer peeling, flow-path tracing and solid lumen cross-sections on transverse, coronal and sagittal planes.
 
+## Install and run
+
+```bash
+pip install -e "anatomy-cardiovasc-network[png,test]"   # from the repository root
+anatomy-cardiovasc figures --out figures                 # figures 1 to 4, 6 and 7
+anatomy-cardiovasc figures --only 4 7 --out figures      # a subset
+anatomy-cardiovasc build                                 # regenerate aorta_centerline.json from the generator
+anatomy-cardiovasc data-path                             # where the packaged graph JSON lives
+anatomy-cardiovasc blender-script                        # path of the Blender curve import script
+```
+
+```python
+import anatomy_cardiovasc_network as cv
+graph = cv.load()                         # dict with nodes and edges, every edge tagged "sourced" or "estimate"
+from anatomy_cardiovasc_network.figures import REGISTRY
+REGISTRY[4].run("figures")                # one figure from Python
+```
+
+Core dependencies are numpy, matplotlib, networkx, scipy, plotly and trimesh. The `png` extra adds kaleido for PNG copies of the Plotly figures, which needs a Chrome or Chromium binary. Without it, only the HTML files are written. Tests: `pytest anatomy-cardiovasc-network/tests`.
+
 ## Files
 
-| File | Role |
+| Path | Role |
 | :--- | :--- |
-| `export_vascular_graph.py` | Blender (bpy) exporter, curves to JSON |
-| `data/vascular_network.json` | Sample graph (aorta to left kidney to IVC) |
-| `VascularNetworkLoader.js` | Three.js module (`VascularNetworkManager`) |
-| `viewer-integration-snippet.js` | Wiring example for the viewer |
+| `src/anatomy_cardiovasc_network/data/aorta_centerline.json` | Full graph (335 nodes, 345 edges) with sourced radii |
+| `src/anatomy_cardiovasc_network/data/vascular_network.json` | Sample graph (aorta to left kidney to IVC) for the JS loader |
+| `src/anatomy_cardiovasc_network/build_centerline.py` | Generator for `aorta_centerline.json`. Each unsourced radius is labelled "estimate" in a comment |
+| `src/anatomy_cardiovasc_network/network.py` | Loader and the hand-written list of vessels with sourced radii |
+| `src/anatomy_cardiovasc_network/flow.py` | Modelled flow per edge (Murray's law, an assumption) |
+| `src/anatomy_cardiovasc_network/figures/` | One module per figure, `REGISTRY` maps figure number to module |
+| `src/anatomy_cardiovasc_network/blender/` | `export_vascular_graph.py` (Blender curves to JSON), `import_curves.py` (JSON to Blender curves) |
+| `js/VascularNetworkLoader.js` | Three.js module (`VascularNetworkManager`) |
+| `js/viewer-integration-snippet.js` | Wiring example for the viewer |
+| `research/` | Literature findings (CSV and summary), the research brief and support tables |
+| `figures/` | Output of `anatomy-cardiovasc figures` |
+| `tests/` | Smoke tests for the loader, flow model and each figure |
 
 ## Architecture
 
@@ -48,17 +76,17 @@ vascular_network.json  (Directed Graph + 4D Centerlines)
 4. Optional: place Empty objects named `NODE_<Name>` (e.g. `NODE_Left_Ventricle`, `NODE_CAP_Left_Kidney`) within 1.5 mm of curve endpoints to name junctions as chambers or capillary beds.
 5. Optional: add custom properties (`vessel_name`, `circuit`, `vessel_type`, `depth_layer`, `oxygenated`) on a curve to override name-based inference.
 
-Run: open the Scripting workspace, load `export_vascular_graph.py`, check `SCALE_TO_MM` (1000.0 for metre scenes, 1.0 for mm scenes) and `SNAP_TOLERANCE_MM` (1.5), select the curves (none selected exports all visible curves), then Run Script.
+Run: open the Scripting workspace, load `src/anatomy_cardiovasc_network/blender/export_vascular_graph.py`, check `SCALE_TO_MM` (1000.0 for metre scenes, 1.0 for mm scenes) and `SNAP_TOLERANCE_MM` (1.5), select the curves (none selected exports all visible curves), then Run Script.
 
 ## Three.js integration
 
 ```javascript
-import { VascularNetworkManager } from './VascularNetworkLoader.js';
+import { VascularNetworkManager } from './js/VascularNetworkLoader.js';
 
 renderer.localClippingEnabled = true; // required for plane clipping
 
 const vascular = new VascularNetworkManager({ scale: 0.001, tubularSegments: 48, radialSegments: 16 });
-scene.add(await vascular.load('./data/vascular_network.json'));
+scene.add(await vascular.load('./src/anatomy_cardiovasc_network/data/vascular_network.json'));
 ```
 
 Layer peeling:
@@ -92,7 +120,7 @@ if (hits.length) {
 | Xu et al. 2023, J Biorheol 37(2):162-169, [10.17106/jbr.37.162](https://doi.org/10.17106/jbr.37.162) | Aortic root, ascending and arch radii (annulus D 22.0, ascending D 25.4, distal arch D 21.3 mm), coronary ostia (15 mm above annulus, D 4.5 left, 4.0 right), reference lengths (annulus to brachiocephalic 49.6 mm, arch 102.3 mm). |
 | Muro, Nimura and Akita 2026, J Hepatobiliary Pancreat Sci 33(8):596-604, [10.1002/jhbp.70120](https://doi.org/10.1002/jhbp.70120) | Celiac trunk and SMA branching. Adachi Type I (Form 1, 55.6% of 252 cadavers): celiac trunk gives the common hepatic, splenic and left gastric arteries, and the SMA arises separately. Build this as the default topology. |
 
-Thoracic aortic radii from the brachiocephalic origin to the diaphragm (Hager 2002, healthy CT, n=70), abdominal aortic radii (Ezenwugo 2020, healthy ultrasound, n=400), the sinus bulge (14.9 mm) and the three arch branch origins (Chassin-Trubert 2020, patients) now come from `research_findings.md`. The CT to ultrasound step at the diaphragm (12.15 to 7.9 mm) is a method difference between cohorts. Visceral branch radii other than the sourced ostia remain estimates. Visceral branches (celiac Adachi Type I, SMA, renals, IMA) are in `data/aorta_centerline.json` as edges `ABD01` to `ABD08`; paths follow the viewer and end at the viewer kidney hilum. Upper-limb arteries are edges `ARL01` to `ARL10` (left) and `ARR01` to `ARR10` (right, x-mirrored): axillary, brachial, radial, ulnar, interosseous and both palmar arches. Their radii are estimates. Recurrent, collateral and digital branches are not modelled.
+Thoracic aortic radii from the brachiocephalic origin to the diaphragm (Hager 2002, healthy CT, n=70), abdominal aortic radii (Ezenwugo 2020, healthy ultrasound, n=400), the sinus bulge (14.9 mm) and the three arch branch origins (Chassin-Trubert 2020, patients) now come from `research_findings.md`. The CT to ultrasound step at the diaphragm (12.15 to 7.9 mm) is a method difference between cohorts. Visceral branch radii other than the sourced ostia remain estimates. Visceral branches (celiac Adachi Type I, SMA, renals, IMA) are in `src/anatomy_cardiovasc_network/data/aorta_centerline.json` as edges `ABD01` to `ABD08`; paths follow the viewer and end at the viewer kidney hilum. Upper-limb arteries are edges `ARL01` to `ARL10` (left) and `ARR01` to `ARR10` (right, x-mirrored): axillary, brachial, radial, ulnar, interosseous and both palmar arches. Their radii are estimates. Recurrent, collateral and digital branches are not modelled.
 
 ### Literature checked for radii (PubMed, abstracts only)
 
@@ -219,7 +247,7 @@ Estimate: middle cardiac vein r 1.2 mm. The radius steps from 1.38 to 4.35 mm at
 
 ## Length comparison with the literature
 
-Path lengths come from the viewer splines and are not rescaled. The review in `research_findings.md` found adult length data only for the coronary arteries, and those are CT visualised segments, so they are lower bounds.
+Path lengths come from the viewer splines and are not rescaled. The review in `research/research_findings.md` found adult length data only for the coronary arteries, and those are CT visualised segments, so they are lower bounds.
 
 | Artery | Model path (mm) | Literature (mm) | Source | Ratio |
 |---|---|---|---|---|
@@ -231,7 +259,7 @@ One 1975 angiographic series (Shendrik, PMID 1217982, Russian-language, no DOI) 
 
 ## Pulmonary circuit, chambers and valve annuli
 
-The pulmonary trunk, both pulmonary arteries and the four pulmonary veins are in `data/aorta_centerline.json` as edges `PUL01` to `PUL07` (circuit "pulmonary"), with paths from the viewer (`anatomy-part1.js` lines 753 to 795) and radii from the table below. Each vessel keeps one radius along its path (trunk 12.95, right and left artery 10.15 and 9.85, veins 8.8, 8.3, 8.55 and 7.4 mm). The trunk starts at a pulmonary valve node, the arteries end at the lung hila, the veins start at the hila and end at four left atrium orifice nodes. The lung capillary bed is not modelled. The four heart chambers are single `chamber` nodes (`CH_LV`, `CH_RV`, `CH_LA`, `CH_RA`) placed at the viewer chamber centres, with no edges. Their `reference` field holds the sourced ventricular volume indices, septal and posterior wall thickness, left ventricular internal diameter and left atrial volume from the table below. The right atrium node has no reference values because no adult volume was found, and no valve annulus value is stored because no healthy-adult source exists (the viewer annulus radii of 9.5 to 12.5 mm are unsourced estimates). The ostium to first bifurcation distances (14.5, 17.6, 7.0 and 13.5 mm) are not drawn. Values come from `research_findings.csv` (Section D), all from PubMed abstracts. Radius is half the printed diameter.
+The pulmonary trunk, both pulmonary arteries and the four pulmonary veins are in `src/anatomy_cardiovasc_network/data/aorta_centerline.json` as edges `PUL01` to `PUL07` (circuit "pulmonary"), with paths from the viewer (`anatomy-part1.js` lines 753 to 795) and radii from the table below. Each vessel keeps one radius along its path (trunk 12.95, right and left artery 10.15 and 9.85, veins 8.8, 8.3, 8.55 and 7.4 mm). The trunk starts at a pulmonary valve node, the arteries end at the lung hila, the veins start at the hila and end at four left atrium orifice nodes. The lung capillary bed is not modelled. The four heart chambers are single `chamber` nodes (`CH_LV`, `CH_RV`, `CH_LA`, `CH_RA`) placed at the viewer chamber centres, with no edges. Their `reference` field holds the sourced ventricular volume indices, septal and posterior wall thickness, left ventricular internal diameter and left atrial volume from the table below. The right atrium node has no reference values because no adult volume was found, and no valve annulus value is stored because no healthy-adult source exists (the viewer annulus radii of 9.5 to 12.5 mm are unsourced estimates). The ostium to first bifurcation distances (14.5, 17.6, 7.0 and 13.5 mm) are not drawn. Values come from `research_findings.csv` (Section D), all from PubMed abstracts. Radius is half the printed diameter.
 
 ### Recommended value per vessel
 
@@ -281,3 +309,19 @@ Estimates: right hepatic vein start radius 3.2 and its 89 mm path, the common tr
 ## Venous summary
 
 The vein graph holds 136 edges from six stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system and its right and left branches, coronary sinus, right hepatic vein and internal cerebral veins. All other vein radii are labelled estimates, including the inferior mesenteric vein path. Not modelled: lumbar and hemiazygos veins, the superficial cerebral and basal veins, and the minor cardiac veins.
+
+## Figures and 3D export
+
+`anatomy-cardiovasc figures` writes every figure below. Figure 5 (graph tubes over the viewer organ meshes) is not scripted.
+
+| No. | Module | Output | Notes |
+|---|---|---|---|
+| 1 | `figures/graph_layout.py` | `fig1_graph_layout.png` | Kamada-Kawai layout, line width = radius |
+| 2 | `figures/flow_sankey.py` | `fig2_flow_sankey_*.html/png` | Link width = modelled flow from `flow.py`. The graph stores no flow. Flow is a Murray's law split of 5 L/min, so it is an assumption. It sends about 65% of cardiac output to the legs and under 10% to the kidneys, so it needs organ demand data before use. |
+| 3 | `figures/hierarchy.py` | `fig3_hierarchy_*.html/png` | Sunburst from the aortic valve and the right atrium. Anastomoses that rejoin a visited node are not drawn. |
+| 4 | `figures/evidence_map.py` | `fig4_evidence_map.png` | Edges coloured by radius evidence. The sourced list is hand-written in `network.py`, and taper ends of a sourced vessel can still be estimates. |
+| 6 | `figures/mesh_export.py` | `vascular_network.glb` | Tube mesh with per-point radius, in metres, opens in Blender, three.js or any glTF viewer. |
+| 6 | `blender/import_curves.py` | none | Run inside Blender. Builds editable bevelled curves, one per edge, in collections by vessel type. Not run here because Blender is not installed. |
+| 7 | `figures/radius_profiles.py` | `fig7_radius_profiles.png` | Radius against path length along six routes. Pass `routes=[(title, start_node, end_node), ...]` to `run` for others. |
+
+To add a figure, create `figures/<name>.py` with `NAME` and `run(out_dir, data=None, **options)` returning the written paths, then register it in `figures/__init__.py`.

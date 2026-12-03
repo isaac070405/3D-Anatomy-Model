@@ -1,6 +1,6 @@
 # Part 2: Adult cardiovascular dimensions for the vessel graph
 
-Literature research that supplies adult human measurements for `cardiovascular/data/aorta_centerline.json`. The review reads PubMed abstracts only. It is not a PRISMA systematic review.
+Literature research that supplies adult human measurements for `anatomy-cardiovasc-network/src/anatomy_cardiovasc_network/data/aorta_centerline.json`. The review reads PubMed abstracts only. It is not a PRISMA systematic review.
 
 ## Contents
 
@@ -9,10 +9,10 @@ Literature research that supplies adult human measurements for `cardiovascular/d
 | [review.md](review.md) | Structured review: where evidence is strong, where method decides the number, where the literature is silent, and a 28-vessel comparison against the model. |
 | [figures/review_figure1.webp](figures/review_figure1.webp) | Evidence landscape: sourced share per section, modality by population, radius by vessel class. |
 | [figures/review_figure2.webp](figures/review_figure2.webp) | Published radii against the model's earlier placeholder values. |
-| [../../cardiovascular/research_findings.csv](../../cardiovascular/research_findings.csv) | 146 rows with value, unit, radius, method, n, population, DOI, PMID and flags. |
-| [../../cardiovascular/research_findings.md](../../cardiovascular/research_findings.md) | Section summaries A to D, recommended value per vessel, items with no source, references. |
-| [../../cardiovascular/research_findings_support/](../../cardiovascular/research_findings_support/) | Reference list, DOI verification, target register and summary figure. |
-| [../../cardiovascular/RESEARCH_BRIEF.md](../../cardiovascular/RESEARCH_BRIEF.md) | The brief the search followed. |
+| [../../anatomy-cardiovasc-network/research/research_findings.csv](../../anatomy-cardiovasc-network/research/research_findings.csv) | 146 rows with value, unit, radius, method, n, population, DOI, PMID and flags. |
+| [../../anatomy-cardiovasc-network/research/research_findings.md](../../anatomy-cardiovasc-network/research/research_findings.md) | Section summaries A to D, recommended value per vessel, items with no source, references. |
+| [../../anatomy-cardiovasc-network/research/research_findings_support/](../../anatomy-cardiovasc-network/research/research_findings_support/) | Reference list, DOI verification, target register and summary figure. |
+| [../../anatomy-cardiovasc-network/research/RESEARCH_BRIEF.md](../../anatomy-cardiovasc-network/research/RESEARCH_BRIEF.md) | The brief the search followed. |
 
 ## Main findings
 
@@ -25,10 +25,10 @@ Literature research that supplies adult human measurements for `cardiovascular/d
 
 ## Where the values were applied
 
-- Radii from Sections A, C and D are in `cardiovascular/build_aorta_centerline.py`, which regenerates the JSON.
+- Radii from Sections A, C and D are in `anatomy-cardiovasc-network/src/anatomy_cardiovasc_network/build_centerline.py`, which regenerates the JSON.
 - The pulmonary trunk, both pulmonary arteries and four pulmonary veins are edges `PUL01` to `PUL07`.
 - Chamber volume indices, wall thicknesses and left atrial volume sit in the `reference` field of four chamber nodes.
-- Coronary and abdominal aorta lengths are documented in `cardiovascular/README.md` and not applied to geometry.
+- Coronary and abdominal aorta lengths are documented in `anatomy-cardiovasc-network/README.md` and not applied to geometry.
 
 ## Limits
 
