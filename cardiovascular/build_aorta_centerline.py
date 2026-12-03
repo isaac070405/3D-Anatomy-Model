@@ -125,6 +125,38 @@ for k, (name, a, b, knots) in enumerate(EDGES, start=1):
                   "vessel_type": "artery", "depth_layer": "deep_visceral", "length_mm": r2(length),
                   "radius_mm": r2(np.mean([p[3] for p in cl])), "oxygenated": True, "centerline": cl})
 
+# ---- arch branches: paths follow the viewer's brachiocephalic trunk, common carotid and subclavian tubes (anatomy-part1.js), mm ----
+# (id, name, source node, target node id, target label, target type, control points after the source (mm), radius at start, radius at end)
+# Radii are estimates (viewer values and adult norms), no source yet. The first point of each path is the source node itself.
+ARCH = [
+    ("Brachiocephalic Trunk", "AO_BRACHIO", "BCT_BIF", "Brachiocephalic Bifurcation", "bifurcation",
+     [[2, 1405, 26], [-8, 1420, 22]], 6.5, 6.0),
+    ("Right Common Carotid Artery", "BCT_BIF", "CCA_BIF_R", "Right Carotid Bifurcation", "bifurcation",
+     [[-16, 1460, 20], [-22, 1500, 22], [-26, 1527, 26]], 4.2, 3.9),
+    ("Right Subclavian Artery", "BCT_BIF", "SCA_END_R", "Right Subclavian Artery, Lateral Border of First Rib", "junction",
+     [[-40, 1430, 12], [-90, 1425, 12], [-150, 1402, 0]], 5.0, 4.0),
+    ("Left Common Carotid Artery", "AO_LCCA", "CCA_BIF_L", "Left Carotid Bifurcation", "bifurcation",
+     [[24, 1430, 22], [26, 1480, 24], [26, 1527, 26]], 4.2, 3.9),
+    ("Left Subclavian Artery", "AO_LSA", "SCA_END_L", "Left Subclavian Artery, Lateral Border of First Rib", "junction",
+     [[50, 1410, 0], [100, 1426, 10], [150, 1402, 0]], 5.0, 4.0),
+]
+pos_of = {n["id"]: n["pos"] for n in nodes}
+region_of = "thorax"
+for name, src, tgt, tlabel, ttype, ctrl, r0, r1 in ARCH:
+    path = np.array([pos_of[src]] + ctrl, float)
+    d = centripetal_catmull_rom(path)
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    ss = np.linspace(0.0, a[-1], 10)
+    pts = [[*(r2(np.interp(t, a, d[:, k])) for k in range(3)), r2(r0 + (r1 - r0) * t / a[-1])] for t in ss]
+    if tgt not in pos_of:
+        pos_of[tgt] = pts[-1][:3]
+        nodes.append({"id": tgt, "label": tlabel, "type": ttype, "region": region_of, "pos": pts[-1][:3]})
+    pts[-1][:3] = pos_of[tgt]
+    length = sum(np.linalg.norm(np.array(pts[i][:3]) - np.array(pts[i - 1][:3])) for i in range(1, len(pts)))
+    edges.append({"id": f"ABE{len(edges) - len(EDGES) + 1:02d}", "source": src, "target": tgt, "vessel_name": name,
+                  "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral",
+                  "length_mm": r2(length), "radius_mm": r2((r0 + r1) / 2), "oxygenated": True, "centerline": pts})
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal), systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
