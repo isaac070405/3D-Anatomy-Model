@@ -264,6 +264,18 @@ The pulmonary veins come from a patient series, and the two pulmonary artery dia
 
 Every annulus figure the search returned came from a surgical or transcatheter patient cohort, so none is listed as normal.
 
+### Vein sources, stage 6 (hepatic and deep cerebral veins)
+
+The viewer has no hepatic or cerebral vein paths, so all seven edges are hand-drawn inside its liver (anatomy-part1.js, right lobe centre x -70 mm, left lobe centre x +20 mm) and brain. The hepatic vein entry node `IVC_HEPATIC` moved from y 1180 to y 1140 mm, just above the viewer's liver dome, so the hepatic veins join the IVC where the liver ends. The caval segment above it is renamed suprahepatic and the renal segment `VCA02` now ends at the entry (86 mm instead of 134 mm).
+
+| Source | Finding | Use |
+|---|---|---|
+| Hepatic vein ultrasound, 2017, [10.7863/ultra.16.07046](https://doi.org/10.7863/ultra.16.07046), abstract only | Healthy volunteers. Right hepatic vein D 8.64 +/- 1.85 mm at rest, 6.55 mm during Valsalva. | Right hepatic vein radius 4.32 mm at the IVC (`VLV01`). |
+| Middle and left hepatic vein anatomy, [10.1002/ca.22052](https://doi.org/10.1002/ca.22052), abstract only | Common trunk of the middle and left hepatic veins, 11.2 +/- 6.2 mm, present in 60.3%. | Trunk `VLV02` is 11.1 mm long. The other 39.7% have separate entries, not modelled. |
+| Deep cerebral veins, CT angiography, Int J Med Sci 2021, [10.7150/ijms.54891](https://doi.org/10.7150/ijms.54891), abstract only | Internal cerebral vein D 1.49 +/- 0.39 mm at origin and 2.05 +/- 0.47 mm at termination, length 36.86 +/- 3.74 mm. Great cerebral vein length 9.30 +/- 4.76 mm, no diameter. Straight sinus length 43.6 +/- 6.37 mm. | Internal cerebral veins `VCB01` and `VCB02` (r 0.75 to 1.03, 38.2 mm), great cerebral vein `VCB03` (9.4 mm). |
+
+Estimates: right hepatic vein start radius 3.2 and its 89 mm path, the common trunk radius 3.8, the middle (2.5 to 3.4) and left (2.2 to 3.2) hepatic veins with their paths, and the great cerebral vein radius (1.03 to 2.0, matched to its neighbours). The straight sinus is 60 mm in the model against 43.6 mm in the CT series, because the viewer path is kept. Not modelled: caudate and accessory hepatic veins, the superficial middle cerebral and basal veins (no adult measurement found), the septal and thalamostriate tributaries, and the right and left portal branches.
+
 ## Venous summary
 
-The vein graph holds 125 edges (about 15,700 mm) from five stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system and coronary sinus. All other vein radii are labelled estimates. Not modelled: hepatic, lumbar, hemiazygos and inferior mesenteric veins, the cerebral veins, the right and left portal branches, and the minor cardiac veins.
+The vein graph holds 132 edges from six stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system, coronary sinus, right hepatic vein and internal cerebral veins. All other vein radii are labelled estimates. Not modelled: lumbar, hemiazygos and inferior mesenteric veins, the superficial cerebral and basal veins, the right and left portal branches, and the minor cardiac veins.

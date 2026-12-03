@@ -561,9 +561,9 @@ ivc_ids = ["IVC_CONFLUENCE", "IVC_RENAL", "IVC_HEPATIC", "RA_IVC_ORIFICE"]
 ivc_lab = {"IVC_CONFLUENCE": "IVC Confluence of the Common Iliac Veins (L5)", "IVC_RENAL": "IVC at the Renal Veins (L1)",
            "IVC_HEPATIC": "IVC at the Hepatic Veins", "RA_IVC_ORIFICE": "Right Atrium, IVC Orifice"}
 ivc_typ = {"IVC_CONFLUENCE": "bifurcation", "IVC_RENAL": "bifurcation", "IVC_HEPATIC": "bifurcation", "RA_IVC_ORIFICE": "junction"}
-vein_chain(IVC, [arc_at_y(IVC, 1058), arc_at_y(IVC, 1180)], ivc_ids, ivc_lab, ivc_typ,
+vein_chain(IVC, [arc_at_y(IVC, 1058), arc_at_y(IVC, 1140)], ivc_ids, ivc_lab, ivc_typ,
            [("Infrarenal Inferior Vena Cava", 9.5, 9.5), ("Renal Segment of the Inferior Vena Cava", 9.5, 9.5),
-            ("Intrahepatic Inferior Vena Cava", 9.5, 9.5)], "VCA", "abdomen")
+            ("Suprahepatic Inferior Vena Cava", 9.5, 9.5)], "VCA", "abdomen")
 # note: the hepatic segment edge VCA03 ends at the right atrium orifice
 
 # superior vena cava: confluence of the brachiocephalic veins to the right atrium
@@ -835,8 +835,35 @@ for k, (sd, sx, pa, pr, veins) in enumerate(PUL_SIDES, start=2):
 
 
 
+# ---- veins, stage 6: hepatic and deep cerebral veins (hand-drawn inside the viewer's liver and brain, which have no vein paths) ----
+# The hepatic vein entry on the IVC (node IVC_HEPATIC) sits at y 1140, just above the viewer liver dome (about y 1122).
+# Right hepatic vein radius 4.32 mm at the IVC = half of 8.64 mm at rest, ultrasound of healthy volunteers (PMID 28319252, doi 10.7863/ultra.16.07046); the start radius 3.2 and the path length are estimates.
+# The middle and left hepatic veins share a common trunk of 11.2 mm (cadavers, common trunk present in 60.3%, PMID 22411712, doi 10.1002/ca.22052); trunk, middle and left hepatic radii and paths are estimates.
+# Internal cerebral vein radius 0.75 at the foramen of Monro and 1.03 at the termination, length 36.86 mm (CT angiography, PMID 33746586, doi 10.7150/ijms.54891).
+# The great cerebral vein (vein of Galen) is 9.3 mm long in the same paper; no diameter was reported, so its radius runs 1.03 to 2.0 mm between its neighbours (estimate).
+vein_node("HV_TRUNK", "Middle and Left Hepatic Vein Common Trunk Start", "bifurcation", "abdomen", [-21, 1133, -3])
+vein_node("RHV_START", "Right Hepatic Vein Start, Right Lobe", "junction", "abdomen", [-92, 1086, 14])
+vein_node("MHV_START", "Middle Hepatic Vein Start, Interlobar Plane", "junction", "abdomen", [-8, 1084, 46])
+vein_node("LHV_START", "Left Hepatic Vein Start, Left Lobe", "junction", "abdomen", [48, 1104, 50])
+vein_edge("VLV01", "Right Hepatic Vein", [[-92, 1086, 14], [-72, 1100, 8], [-50, 1118, -1], [-26, 1140, -10]],
+          "RHV_START", "IVC_HEPATIC", "abdomen", 3.2, 4.32)
+vein_edge("VLV02", "Middle and Left Hepatic Vein Common Trunk", [[-21, 1133, -3], [-26, 1140, -10]],
+          "HV_TRUNK", "IVC_HEPATIC", "abdomen", 3.8, 3.8)
+vein_edge("VLV03", "Middle Hepatic Vein", [[-8, 1084, 46], [-12, 1104, 30], [-16, 1122, 14], [-21, 1133, -3]],
+          "MHV_START", "HV_TRUNK", "abdomen", 2.5, 3.4)
+vein_edge("VLV04", "Left Hepatic Vein", [[48, 1104, 50], [28, 1112, 36], [6, 1122, 18], [-21, 1133, -3]],
+          "LHV_START", "HV_TRUNK", "abdomen", 2.2, 3.2)
+vein_node("ICV_CONFLUENCE", "Confluence of the Internal Cerebral Veins, Great Cerebral Vein Start", "bifurcation", "head_neck", [0, 1650, -22])
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    vein_node(f"ICV_START_{sx}", f"Internal Cerebral Vein Start, Foramen of Monro ({sdn})", "junction", "head_neck", [3 * sg, 1664, 12])
+    vein_edge(f"VCB0{1 if sx == 'L' else 2}", f"Internal Cerebral Vein ({sdn})",
+              [[3 * sg, 1664, 12], [3 * sg, 1662, -2], [2.5 * sg, 1657, -14], [0, 1650, -22]],
+              f"ICV_START_{sx}", "ICV_CONFLUENCE", "head_neck", 0.75, 1.03)
+vein_edge("VCB03", "Great Cerebral Vein (Vein of Galen)", [[0, 1650, -22], [0, 1655, -30]],
+          "ICV_CONFLUENCE", "STRAIGHT_START", "head_neck", 1.03, 2.0)
+
 out = {"directed": True,
-       "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal and cardiac veins) and the pulmonary trunk, arteries and veins, edges directed with blood flow", "units": "mm, mL/s",
+       "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins) and the pulmonary trunk, arteries and veins, edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
                     "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending thoracic and abdominal aorta from Hager 2002 and Ezenwugo 2020, arch branch origins from Chassin-Trubert 2020, other findings from cardiovascular/research_findings.md; remaining radii are estimates",
                     "length_notes": "Path lengths follow the viewer splines and are not rescaled. Literature lengths are visualised CT segments (lower bounds): left anterior descending 65 and 112 mm against 150.0 mm here, circumflex 45 and 80 against 141.6, right coronary 58 and 116 against 178.6 (PMIDs 9207507, 11104739; research_findings.csv). No adult length was found for the common or external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta.",
