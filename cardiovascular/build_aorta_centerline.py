@@ -140,27 +140,53 @@ ARCH = [
     ("Left Subclavian Artery", "AO_LSA", "SCA_END_L", "Left Subclavian Artery, Lateral Border of First Rib", "junction",
      [[50, 1410, 0], [100, 1426, 10], [150, 1402, 0]], 5.0, 4.0),
 ]
+ABD = [
+    # celiac trunk (Adachi Type I: common hepatic, splenic and left gastric arteries arise together), paths from the viewer
+    ("Celiac Trunk", "AO_CELIAC", "CELIAC_BIF", "Celiac Trifurcation", "bifurcation",
+     [[26, 1113, -20], [30, 1108, -8]], 3.5, 3.2),
+    ("Common Hepatic Artery", "CELIAC_BIF", "HEPATIC_BIF", "Gastroduodenal and Proper Hepatic Bifurcation", "bifurcation",
+     [[12, 1104, 0], [-14, 1102, 6], [-30, 1104, 10]], 2.5, 2.2),
+    ("Splenic Artery", "CELIAC_BIF", "SPLENIC_HILUM", "Splenic Hilum", "junction",
+     [[55, 1110, -10], [90, 1118, -20], [125, 1124, -40]], 2.5, 2.0),
+    ("Left Gastric Artery", "CELIAC_BIF", "LGA_END", "Left Gastric Artery, Lesser Curvature", "junction",
+     [[32, 1122, -5], [34, 1138, -2]], 1.6, 1.2),
+    ("Superior Mesenteric Artery", "AO_SMA", "SMA_END", "Superior Mesenteric Artery, Ileocolic End", "junction",
+     [[8, 1030, -18], [5, 990, 0], [4, 965, 24], [2, 940, 32]], 4.0, 2.5),
+    # renal arteries end at the hilum of the viewer's kidney model (anatomy-part2.js)
+    ("Right Renal Artery", "AO_RENAL", "RENAL_HILUM_R", "Right Renal Hilum", "junction",
+     [[-8, 1058, -45], [-30, 1054, -47], [-53.6, 1051.5, -50.7]], 3.0, 2.6),
+    ("Left Renal Artery", "AO_RENAL", "RENAL_HILUM_L", "Left Renal Hilum", "junction",
+     [[34, 1061, -36], [53.6, 1065.5, -50.7]], 3.0, 2.6),
+    ("Inferior Mesenteric Artery", "AO_IMA", "IMA_END", "Inferior Mesenteric Artery, Sigmoid End", "junction",
+     [[20, 930, -12], [30, 915, -10]], 1.8, 1.5),
+]
 pos_of = {n["id"]: n["pos"] for n in nodes}
-region_of = "thorax"
-for name, src, tgt, tlabel, ttype, ctrl, r0, r1 in ARCH:
-    path = np.array([pos_of[src]] + ctrl, float)
-    d = centripetal_catmull_rom(path)
-    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
-    ss = np.linspace(0.0, a[-1], 10)
-    pts = [[*(r2(np.interp(t, a, d[:, k])) for k in range(3)), r2(r0 + (r1 - r0) * t / a[-1])] for t in ss]
-    if tgt not in pos_of:
-        pos_of[tgt] = pts[-1][:3]
-        nodes.append({"id": tgt, "label": tlabel, "type": ttype, "region": region_of, "pos": pts[-1][:3]})
-    pts[-1][:3] = pos_of[tgt]
-    length = sum(np.linalg.norm(np.array(pts[i][:3]) - np.array(pts[i - 1][:3])) for i in range(1, len(pts)))
-    edges.append({"id": f"ABE{len(edges) - len(EDGES) + 1:02d}", "source": src, "target": tgt, "vessel_name": name,
-                  "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral",
-                  "length_mm": r2(length), "radius_mm": r2((r0 + r1) / 2), "oxygenated": True, "centerline": pts})
+
+
+def add_branches(specs, prefix, region):
+    for k, (name, src, tgt, tlabel, ttype, ctrl, r0, r1) in enumerate(specs, start=1):
+        path = np.array([pos_of[src]] + ctrl, float)
+        d = centripetal_catmull_rom(path)
+        a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+        ss = np.linspace(0.0, a[-1], 10)
+        pts = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * t / a[-1])] for t in ss]
+        if tgt not in pos_of:
+            pos_of[tgt] = pts[-1][:3]
+            nodes.append({"id": tgt, "label": tlabel, "type": ttype, "region": region, "pos": pts[-1][:3]})
+        pts[-1][:3] = pos_of[tgt]
+        length = sum(np.linalg.norm(np.array(pts[i][:3]) - np.array(pts[i - 1][:3])) for i in range(1, len(pts)))
+        edges.append({"id": f"{prefix}{k:02d}", "source": src, "target": tgt, "vessel_name": name,
+                      "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral",
+                      "length_mm": r2(length), "radius_mm": r2((r0 + r1) / 2), "oxygenated": True, "centerline": pts})
+
+
+add_branches(ARCH, "ABE", "thorax")
+add_branches(ABD, "ABD", "abdomen")
 
 out = {"directed": True,
-       "metadata": {"system": "Aorta (thoracic and abdominal), systemic circulation", "units": "mm, mL/s",
+       "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
-                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending and abdominal radii are estimates",
+                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending, abdominal, branch radii are estimates",
                     "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120"]},
        "nodes": nodes, "edges": edges}
 dest = Path(__file__).parent / "data" / "aorta_centerline.json"

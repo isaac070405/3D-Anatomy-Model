@@ -1,10 +1,10 @@
 {
  "directed": true,
  "metadata": {
-  "system": "Aorta (thoracic and abdominal), systemic circulation",
+  "system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation",
   "units": "mm, mL/s",
   "coordinate_space": "world_mm",
-  "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending and abdominal radii are estimates",
+  "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending, abdominal, branch radii are estimates",
   "references": [
    "10.17106/jbr.37.162",
    "10.1002/jhbp.70120"
@@ -220,6 +220,94 @@
     150.0,
     1402.0,
     0.0
+   ]
+  },
+  {
+   "id": "CELIAC_BIF",
+   "label": "Celiac Trifurcation",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    30.0,
+    1108.0,
+    -8.0
+   ]
+  },
+  {
+   "id": "HEPATIC_BIF",
+   "label": "Gastroduodenal and Proper Hepatic Bifurcation",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    -30.0,
+    1104.0,
+    10.0
+   ]
+  },
+  {
+   "id": "SPLENIC_HILUM",
+   "label": "Splenic Hilum",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    125.0,
+    1124.0,
+    -40.0
+   ]
+  },
+  {
+   "id": "LGA_END",
+   "label": "Left Gastric Artery, Lesser Curvature",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    34.0,
+    1138.0,
+    -2.0
+   ]
+  },
+  {
+   "id": "SMA_END",
+   "label": "Superior Mesenteric Artery, Ileocolic End",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    2.0,
+    940.0,
+    32.0
+   ]
+  },
+  {
+   "id": "RENAL_HILUM_R",
+   "label": "Right Renal Hilum",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -53.6,
+    1051.5,
+    -50.7
+   ]
+  },
+  {
+   "id": "RENAL_HILUM_L",
+   "label": "Left Renal Hilum",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    53.6,
+    1065.5,
+    -50.7
+   ]
+  },
+  {
+   "id": "IMA_END",
+   "label": "Inferior Mesenteric Artery, Sigmoid End",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    30.0,
+    915.0,
+    -10.0
    ]
   }
  ],
@@ -1501,6 +1589,598 @@
      1402.0,
      0.0,
      4.0
+    ]
+   ]
+  },
+  {
+   "id": "ABD01",
+   "source": "AO_CELIAC",
+   "target": "CELIAC_BIF",
+   "vessel_name": "Celiac Trunk",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 27.23,
+   "radius_mm": 3.35,
+   "oxygenated": true,
+   "centerline": [
+    [
+     20.0,
+     1120.0,
+     -30.0,
+     3.5
+    ],
+    [
+     21.37,
+     1118.41,
+     -27.82,
+     3.47
+    ],
+    [
+     22.77,
+     1116.79,
+     -25.68,
+     3.43
+    ],
+    [
+     24.14,
+     1115.2,
+     -23.5,
+     3.4
+    ],
+    [
+     25.42,
+     1113.7,
+     -21.21,
+     3.37
+    ],
+    [
+     26.54,
+     1112.35,
+     -18.74,
+     3.33
+    ],
+    [
+     27.49,
+     1111.18,
+     -16.12,
+     3.3
+    ],
+    [
+     28.34,
+     1110.11,
+     -13.42,
+     3.27
+    ],
+    [
+     29.15,
+     1109.07,
+     -10.7,
+     3.23
+    ],
+    [
+     30.0,
+     1108.0,
+     -8.0,
+     3.2
+    ]
+   ]
+  },
+  {
+   "id": "ABD02",
+   "source": "CELIAC_BIF",
+   "target": "HEPATIC_BIF",
+   "vessel_name": "Common Hepatic Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 63.53,
+   "radius_mm": 2.35,
+   "oxygenated": true,
+   "centerline": [
+    [
+     30.0,
+     1108.0,
+     -8.0,
+     2.5
+    ],
+    [
+     23.77,
+     1106.49,
+     -5.05,
+     2.47
+    ],
+    [
+     17.52,
+     1105.0,
+     -2.12,
+     2.43
+    ],
+    [
+     11.0,
+     1103.86,
+     0.32,
+     2.4
+    ],
+    [
+     4.23,
+     1103.01,
+     2.13,
+     2.37
+    ],
+    [
+     -2.65,
+     1102.38,
+     3.61,
+     2.33
+    ],
+    [
+     -9.55,
+     1102.02,
+     5.01,
+     2.3
+    ],
+    [
+     -16.43,
+     1102.12,
+     6.59,
+     2.27
+    ],
+    [
+     -23.23,
+     1102.96,
+     8.29,
+     2.23
+    ],
+    [
+     -30.0,
+     1104.0,
+     10.0,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "ABD03",
+   "source": "CELIAC_BIF",
+   "target": "SPLENIC_HILUM",
+   "vessel_name": "Splenic Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 103.3,
+   "radius_mm": 2.25,
+   "oxygenated": true,
+   "centerline": [
+    [
+     30.0,
+     1108.0,
+     -8.0,
+     2.5
+    ],
+    [
+     41.44,
+     1108.69,
+     -8.61,
+     2.44
+    ],
+    [
+     52.83,
+     1109.69,
+     -9.64,
+     2.39
+    ],
+    [
+     63.91,
+     1111.73,
+     -11.81,
+     2.33
+    ],
+    [
+     74.72,
+     1114.37,
+     -14.62,
+     2.28
+    ],
+    [
+     85.33,
+     1116.99,
+     -18.14,
+     2.22
+    ],
+    [
+     95.67,
+     1119.09,
+     -22.64,
+     2.17
+    ],
+    [
+     105.58,
+     1120.82,
+     -28.17,
+     2.11
+    ],
+    [
+     115.26,
+     1122.39,
+     -34.14,
+     2.06
+    ],
+    [
+     125.0,
+     1124.0,
+     -40.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "ABD04",
+   "source": "CELIAC_BIF",
+   "target": "LGA_END",
+   "vessel_name": "Left Gastric Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 30.86,
+   "radius_mm": 1.4,
+   "oxygenated": true,
+   "centerline": [
+    [
+     30.0,
+     1108.0,
+     -8.0,
+     1.6
+    ],
+    [
+     30.48,
+     1111.32,
+     -7.28,
+     1.56
+    ],
+    [
+     30.96,
+     1114.63,
+     -6.56,
+     1.51
+    ],
+    [
+     31.44,
+     1117.95,
+     -5.84,
+     1.47
+    ],
+    [
+     31.9,
+     1121.28,
+     -5.15,
+     1.42
+    ],
+    [
+     32.34,
+     1124.61,
+     -4.49,
+     1.38
+    ],
+    [
+     32.76,
+     1127.96,
+     -3.85,
+     1.33
+    ],
+    [
+     33.18,
+     1131.31,
+     -3.23,
+     1.29
+    ],
+    [
+     33.59,
+     1134.65,
+     -2.62,
+     1.24
+    ],
+    [
+     34.0,
+     1138.0,
+     -2.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "ABD05",
+   "source": "AO_SMA",
+   "target": "SMA_END",
+   "vessel_name": "Superior Mesenteric Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 162.14,
+   "radius_mm": 3.25,
+   "oxygenated": true,
+   "centerline": [
+    [
+     17.11,
+     1085.0,
+     -30.26,
+     4.0
+    ],
+    [
+     14.07,
+     1067.56,
+     -26.74,
+     3.83
+    ],
+    [
+     11.01,
+     1050.11,
+     -23.29,
+     3.67
+    ],
+    [
+     8.36,
+     1032.81,
+     -18.9,
+     3.5
+    ],
+    [
+     6.6,
+     1015.87,
+     -12.95,
+     3.33
+    ],
+    [
+     5.53,
+     999.43,
+     -5.59,
+     3.17
+    ],
+    [
+     4.73,
+     984.54,
+     4.47,
+     3.0
+    ],
+    [
+     4.35,
+     972.4,
+     17.81,
+     2.83
+    ],
+    [
+     3.45,
+     957.39,
+     27.4,
+     2.67
+    ],
+    [
+     2.0,
+     940.0,
+     32.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "ABD06",
+   "source": "AO_RENAL",
+   "target": "RENAL_HILUM_R",
+   "vessel_name": "Right Renal Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 73.75,
+   "radius_mm": 2.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     14.74,
+     1058.0,
+     -30.18,
+     3.0
+    ],
+    [
+     8.08,
+     1058.14,
+     -34.96,
+     2.96
+    ],
+    [
+     1.48,
+     1058.33,
+     -39.83,
+     2.91
+    ],
+    [
+     -5.56,
+     1058.19,
+     -44.01,
+     2.87
+    ],
+    [
+     -13.36,
+     1057.24,
+     -46.23,
+     2.82
+    ],
+    [
+     -21.38,
+     1055.61,
+     -46.62,
+     2.78
+    ],
+    [
+     -29.43,
+     1054.08,
+     -46.93,
+     2.73
+    ],
+    [
+     -37.49,
+     1053.08,
+     -48.06,
+     2.69
+    ],
+    [
+     -45.54,
+     1052.29,
+     -49.38,
+     2.64
+    ],
+    [
+     -53.6,
+     1051.5,
+     -50.7,
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "ABD07",
+   "source": "AO_RENAL",
+   "target": "RENAL_HILUM_L",
+   "vessel_name": "Left Renal Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 45.33,
+   "radius_mm": 2.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     14.74,
+     1058.0,
+     -30.18,
+     3.0
+    ],
+    [
+     19.56,
+     1058.72,
+     -31.46,
+     2.96
+    ],
+    [
+     24.41,
+     1059.43,
+     -32.63,
+     2.91
+    ],
+    [
+     29.19,
+     1060.16,
+     -34.01,
+     2.87
+    ],
+    [
+     33.79,
+     1060.96,
+     -35.9,
+     2.82
+    ],
+    [
+     38.07,
+     1061.83,
+     -38.41,
+     2.78
+    ],
+    [
+     42.07,
+     1062.73,
+     -41.33,
+     2.73
+    ],
+    [
+     45.91,
+     1063.66,
+     -44.46,
+     2.69
+    ],
+    [
+     49.72,
+     1064.58,
+     -47.63,
+     2.64
+    ],
+    [
+     53.6,
+     1065.5,
+     -50.7,
+     2.6
+    ]
+   ]
+  },
+  {
+   "id": "ABD08",
+   "source": "AO_IMA",
+   "target": "IMA_END",
+   "vessel_name": "Inferior Mesenteric Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.41,
+   "radius_mm": 1.65,
+   "oxygenated": true,
+   "centerline": [
+    [
+     3.67,
+     945.0,
+     -23.88,
+     1.8
+    ],
+    [
+     6.81,
+     942.22,
+     -21.5,
+     1.77
+    ],
+    [
+     9.96,
+     939.54,
+     -19.01,
+     1.73
+    ],
+    [
+     13.11,
+     936.84,
+     -16.55,
+     1.7
+    ],
+    [
+     16.24,
+     933.97,
+     -14.26,
+     1.67
+    ],
+    [
+     19.32,
+     930.79,
+     -12.35,
+     1.63
+    ],
+    [
+     22.22,
+     927.14,
+     -11.13,
+     1.6
+    ],
+    [
+     24.89,
+     923.16,
+     -10.58,
+     1.57
+    ],
+    [
+     27.42,
+     919.06,
+     -10.34,
+     1.53
+    ],
+    [
+     30.0,
+     915.0,
+     -10.0,
+     1.5
     ]
    ]
   }
