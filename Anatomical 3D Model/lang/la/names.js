@@ -642,6 +642,7 @@ Epiglottic vallecula|Vallecula epiglottica|f
 Epiglottis|Epiglottis|f
 Erector spinae|Musculus erector spinae|m
 Esophageal hiatus|Hiatus oesophageus|m
+Ethmoid bone|Os ethmoidale|n
 Ethmoid bulla|Bulla ethmoidalis|f
 Extensor carpi radialis brevis|Musculus extensor carpi radialis brevis|m
 Extensor carpi radialis longus|Musculus extensor carpi radialis longus|m
@@ -824,6 +825,7 @@ Kidney|Ren|m
 Knee cartilage|Cartilago articularis genus|f
 Labial and buccal mucosa|Tunica mucosa labialis et buccalis|f
 Labial frenulum|Frenulum labii|n
+Lacrimal bone|Os lacrimale|n
 Lacrimal gland|Glandula lacrimalis|f
 Lacrimal nerve|Nervus lacrimalis|m
 Lactiferous ducts|Ductus lactiferi|m
@@ -1010,6 +1012,7 @@ Ovarian follicle|Folliculus ovaricus|m
 Ovary|Ovarium|n
 Oxygen diffuses|Oxygenium diffundit|n
 Palatine aponeurosis|Aponeurosis palatina|f
+Palatine bone|Os palatinum|n
 Palatine tonsil|Tonsilla palatina|f
 Palatoglossal arch|Arcus palatoglossus|m
 Palatoglossus|Musculus palatoglossus|m
