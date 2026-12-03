@@ -1,0 +1,30 @@
+name: publish anatomy-cardiovasc-network
+# Trusted publishing: no token is stored. Register this workflow on pypi.org first
+# (Account settings > Publishing > pending publisher: owner isaac070405, repo 3D-Anatomy-Model,
+# workflow publish-anatomy-cardiovasc.yml, environment pypi).
+on:
+  push:
+    tags: ["anatomy-cardiovasc-v*"]
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install build twine pytest ./anatomy-cardiovasc-network
+      - run: pytest anatomy-cardiovasc-network/tests
+      - run: python -m build anatomy-cardiovasc-network
+      - run: twine check anatomy-cardiovasc-network/dist/*
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: anatomy-cardiovasc-network/dist/ }
+  publish:
+    needs: test-and-build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist/ }
+      - uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,12 +8,27 @@ version = "0.1.0"
 description = "Research-sourced cardiovascular vessel graph for the 3D Anatomy Model, with figure and 3D mesh export code"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "See ../LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "isaac070405" }]
+keywords = ["anatomy", "cardiovascular", "vascular network", "three.js", "blender", "graph"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
 dependencies = ["numpy", "matplotlib", "networkx", "scipy", "plotly", "trimesh"]
 
 [project.optional-dependencies]
 png = ["kaleido"]          # PNG copies of the Plotly figures; needs a Chrome or Chromium binary
 test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/isaac070405/3D-Anatomy-Model"
+Issues = "https://github.com/isaac070405/3D-Anatomy-Model/issues"
+Documentation = "https://github.com/isaac070405/3D-Anatomy-Model/tree/main/anatomy-cardiovasc-network"
 
 [project.scripts]
 anatomy-cardiovasc = "anatomy_cardiovasc_network.cli:main"
