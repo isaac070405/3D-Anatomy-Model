@@ -61,17 +61,21 @@ def s_at_y(y):
     return float(arc[i] + f * seg[i])
 
 
+# Literature anchors (Xu et al. 2023, J Biorheol 37(2):162-169, doi 10.17106/jbr.37.162, Fig. 1, model built from published aortic dimensions):
+# annulus D 22.0 mm, ascending aorta D 25.4 mm, distal arch D 21.3 mm, coronary orifices 15 mm above the annulus,
+# left coronary D 4.5 mm, right coronary D 4.0 mm, annulus to brachiocephalic centerline 49.6 mm, arch centerline 102.3 mm.
+CORONARY = [("AO_RCA_OSTIUM", "Right Coronary Ostium", 15.0, 2.0), ("AO_LCA_OSTIUM", "Left Coronary Ostium", 15.0, 2.25)]
 # landmarks: id, label, type, region, arc position (mm), lumen radius (mm)
 s_stj = 25.0                                              # sinotubular junction, 25 mm above the valve plane
 s_br, s_lc, s_ls = (s_nearest(BRANCH_PTS[k]) for k in ("AO_BRACHIO", "AO_LCCA", "AO_LSA"))
 s_isth = s_ls + 20.0                                      # isthmus, just beyond the ligamentum arteriosum
 L = [
-    ("AO_VALVE", "Aortic Valve Annulus", "junction", "thorax", 0.0, 11.5),
-    ("AO_STJ", "Sinotubular Junction", "junction", "thorax", s_stj, 14.0),
-    ("AO_BRACHIO", "Brachiocephalic Trunk Origin", "bifurcation", "thorax", s_br, 14.5),
-    ("AO_LCCA", "Left Common Carotid Origin", "bifurcation", "thorax", s_lc, 13.5),
-    ("AO_LSA", "Left Subclavian Origin", "bifurcation", "thorax", s_ls, 12.5),
-    ("AO_ISTHMUS", "Aortic Isthmus", "junction", "thorax", s_isth, 11.0),
+    ("AO_VALVE", "Aortic Valve Annulus", "junction", "thorax", 0.0, 11.0),
+    ("AO_STJ", "Sinotubular Junction", "junction", "thorax", s_stj, 12.7),
+    ("AO_BRACHIO", "Brachiocephalic Trunk Origin", "bifurcation", "thorax", s_br, 12.7),
+    ("AO_LCCA", "Left Common Carotid Origin", "bifurcation", "thorax", s_lc, 12.0),
+    ("AO_LSA", "Left Subclavian Origin", "bifurcation", "thorax", s_ls, 11.3),
+    ("AO_ISTHMUS", "Aortic Isthmus", "junction", "thorax", s_isth, 10.65),
     ("AO_HIATUS", "Aortic Hiatus (T12)", "junction", "abdomen", s_at_y(1135), 10.5),
     ("AO_CELIAC", "Celiac Trunk Origin", "bifurcation", "abdomen", s_at_y(1120), 10.2),
     ("AO_SMA", "Superior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(1085), 10.0),
@@ -83,7 +87,7 @@ assert all(L[i][4] < L[i + 1][4] for i in range(len(L) - 1)), "landmarks out of 
 
 # (edge name, from id, to id, extra radius knots as (mm from edge start, radius mm))
 EDGES = [
-    ("Aortic Root (Sinuses of Valsalva)", "AO_VALVE", "AO_STJ", [(10.0, 16.5)]),   # sinus bulge, diameter 33 mm
+    ("Aortic Root (Sinuses of Valsalva)", "AO_VALVE", "AO_STJ", [(10.0, 15.0)]),   # sinus bulge, estimate (about 1.36 x annulus radius), not from a source
     ("Ascending Aorta", "AO_STJ", "AO_BRACHIO", []),
     ("Aortic Arch, Proximal", "AO_BRACHIO", "AO_LCCA", []),
     ("Aortic Arch, Middle", "AO_LCCA", "AO_LSA", []),
@@ -104,6 +108,9 @@ def r2(v):
 
 
 nodes = [{"id": n[0], "label": n[1], "type": n[2], "region": n[3], "pos": [r2(c) for c in at(n[4])]} for n in L]
+for cid, clabel, cs, cr in CORONARY:
+    nodes.append({"id": cid, "label": clabel, "type": "bifurcation", "region": "thorax",
+                  "pos": [r2(c) for c in at(cs)], "branch_radius_mm": cr})
 edges = []
 for k, (name, a, b, knots) in enumerate(EDGES, start=1):
     sa, sb = byid[a][4], byid[b][4]
@@ -121,7 +128,8 @@ for k, (name, a, b, knots) in enumerate(EDGES, start=1):
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal), systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
-                    "source": "path from anatomy-part1.js AP spline; radii from adult literature at landmarks"},
+                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending and abdominal radii are estimates",
+                    "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120"]},
        "nodes": nodes, "edges": edges}
 dest = Path(__file__).parent / "data" / "aorta_centerline.json"
 dest.write_text(json.dumps(out, indent=1))

@@ -84,3 +84,12 @@ if (hits.length) {
   console.log(v.vessel_name, v.circuit, `${v.radius_mm} mm`);
 }
 ```
+
+## Sources
+
+| Source | Used for |
+| :--- | :--- |
+| Xu et al. 2023, J Biorheol 37(2):162-169, [10.17106/jbr.37.162](https://doi.org/10.17106/jbr.37.162) | Aortic root, ascending and arch radii (annulus D 22.0, ascending D 25.4, distal arch D 21.3 mm), coronary ostia (15 mm above annulus, D 4.5 left, 4.0 right), reference lengths (annulus to brachiocephalic 49.6 mm, arch 102.3 mm). |
+| Muro, Nimura and Akita 2026, J Hepatobiliary Pancreat Sci 33(8):596-604, [10.1002/jhbp.70120](https://doi.org/10.1002/jhbp.70120) | Celiac trunk and SMA branching. Adachi Type I (Form 1, 55.6% of 252 cadavers): celiac trunk gives the common hepatic, splenic and left gastric arteries, and the SMA arises separately. Build this as the default topology. |
+
+Descending and abdominal aortic radii, and the sinus bulge (15.0 mm), are estimates with no source yet.
