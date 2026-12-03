@@ -202,3 +202,19 @@ Paths are the viewer's portal vein splines (anatomy-part1.js). Edges use `vessel
 | Stamm 2016, Abdom Radiol, [10.1007/s00261-016-0785-9](https://doi.org/10.1007/s00261-016-0785-9), abstract only | CT, 191 healthy adults. Main portal vein 15.5 +/- 1.9 mm, above the old 13 mm limit. | Consistent with the MRI value. |
 
 All three radii are sourced, so this system has no estimates. The splenic vein is 204 mm in the model, which is about the adult length range, and the portal vein is 87 mm.
+
+### Vein sources, stage 5 (cardiac veins)
+
+Paths are the viewer's cardiac vein splines (anatomy-part1.js). The great cardiac vein runs from the apex to the coronary sinus start, the middle cardiac vein joins the coronary sinus, and the coronary sinus ends at the right atrium coronary sinus orifice node `RA_CS_ORIFICE`.
+
+| Source | Finding | Use |
+|---|---|---|
+| Malago 2012, Eur J Radiol, [10.1016/j.ejrad.2012.03.007](https://doi.org/10.1016/j.ejrad.2012.03.007), abstract only | 64-slice CT angiography, 301 patients. Coronary sinus mean D 8.7 mm without heart failure (276 patients), 9.93 mm with heart failure. | Coronary sinus r 4.35 mm. |
+| Kulkarni 2022, Cureus, [10.7759/cureus.23460](https://doi.org/10.7759/cureus.23460), PMC abstract | 52 fixed adult hearts. Great cardiac vein mean length 67.77 mm, width 2.76 mm. | Great cardiac vein r 1.38 mm. |
+| Ichikawa 2020, Jpn J Radiol, [10.1007/s11604-020-01013-4](https://doi.org/10.1007/s11604-020-01013-4), abstract only | CT, 120 adults with normal venae cavae. Coronary sinus D 6.8 mm. | Lower value than 8.7 mm. Method and population differ, so 8.7 mm is kept. |
+
+Estimate: middle cardiac vein r 1.2 mm. The radius steps from 1.38 to 4.35 mm at the coronary sinus start because the two sources use different methods (fixed hearts against CT). The viewer's great cardiac vein is 229 mm long against the cadaver mean of 68 mm, the same mismatch as the viewer's left anterior descending and circumflex arteries. Not modelled: anterior, posterior and left marginal cardiac veins, the small cardiac vein, Thebesian veins and the oblique vein of the left atrium, because the viewer draws no path for them.
+
+## Venous summary
+
+The vein graph holds 125 edges (about 15,700 mm) from five stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system and coronary sinus. All other vein radii are labelled estimates. Not modelled: hepatic, lumbar, hemiazygos and inferior mesenteric veins, the cerebral veins, the right and left portal branches, and the minor cardiac veins.

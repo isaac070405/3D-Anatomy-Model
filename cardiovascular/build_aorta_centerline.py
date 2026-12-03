@@ -775,10 +775,27 @@ vein_edge("VPV03", "Portal Vein", [[-8, 1000, -12], [-20, 1030, 0], [-32, 1055, 
           "PORTAL_CONFLUENCE", "PORTA_HEPATIS", "abdomen", 7.9, 8.2, vtype="portal_vein", circuit="hepatic_portal")
 
 
+
+# ---- veins, stage 5: cardiac veins (viewer paths, anatomy-part1.js lines 767 to 769, mm) ----
+# Sourced radii: coronary sinus mean D 8.7 mm in 276 patients without heart failure (64-slice CT angiography, 10.1016/j.ejrad.2012.03.007);
+# great cardiac vein mean width 2.76 mm in 52 fixed adult hearts (cadaver, 10.7759/cureus.23460). The two methods differ, so radius steps from 1.38 to 4.35 at the junction.
+# Middle cardiac vein radius is an estimate. The anterior interventricular vein is the great cardiac vein's first segment here.
+vein_node("GCV_START", "Great Cardiac Vein Start, Apex", "junction", "thorax", [56, 1170, 76])
+vein_node("CS_START", "Coronary Sinus Start, Great Cardiac Vein Junction", "bifurcation", "thorax", [50, 1256, -4])
+vein_node("MCV_START", "Middle Cardiac Vein Start, Apex", "junction", "thorax", [30, 1165, 20])
+vein_node("RA_CS_ORIFICE", "Right Atrium, Coronary Sinus Orifice", "junction", "thorax", [-20, 1236, 30])
+vein_edge("VCV01", "Great Cardiac Vein", [[56, 1170, 76], [40, 1200, 90], [28, 1232, 95], [24, 1268, 90], [34, 1290, 60], [60, 1274, 26], [50, 1256, -4]],
+          "GCV_START", "CS_START", "thorax", 1.38, 1.38)
+vein_edge("VCV02", "Coronary Sinus", [[50, 1256, -4], [20, 1260, -8], [-10, 1248, 8], [-20, 1236, 30]],
+          "CS_START", "RA_CS_ORIFICE", "thorax", 4.35, 4.35)
+split_edge("VCV02", [12, 1252, -6], "MCV_JOIN", "Coronary Sinus at the Middle Cardiac Vein", "thorax")
+vein_edge("VCV03", "Middle Cardiac Vein", [[30, 1165, 20], [20, 1200, -4], [12, 1250, -6]], "MCV_START", "MCV_JOIN", "thorax", 1.2, 1.2)
+
+
 out = {"directed": True,
-       "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
+       "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal and cardiac veins), edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
-                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending, abdominal, branch and arm radii are estimates",
+                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending, abdominal, branch and arm radii are estimates",
                     "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120"]},
        "nodes": nodes, "edges": edges}
 dest = Path(__file__).parent / "data" / "aorta_centerline.json"
