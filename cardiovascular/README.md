@@ -93,3 +93,16 @@ if (hits.length) {
 | Muro, Nimura and Akita 2026, J Hepatobiliary Pancreat Sci 33(8):596-604, [10.1002/jhbp.70120](https://doi.org/10.1002/jhbp.70120) | Celiac trunk and SMA branching. Adachi Type I (Form 1, 55.6% of 252 cadavers): celiac trunk gives the common hepatic, splenic and left gastric arteries, and the SMA arises separately. Build this as the default topology. |
 
 Descending and abdominal aortic radii, all branch radii (arch and visceral), and the sinus bulge (15.0 mm) are estimates with no source yet. Visceral branches (celiac Adachi Type I, SMA, renals, IMA) are in `data/aorta_centerline.json` as edges `ABD01` to `ABD08`; paths follow the viewer and end at the viewer kidney hilum. Upper-limb arteries are edges `ARL01` to `ARL10` (left) and `ARR01` to `ARR10` (right, x-mirrored): axillary, brachial, radial, ulnar, interosseous and both palmar arches. Their radii are estimates. Recurrent, collateral and digital branches are not modelled.
+
+### Literature checked for radii (PubMed, abstracts only)
+
+| Paper | Finding | Status in this model |
+|---|---|---|
+| Framingham CT, Am J Cardiol 2013, [10.1016/j.amjcard.2013.01.306](https://doi.org/10.1016/j.amjcard.2013.01.306) | Descending thoracic aorta D 25.8 mm (men), 23.1 (women); infrarenal 19.3 and 16.7; lower abdominal 18.7 and 16.0. | Not applied. Model descending D 21.3 mm sits below it. Unclear whether FHS used outer or inner diameter. |
+| Infrarenal aorta, ultrasound, Ann Vasc Surg 2023, [10.1016/j.avsg.2022.12.087](https://doi.org/10.1016/j.avsg.2022.12.087) | Inner diameter 17.9 mm (men), 15.3 (women), age 65. | Consistent with the model (D 17.6 to 16.0 mm, infrarenal and distal). |
+| Infrarenal aorta, CT, Chinese adults, Ann Vasc Surg 2019, [10.1016/j.avsg.2019.05.030](https://doi.org/10.1016/j.avsg.2019.05.030) | Inner diameter 16.5 mm (men), 14.5 (women); common iliac 9.8 and 8.6. | Consistent. Iliacs not modelled yet. |
+| Renal artery CTA, J Vasc Interv Radiol 2007, [10.1016/j.jvir.2007.04.030](https://doi.org/10.1016/j.jvir.2007.04.030) | Distal main renal artery D 5.6 mm (right), 6.0 (left); length 44.9 and 39.9 mm. | Radius 3.0 to 2.6 fits. Lengths are 73.8 and 45.3 mm in the model (right is too long). |
+| Radial vs ulnar, Ann Thorac Surg 2003, [10.1016/S0003-4975(02)04557-5](https://doi.org/10.1016/S0003-4975(02)04557-5) | Radial artery 28% (right) and 26% (left) larger than ulnar at the wrist, 24 cadavers. | Applied: wrist radii radial 1.3, ulnar 1.0 mm. |
+| Splanchnic and renal origins, Eur J Vasc Endovasc Surg 2015, [10.1016/j.ejvs.2014.10.005](https://doi.org/10.1016/j.ejvs.2014.10.005) | Ostial diameters and spacing of celiac, SMA, renals on 150 CTAs. | Values are in the full text only. Not read yet. |
+
+No paper was found for brachiocephalic, carotid, subclavian, axillary, brachial or interosseous radii.

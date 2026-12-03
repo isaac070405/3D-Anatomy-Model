@@ -186,6 +186,7 @@ add_branches(ABD, "ABD", "abdomen")
 # ---- upper-limb arteries beyond the subclavians: left-arm paths from anatomy-part1.js (viewer metres x1000), right arm mirrored in x ----
 # (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
 ARM = [
+    # wrist radii keep radial 27% larger than ulnar (Jelicic-type cadaver angiograms, PMID 12645711: 28% right, 26% left)
     ("Axillary Artery", "SCA_END", "AXA_END", "Axillary Artery, Teres Major Border", "junction",
      [[146, 1386, 12], [172, 1368, 22], [190, 1340, 16], [204, 1310, 20]], 4.0, 3.6),
     ("Brachial Artery", "AXA_END", "BRACH_BIF", "Brachial Bifurcation, Cubital Fossa", "bifurcation",
@@ -193,10 +194,10 @@ ARM = [
     ("Ulnar Artery, Proximal", "BRACH_BIF", "ULN_CIA", "Common Interosseous Origin", "bifurcation",
      [[234, 1035, 22]], 1.7, 1.6),
     ("Ulnar Artery, Distal", "ULN_CIA", "ULN_END", "Ulnar Artery, Wrist", "bifurcation",
-     [[234, 1000, 18], [240, 950, 18], [248, 900, 20], [256, 866, 26], [262, 848, 40], [264, 832, 36]], 1.6, 1.3),
+     [[234, 1000, 18], [240, 950, 18], [248, 900, 20], [256, 866, 26], [262, 848, 40], [264, 832, 36]], 1.6, 1.0),
     ("Radial Artery", "BRACH_BIF", "RAD_END", "Radial Artery, Deep Palmar Arch Origin", "bifurcation",
      [[244, 1020, 26], [250, 980, 24], [257, 930, 25], [274, 890, 28], [279, 862, 31], [285, 850, 30], [294, 840, 22],
-      [296, 828, 10], [290, 814, 2], [290, 804, 6], [290, 798, 14]], 1.5, 1.1),
+      [296, 828, 10], [290, 814, 2], [290, 804, 6], [290, 798, 14]], 1.6, 1.3),
     ("Common Interosseous Artery", "ULN_CIA", "CIA_BIF", "Common Interosseous Bifurcation", "bifurcation",
      [[238, 1025, 16], [242, 1020, 12]], 1.0, 0.9),
     ("Anterior Interosseous Artery", "CIA_BIF", "AIA_END", "Anterior Interosseous Artery, Pronator Quadratus", "junction",
