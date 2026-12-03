@@ -108,3 +108,14 @@ Descending and abdominal aortic radii, all branch radii (arch and visceral), and
 | Mazzaccaro et al., Eur J Vasc Endovasc Surg 2015, [10.1016/j.ejvs.2014.10.005](https://doi.org/10.1016/j.ejvs.2014.10.005), full text read | 50 non-dilated thoracoabdominal aortas on CTA (median age under 74, 40% women). Median ostial diameter: celiac 7.2, SMA 7.3, right renal 5.4, left renal 5.4 mm. Median spacing: celiac to SMA 15.0, SMA to right renal 12.2, SMA to left renal 15.0 mm; right and left renal to bifurcation 91.2 and 90.0 mm. | Ostial radii applied (3.6, 3.65, 2.7, 2.7 mm). Spacing does not match the model: celiac to SMA is 35 mm, SMA to renals 27 mm, renals to bifurcation about 159 mm along the path. |
 
 No paper was found for brachiocephalic, carotid, subclavian, axillary, brachial or interosseous radii.
+
+### Head and neck sources (PubMed abstracts only)
+
+| Paper | Finding | Status in this model |
+|---|---|---|
+| Reference carotid diameters, Nigerian adults, Folia Morphol 2021, [10.5603/FM.a2021.0062](https://doi.org/10.5603/FM.a2021.0062) | 104 healthy adults (mean age 28). Lumen D: common carotid 6.1 mm, internal 6.0, external 4.9. | Applied: common carotid r 3.05, internal carotid start 3.0, external carotid start 2.45 mm. Replaces the earlier arch estimate of 4.2 mm. |
+| Carotid ultrasound, healthy adults, J Med Assoc Thai or similar (PMID 17203830, no DOI listed) | 123 adults (mean age 35.7). Common carotid lumen D 5.78 (left), 5.86 mm (right). | Consistent with the value above. |
+| Maxillary to MCA bypass cadaver study, J Craniofac Surg 2015, [10.1097/SCS.0000000000001521](https://doi.org/10.1097/SCS.0000000000001521) | 20 sides. Outer D: maxillary artery 2.60 mm, superficial temporal trunk 1.70. | Applied as outer radii (1.3 and 0.85 mm). Lumen radii are smaller. |
+| Basilar artery morphometry, Asian J Neurosurg 2018, [10.4103/ajns.AJNS_321_16](https://doi.org/10.4103/ajns.AJNS_321_16) | 38 fixed brains. Basilar length 25.58 mm, external D 3.05 mm. | Applied as outer radius 1.5 mm. Model basilar length 29.6 mm. |
+
+No source found yet for vertebral, middle, anterior and posterior cerebral, communicating, facial, lingual, occipital and superior thyroid radii. Circle of Willis paths are the viewer's, joined into a graph: PCA P1 and P2 split at the posterior communicating junction (viewer PCA path bent to meet it), anterior communicating artery directed right to left (flow runs either way).

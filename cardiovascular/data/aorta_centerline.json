@@ -311,6 +311,358 @@
    ]
   },
   {
+   "id": "VA_ORIGIN_R",
+   "label": "Right Vertebral Artery Origin",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    -50.23,
+    1430.4,
+    11.4
+   ]
+  },
+  {
+   "id": "VA_ORIGIN_L",
+   "label": "Left Vertebral Artery Origin",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    54.84,
+    1413.25,
+    0.83
+   ]
+  },
+  {
+   "id": "ICA_END_L",
+   "label": "Internal Carotid Terminus (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    12.0,
+    1615.0,
+    30.0
+   ]
+  },
+  {
+   "id": "ECA_BR_L",
+   "label": "External Carotid, Lingual Facial Occipital Origin (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    30.0,
+    1538.0,
+    25.0
+   ]
+  },
+  {
+   "id": "ECA_END_L",
+   "label": "External Carotid Terminus (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    58.0,
+    1600.0,
+    -8.0
+   ]
+  },
+  {
+   "id": "STH_END_L",
+   "label": "Superior Thyroid Artery, Thyroid Apex (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    17.0,
+    1489.0,
+    11.0
+   ]
+  },
+  {
+   "id": "LING_END_L",
+   "label": "Lingual Artery, Tongue (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    8.0,
+    1550.0,
+    55.0
+   ]
+  },
+  {
+   "id": "FAC_END_L",
+   "label": "Facial Artery, Angular End (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    14.0,
+    1625.0,
+    86.0
+   ]
+  },
+  {
+   "id": "OCC_END_L",
+   "label": "Occipital Artery, Scalp (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    40.0,
+    1610.0,
+    -80.0
+   ]
+  },
+  {
+   "id": "STA_END_L",
+   "label": "Superficial Temporal Artery, Frontal End (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    76.0,
+    1690.0,
+    30.0
+   ]
+  },
+  {
+   "id": "MAX_END_L",
+   "label": "Maxillary Artery, Pterygopalatine End (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    34.0,
+    1610.0,
+    30.0
+   ]
+  },
+  {
+   "id": "VB_JUNC",
+   "label": "Vertebrobasilar Junction",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    0.0,
+    1592.0,
+    -4.0
+   ]
+  },
+  {
+   "id": "MCA_END_L",
+   "label": "Middle Cerebral Artery, Lateral Fissure (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    42.0,
+    1628.0,
+    30.0
+   ]
+  },
+  {
+   "id": "ACOM_JUNC_L",
+   "label": "Anterior Communicating Junction (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    6.0,
+    1622.0,
+    40.0
+   ]
+  },
+  {
+   "id": "ACA_END_L",
+   "label": "Anterior Cerebral Artery, Callosal End (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    4.0,
+    1665.0,
+    45.0
+   ]
+  },
+  {
+   "id": "PCOM_JUNC_L",
+   "label": "Posterior Communicating Junction (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    8.0,
+    1621.0,
+    6.0
+   ]
+  },
+  {
+   "id": "PCA_END_L",
+   "label": "Posterior Cerebral Artery, Occipital End (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    22.0,
+    1630.0,
+    -16.0
+   ]
+  },
+  {
+   "id": "BASILAR_TIP",
+   "label": "Basilar Tip",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    0.0,
+    1618.0,
+    10.0
+   ]
+  },
+  {
+   "id": "ICA_END_R",
+   "label": "Internal Carotid Terminus (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -12.0,
+    1615.0,
+    30.0
+   ]
+  },
+  {
+   "id": "ECA_BR_R",
+   "label": "External Carotid, Lingual Facial Occipital Origin (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -30.0,
+    1538.0,
+    25.0
+   ]
+  },
+  {
+   "id": "ECA_END_R",
+   "label": "External Carotid Terminus (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -58.0,
+    1600.0,
+    -8.0
+   ]
+  },
+  {
+   "id": "STH_END_R",
+   "label": "Superior Thyroid Artery, Thyroid Apex (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -17.0,
+    1489.0,
+    11.0
+   ]
+  },
+  {
+   "id": "LING_END_R",
+   "label": "Lingual Artery, Tongue (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -8.0,
+    1550.0,
+    55.0
+   ]
+  },
+  {
+   "id": "FAC_END_R",
+   "label": "Facial Artery, Angular End (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -14.0,
+    1625.0,
+    86.0
+   ]
+  },
+  {
+   "id": "OCC_END_R",
+   "label": "Occipital Artery, Scalp (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -40.0,
+    1610.0,
+    -80.0
+   ]
+  },
+  {
+   "id": "STA_END_R",
+   "label": "Superficial Temporal Artery, Frontal End (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -76.0,
+    1690.0,
+    30.0
+   ]
+  },
+  {
+   "id": "MAX_END_R",
+   "label": "Maxillary Artery, Pterygopalatine End (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -34.0,
+    1610.0,
+    30.0
+   ]
+  },
+  {
+   "id": "MCA_END_R",
+   "label": "Middle Cerebral Artery, Lateral Fissure (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -42.0,
+    1628.0,
+    30.0
+   ]
+  },
+  {
+   "id": "ACOM_JUNC_R",
+   "label": "Anterior Communicating Junction (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -6.0,
+    1622.0,
+    40.0
+   ]
+  },
+  {
+   "id": "ACA_END_R",
+   "label": "Anterior Cerebral Artery, Callosal End (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -4.0,
+    1665.0,
+    45.0
+   ]
+  },
+  {
+   "id": "PCOM_JUNC_R",
+   "label": "Posterior Communicating Junction (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -8.0,
+    1621.0,
+    6.0
+   ]
+  },
+  {
+   "id": "PCA_END_R",
+   "label": "Posterior Cerebral Artery, Occipital End (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -22.0,
+    1630.0,
+    -16.0
+   ]
+  },
+  {
    "id": "AXA_END_L",
    "label": "Axillary Artery, Teres Major Border (left)",
    "type": "junction",
@@ -1525,81 +1877,81 @@
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
    "length_mm": 108.95,
-   "radius_mm": 4.05,
+   "radius_mm": 3.0,
    "oxygenated": true,
    "centerline": [
     [
      -8.0,
      1420.0,
      22.0,
-     4.2
+     3.05
     ],
     [
      -10.43,
      1431.84,
      21.28,
-     4.17
+     3.04
     ],
     [
      -12.88,
      1443.67,
      20.53,
-     4.13
+     3.03
     ],
     [
      -15.2,
      1455.54,
      20.05,
-     4.1
+     3.02
     ],
     [
      -17.24,
      1467.47,
      20.08,
-     4.07
+     3.01
     ],
     [
      -19.05,
      1479.43,
      20.5,
-     4.03
+     2.99
     ],
     [
      -20.75,
      1491.4,
      21.25,
-     4.0
+     2.98
     ],
     [
      -22.49,
      1503.32,
      22.36,
-     3.97
+     2.97
     ],
     [
      -24.25,
      1515.18,
      24.09,
-     3.93
+     2.96
     ],
     [
      -26.0,
      1527.0,
      26.0,
-     3.9
+     2.95
     ]
    ]
   },
   {
-   "id": "ABE03",
+   "id": "ABE03A",
    "source": "BCT_BIF",
-   "target": "SCA_END_R",
+   "target": "VA_ORIGIN_R",
    "vessel_name": "Right Subclavian Artery",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 150.98,
-   "radius_mm": 4.5,
+   "length_mm": 45.36,
+   "radius_mm": 4.85,
    "oxygenated": true,
    "centerline": [
     [
@@ -1609,52 +1961,90 @@
      5.0
     ],
     [
-     -22.89,
-     1425.6,
-     16.63,
-     4.89
+     -14.66,
+     1422.6,
+     19.53,
+     4.95
     ],
     [
-     -38.48,
-     1429.83,
-     12.25,
-     4.78
+     -21.38,
+     1425.1,
+     17.12,
+     4.9
     ],
     [
-     -55.19,
-     1430.25,
-     11.38,
-     4.67
+     -28.25,
+     1427.33,
+     14.88,
+     4.85
     ],
     [
-     -71.87,
-     1428.53,
-     12.21,
-     4.56
+     -35.28,
+     1429.25,
+     12.88,
+     4.8
     ],
     [
-     -88.35,
-     1425.38,
-     12.14,
-     4.44
+     -42.68,
+     1430.26,
+     11.74,
+     4.75
     ],
     [
-     -104.32,
-     1420.71,
-     9.98,
-     4.33
+     -50.23,
+     1430.4,
+     11.4,
+     4.7
+    ]
+   ]
+  },
+  {
+   "id": "ABE03B",
+   "source": "VA_ORIGIN_R",
+   "target": "SCA_END_R",
+   "vessel_name": "Right Subclavian Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 105.66,
+   "radius_mm": 4.35,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -50.23,
+     1430.4,
+     11.4,
+     4.7
     ],
     [
-     -119.67,
-     1414.71,
-     6.83,
-     4.22
+     -67.77,
+     1429.1,
+     12.03,
+     4.59
     ],
     [
-     -134.78,
-     1408.25,
-     3.33,
-     4.11
+     -85.12,
+     1426.12,
+     12.3,
+     4.46
+    ],
+    [
+     -101.99,
+     1421.49,
+     10.37,
+     4.35
+    ],
+    [
+     -118.17,
+     1415.32,
+     7.16,
+     4.23
+    ],
+    [
+     -134.03,
+     1408.57,
+     3.5,
+     4.12
     ],
     [
      -150.0,
@@ -1673,81 +2063,81 @@
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
    "length_mm": 141.58,
-   "radius_mm": 4.05,
+   "radius_mm": 3.0,
    "oxygenated": true,
    "centerline": [
     [
      21.54,
      1385.68,
      19.58,
-     4.2
+     3.05
     ],
     [
      22.44,
      1401.36,
      20.46,
-     4.17
+     3.04
     ],
     [
      23.33,
      1417.04,
      21.34,
-     4.13
+     3.03
     ],
     [
      24.13,
      1432.73,
      22.13,
-     4.1
+     3.02
     ],
     [
      24.88,
      1448.43,
      22.78,
-     4.07
+     3.01
     ],
     [
      25.54,
      1464.14,
      23.38,
-     4.03
+     2.99
     ],
     [
      26.0,
      1479.85,
      23.99,
-     4.0
+     2.98
     ],
     [
      26.14,
      1495.57,
      24.65,
-     3.97
+     2.97
     ],
     [
      26.07,
      1511.28,
      25.33,
-     3.93
+     2.96
     ],
     [
      26.0,
      1527.0,
      26.0,
-     3.9
+     2.95
     ]
    ]
   },
   {
-   "id": "ABE05",
+   "id": "ABE05A",
    "source": "AO_LSA",
-   "target": "SCA_END_L",
+   "target": "VA_ORIGIN_L",
    "vessel_name": "Left Subclavian Artery",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 141.17,
-   "radius_mm": 4.5,
+   "length_mm": 36.11,
+   "radius_mm": 4.87,
    "oxygenated": true,
    "centerline": [
     [
@@ -1757,52 +2147,90 @@
      5.0
     ],
     [
-     40.14,
-     1399.39,
-     -0.33,
-     4.89
+     34.69,
+     1391.37,
+     -0.04,
+     4.96
     ],
     [
-     50.94,
-     1410.64,
-     0.12,
-     4.78
+     37.95,
+     1396.43,
+     -0.27,
+     4.92
     ],
     [
-     64.45,
-     1418.04,
-     3.15,
-     4.67
+     41.61,
+     1401.2,
+     -0.34,
+     4.87
     ],
     [
-     78.8,
-     1423.28,
-     6.86,
-     4.56
+     45.58,
+     1405.73,
+     -0.32,
+     4.83
     ],
     [
-     94.0,
-     1426.01,
-     9.64,
-     4.44
+     49.95,
+     1409.85,
+     -0.01,
+     4.79
     ],
     [
-     109.46,
-     1424.04,
-     9.4,
-     4.33
+     54.84,
+     1413.25,
+     0.83,
+     4.75
+    ]
+   ]
+  },
+  {
+   "id": "ABE05B",
+   "source": "VA_ORIGIN_L",
+   "target": "SCA_END_L",
+   "vessel_name": "Left Subclavian Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 105.01,
+   "radius_mm": 4.37,
+   "oxygenated": true,
+   "centerline": [
+    [
+     54.84,
+     1413.25,
+     0.83,
+     4.75
     ],
     [
-     123.47,
-     1417.49,
-     6.69,
-     4.22
+     70.33,
+     1420.51,
+     4.7,
+     4.62
     ],
     [
-     136.59,
-     1409.54,
-     3.23,
-     4.11
+     86.77,
+     1425.18,
+     8.58,
+     4.5
+    ],
+    [
+     104.14,
+     1425.25,
+     9.79,
+     4.37
+    ],
+    [
+     120.32,
+     1419.2,
+     7.42,
+     4.25
+    ],
+    [
+     135.05,
+     1410.46,
+     3.63,
+     4.12
     ],
     [
      150.0,
@@ -2401,6 +2829,2522 @@
      915.0,
      -10.0,
      1.5
+    ]
+   ]
+  },
+  {
+   "id": "HNL01",
+   "source": "CCA_BIF_L",
+   "target": "ICA_END_L",
+   "vessel_name": "Internal Carotid Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 99.51,
+   "radius_mm": 2.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     26.0,
+     1527.0,
+     26.0,
+     3.0
+    ],
+    [
+     26.0,
+     1537.54,
+     22.45,
+     2.89
+    ],
+    [
+     26.0,
+     1548.03,
+     18.76,
+     2.78
+    ],
+    [
+     26.2,
+     1557.89,
+     13.67,
+     2.67
+    ],
+    [
+     25.98,
+     1568.17,
+     10.02,
+     2.56
+    ],
+    [
+     24.13,
+     1577.36,
+     15.66,
+     2.44
+    ],
+    [
+     21.79,
+     1585.8,
+     22.48,
+     2.33
+    ],
+    [
+     19.16,
+     1595.08,
+     28.02,
+     2.22
+    ],
+    [
+     16.03,
+     1604.92,
+     31.99,
+     2.11
+    ],
+    [
+     12.0,
+     1615.0,
+     30.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "HNL02",
+   "source": "CCA_BIF_L",
+   "target": "ECA_BR_L",
+   "vessel_name": "External Carotid Artery, Proximal (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 11.75,
+   "radius_mm": 2.33,
+   "oxygenated": true,
+   "centerline": [
+    [
+     26.0,
+     1527.0,
+     26.0,
+     2.45
+    ],
+    [
+     26.44,
+     1528.22,
+     25.89,
+     2.42
+    ],
+    [
+     26.89,
+     1529.44,
+     25.78,
+     2.39
+    ],
+    [
+     27.33,
+     1530.67,
+     25.67,
+     2.37
+    ],
+    [
+     27.78,
+     1531.89,
+     25.56,
+     2.34
+    ],
+    [
+     28.22,
+     1533.11,
+     25.44,
+     2.31
+    ],
+    [
+     28.67,
+     1534.33,
+     25.33,
+     2.28
+    ],
+    [
+     29.11,
+     1535.56,
+     25.22,
+     2.26
+    ],
+    [
+     29.56,
+     1536.78,
+     25.11,
+     2.23
+    ],
+    [
+     30.0,
+     1538.0,
+     25.0,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "HNL03",
+   "source": "ECA_BR_L",
+   "target": "ECA_END_L",
+   "vessel_name": "External Carotid Artery, Distal (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 77.68,
+   "radius_mm": 1.9,
+   "oxygenated": true,
+   "centerline": [
+    [
+     30.0,
+     1538.0,
+     25.0,
+     2.2
+    ],
+    [
+     32.57,
+     1546.25,
+     24.96,
+     2.13
+    ],
+    [
+     35.72,
+     1553.56,
+     21.85,
+     2.07
+    ],
+    [
+     39.09,
+     1559.42,
+     16.48,
+     2.0
+    ],
+    [
+     42.45,
+     1564.94,
+     10.73,
+     1.93
+    ],
+    [
+     45.79,
+     1570.69,
+     5.21,
+     1.87
+    ],
+    [
+     49.05,
+     1577.29,
+     0.69,
+     1.8
+    ],
+    [
+     52.11,
+     1584.67,
+     -2.6,
+     1.73
+    ],
+    [
+     55.05,
+     1592.35,
+     -5.26,
+     1.67
+    ],
+    [
+     58.0,
+     1600.0,
+     -8.0,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "HNL04",
+   "source": "CCA_BIF_L",
+   "target": "STH_END_L",
+   "vessel_name": "Superior Thyroid Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 42.32,
+   "radius_mm": 0.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     26.0,
+     1527.0,
+     26.0,
+     0.9
+    ],
+    [
+     25.67,
+     1522.36,
+     25.34,
+     0.88
+    ],
+    [
+     25.25,
+     1517.75,
+     24.51,
+     0.86
+    ],
+    [
+     24.51,
+     1513.37,
+     22.97,
+     0.83
+    ],
+    [
+     23.57,
+     1509.24,
+     20.94,
+     0.81
+    ],
+    [
+     22.52,
+     1505.21,
+     18.74,
+     0.79
+    ],
+    [
+     21.36,
+     1501.19,
+     16.59,
+     0.77
+    ],
+    [
+     20.05,
+     1497.12,
+     14.65,
+     0.74
+    ],
+    [
+     18.54,
+     1493.06,
+     12.82,
+     0.72
+    ],
+    [
+     17.0,
+     1489.0,
+     11.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "HNL05",
+   "source": "ECA_BR_L",
+   "target": "LING_END_L",
+   "vessel_name": "Lingual Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.61,
+   "radius_mm": 0.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     30.0,
+     1538.0,
+     25.0,
+     1.1
+    ],
+    [
+     26.28,
+     1535.7,
+     27.1,
+     1.07
+    ],
+    [
+     22.5,
+     1534.02,
+     29.57,
+     1.03
+    ],
+    [
+     19.16,
+     1535.03,
+     32.87,
+     1.0
+    ],
+    [
+     16.48,
+     1537.32,
+     36.21,
+     0.97
+    ],
+    [
+     14.18,
+     1539.8,
+     39.69,
+     0.93
+    ],
+    [
+     12.28,
+     1542.23,
+     43.44,
+     0.9
+    ],
+    [
+     10.78,
+     1544.8,
+     47.28,
+     0.87
+    ],
+    [
+     9.42,
+     1547.41,
+     51.15,
+     0.83
+    ],
+    [
+     8.0,
+     1550.0,
+     55.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "HNL06",
+   "source": "ECA_BR_L",
+   "target": "FAC_END_L",
+   "vessel_name": "Facial Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 145.38,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     30.0,
+     1538.0,
+     25.0,
+     1.1
+    ],
+    [
+     41.72,
+     1533.99,
+     35.63,
+     1.04
+    ],
+    [
+     52.05,
+     1540.0,
+     45.97,
+     0.99
+    ],
+    [
+     51.79,
+     1552.28,
+     55.19,
+     0.93
+    ],
+    [
+     42.89,
+     1559.38,
+     67.04,
+     0.88
+    ],
+    [
+     30.68,
+     1564.4,
+     76.75,
+     0.82
+    ],
+    [
+     22.79,
+     1576.6,
+     82.72,
+     0.77
+    ],
+    [
+     20.43,
+     1592.75,
+     84.76,
+     0.71
+    ],
+    [
+     17.19,
+     1608.85,
+     85.75,
+     0.66
+    ],
+    [
+     14.0,
+     1625.0,
+     86.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "HNL07",
+   "source": "ECA_BR_L",
+   "target": "OCC_END_L",
+   "vessel_name": "Occipital Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 131.48,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     30.0,
+     1538.0,
+     25.0,
+     1.0
+    ],
+    [
+     33.43,
+     1545.62,
+     13.0,
+     0.97
+    ],
+    [
+     36.86,
+     1553.23,
+     1.0,
+     0.93
+    ],
+    [
+     40.32,
+     1560.66,
+     -11.1,
+     0.9
+    ],
+    [
+     44.63,
+     1567.37,
+     -23.35,
+     0.87
+    ],
+    [
+     48.65,
+     1574.08,
+     -35.69,
+     0.83
+    ],
+    [
+     49.93,
+     1582.05,
+     -47.82,
+     0.8
+    ],
+    [
+     47.6,
+     1591.18,
+     -58.97,
+     0.77
+    ],
+    [
+     43.72,
+     1600.6,
+     -69.45,
+     0.73
+    ],
+    [
+     40.0,
+     1610.0,
+     -80.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "HNL08",
+   "source": "ECA_END_L",
+   "target": "STA_END_L",
+   "vessel_name": "Superficial Temporal Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 113.78,
+   "radius_mm": 0.82,
+   "oxygenated": true,
+   "centerline": [
+    [
+     58.0,
+     1600.0,
+     -8.0,
+     0.85
+    ],
+    [
+     67.13,
+     1608.71,
+     -6.76,
+     0.84
+    ],
+    [
+     74.0,
+     1619.2,
+     -5.63,
+     0.84
+    ],
+    [
+     77.48,
+     1631.35,
+     -4.76,
+     0.83
+    ],
+    [
+     79.5,
+     1643.82,
+     -3.74,
+     0.83
+    ],
+    [
+     80.22,
+     1656.48,
+     -3.47,
+     0.82
+    ],
+    [
+     80.06,
+     1668.76,
+     -0.7,
+     0.82
+    ],
+    [
+     79.06,
+     1677.68,
+     8.05,
+     0.81
+    ],
+    [
+     77.53,
+     1683.84,
+     19.03,
+     0.81
+    ],
+    [
+     76.0,
+     1690.0,
+     30.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "HNL09",
+   "source": "ECA_END_L",
+   "target": "MAX_END_L",
+   "vessel_name": "Maxillary Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 46.15,
+   "radius_mm": 1.2,
+   "oxygenated": true,
+   "centerline": [
+    [
+     58.0,
+     1600.0,
+     -8.0,
+     1.3
+    ],
+    [
+     55.14,
+     1600.64,
+     -3.79,
+     1.28
+    ],
+    [
+     52.3,
+     1601.29,
+     0.42,
+     1.26
+    ],
+    [
+     49.58,
+     1602.16,
+     4.69,
+     1.23
+    ],
+    [
+     47.09,
+     1603.29,
+     9.02,
+     1.21
+    ],
+    [
+     44.69,
+     1604.57,
+     13.37,
+     1.19
+    ],
+    [
+     42.21,
+     1605.89,
+     17.66,
+     1.17
+    ],
+    [
+     39.54,
+     1607.23,
+     21.83,
+     1.14
+    ],
+    [
+     36.77,
+     1608.61,
+     25.91,
+     1.12
+    ],
+    [
+     34.0,
+     1610.0,
+     30.0,
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "HNL10",
+   "source": "VA_ORIGIN_L",
+   "target": "VB_JUNC",
+   "vessel_name": "Vertebral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 224.25,
+   "radius_mm": 1.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     54.84,
+     1413.25,
+     0.83,
+     1.9
+    ],
+    [
+     36.73,
+     1422.67,
+     -13.78,
+     1.88
+    ],
+    [
+     26.1,
+     1441.53,
+     -25.25,
+     1.86
+    ],
+    [
+     23.46,
+     1465.43,
+     -32.4,
+     1.83
+    ],
+    [
+     22.56,
+     1489.92,
+     -37.97,
+     1.81
+    ],
+    [
+     21.47,
+     1514.58,
+     -42.62,
+     1.79
+    ],
+    [
+     20.85,
+     1539.54,
+     -45.12,
+     1.77
+    ],
+    [
+     12.92,
+     1562.7,
+     -41.43,
+     1.74
+    ],
+    [
+     8.5,
+     1578.25,
+     -22.65,
+     1.72
+    ],
+    [
+     0.0,
+     1592.0,
+     -4.0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "HNL11",
+   "source": "ICA_END_L",
+   "target": "MCA_END_L",
+   "vessel_name": "Middle Cerebral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 33.84,
+   "radius_mm": 1.3,
+   "oxygenated": true,
+   "centerline": [
+    [
+     12.0,
+     1615.0,
+     30.0,
+     1.4
+    ],
+    [
+     15.39,
+     1616.17,
+     31.14,
+     1.38
+    ],
+    [
+     18.76,
+     1617.29,
+     32.39,
+     1.36
+    ],
+    [
+     22.16,
+     1618.48,
+     33.44,
+     1.33
+    ],
+    [
+     25.62,
+     1619.84,
+     33.99,
+     1.31
+    ],
+    [
+     29.04,
+     1621.38,
+     33.78,
+     1.29
+    ],
+    [
+     32.35,
+     1623.01,
+     33.03,
+     1.27
+    ],
+    [
+     35.56,
+     1624.67,
+     32.02,
+     1.24
+    ],
+    [
+     38.76,
+     1626.34,
+     30.95,
+     1.22
+    ],
+    [
+     42.0,
+     1628.0,
+     30.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "HNL12",
+   "source": "ICA_END_L",
+   "target": "ACOM_JUNC_L",
+   "vessel_name": "Anterior Cerebral Artery, A1 (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 13.6,
+   "radius_mm": 1.15,
+   "oxygenated": true,
+   "centerline": [
+    [
+     12.0,
+     1615.0,
+     30.0,
+     1.2
+    ],
+    [
+     11.33,
+     1615.78,
+     31.11,
+     1.19
+    ],
+    [
+     10.67,
+     1616.56,
+     32.22,
+     1.18
+    ],
+    [
+     10.0,
+     1617.33,
+     33.33,
+     1.17
+    ],
+    [
+     9.33,
+     1618.11,
+     34.44,
+     1.16
+    ],
+    [
+     8.67,
+     1618.89,
+     35.56,
+     1.14
+    ],
+    [
+     8.0,
+     1619.67,
+     36.67,
+     1.13
+    ],
+    [
+     7.33,
+     1620.44,
+     37.78,
+     1.12
+    ],
+    [
+     6.67,
+     1621.22,
+     38.89,
+     1.11
+    ],
+    [
+     6.0,
+     1622.0,
+     40.0,
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "HNL13",
+   "source": "ACOM_JUNC_L",
+   "target": "ACA_END_L",
+   "vessel_name": "Anterior Cerebral Artery, A2 (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 46.47,
+   "radius_mm": 1.0,
+   "oxygenated": true,
+   "centerline": [
+    [
+     6.0,
+     1622.0,
+     40.0,
+     1.1
+    ],
+    [
+     5.47,
+     1626.33,
+     42.77,
+     1.08
+    ],
+    [
+     4.91,
+     1630.53,
+     45.72,
+     1.06
+    ],
+    [
+     4.39,
+     1634.95,
+     48.35,
+     1.03
+    ],
+    [
+     4.01,
+     1639.83,
+     49.97,
+     1.01
+    ],
+    [
+     3.85,
+     1644.98,
+     50.05,
+     0.99
+    ],
+    [
+     3.83,
+     1650.05,
+     49.11,
+     0.97
+    ],
+    [
+     3.89,
+     1655.03,
+     47.73,
+     0.94
+    ],
+    [
+     3.96,
+     1659.99,
+     46.25,
+     0.92
+    ],
+    [
+     4.0,
+     1665.0,
+     45.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "HNL14",
+   "source": "ICA_END_L",
+   "target": "PCOM_JUNC_L",
+   "vessel_name": "Posterior Communicating Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 29.06,
+   "radius_mm": 0.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     12.0,
+     1615.0,
+     30.0,
+     0.8
+    ],
+    [
+     12.0,
+     1617.96,
+     28.69,
+     0.8
+    ],
+    [
+     12.0,
+     1620.85,
+     27.23,
+     0.8
+    ],
+    [
+     12.05,
+     1622.51,
+     24.55,
+     0.8
+    ],
+    [
+     12.24,
+     1622.57,
+     21.32,
+     0.8
+    ],
+    [
+     12.24,
+     1622.2,
+     18.1,
+     0.8
+    ],
+    [
+     11.75,
+     1621.94,
+     14.92,
+     0.8
+    ],
+    [
+     10.65,
+     1621.66,
+     11.88,
+     0.8
+    ],
+    [
+     9.31,
+     1621.33,
+     8.95,
+     0.8
+    ],
+    [
+     8.0,
+     1621.0,
+     6.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "HNL15",
+   "source": "PCOM_JUNC_L",
+   "target": "PCA_END_L",
+   "vessel_name": "Posterior Cerebral Artery, P2 (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 27.88,
+   "radius_mm": 0.9,
+   "oxygenated": true,
+   "centerline": [
+    [
+     8.0,
+     1621.0,
+     6.0,
+     1.0
+    ],
+    [
+     9.93,
+     1621.65,
+     3.67,
+     0.98
+    ],
+    [
+     11.91,
+     1622.26,
+     1.36,
+     0.96
+    ],
+    [
+     13.83,
+     1622.93,
+     -0.98,
+     0.93
+    ],
+    [
+     15.59,
+     1623.76,
+     -3.38,
+     0.91
+    ],
+    [
+     17.12,
+     1624.81,
+     -5.87,
+     0.89
+    ],
+    [
+     18.43,
+     1626.04,
+     -8.39,
+     0.87
+    ],
+    [
+     19.63,
+     1627.35,
+     -10.93,
+     0.84
+    ],
+    [
+     20.79,
+     1628.69,
+     -13.46,
+     0.82
+    ],
+    [
+     22.0,
+     1630.0,
+     -16.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "HNC01",
+   "source": "VB_JUNC",
+   "target": "BASILAR_TIP",
+   "vessel_name": "Basilar Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 29.59,
+   "radius_mm": 1.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     0.0,
+     1592.0,
+     -4.0,
+     1.5
+    ],
+    [
+     0.0,
+     1594.78,
+     -2.25,
+     1.5
+    ],
+    [
+     0.0,
+     1597.55,
+     -0.47,
+     1.5
+    ],
+    [
+     0.0,
+     1600.33,
+     1.28,
+     1.5
+    ],
+    [
+     0.0,
+     1603.15,
+     2.97,
+     1.5
+    ],
+    [
+     0.0,
+     1606.04,
+     4.54,
+     1.5
+    ],
+    [
+     0.0,
+     1608.99,
+     5.98,
+     1.5
+    ],
+    [
+     0.0,
+     1611.99,
+     7.33,
+     1.5
+    ],
+    [
+     0.0,
+     1615.0,
+     8.65,
+     1.5
+    ],
+    [
+     0.0,
+     1618.0,
+     10.0,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "HNR01",
+   "source": "CCA_BIF_R",
+   "target": "ICA_END_R",
+   "vessel_name": "Internal Carotid Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 99.51,
+   "radius_mm": 2.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -26.0,
+     1527.0,
+     26.0,
+     3.0
+    ],
+    [
+     -26.0,
+     1537.54,
+     22.45,
+     2.89
+    ],
+    [
+     -26.0,
+     1548.03,
+     18.76,
+     2.78
+    ],
+    [
+     -26.2,
+     1557.89,
+     13.67,
+     2.67
+    ],
+    [
+     -25.98,
+     1568.17,
+     10.02,
+     2.56
+    ],
+    [
+     -24.13,
+     1577.36,
+     15.66,
+     2.44
+    ],
+    [
+     -21.79,
+     1585.8,
+     22.48,
+     2.33
+    ],
+    [
+     -19.16,
+     1595.08,
+     28.02,
+     2.22
+    ],
+    [
+     -16.03,
+     1604.92,
+     31.99,
+     2.11
+    ],
+    [
+     -12.0,
+     1615.0,
+     30.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "HNR02",
+   "source": "CCA_BIF_R",
+   "target": "ECA_BR_R",
+   "vessel_name": "External Carotid Artery, Proximal (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 11.75,
+   "radius_mm": 2.33,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -26.0,
+     1527.0,
+     26.0,
+     2.45
+    ],
+    [
+     -26.44,
+     1528.22,
+     25.89,
+     2.42
+    ],
+    [
+     -26.89,
+     1529.44,
+     25.78,
+     2.39
+    ],
+    [
+     -27.33,
+     1530.67,
+     25.67,
+     2.37
+    ],
+    [
+     -27.78,
+     1531.89,
+     25.56,
+     2.34
+    ],
+    [
+     -28.22,
+     1533.11,
+     25.44,
+     2.31
+    ],
+    [
+     -28.67,
+     1534.33,
+     25.33,
+     2.28
+    ],
+    [
+     -29.11,
+     1535.56,
+     25.22,
+     2.26
+    ],
+    [
+     -29.56,
+     1536.78,
+     25.11,
+     2.23
+    ],
+    [
+     -30.0,
+     1538.0,
+     25.0,
+     2.2
+    ]
+   ]
+  },
+  {
+   "id": "HNR03",
+   "source": "ECA_BR_R",
+   "target": "ECA_END_R",
+   "vessel_name": "External Carotid Artery, Distal (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 77.68,
+   "radius_mm": 1.9,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -30.0,
+     1538.0,
+     25.0,
+     2.2
+    ],
+    [
+     -32.57,
+     1546.25,
+     24.96,
+     2.13
+    ],
+    [
+     -35.72,
+     1553.56,
+     21.85,
+     2.07
+    ],
+    [
+     -39.09,
+     1559.42,
+     16.48,
+     2.0
+    ],
+    [
+     -42.45,
+     1564.94,
+     10.73,
+     1.93
+    ],
+    [
+     -45.79,
+     1570.69,
+     5.21,
+     1.87
+    ],
+    [
+     -49.05,
+     1577.29,
+     0.69,
+     1.8
+    ],
+    [
+     -52.11,
+     1584.67,
+     -2.6,
+     1.73
+    ],
+    [
+     -55.05,
+     1592.35,
+     -5.26,
+     1.67
+    ],
+    [
+     -58.0,
+     1600.0,
+     -8.0,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "HNR04",
+   "source": "CCA_BIF_R",
+   "target": "STH_END_R",
+   "vessel_name": "Superior Thyroid Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 42.32,
+   "radius_mm": 0.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -26.0,
+     1527.0,
+     26.0,
+     0.9
+    ],
+    [
+     -25.67,
+     1522.36,
+     25.34,
+     0.88
+    ],
+    [
+     -25.25,
+     1517.75,
+     24.51,
+     0.86
+    ],
+    [
+     -24.51,
+     1513.37,
+     22.97,
+     0.83
+    ],
+    [
+     -23.57,
+     1509.24,
+     20.94,
+     0.81
+    ],
+    [
+     -22.52,
+     1505.21,
+     18.74,
+     0.79
+    ],
+    [
+     -21.36,
+     1501.19,
+     16.59,
+     0.77
+    ],
+    [
+     -20.05,
+     1497.12,
+     14.65,
+     0.74
+    ],
+    [
+     -18.54,
+     1493.06,
+     12.82,
+     0.72
+    ],
+    [
+     -17.0,
+     1489.0,
+     11.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "HNR05",
+   "source": "ECA_BR_R",
+   "target": "LING_END_R",
+   "vessel_name": "Lingual Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.61,
+   "radius_mm": 0.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -30.0,
+     1538.0,
+     25.0,
+     1.1
+    ],
+    [
+     -26.28,
+     1535.7,
+     27.1,
+     1.07
+    ],
+    [
+     -22.5,
+     1534.02,
+     29.57,
+     1.03
+    ],
+    [
+     -19.16,
+     1535.03,
+     32.87,
+     1.0
+    ],
+    [
+     -16.48,
+     1537.32,
+     36.21,
+     0.97
+    ],
+    [
+     -14.18,
+     1539.8,
+     39.69,
+     0.93
+    ],
+    [
+     -12.28,
+     1542.23,
+     43.44,
+     0.9
+    ],
+    [
+     -10.78,
+     1544.8,
+     47.28,
+     0.87
+    ],
+    [
+     -9.42,
+     1547.41,
+     51.15,
+     0.83
+    ],
+    [
+     -8.0,
+     1550.0,
+     55.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "HNR06",
+   "source": "ECA_BR_R",
+   "target": "FAC_END_R",
+   "vessel_name": "Facial Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 145.38,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -30.0,
+     1538.0,
+     25.0,
+     1.1
+    ],
+    [
+     -41.72,
+     1533.99,
+     35.63,
+     1.04
+    ],
+    [
+     -52.05,
+     1540.0,
+     45.97,
+     0.99
+    ],
+    [
+     -51.79,
+     1552.28,
+     55.19,
+     0.93
+    ],
+    [
+     -42.89,
+     1559.38,
+     67.04,
+     0.88
+    ],
+    [
+     -30.68,
+     1564.4,
+     76.75,
+     0.82
+    ],
+    [
+     -22.79,
+     1576.6,
+     82.72,
+     0.77
+    ],
+    [
+     -20.43,
+     1592.75,
+     84.76,
+     0.71
+    ],
+    [
+     -17.19,
+     1608.85,
+     85.75,
+     0.66
+    ],
+    [
+     -14.0,
+     1625.0,
+     86.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "HNR07",
+   "source": "ECA_BR_R",
+   "target": "OCC_END_R",
+   "vessel_name": "Occipital Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 131.48,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -30.0,
+     1538.0,
+     25.0,
+     1.0
+    ],
+    [
+     -33.43,
+     1545.62,
+     13.0,
+     0.97
+    ],
+    [
+     -36.86,
+     1553.23,
+     1.0,
+     0.93
+    ],
+    [
+     -40.32,
+     1560.66,
+     -11.1,
+     0.9
+    ],
+    [
+     -44.63,
+     1567.37,
+     -23.35,
+     0.87
+    ],
+    [
+     -48.65,
+     1574.08,
+     -35.69,
+     0.83
+    ],
+    [
+     -49.93,
+     1582.05,
+     -47.82,
+     0.8
+    ],
+    [
+     -47.6,
+     1591.18,
+     -58.97,
+     0.77
+    ],
+    [
+     -43.72,
+     1600.6,
+     -69.45,
+     0.73
+    ],
+    [
+     -40.0,
+     1610.0,
+     -80.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "HNR08",
+   "source": "ECA_END_R",
+   "target": "STA_END_R",
+   "vessel_name": "Superficial Temporal Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 113.78,
+   "radius_mm": 0.82,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -58.0,
+     1600.0,
+     -8.0,
+     0.85
+    ],
+    [
+     -67.13,
+     1608.71,
+     -6.76,
+     0.84
+    ],
+    [
+     -74.0,
+     1619.2,
+     -5.63,
+     0.84
+    ],
+    [
+     -77.48,
+     1631.35,
+     -4.76,
+     0.83
+    ],
+    [
+     -79.5,
+     1643.82,
+     -3.74,
+     0.83
+    ],
+    [
+     -80.22,
+     1656.48,
+     -3.47,
+     0.82
+    ],
+    [
+     -80.06,
+     1668.76,
+     -0.7,
+     0.82
+    ],
+    [
+     -79.06,
+     1677.68,
+     8.05,
+     0.81
+    ],
+    [
+     -77.53,
+     1683.84,
+     19.03,
+     0.81
+    ],
+    [
+     -76.0,
+     1690.0,
+     30.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "HNR09",
+   "source": "ECA_END_R",
+   "target": "MAX_END_R",
+   "vessel_name": "Maxillary Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 46.15,
+   "radius_mm": 1.2,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -58.0,
+     1600.0,
+     -8.0,
+     1.3
+    ],
+    [
+     -55.14,
+     1600.64,
+     -3.79,
+     1.28
+    ],
+    [
+     -52.3,
+     1601.29,
+     0.42,
+     1.26
+    ],
+    [
+     -49.58,
+     1602.16,
+     4.69,
+     1.23
+    ],
+    [
+     -47.09,
+     1603.29,
+     9.02,
+     1.21
+    ],
+    [
+     -44.69,
+     1604.57,
+     13.37,
+     1.19
+    ],
+    [
+     -42.21,
+     1605.89,
+     17.66,
+     1.17
+    ],
+    [
+     -39.54,
+     1607.23,
+     21.83,
+     1.14
+    ],
+    [
+     -36.77,
+     1608.61,
+     25.91,
+     1.12
+    ],
+    [
+     -34.0,
+     1610.0,
+     30.0,
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "HNR10",
+   "source": "VA_ORIGIN_R",
+   "target": "VB_JUNC",
+   "vessel_name": "Vertebral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 224.66,
+   "radius_mm": 1.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -50.23,
+     1430.4,
+     11.4,
+     1.9
+    ],
+    [
+     -36.5,
+     1427.06,
+     -9.58,
+     1.88
+    ],
+    [
+     -26.59,
+     1439.91,
+     -26.45,
+     1.86
+    ],
+    [
+     -23.92,
+     1464.06,
+     -33.42,
+     1.83
+    ],
+    [
+     -22.67,
+     1488.93,
+     -38.0,
+     1.81
+    ],
+    [
+     -21.48,
+     1513.81,
+     -42.49,
+     1.79
+    ],
+    [
+     -20.91,
+     1538.96,
+     -45.11,
+     1.77
+    ],
+    [
+     -13.06,
+     1562.38,
+     -41.6,
+     1.74
+    ],
+    [
+     -8.52,
+     1578.15,
+     -22.82,
+     1.72
+    ],
+    [
+     0.0,
+     1592.0,
+     -4.0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "HNR11",
+   "source": "ICA_END_R",
+   "target": "MCA_END_R",
+   "vessel_name": "Middle Cerebral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 33.84,
+   "radius_mm": 1.3,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -12.0,
+     1615.0,
+     30.0,
+     1.4
+    ],
+    [
+     -15.39,
+     1616.17,
+     31.14,
+     1.38
+    ],
+    [
+     -18.76,
+     1617.29,
+     32.39,
+     1.36
+    ],
+    [
+     -22.16,
+     1618.48,
+     33.44,
+     1.33
+    ],
+    [
+     -25.62,
+     1619.84,
+     33.99,
+     1.31
+    ],
+    [
+     -29.04,
+     1621.38,
+     33.78,
+     1.29
+    ],
+    [
+     -32.35,
+     1623.01,
+     33.03,
+     1.27
+    ],
+    [
+     -35.56,
+     1624.67,
+     32.02,
+     1.24
+    ],
+    [
+     -38.76,
+     1626.34,
+     30.95,
+     1.22
+    ],
+    [
+     -42.0,
+     1628.0,
+     30.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "HNR12",
+   "source": "ICA_END_R",
+   "target": "ACOM_JUNC_R",
+   "vessel_name": "Anterior Cerebral Artery, A1 (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 13.6,
+   "radius_mm": 1.15,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -12.0,
+     1615.0,
+     30.0,
+     1.2
+    ],
+    [
+     -11.33,
+     1615.78,
+     31.11,
+     1.19
+    ],
+    [
+     -10.67,
+     1616.56,
+     32.22,
+     1.18
+    ],
+    [
+     -10.0,
+     1617.33,
+     33.33,
+     1.17
+    ],
+    [
+     -9.33,
+     1618.11,
+     34.44,
+     1.16
+    ],
+    [
+     -8.67,
+     1618.89,
+     35.56,
+     1.14
+    ],
+    [
+     -8.0,
+     1619.67,
+     36.67,
+     1.13
+    ],
+    [
+     -7.33,
+     1620.44,
+     37.78,
+     1.12
+    ],
+    [
+     -6.67,
+     1621.22,
+     38.89,
+     1.11
+    ],
+    [
+     -6.0,
+     1622.0,
+     40.0,
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "HNR13",
+   "source": "ACOM_JUNC_R",
+   "target": "ACA_END_R",
+   "vessel_name": "Anterior Cerebral Artery, A2 (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 46.47,
+   "radius_mm": 1.0,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -6.0,
+     1622.0,
+     40.0,
+     1.1
+    ],
+    [
+     -5.47,
+     1626.33,
+     42.77,
+     1.08
+    ],
+    [
+     -4.91,
+     1630.53,
+     45.72,
+     1.06
+    ],
+    [
+     -4.39,
+     1634.95,
+     48.35,
+     1.03
+    ],
+    [
+     -4.01,
+     1639.83,
+     49.97,
+     1.01
+    ],
+    [
+     -3.85,
+     1644.98,
+     50.05,
+     0.99
+    ],
+    [
+     -3.83,
+     1650.05,
+     49.11,
+     0.97
+    ],
+    [
+     -3.89,
+     1655.03,
+     47.73,
+     0.94
+    ],
+    [
+     -3.96,
+     1659.99,
+     46.25,
+     0.92
+    ],
+    [
+     -4.0,
+     1665.0,
+     45.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "HNR14",
+   "source": "ICA_END_R",
+   "target": "PCOM_JUNC_R",
+   "vessel_name": "Posterior Communicating Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 29.06,
+   "radius_mm": 0.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -12.0,
+     1615.0,
+     30.0,
+     0.8
+    ],
+    [
+     -12.0,
+     1617.96,
+     28.69,
+     0.8
+    ],
+    [
+     -12.0,
+     1620.85,
+     27.23,
+     0.8
+    ],
+    [
+     -12.05,
+     1622.51,
+     24.55,
+     0.8
+    ],
+    [
+     -12.24,
+     1622.57,
+     21.32,
+     0.8
+    ],
+    [
+     -12.24,
+     1622.2,
+     18.1,
+     0.8
+    ],
+    [
+     -11.75,
+     1621.94,
+     14.92,
+     0.8
+    ],
+    [
+     -10.65,
+     1621.66,
+     11.88,
+     0.8
+    ],
+    [
+     -9.31,
+     1621.33,
+     8.95,
+     0.8
+    ],
+    [
+     -8.0,
+     1621.0,
+     6.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "HNR15",
+   "source": "PCOM_JUNC_R",
+   "target": "PCA_END_R",
+   "vessel_name": "Posterior Cerebral Artery, P2 (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 27.88,
+   "radius_mm": 0.9,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -8.0,
+     1621.0,
+     6.0,
+     1.0
+    ],
+    [
+     -9.93,
+     1621.65,
+     3.67,
+     0.98
+    ],
+    [
+     -11.91,
+     1622.26,
+     1.36,
+     0.96
+    ],
+    [
+     -13.83,
+     1622.93,
+     -0.98,
+     0.93
+    ],
+    [
+     -15.59,
+     1623.76,
+     -3.38,
+     0.91
+    ],
+    [
+     -17.12,
+     1624.81,
+     -5.87,
+     0.89
+    ],
+    [
+     -18.43,
+     1626.04,
+     -8.39,
+     0.87
+    ],
+    [
+     -19.63,
+     1627.35,
+     -10.93,
+     0.84
+    ],
+    [
+     -20.79,
+     1628.69,
+     -13.46,
+     0.82
+    ],
+    [
+     -22.0,
+     1630.0,
+     -16.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "HNPL01",
+   "source": "BASILAR_TIP",
+   "target": "PCOM_JUNC_L",
+   "vessel_name": "Posterior Cerebral Artery, P1 (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 9.47,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     0.0,
+     1618.0,
+     10.0,
+     1.1
+    ],
+    [
+     0.44,
+     1618.22,
+     9.78,
+     1.09
+    ],
+    [
+     0.89,
+     1618.44,
+     9.56,
+     1.08
+    ],
+    [
+     1.33,
+     1618.67,
+     9.33,
+     1.07
+    ],
+    [
+     1.78,
+     1618.89,
+     9.11,
+     1.06
+    ],
+    [
+     2.22,
+     1619.11,
+     8.89,
+     1.04
+    ],
+    [
+     2.67,
+     1619.33,
+     8.67,
+     1.03
+    ],
+    [
+     3.11,
+     1619.56,
+     8.44,
+     1.02
+    ],
+    [
+     3.56,
+     1619.78,
+     8.22,
+     1.01
+    ],
+    [
+     8.0,
+     1621.0,
+     6.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "HNPR01",
+   "source": "BASILAR_TIP",
+   "target": "PCOM_JUNC_R",
+   "vessel_name": "Posterior Cerebral Artery, P1 (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 9.47,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     0.0,
+     1618.0,
+     10.0,
+     1.1
+    ],
+    [
+     -0.44,
+     1618.22,
+     9.78,
+     1.09
+    ],
+    [
+     -0.89,
+     1618.44,
+     9.56,
+     1.08
+    ],
+    [
+     -1.33,
+     1618.67,
+     9.33,
+     1.07
+    ],
+    [
+     -1.78,
+     1618.89,
+     9.11,
+     1.06
+    ],
+    [
+     -2.22,
+     1619.11,
+     8.89,
+     1.04
+    ],
+    [
+     -2.67,
+     1619.33,
+     8.67,
+     1.03
+    ],
+    [
+     -3.11,
+     1619.56,
+     8.44,
+     1.02
+    ],
+    [
+     -3.56,
+     1619.78,
+     8.22,
+     1.01
+    ],
+    [
+     -8.0,
+     1621.0,
+     6.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "HNA01",
+   "source": "ACOM_JUNC_R",
+   "target": "ACOM_JUNC_L",
+   "vessel_name": "Anterior Communicating Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 12.0,
+   "radius_mm": 0.7,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -6.0,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     -5.33,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     -4.67,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     -4.0,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     -3.33,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     -2.67,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     -2.0,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     -1.33,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     -0.67,
+     1622.0,
+     40.0,
+     0.7
+    ],
+    [
+     6.0,
+     1622.0,
+     40.0,
+     0.7
     ]
    ]
   },

@@ -132,11 +132,11 @@ ARCH = [
     ("Brachiocephalic Trunk", "AO_BRACHIO", "BCT_BIF", "Brachiocephalic Bifurcation", "bifurcation",
      [[2, 1405, 26], [-8, 1420, 22]], 6.5, 6.0),
     ("Right Common Carotid Artery", "BCT_BIF", "CCA_BIF_R", "Right Carotid Bifurcation", "bifurcation",
-     [[-16, 1460, 20], [-22, 1500, 22], [-26, 1527, 26]], 4.2, 3.9),
+     [[-16, 1460, 20], [-22, 1500, 22], [-26, 1527, 26]], 3.05, 2.95),
     ("Right Subclavian Artery", "BCT_BIF", "SCA_END_R", "Right Subclavian Artery, Lateral Border of First Rib", "junction",
      [[-40, 1430, 12], [-90, 1425, 12], [-150, 1402, 0]], 5.0, 4.0),
     ("Left Common Carotid Artery", "AO_LCCA", "CCA_BIF_L", "Left Carotid Bifurcation", "bifurcation",
-     [[24, 1430, 22], [26, 1480, 24], [26, 1527, 26]], 4.2, 3.9),
+     [[24, 1430, 22], [26, 1480, 24], [26, 1527, 26]], 3.05, 2.95),
     ("Left Subclavian Artery", "AO_LSA", "SCA_END_L", "Left Subclavian Artery, Lateral Border of First Rib", "junction",
      [[50, 1410, 0], [100, 1426, 10], [150, 1402, 0]], 5.0, 4.0),
 ]
@@ -184,6 +184,96 @@ def add_branches(specs, prefix, region):
 
 add_branches(ARCH, "ABE", "thorax")
 add_branches(ABD, "ABD", "abdomen")
+
+
+def split_edge(eid, target, mid_id, mid_label, region):
+    """Split edge eid at the point nearest to target (mm); the node is placed on the edge's own smooth curve."""
+    k = next(i for i, e in enumerate(edges) if e["id"] == eid)
+    e = edges[k]
+    cl = np.array(e["centerline"], float)
+    d = centripetal_catmull_rom(cl[:, :3])
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    a0 = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(cl[:, :3], axis=0), axis=1))])
+    i = int(np.argmin(np.linalg.norm(d - np.array(target, float), axis=1)))
+    mid = [r2(c) for c in d[i]]
+    pos_of[mid_id] = mid
+    nodes.append({"id": mid_id, "label": mid_label, "type": "bifurcation", "region": region, "pos": mid})
+
+    def piece(s0, s1, src, tgt, suffix):
+        ss = np.linspace(s0, s1, 7)
+        pts = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(np.interp(t * a0[-1] / a[-1], a0, cl[:, 3]))] for t in ss]
+        pts[0][:3], pts[-1][:3] = pos_of[src], pos_of[tgt]
+        ln = sum(np.linalg.norm(np.array(pts[j][:3]) - np.array(pts[j - 1][:3])) for j in range(1, len(pts)))
+        return {**e, "id": e["id"] + suffix, "source": src, "target": tgt, "length_mm": r2(ln),
+                "radius_mm": r2(np.mean([q[3] for q in pts])), "centerline": pts}
+
+    edges[k:k + 1] = [piece(0.0, a[i], e["source"], mid_id, "A"), piece(a[i], a[-1], mid_id, e["target"], "B")]
+
+
+# vertebral origins sit on the subclavians: split the subclavian edges there (viewer origin (+-50, 1420, 5))
+split_edge("ABE03", [-50, 1420, 5], "VA_ORIGIN_R", "Right Vertebral Artery Origin", "thorax")
+split_edge("ABE05", [50, 1420, 5], "VA_ORIGIN_L", "Left Vertebral Artery Origin", "thorax")
+
+# ---- head and neck: paths from anatomy-part1.js and anatomy-part2.js (left side in mm, right side mirrored in x) ----
+# per side: (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
+# sourced radii here: common carotid 3.05 mm (lumen D 5.8 to 6.1 mm, PMID 17203830 and 34184750), internal carotid start 3.0 and external carotid start 2.45
+# (lumen D 6.0 and 4.9 mm, Nigerian adults, 10.5603/FM.a2021.0062), superficial temporal 0.85 and maxillary 1.3 (outer D 1.7 and 2.6 mm, 10.1097/SCS.0000000000001521),
+# basilar 1.5 (outer D 3.05 mm, 10.4103/ajns.AJNS_321_16). Every other head and neck radius is an estimate.
+HN_SIDE = [
+    ("Internal Carotid Artery", "CCA_BIF", "ICA_END", "Internal Carotid Terminus", "bifurcation",
+     [[26, 1550, 18], [26, 1568, 10], [22, 1585, 22], [16, 1605, 32], [12, 1615, 30]], 3.0, 2.0),
+    ("External Carotid Artery, Proximal", "CCA_BIF", "ECA_BR", "External Carotid, Lingual Facial Occipital Origin", "bifurcation",
+     [[30, 1538, 25]], 2.45, 2.2),
+    ("External Carotid Artery, Distal", "ECA_BR", "ECA_END", "External Carotid Terminus", "bifurcation",
+     [[34, 1550, 24], [48, 1575, 2], [58, 1600, -8]], 2.2, 1.6),
+    ("Superior Thyroid Artery", "CCA_BIF", "STH_END", "Superior Thyroid Artery, Thyroid Apex", "junction",
+     [[25, 1516, 24], [21, 1500, 16], [17, 1489, 11]], 0.9, 0.7),
+    ("Lingual Artery", "ECA_BR", "LING_END", "Lingual Artery, Tongue", "junction",
+     [[22, 1534, 30], [14, 1540, 40], [8, 1550, 55]], 1.1, 0.8),
+    ("Facial Artery", "ECA_BR", "FAC_END", "Facial Artery, Angular End", "junction",
+     [[40, 1534, 34], [50, 1537, 44], [54, 1548, 50], [42, 1560, 68], [26, 1568, 80], [20, 1595, 85], [14, 1625, 86]], 1.1, 0.6),
+    ("Occipital Artery", "ECA_BR", "OCC_END", "Occipital Artery, Scalp", "junction",
+     [[40, 1560, -10], [50, 1580, -45], [40, 1610, -80]], 1.0, 0.7),
+    ("Superficial Temporal Artery", "ECA_END", "STA_END", "Superficial Temporal Artery, Frontal End", "junction",
+     [[72, 1615, -6], [79, 1640, -4], [80, 1670, 0], [76, 1690, 30]], 0.85, 0.8),
+    ("Maxillary Artery", "ECA_END", "MAX_END", "Maxillary Artery, Pterygopalatine End", "junction",
+     [[50, 1602, 4], [42, 1606, 18], [34, 1610, 30]], 1.3, 1.1),
+    ("Vertebral Artery", "VA_ORIGIN", "VB_JUNC", "Vertebrobasilar Junction", "bifurcation",
+     [[30, 1430, -20], [22, 1500, -40], [20, 1545, -45], [12, 1565, -40], [6, 1585, -12], [0, 1592, -4]], 1.9, 1.7),
+    ("Middle Cerebral Artery", "ICA_END", "MCA_END", "Middle Cerebral Artery, Lateral Fissure", "junction",
+     [[26, 1620, 34], [42, 1628, 30]], 1.4, 1.2),
+    ("Anterior Cerebral Artery, A1", "ICA_END", "ACOM_JUNC", "Anterior Communicating Junction", "bifurcation",
+     [[6, 1622, 40]], 1.2, 1.1),
+    ("Anterior Cerebral Artery, A2", "ACOM_JUNC", "ACA_END", "Anterior Cerebral Artery, Callosal End", "junction",
+     [[4, 1640, 50], [4, 1665, 45]], 1.1, 0.9),
+    ("Posterior Communicating Artery", "ICA_END", "PCOM_JUNC", "Posterior Communicating Junction", "bifurcation",
+     [[12, 1622, 26], [12, 1622, 16], [8, 1621, 6]], 0.8, 0.8),
+    ("Posterior Cerebral Artery, P1", "BASILAR_TIP", "PCOM_JUNC", "Posterior Communicating Junction", "bifurcation",
+     [[4, 1620, 8]], 1.1, 1.0),
+    ("Posterior Cerebral Artery, P2", "PCOM_JUNC", "PCA_END", "Posterior Cerebral Artery, Occipital End", "junction",
+     [[16, 1624, -4], [22, 1630, -16]], 1.0, 0.8),
+]
+CENTRAL = {"VB_JUNC", "BASILAR_TIP"}
+for sd, sg, pre in (("L", 1, "HNL"), ("R", -1, "HNR")):
+    side = []
+    for nm, sa, ta, tl, tt, ct, r0, r1 in HN_SIDE:
+        side_nm = f"{nm} ({'left' if sd == 'L' else 'right'})"
+        sid = lambda n: n if n in CENTRAL else f"{n}_{sd}"
+        if sa == "BASILAR_TIP":
+            continue
+        side.append((side_nm, sid(sa), sid(ta), f"{tl} ({'left' if sd == 'L' else 'right'})" if ta not in CENTRAL else tl, tt,
+                     [[c[0] * sg, c[1], c[2]] for c in ct], r0, r1))
+    add_branches(side, pre, "head_neck")
+    if sd == "L":
+        # basilar artery once, between the two vertebrals and the posterior cerebral arteries
+        add_branches([("Basilar Artery", "VB_JUNC", "BASILAR_TIP", "Basilar Tip", "bifurcation", [[0, 1605, 4], [0, 1618, 10]], 1.5, 1.5)], "HNC", "head_neck")
+        # anterior communicating artery: right A1 junction to left A1 junction (direction arbitrary, flow runs either way)
+# the P1 segments depend on BASILAR_TIP, so they are added after it exists
+for sd, sg in (("L", 1), ("R", -1)):
+    nm, sa, ta, tl, tt, ct, r0, r1 = HN_SIDE[14]
+    add_branches([(f"{nm} ({'left' if sd == 'L' else 'right'})", "BASILAR_TIP", f"PCOM_JUNC_{sd}", f"{tl} ({'left' if sd == 'L' else 'right'})", tt,
+                   [[c[0] * sg, c[1], c[2]] for c in ct], r0, r1)], "HNP" + sd, "head_neck")
+add_branches([("Anterior Communicating Artery", "ACOM_JUNC_R", "ACOM_JUNC_L", "Anterior Communicating Junction", "junction", [[0, 1622, 40]], 0.7, 0.7)], "HNA", "head_neck")
 
 # ---- upper-limb arteries beyond the subclavians: left-arm paths from anatomy-part1.js (viewer metres x1000), right arm mirrored in x ----
 # (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
