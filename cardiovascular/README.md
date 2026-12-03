@@ -281,3 +281,17 @@ Estimates: right hepatic vein start radius 3.2 and its 89 mm path, the common tr
 ## Venous summary
 
 The vein graph holds 136 edges from six stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system and its right and left branches, coronary sinus, right hepatic vein and internal cerebral veins. All other vein radii are labelled estimates, including the inferior mesenteric vein path. Not modelled: lumbar and hemiazygos veins, the superficial cerebral and basal veins, and the minor cardiac veins.
+
+## Figures and 3D export
+
+Scripts in `visualise/` write to `figures/`. Run them from that folder with matplotlib, networkx, scipy, plotly, kaleido and trimesh installed.
+
+| Script | Output | Notes |
+|---|---|---|
+| `fig4_evidence_map.py` | `fig4_evidence_map.png` | Edges coloured by radius evidence. The sourced list is hand-written in `common.py`. |
+| `fig7_radius_profiles.py` | `fig7_radius_profiles.png` | Radius against path length along six routes. |
+| `fig1_graph_layout.py` | `fig1_graph_layout.png` | Kamada-Kawai layout, line width = radius. |
+| `fig2_flow_sankey.py` | `fig2_flow_sankey_*.html/png` | Link width = modelled flow from `flow_model.py`. The graph stores no flow. Flow is a Murray's law split of 5 L/min, so it is an assumption. It sends about 65% of cardiac output to the legs and under 10% to the kidneys, so it needs organ demand data before use. |
+| `fig3_hierarchy.py` | `fig3_hierarchy_*.html/png` | Sunburst from the aortic valve and the right atrium. Anastomoses that rejoin a visited node are not drawn. |
+| `fig6_export_mesh.py` | `figures/vascular_network.glb` | Tube mesh with per-point radius, metres, opens in Blender, three.js or any glTF viewer. |
+| `fig6_blender_import.py` | none | Run inside Blender. Builds editable bevelled curves, one per edge, in collections by vessel type. Not run here because Blender is not installed. |
