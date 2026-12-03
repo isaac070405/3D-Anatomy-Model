@@ -1167,6 +1167,688 @@
     46.0,
     75.0
    ]
+  },
+  {
+   "id": "AX_STA_L",
+   "label": "Superior Thoracic Artery Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    146.39,
+    1394.42,
+    5.84
+   ]
+  },
+  {
+   "id": "AX_TAA_L",
+   "label": "Thoracoacromial Artery Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    148.33,
+    1386.46,
+    11.75
+   ]
+  },
+  {
+   "id": "AX_LTA_L",
+   "label": "Lateral Thoracic Artery Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    171.64,
+    1367.61,
+    21.53
+   ]
+  },
+  {
+   "id": "AX_SSA_L",
+   "label": "Subscapular Artery Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    189.98,
+    1339.98,
+    16.24
+   ]
+  },
+  {
+   "id": "AX_PCHA_L",
+   "label": "Posterior Circumflex Humeral Artery Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    198.8,
+    1321.76,
+    17.8
+   ]
+  },
+  {
+   "id": "BR_PBA_L",
+   "label": "Profunda Brachii Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    207.21,
+    1284.92,
+    20.96
+   ]
+  },
+  {
+   "id": "BR_SUC_L",
+   "label": "Superior Ulnar Collateral Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    210.72,
+    1249.99,
+    22.53
+   ]
+  },
+  {
+   "id": "BR_IUC_L",
+   "label": "Inferior Ulnar Collateral Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    230.45,
+    1100.0,
+    25.73
+   ]
+  },
+  {
+   "id": "RAD_RR_L",
+   "label": "Radial Recurrent Artery Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    240.49,
+    1039.67,
+    26.61
+   ]
+  },
+  {
+   "id": "PIA_IRA_L",
+   "label": "Interosseous Recurrent Artery Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    251.27,
+    999.58,
+    -8.1
+   ]
+  },
+  {
+   "id": "SUPTHOR_END_L",
+   "label": "Superior Thoracic Artery, Chest Wall (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    130.0,
+    1380.0,
+    50.0
+   ]
+  },
+  {
+   "id": "TAA_BIF_L",
+   "label": "Thoracoacromial Artery, Branching (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    166.0,
+    1402.0,
+    30.0
+   ]
+  },
+  {
+   "id": "ACR_END_L",
+   "label": "Acromial Branch, Acromion (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    200.0,
+    1410.0,
+    8.0
+   ]
+  },
+  {
+   "id": "DELT_END_L",
+   "label": "Deltoid Branch, Deltoid (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    200.0,
+    1345.0,
+    30.0
+   ]
+  },
+  {
+   "id": "PECT_END_L",
+   "label": "Pectoral Branch, Pectoralis (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    125.0,
+    1360.0,
+    68.0
+   ]
+  },
+  {
+   "id": "LTA_END_L",
+   "label": "Lateral Thoracic Artery, Chest Wall (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    156.0,
+    1240.0,
+    36.0
+   ]
+  },
+  {
+   "id": "SSA_BIF_L",
+   "label": "Subscapular Artery, Branching (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    165.0,
+    1300.0,
+    -40.0
+   ]
+  },
+  {
+   "id": "CSA_END_L",
+   "label": "Circumflex Scapular Artery, Infraspinous Fossa (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    85.92,
+    1276.0,
+    -103.23
+   ]
+  },
+  {
+   "id": "TDA_END_L",
+   "label": "Thoracodorsal Artery, Latissimus Dorsi (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    158.0,
+    1180.0,
+    -76.0
+   ]
+  },
+  {
+   "id": "ACHA_END_L",
+   "label": "Anterior Circumflex Humeral Artery, Humeral Neck (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    222.0,
+    1336.0,
+    0.0
+   ]
+  },
+  {
+   "id": "PCHA_END_L",
+   "label": "Posterior Circumflex Humeral Artery, Deltoid (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    226.0,
+    1342.0,
+    -6.0
+   ]
+  },
+  {
+   "id": "PECT_BIF_L",
+   "label": "Pectoral Branch, Second Branch Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    155.0,
+    1395.0,
+    42.03
+   ]
+  },
+  {
+   "id": "CSA_BIF_L",
+   "label": "Circumflex Scapular Artery, Side Branch Origin (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    128.22,
+    1296.0,
+    -87.78
+   ]
+  },
+  {
+   "id": "PECT2_END_L",
+   "label": "Pectoral Branch, Second Branch End (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    140.0,
+    1340.0,
+    60.0
+   ]
+  },
+  {
+   "id": "CSA2_END_L",
+   "label": "Circumflex Scapular Side Branch, Scapula (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    100.01,
+    1247.0,
+    -98.08
+   ]
+  },
+  {
+   "id": "PBA_BIF_L",
+   "label": "Profunda Brachii, Branching (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    230.0,
+    1190.0,
+    -26.0
+   ]
+  },
+  {
+   "id": "ANAST_MID_L",
+   "label": "Elbow Anastomosis, Posterior Medial Point (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    242.0,
+    1095.0,
+    -20.0
+   ]
+  },
+  {
+   "id": "ANAST_LAT_L",
+   "label": "Elbow Anastomosis, Lateral Point (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    256.0,
+    1115.0,
+    10.0
+   ]
+  },
+  {
+   "id": "ANAST_POST_L",
+   "label": "Elbow Anastomosis, Posterior Point (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    216.0,
+    1095.0,
+    -12.0
+   ]
+  },
+  {
+   "id": "ANAST_ANT_L",
+   "label": "Elbow Anastomosis, Anterior Point (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    214.0,
+    1095.0,
+    12.0
+   ]
+  },
+  {
+   "id": "IUC_END_L",
+   "label": "Inferior Ulnar Collateral Artery, Medial Epicondyle (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    206.0,
+    1090.0,
+    -6.0
+   ]
+  },
+  {
+   "id": "AX_STA_R",
+   "label": "Superior Thoracic Artery Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -146.39,
+    1394.42,
+    5.84
+   ]
+  },
+  {
+   "id": "AX_TAA_R",
+   "label": "Thoracoacromial Artery Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -148.33,
+    1386.46,
+    11.75
+   ]
+  },
+  {
+   "id": "AX_LTA_R",
+   "label": "Lateral Thoracic Artery Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -171.64,
+    1367.61,
+    21.53
+   ]
+  },
+  {
+   "id": "AX_SSA_R",
+   "label": "Subscapular Artery Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -189.98,
+    1339.98,
+    16.24
+   ]
+  },
+  {
+   "id": "AX_PCHA_R",
+   "label": "Posterior Circumflex Humeral Artery Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -198.8,
+    1321.76,
+    17.8
+   ]
+  },
+  {
+   "id": "BR_PBA_R",
+   "label": "Profunda Brachii Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -207.21,
+    1284.92,
+    20.96
+   ]
+  },
+  {
+   "id": "BR_SUC_R",
+   "label": "Superior Ulnar Collateral Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -210.72,
+    1249.99,
+    22.53
+   ]
+  },
+  {
+   "id": "BR_IUC_R",
+   "label": "Inferior Ulnar Collateral Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -230.45,
+    1100.0,
+    25.73
+   ]
+  },
+  {
+   "id": "RAD_RR_R",
+   "label": "Radial Recurrent Artery Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -240.49,
+    1039.67,
+    26.61
+   ]
+  },
+  {
+   "id": "PIA_IRA_R",
+   "label": "Interosseous Recurrent Artery Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -251.27,
+    999.58,
+    -8.1
+   ]
+  },
+  {
+   "id": "SUPTHOR_END_R",
+   "label": "Superior Thoracic Artery, Chest Wall (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -130.0,
+    1380.0,
+    50.0
+   ]
+  },
+  {
+   "id": "TAA_BIF_R",
+   "label": "Thoracoacromial Artery, Branching (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -166.0,
+    1402.0,
+    30.0
+   ]
+  },
+  {
+   "id": "ACR_END_R",
+   "label": "Acromial Branch, Acromion (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -200.0,
+    1410.0,
+    8.0
+   ]
+  },
+  {
+   "id": "DELT_END_R",
+   "label": "Deltoid Branch, Deltoid (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -200.0,
+    1345.0,
+    30.0
+   ]
+  },
+  {
+   "id": "PECT_END_R",
+   "label": "Pectoral Branch, Pectoralis (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -125.0,
+    1360.0,
+    68.0
+   ]
+  },
+  {
+   "id": "LTA_END_R",
+   "label": "Lateral Thoracic Artery, Chest Wall (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -156.0,
+    1240.0,
+    36.0
+   ]
+  },
+  {
+   "id": "SSA_BIF_R",
+   "label": "Subscapular Artery, Branching (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -165.0,
+    1300.0,
+    -40.0
+   ]
+  },
+  {
+   "id": "CSA_END_R",
+   "label": "Circumflex Scapular Artery, Infraspinous Fossa (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -85.92,
+    1276.0,
+    -103.23
+   ]
+  },
+  {
+   "id": "TDA_END_R",
+   "label": "Thoracodorsal Artery, Latissimus Dorsi (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -158.0,
+    1180.0,
+    -76.0
+   ]
+  },
+  {
+   "id": "ACHA_END_R",
+   "label": "Anterior Circumflex Humeral Artery, Humeral Neck (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -222.0,
+    1336.0,
+    0.0
+   ]
+  },
+  {
+   "id": "PCHA_END_R",
+   "label": "Posterior Circumflex Humeral Artery, Deltoid (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -226.0,
+    1342.0,
+    -6.0
+   ]
+  },
+  {
+   "id": "PECT_BIF_R",
+   "label": "Pectoral Branch, Second Branch Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -155.0,
+    1395.0,
+    42.03
+   ]
+  },
+  {
+   "id": "CSA_BIF_R",
+   "label": "Circumflex Scapular Artery, Side Branch Origin (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -128.22,
+    1296.0,
+    -87.78
+   ]
+  },
+  {
+   "id": "PECT2_END_R",
+   "label": "Pectoral Branch, Second Branch End (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -140.0,
+    1340.0,
+    60.0
+   ]
+  },
+  {
+   "id": "CSA2_END_R",
+   "label": "Circumflex Scapular Side Branch, Scapula (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -100.01,
+    1247.0,
+    -98.08
+   ]
+  },
+  {
+   "id": "PBA_BIF_R",
+   "label": "Profunda Brachii, Branching (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -230.0,
+    1190.0,
+    -26.0
+   ]
+  },
+  {
+   "id": "ANAST_MID_R",
+   "label": "Elbow Anastomosis, Posterior Medial Point (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -242.0,
+    1095.0,
+    -20.0
+   ]
+  },
+  {
+   "id": "ANAST_LAT_R",
+   "label": "Elbow Anastomosis, Lateral Point (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -256.0,
+    1115.0,
+    10.0
+   ]
+  },
+  {
+   "id": "ANAST_POST_R",
+   "label": "Elbow Anastomosis, Posterior Point (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -216.0,
+    1095.0,
+    -12.0
+   ]
+  },
+  {
+   "id": "ANAST_ANT_R",
+   "label": "Elbow Anastomosis, Anterior Point (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -214.0,
+    1095.0,
+    12.0
+   ]
+  },
+  {
+   "id": "IUC_END_R",
+   "label": "Inferior Ulnar Collateral Artery, Medial Epicondyle (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -206.0,
+    1090.0,
+    -6.0
+   ]
   }
  ],
  "edges": [
@@ -5635,15 +6317,15 @@
    ]
   },
   {
-   "id": "ARL01",
+   "id": "ARL01A",
    "source": "SCA_END_L",
-   "target": "AXA_END_L",
+   "target": "AX_STA_L",
    "vessel_name": "Axillary Artery (left)",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 120.9,
-   "radius_mm": 3.8,
+   "length_mm": 10.23,
+   "radius_mm": 3.98,
    "oxygenated": true,
    "centerline": [
     [
@@ -5653,52 +6335,314 @@
      4.0
     ],
     [
-     145.9,
-     1391.76,
-     7.85,
+     149.43,
+     1400.72,
+     0.98,
+     3.99
+    ],
+    [
+     148.8,
+     1399.47,
+     1.95,
+     3.99
+    ],
+    [
+     148.14,
+     1398.22,
+     2.91,
+     3.98
+    ],
+    [
+     147.49,
+     1396.98,
+     3.88,
+     3.98
+    ],
+    [
+     146.89,
+     1395.71,
+     4.85,
+     3.97
+    ],
+    [
+     146.39,
+     1394.42,
+     5.84,
+     3.97
+    ]
+   ]
+  },
+  {
+   "id": "ARL01BA",
+   "source": "AX_STA_L",
+   "target": "AX_TAA_L",
+   "vessel_name": "Axillary Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 10.11,
+   "radius_mm": 3.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     146.39,
+     1394.42,
+     5.84,
+     3.97
+    ],
+    [
+     146.8,
+     1393.1,
+     6.81,
      3.96
     ],
     [
-     149.72,
-     1381.91,
-     15.0,
+     147.14,
+     1391.78,
+     7.79,
+     3.96
+    ],
+    [
+     147.44,
+     1390.45,
+     8.78,
+     3.95
+    ],
+    [
+     147.72,
+     1389.12,
+     9.77,
+     3.94
+    ],
+    [
+     148.01,
+     1387.79,
+     10.76,
+     3.94
+    ],
+    [
+     148.33,
+     1386.46,
+     11.75,
+     3.93
+    ]
+   ]
+  },
+  {
+   "id": "ARL01BBA",
+   "source": "AX_TAA_L",
+   "target": "AX_LTA_L",
+   "vessel_name": "Axillary Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 32.26,
+   "radius_mm": 3.87,
+   "oxygenated": true,
+   "centerline": [
+    [
+     148.33,
+     1386.46,
+     11.75,
+     3.93
+    ],
+    [
+     151.51,
+     1383.04,
+     14.43,
      3.91
     ],
     [
-     160.8,
-     1375.61,
-     19.52,
+     154.69,
+     1379.63,
+     17.1,
+     3.89
+    ],
+    [
+     158.33,
+     1376.3,
+     19.24,
      3.87
     ],
     [
-     171.79,
-     1368.21,
-     21.98,
+     162.67,
+     1373.41,
+     20.53,
+     3.85
+    ],
+    [
+     167.28,
+     1370.73,
+     21.25,
+     3.84
+    ],
+    [
+     171.64,
+     1367.61,
+     21.53,
+     3.82
+    ]
+   ]
+  },
+  {
+   "id": "ARL01BBBA",
+   "source": "AX_LTA_L",
+   "target": "AX_SSA_L",
+   "vessel_name": "Axillary Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 33.78,
+   "radius_mm": 3.76,
+   "oxygenated": true,
+   "centerline": [
+    [
+     171.64,
+     1367.61,
+     21.53,
      3.82
     ],
     [
-     179.97,
-     1357.64,
-     20.29,
+     175.37,
+     1363.42,
+     21.05,
+     3.8
+    ],
+    [
+     178.95,
+     1359.12,
+     20.44,
      3.78
     ],
     [
-     186.56,
-     1346.3,
-     16.91,
-     3.73
+     182.07,
+     1354.54,
+     19.45,
+     3.76
     ],
     [
-     192.91,
-     1334.41,
-     16.14,
+     184.92,
+     1349.81,
+     18.34,
+     3.74
+    ],
+    [
+     187.5,
+     1344.95,
+     17.12,
+     3.72
+    ],
+    [
+     189.98,
+     1339.98,
+     16.24,
+     3.71
+    ]
+   ]
+  },
+  {
+   "id": "ARL01BBBBA",
+   "source": "AX_SSA_L",
+   "target": "AX_PCHA_L",
+   "vessel_name": "Axillary Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 20.33,
+   "radius_mm": 3.67,
+   "oxygenated": true,
+   "centerline": [
+    [
+     189.98,
+     1339.98,
+     16.24,
+     3.71
+    ],
+    [
+     191.51,
+     1336.96,
+     16.22,
+     3.7
+    ],
+    [
+     193.02,
+     1333.93,
+     16.32,
      3.69
     ],
     [
-     198.54,
-     1322.22,
-     17.9,
+     194.51,
+     1330.89,
+     16.59,
+     3.67
+    ],
+    [
+     195.97,
+     1327.85,
+     16.93,
+     3.66
+    ],
+    [
+     197.4,
+     1324.81,
+     17.33,
+     3.65
+    ],
+    [
+     198.8,
+     1321.76,
+     17.8,
      3.64
+    ]
+   ]
+  },
+  {
+   "id": "ARL01BBBBB",
+   "source": "AX_PCHA_L",
+   "target": "AXA_END_L",
+   "vessel_name": "Axillary Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 13.05,
+   "radius_mm": 3.62,
+   "oxygenated": true,
+   "centerline": [
+    [
+     198.8,
+     1321.76,
+     17.8,
+     3.64
+    ],
+    [
+     199.68,
+     1319.8,
+     18.13,
+     3.63
+    ],
+    [
+     200.56,
+     1317.84,
+     18.48,
+     3.62
+    ],
+    [
+     201.43,
+     1315.88,
+     18.85,
+     3.61
+    ],
+    [
+     202.29,
+     1313.92,
+     19.23,
+     3.61
+    ],
+    [
+     203.15,
+     1311.96,
+     19.61,
+     3.6
     ],
     [
      204.0,
@@ -5709,15 +6653,15 @@
    ]
   },
   {
-   "id": "ARL02",
+   "id": "ARL02A",
    "source": "AXA_END_L",
-   "target": "BRACH_BIF_L",
+   "target": "BR_PBA_L",
    "vessel_name": "Brachial Artery (left)",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 254.49,
-   "radius_mm": 2.8,
+   "length_mm": 25.3,
+   "radius_mm": 2.98,
    "oxygenated": true,
    "centerline": [
     [
@@ -5727,52 +6671,202 @@
      3.0
     ],
     [
-     207.56,
-     1281.97,
-     21.08,
+     204.54,
+     1305.82,
+     20.16,
+     2.99
+    ],
+    [
+     205.08,
+     1301.64,
+     20.32,
+     2.99
+    ],
+    [
+     205.63,
+     1297.46,
+     20.48,
+     2.98
+    ],
+    [
+     206.17,
+     1293.28,
+     20.63,
+     2.98
+    ],
+    [
+     206.7,
+     1289.1,
+     20.8,
+     2.97
+    ],
+    [
+     207.21,
+     1284.92,
+     20.96,
+     2.96
+    ]
+   ]
+  },
+  {
+   "id": "ARL02BA",
+   "source": "BR_PBA_L",
+   "target": "BR_SUC_L",
+   "vessel_name": "Brachial Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 35.14,
+   "radius_mm": 2.93,
+   "oxygenated": true,
+   "centerline": [
+    [
+     207.21,
+     1284.92,
+     20.96,
      2.96
     ],
     [
-     210.51,
-     1253.87,
-     22.3,
+     207.8,
+     1279.1,
+     21.22,
+     2.95
+    ],
+    [
+     208.41,
+     1273.28,
+     21.48,
+     2.94
+    ],
+    [
+     209.03,
+     1267.46,
+     21.73,
+     2.93
+    ],
+    [
+     209.63,
+     1261.64,
+     21.99,
+     2.92
+    ],
+    [
+     210.2,
+     1255.82,
+     22.26,
      2.91
     ],
     [
-     212.03,
-     1225.68,
-     23.9,
-     2.87
+     210.72,
+     1249.99,
+     22.53,
+     2.9
+    ]
+   ]
+  },
+  {
+   "id": "ARL02BBA",
+   "source": "BR_SUC_L",
+   "target": "BR_IUC_L",
+   "vessel_name": "Brachial Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 151.5,
+   "radius_mm": 2.78,
+   "oxygenated": true,
+   "centerline": [
+    [
+     210.72,
+     1249.99,
+     22.53,
+     2.9
     ],
     [
-     214.3,
-     1197.52,
-     25.06,
+     211.97,
+     1224.81,
+     24.0,
+     2.86
+    ],
+    [
+     214.35,
+     1199.69,
+     24.84,
      2.82
     ],
     [
-     218.71,
-     1169.6,
+     217.86,
+     1174.69,
      25.12,
      2.78
     ],
     [
-     223.71,
-     1141.76,
-     24.98,
-     2.73
+     222.13,
+     1149.81,
+     25.09,
+     2.74
     ],
     [
-     228.22,
-     1113.85,
-     25.43,
-     2.69
+     226.47,
+     1124.93,
+     25.19,
+     2.7
     ],
     [
-     232.64,
-     1085.93,
-     26.11,
+     230.45,
+     1100.0,
+     25.73,
+     2.67
+    ]
+   ]
+  },
+  {
+   "id": "ARL02BBB",
+   "source": "BR_IUC_L",
+   "target": "BRACH_BIF_L",
+   "vessel_name": "Brachial Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 42.53,
+   "radius_mm": 2.63,
+   "oxygenated": true,
+   "centerline": [
+    [
+     230.45,
+     1100.0,
+     25.73,
+     2.67
+    ],
+    [
+     231.53,
+     1093.0,
+     25.92,
+     2.65
+    ],
+    [
+     232.63,
+     1086.0,
+     26.12,
      2.64
+    ],
+    [
+     233.72,
+     1079.0,
+     26.33,
+     2.63
+    ],
+    [
+     234.81,
+     1072.0,
+     26.55,
+     2.62
+    ],
+    [
+     235.91,
+     1065.0,
+     26.78,
+     2.61
     ],
     [
      237.0,
@@ -5931,15 +7025,15 @@
    ]
   },
   {
-   "id": "ARL05",
+   "id": "ARL05A",
    "source": "BRACH_BIF_L",
-   "target": "RAD_END_L",
+   "target": "RAD_RR_L",
    "vessel_name": "Radial Artery (left)",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 278.34,
-   "radius_mm": 1.58,
+   "length_mm": 18.66,
+   "radius_mm": 1.6,
    "oxygenated": true,
    "centerline": [
     [
@@ -5949,51 +7043,89 @@
      1.6
     ],
     [
-     242.85,
-     1026.65,
-     26.23,
-     1.59
+     237.57,
+     1054.94,
+     26.93,
+     1.6
     ],
     [
-     247.81,
-     995.18,
-     24.58,
-     1.59
-    ],
-    [
-     251.87,
-     963.55,
-     23.99,
-     1.58
-    ],
-    [
-     256.46,
-     932.03,
-     24.91,
-     1.58
-    ],
-    [
-     268.8,
-     902.75,
+     238.15,
+     1051.89,
      26.86,
+     1.6
+    ],
+    [
+     238.74,
+     1048.83,
+     26.8,
+     1.6
+    ],
+    [
+     239.32,
+     1045.78,
+     26.74,
+     1.6
+    ],
+    [
+     239.91,
+     1042.72,
+     26.68,
+     1.6
+    ],
+    [
+     240.49,
+     1039.67,
+     26.61,
+     1.59
+    ]
+   ]
+  },
+  {
+   "id": "ARL05B",
+   "source": "RAD_RR_L",
+   "target": "RAD_END_L",
+   "vessel_name": "Radial Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 251.9,
+   "radius_mm": 1.57,
+   "oxygenated": true,
+   "centerline": [
+    [
+     240.49,
+     1039.67,
+     26.61,
+     1.59
+    ],
+    [
+     247.58,
+     996.81,
+     24.64,
+     1.59
+    ],
+    [
+     253.0,
+     953.66,
+     24.13,
+     1.58
+    ],
+    [
+     264.83,
+     912.24,
+     26.09,
      1.57
     ],
     [
-     277.03,
-     872.34,
+     277.55,
+     870.98,
      30.13,
      1.57
     ],
     [
-     289.76,
-     844.91,
-     26.67,
-     1.56
-    ],
-    [
-     294.12,
-     822.97,
-     6.17,
+     292.78,
+     835.02,
+     17.04,
      1.56
     ],
     [
@@ -6153,15 +7285,15 @@
    ]
   },
   {
-   "id": "ARL08",
+   "id": "ARL08A",
    "source": "CIA_BIF_L",
-   "target": "PIA_END_L",
+   "target": "PIA_IRA_L",
    "vessel_name": "Posterior Interosseous Artery (left)",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 200.32,
-   "radius_mm": 0.7,
+   "length_mm": 31.08,
+   "radius_mm": 0.79,
    "oxygenated": true,
    "centerline": [
     [
@@ -6171,52 +7303,90 @@
      0.8
     ],
     [
-     248.81,
-     1007.3,
-     -4.93,
+     243.58,
+     1017.26,
+     7.89,
+     0.8
+    ],
+    [
+     245.16,
+     1014.7,
+     3.66,
+     0.79
+    ],
+    [
+     246.74,
+     1011.94,
+     -0.43,
+     0.79
+    ],
+    [
+     248.32,
+     1008.56,
+     -4.01,
      0.78
     ],
     [
-     254.16,
-     986.94,
-     -9.73,
-     0.76
+     249.84,
+     1004.3,
+     -6.53,
+     0.78
     ],
     [
-     256.05,
-     964.82,
-     -7.09,
-     0.73
+     251.27,
+     999.58,
+     -8.1,
+     0.77
+    ]
+   ]
+  },
+  {
+   "id": "ARL08B",
+   "source": "PIA_IRA_L",
+   "target": "PIA_END_L",
+   "vessel_name": "Posterior Interosseous Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 169.28,
+   "radius_mm": 0.69,
+   "oxygenated": true,
+   "centerline": [
+    [
+     251.27,
+     999.58,
+     -8.1,
+     0.77
     ],
     [
-     258.64,
-     942.73,
-     -4.79,
+     255.52,
+     971.94,
+     -8.17,
+     0.74
+    ],
+    [
+     258.46,
+     944.02,
+     -4.92,
      0.71
     ],
     [
-     262.24,
-     920.76,
-     -2.7,
+     263.0,
+     916.24,
+     -2.27,
      0.69
     ],
     [
-     265.89,
-     898.78,
-     -0.69,
-     0.67
+     267.37,
+     888.4,
+     0.06,
+     0.66
     ],
     [
-     268.71,
-     876.64,
-     0.58,
-     0.64
-    ],
-    [
-     269.81,
-     854.32,
-     0.09,
-     0.62
+     269.63,
+     860.25,
+     0.17,
+     0.63
     ],
     [
      270.0,
@@ -6375,15 +7545,15 @@
    ]
   },
   {
-   "id": "ARR01",
+   "id": "ARR01A",
    "source": "SCA_END_R",
-   "target": "AXA_END_R",
+   "target": "AX_STA_R",
    "vessel_name": "Axillary Artery (right)",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 120.9,
-   "radius_mm": 3.8,
+   "length_mm": 10.23,
+   "radius_mm": 3.98,
    "oxygenated": true,
    "centerline": [
     [
@@ -6393,52 +7563,314 @@
      4.0
     ],
     [
-     -145.9,
-     1391.76,
-     7.85,
+     -149.43,
+     1400.72,
+     0.98,
+     3.99
+    ],
+    [
+     -148.8,
+     1399.47,
+     1.95,
+     3.99
+    ],
+    [
+     -148.14,
+     1398.22,
+     2.91,
+     3.98
+    ],
+    [
+     -147.49,
+     1396.98,
+     3.88,
+     3.98
+    ],
+    [
+     -146.89,
+     1395.71,
+     4.85,
+     3.97
+    ],
+    [
+     -146.39,
+     1394.42,
+     5.84,
+     3.97
+    ]
+   ]
+  },
+  {
+   "id": "ARR01BA",
+   "source": "AX_STA_R",
+   "target": "AX_TAA_R",
+   "vessel_name": "Axillary Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 10.11,
+   "radius_mm": 3.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -146.39,
+     1394.42,
+     5.84,
+     3.97
+    ],
+    [
+     -146.8,
+     1393.1,
+     6.81,
      3.96
     ],
     [
-     -149.72,
-     1381.91,
-     15.0,
+     -147.14,
+     1391.78,
+     7.79,
+     3.96
+    ],
+    [
+     -147.44,
+     1390.45,
+     8.78,
+     3.95
+    ],
+    [
+     -147.72,
+     1389.12,
+     9.77,
+     3.94
+    ],
+    [
+     -148.01,
+     1387.79,
+     10.76,
+     3.94
+    ],
+    [
+     -148.33,
+     1386.46,
+     11.75,
+     3.93
+    ]
+   ]
+  },
+  {
+   "id": "ARR01BBA",
+   "source": "AX_TAA_R",
+   "target": "AX_LTA_R",
+   "vessel_name": "Axillary Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 32.26,
+   "radius_mm": 3.87,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -148.33,
+     1386.46,
+     11.75,
+     3.93
+    ],
+    [
+     -151.51,
+     1383.04,
+     14.43,
      3.91
     ],
     [
-     -160.8,
-     1375.61,
-     19.52,
+     -154.69,
+     1379.63,
+     17.1,
+     3.89
+    ],
+    [
+     -158.33,
+     1376.3,
+     19.24,
      3.87
     ],
     [
-     -171.79,
-     1368.21,
-     21.98,
+     -162.67,
+     1373.41,
+     20.53,
+     3.85
+    ],
+    [
+     -167.28,
+     1370.73,
+     21.25,
+     3.84
+    ],
+    [
+     -171.64,
+     1367.61,
+     21.53,
+     3.82
+    ]
+   ]
+  },
+  {
+   "id": "ARR01BBBA",
+   "source": "AX_LTA_R",
+   "target": "AX_SSA_R",
+   "vessel_name": "Axillary Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 33.78,
+   "radius_mm": 3.76,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -171.64,
+     1367.61,
+     21.53,
      3.82
     ],
     [
-     -179.97,
-     1357.64,
-     20.29,
+     -175.37,
+     1363.42,
+     21.05,
+     3.8
+    ],
+    [
+     -178.95,
+     1359.12,
+     20.44,
      3.78
     ],
     [
-     -186.56,
-     1346.3,
-     16.91,
-     3.73
+     -182.07,
+     1354.54,
+     19.45,
+     3.76
     ],
     [
-     -192.91,
-     1334.41,
-     16.14,
+     -184.92,
+     1349.81,
+     18.34,
+     3.74
+    ],
+    [
+     -187.5,
+     1344.95,
+     17.12,
+     3.72
+    ],
+    [
+     -189.98,
+     1339.98,
+     16.24,
+     3.71
+    ]
+   ]
+  },
+  {
+   "id": "ARR01BBBBA",
+   "source": "AX_SSA_R",
+   "target": "AX_PCHA_R",
+   "vessel_name": "Axillary Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 20.33,
+   "radius_mm": 3.67,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -189.98,
+     1339.98,
+     16.24,
+     3.71
+    ],
+    [
+     -191.51,
+     1336.96,
+     16.22,
+     3.7
+    ],
+    [
+     -193.02,
+     1333.93,
+     16.32,
      3.69
     ],
     [
-     -198.54,
-     1322.22,
-     17.9,
+     -194.51,
+     1330.89,
+     16.59,
+     3.67
+    ],
+    [
+     -195.97,
+     1327.85,
+     16.93,
+     3.66
+    ],
+    [
+     -197.4,
+     1324.81,
+     17.33,
+     3.65
+    ],
+    [
+     -198.8,
+     1321.76,
+     17.8,
      3.64
+    ]
+   ]
+  },
+  {
+   "id": "ARR01BBBBB",
+   "source": "AX_PCHA_R",
+   "target": "AXA_END_R",
+   "vessel_name": "Axillary Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 13.05,
+   "radius_mm": 3.62,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -198.8,
+     1321.76,
+     17.8,
+     3.64
+    ],
+    [
+     -199.68,
+     1319.8,
+     18.13,
+     3.63
+    ],
+    [
+     -200.56,
+     1317.84,
+     18.48,
+     3.62
+    ],
+    [
+     -201.43,
+     1315.88,
+     18.85,
+     3.61
+    ],
+    [
+     -202.29,
+     1313.92,
+     19.23,
+     3.61
+    ],
+    [
+     -203.15,
+     1311.96,
+     19.61,
+     3.6
     ],
     [
      -204.0,
@@ -6449,15 +7881,15 @@
    ]
   },
   {
-   "id": "ARR02",
+   "id": "ARR02A",
    "source": "AXA_END_R",
-   "target": "BRACH_BIF_R",
+   "target": "BR_PBA_R",
    "vessel_name": "Brachial Artery (right)",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 254.49,
-   "radius_mm": 2.8,
+   "length_mm": 25.3,
+   "radius_mm": 2.98,
    "oxygenated": true,
    "centerline": [
     [
@@ -6467,52 +7899,202 @@
      3.0
     ],
     [
-     -207.56,
-     1281.97,
-     21.08,
+     -204.54,
+     1305.82,
+     20.16,
+     2.99
+    ],
+    [
+     -205.08,
+     1301.64,
+     20.32,
+     2.99
+    ],
+    [
+     -205.63,
+     1297.46,
+     20.48,
+     2.98
+    ],
+    [
+     -206.17,
+     1293.28,
+     20.63,
+     2.98
+    ],
+    [
+     -206.7,
+     1289.1,
+     20.8,
+     2.97
+    ],
+    [
+     -207.21,
+     1284.92,
+     20.96,
+     2.96
+    ]
+   ]
+  },
+  {
+   "id": "ARR02BA",
+   "source": "BR_PBA_R",
+   "target": "BR_SUC_R",
+   "vessel_name": "Brachial Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 35.14,
+   "radius_mm": 2.93,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -207.21,
+     1284.92,
+     20.96,
      2.96
     ],
     [
-     -210.51,
-     1253.87,
-     22.3,
+     -207.8,
+     1279.1,
+     21.22,
+     2.95
+    ],
+    [
+     -208.41,
+     1273.28,
+     21.48,
+     2.94
+    ],
+    [
+     -209.03,
+     1267.46,
+     21.73,
+     2.93
+    ],
+    [
+     -209.63,
+     1261.64,
+     21.99,
+     2.92
+    ],
+    [
+     -210.2,
+     1255.82,
+     22.26,
      2.91
     ],
     [
-     -212.03,
-     1225.68,
-     23.9,
-     2.87
+     -210.72,
+     1249.99,
+     22.53,
+     2.9
+    ]
+   ]
+  },
+  {
+   "id": "ARR02BBA",
+   "source": "BR_SUC_R",
+   "target": "BR_IUC_R",
+   "vessel_name": "Brachial Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 151.5,
+   "radius_mm": 2.78,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -210.72,
+     1249.99,
+     22.53,
+     2.9
     ],
     [
-     -214.3,
-     1197.52,
-     25.06,
+     -211.97,
+     1224.81,
+     24.0,
+     2.86
+    ],
+    [
+     -214.35,
+     1199.69,
+     24.84,
      2.82
     ],
     [
-     -218.71,
-     1169.6,
+     -217.86,
+     1174.69,
      25.12,
      2.78
     ],
     [
-     -223.71,
-     1141.76,
-     24.98,
-     2.73
+     -222.13,
+     1149.81,
+     25.09,
+     2.74
     ],
     [
-     -228.22,
-     1113.85,
-     25.43,
-     2.69
+     -226.47,
+     1124.93,
+     25.19,
+     2.7
     ],
     [
-     -232.64,
-     1085.93,
-     26.11,
+     -230.45,
+     1100.0,
+     25.73,
+     2.67
+    ]
+   ]
+  },
+  {
+   "id": "ARR02BBB",
+   "source": "BR_IUC_R",
+   "target": "BRACH_BIF_R",
+   "vessel_name": "Brachial Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 42.53,
+   "radius_mm": 2.63,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -230.45,
+     1100.0,
+     25.73,
+     2.67
+    ],
+    [
+     -231.53,
+     1093.0,
+     25.92,
+     2.65
+    ],
+    [
+     -232.63,
+     1086.0,
+     26.12,
      2.64
+    ],
+    [
+     -233.72,
+     1079.0,
+     26.33,
+     2.63
+    ],
+    [
+     -234.81,
+     1072.0,
+     26.55,
+     2.62
+    ],
+    [
+     -235.91,
+     1065.0,
+     26.78,
+     2.61
     ],
     [
      -237.0,
@@ -6671,15 +8253,15 @@
    ]
   },
   {
-   "id": "ARR05",
+   "id": "ARR05A",
    "source": "BRACH_BIF_R",
-   "target": "RAD_END_R",
+   "target": "RAD_RR_R",
    "vessel_name": "Radial Artery (right)",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 278.34,
-   "radius_mm": 1.58,
+   "length_mm": 18.66,
+   "radius_mm": 1.6,
    "oxygenated": true,
    "centerline": [
     [
@@ -6689,51 +8271,89 @@
      1.6
     ],
     [
-     -242.85,
-     1026.65,
-     26.23,
-     1.59
+     -237.57,
+     1054.94,
+     26.93,
+     1.6
     ],
     [
-     -247.81,
-     995.18,
-     24.58,
-     1.59
-    ],
-    [
-     -251.87,
-     963.55,
-     23.99,
-     1.58
-    ],
-    [
-     -256.46,
-     932.03,
-     24.91,
-     1.58
-    ],
-    [
-     -268.8,
-     902.75,
+     -238.15,
+     1051.89,
      26.86,
+     1.6
+    ],
+    [
+     -238.74,
+     1048.83,
+     26.8,
+     1.6
+    ],
+    [
+     -239.32,
+     1045.78,
+     26.74,
+     1.6
+    ],
+    [
+     -239.91,
+     1042.72,
+     26.68,
+     1.6
+    ],
+    [
+     -240.49,
+     1039.67,
+     26.61,
+     1.59
+    ]
+   ]
+  },
+  {
+   "id": "ARR05B",
+   "source": "RAD_RR_R",
+   "target": "RAD_END_R",
+   "vessel_name": "Radial Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 251.9,
+   "radius_mm": 1.57,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -240.49,
+     1039.67,
+     26.61,
+     1.59
+    ],
+    [
+     -247.58,
+     996.81,
+     24.64,
+     1.59
+    ],
+    [
+     -253.0,
+     953.66,
+     24.13,
+     1.58
+    ],
+    [
+     -264.83,
+     912.24,
+     26.09,
      1.57
     ],
     [
-     -277.03,
-     872.34,
+     -277.55,
+     870.98,
      30.13,
      1.57
     ],
     [
-     -289.76,
-     844.91,
-     26.67,
-     1.56
-    ],
-    [
-     -294.12,
-     822.97,
-     6.17,
+     -292.78,
+     835.02,
+     17.04,
      1.56
     ],
     [
@@ -6893,15 +8513,15 @@
    ]
   },
   {
-   "id": "ARR08",
+   "id": "ARR08A",
    "source": "CIA_BIF_R",
-   "target": "PIA_END_R",
+   "target": "PIA_IRA_R",
    "vessel_name": "Posterior Interosseous Artery (right)",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 200.32,
-   "radius_mm": 0.7,
+   "length_mm": 31.08,
+   "radius_mm": 0.79,
    "oxygenated": true,
    "centerline": [
     [
@@ -6911,52 +8531,90 @@
      0.8
     ],
     [
-     -248.81,
-     1007.3,
-     -4.93,
+     -243.58,
+     1017.26,
+     7.89,
+     0.8
+    ],
+    [
+     -245.16,
+     1014.7,
+     3.66,
+     0.79
+    ],
+    [
+     -246.74,
+     1011.94,
+     -0.43,
+     0.79
+    ],
+    [
+     -248.32,
+     1008.56,
+     -4.01,
      0.78
     ],
     [
-     -254.16,
-     986.94,
-     -9.73,
-     0.76
+     -249.84,
+     1004.3,
+     -6.53,
+     0.78
     ],
     [
-     -256.05,
-     964.82,
-     -7.09,
-     0.73
+     -251.27,
+     999.58,
+     -8.1,
+     0.77
+    ]
+   ]
+  },
+  {
+   "id": "ARR08B",
+   "source": "PIA_IRA_R",
+   "target": "PIA_END_R",
+   "vessel_name": "Posterior Interosseous Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 169.28,
+   "radius_mm": 0.69,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -251.27,
+     999.58,
+     -8.1,
+     0.77
     ],
     [
-     -258.64,
-     942.73,
-     -4.79,
+     -255.52,
+     971.94,
+     -8.17,
+     0.74
+    ],
+    [
+     -258.46,
+     944.02,
+     -4.92,
      0.71
     ],
     [
-     -262.24,
-     920.76,
-     -2.7,
+     -263.0,
+     916.24,
+     -2.27,
      0.69
     ],
     [
-     -265.89,
-     898.78,
-     -0.69,
-     0.67
+     -267.37,
+     888.4,
+     0.06,
+     0.66
     ],
     [
-     -268.71,
-     876.64,
-     0.58,
-     0.64
-    ],
-    [
-     -269.81,
-     854.32,
-     0.09,
-     0.62
+     -269.63,
+     860.25,
+     0.17,
+     0.63
     ],
     [
      -270.0,
@@ -8939,6 +10597,3562 @@
      46.0,
      75.0,
      0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXL01",
+   "source": "AX_STA_L",
+   "target": "SUPTHOR_END_L",
+   "vessel_name": "Superior Thoracic Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 50.62,
+   "radius_mm": 1.1,
+   "oxygenated": true,
+   "centerline": [
+    [
+     146.39,
+     1394.42,
+     5.84,
+     1.2
+    ],
+    [
+     145.04,
+     1394.06,
+     11.29,
+     1.18
+    ],
+    [
+     143.76,
+     1393.87,
+     16.76,
+     1.16
+    ],
+    [
+     142.41,
+     1393.51,
+     22.21,
+     1.13
+    ],
+    [
+     140.85,
+     1392.67,
+     27.55,
+     1.11
+    ],
+    [
+     138.97,
+     1391.01,
+     32.58,
+     1.09
+    ],
+    [
+     136.83,
+     1388.59,
+     37.18,
+     1.07
+    ],
+    [
+     134.57,
+     1385.76,
+     41.48,
+     1.04
+    ],
+    [
+     132.26,
+     1382.82,
+     45.69,
+     1.02
+    ],
+    [
+     130.0,
+     1380.0,
+     50.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "AXL02",
+   "source": "AX_TAA_L",
+   "target": "TAA_BIF_L",
+   "vessel_name": "Thoracoacromial Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 31.29,
+   "radius_mm": 1.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     148.33,
+     1386.46,
+     11.75,
+     2.0
+    ],
+    [
+     150.47,
+     1386.7,
+     14.48,
+     1.97
+    ],
+    [
+     152.61,
+     1386.93,
+     17.21,
+     1.93
+    ],
+    [
+     154.78,
+     1387.85,
+     19.76,
+     1.9
+    ],
+    [
+     156.84,
+     1389.67,
+     21.88,
+     1.87
+    ],
+    [
+     158.75,
+     1391.95,
+     23.67,
+     1.83
+    ],
+    [
+     160.58,
+     1394.43,
+     25.28,
+     1.8
+    ],
+    [
+     162.37,
+     1396.99,
+     26.82,
+     1.77
+    ],
+    [
+     164.16,
+     1399.54,
+     28.37,
+     1.73
+    ],
+    [
+     166.0,
+     1402.0,
+     30.0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "AXL03",
+   "source": "TAA_BIF_L",
+   "target": "ACR_END_L",
+   "vessel_name": "Acromial Branch (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.49,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     166.0,
+     1402.0,
+     30.0,
+     1.2
+    ],
+    [
+     170.51,
+     1403.66,
+     29.49,
+     1.17
+    ],
+    [
+     175.03,
+     1405.27,
+     28.88,
+     1.13
+    ],
+    [
+     179.5,
+     1406.18,
+     27.34,
+     1.1
+    ],
+    [
+     183.69,
+     1406.09,
+     24.93,
+     1.07
+    ],
+    [
+     187.57,
+     1405.84,
+     22.06,
+     1.03
+    ],
+    [
+     191.18,
+     1406.25,
+     18.88,
+     1.0
+    ],
+    [
+     194.29,
+     1407.34,
+     15.35,
+     0.97
+    ],
+    [
+     197.13,
+     1408.69,
+     11.66,
+     0.93
+    ],
+    [
+     200.0,
+     1410.0,
+     8.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXL04",
+   "source": "TAA_BIF_L",
+   "target": "DELT_END_L",
+   "vessel_name": "Deltoid Branch (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 67.08,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     166.0,
+     1402.0,
+     30.0,
+     1.2
+    ],
+    [
+     170.61,
+     1396.47,
+     31.93,
+     1.17
+    ],
+    [
+     174.97,
+     1390.57,
+     33.17,
+     1.13
+    ],
+    [
+     178.94,
+     1384.27,
+     33.45,
+     1.1
+    ],
+    [
+     182.71,
+     1377.84,
+     33.3,
+     1.07
+    ],
+    [
+     186.36,
+     1371.35,
+     32.96,
+     1.03
+    ],
+    [
+     189.88,
+     1364.8,
+     32.4,
+     1.0
+    ],
+    [
+     193.27,
+     1358.21,
+     31.63,
+     0.97
+    ],
+    [
+     196.62,
+     1351.6,
+     30.79,
+     0.93
+    ],
+    [
+     200.0,
+     1345.0,
+     30.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXL05A",
+   "source": "TAA_BIF_L",
+   "target": "PECT_BIF_L",
+   "vessel_name": "Pectoral Branch (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 17.75,
+   "radius_mm": 1.25,
+   "oxygenated": true,
+   "centerline": [
+    [
+     166.0,
+     1402.0,
+     30.0,
+     1.3
+    ],
+    [
+     164.14,
+     1400.92,
+     32.03,
+     1.29
+    ],
+    [
+     162.28,
+     1399.83,
+     34.06,
+     1.27
+    ],
+    [
+     160.44,
+     1398.7,
+     36.08,
+     1.25
+    ],
+    [
+     158.59,
+     1397.56,
+     38.09,
+     1.24
+    ],
+    [
+     156.77,
+     1396.34,
+     40.08,
+     1.22
+    ],
+    [
+     155.0,
+     1395.0,
+     42.03,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "AXL05B",
+   "source": "PECT_BIF_L",
+   "target": "PECT_END_L",
+   "vessel_name": "Pectoral Branch (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 53.55,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     155.0,
+     1395.0,
+     42.03,
+     1.2
+    ],
+    [
+     149.86,
+     1390.46,
+     47.74,
+     1.15
+    ],
+    [
+     144.9,
+     1385.46,
+     53.23,
+     1.1
+    ],
+    [
+     139.9,
+     1379.87,
+     58.07,
+     1.05
+    ],
+    [
+     134.88,
+     1373.54,
+     61.85,
+     1.0
+    ],
+    [
+     129.95,
+     1366.77,
+     64.92,
+     0.95
+    ],
+    [
+     125.0,
+     1360.0,
+     68.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXL06",
+   "source": "AX_LTA_L",
+   "target": "LTA_END_L",
+   "vessel_name": "Lateral Thoracic Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 129.57,
+   "radius_mm": 1.2,
+   "oxygenated": true,
+   "centerline": [
+    [
+     171.64,
+     1367.61,
+     21.53,
+     1.4
+    ],
+    [
+     170.39,
+     1353.27,
+     21.75,
+     1.36
+    ],
+    [
+     168.36,
+     1339.13,
+     23.46,
+     1.31
+    ],
+    [
+     165.96,
+     1325.14,
+     25.9,
+     1.27
+    ],
+    [
+     163.62,
+     1311.15,
+     28.34,
+     1.22
+    ],
+    [
+     161.62,
+     1297.04,
+     30.38,
+     1.18
+    ],
+    [
+     160.03,
+     1282.82,
+     31.97,
+     1.13
+    ],
+    [
+     158.66,
+     1268.55,
+     33.34,
+     1.09
+    ],
+    [
+     157.35,
+     1254.27,
+     34.65,
+     1.04
+    ],
+    [
+     156.0,
+     1240.0,
+     36.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "AXL07",
+   "source": "AX_SSA_L",
+   "target": "SSA_BIF_L",
+   "vessel_name": "Subscapular Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 74.64,
+   "radius_mm": 1.77,
+   "oxygenated": true,
+   "centerline": [
+    [
+     189.98,
+     1339.98,
+     16.24,
+     1.93
+    ],
+    [
+     188.64,
+     1334.36,
+     10.29,
+     1.89
+    ],
+    [
+     187.25,
+     1328.77,
+     4.32,
+     1.86
+    ],
+    [
+     185.41,
+     1323.5,
+     -1.81,
+     1.82
+    ],
+    [
+     183.23,
+     1318.49,
+     -8.05,
+     1.78
+    ],
+    [
+     180.69,
+     1313.76,
+     -14.38,
+     1.75
+    ],
+    [
+     177.58,
+     1309.52,
+     -20.78,
+     1.71
+    ],
+    [
+     173.68,
+     1306.03,
+     -27.21,
+     1.67
+    ],
+    [
+     169.33,
+     1303.03,
+     -33.6,
+     1.64
+    ],
+    [
+     165.0,
+     1300.0,
+     -40.0,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "AXL08A",
+   "source": "SSA_BIF_L",
+   "target": "CSA_BIF_L",
+   "vessel_name": "Circumflex Scapular Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 65.29,
+   "radius_mm": 1.11,
+   "oxygenated": true,
+   "centerline": [
+    [
+     165.0,
+     1300.0,
+     -40.0,
+     1.2
+    ],
+    [
+     160.95,
+     1303.14,
+     -49.63,
+     1.17
+    ],
+    [
+     156.33,
+     1305.07,
+     -59.31,
+     1.14
+    ],
+    [
+     151.38,
+     1305.61,
+     -69.01,
+     1.11
+    ],
+    [
+     145.21,
+     1304.46,
+     -77.89,
+     1.09
+    ],
+    [
+     137.22,
+     1301.11,
+     -84.34,
+     1.06
+    ],
+    [
+     128.22,
+     1296.0,
+     -87.78,
+     1.03
+    ]
+   ]
+  },
+  {
+   "id": "AXL08B",
+   "source": "CSA_BIF_L",
+   "target": "CSA_END_L",
+   "vessel_name": "Circumflex Scapular Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 49.32,
+   "radius_mm": 0.97,
+   "oxygenated": true,
+   "centerline": [
+    [
+     128.22,
+     1296.0,
+     -87.78,
+     1.03
+    ],
+    [
+     121.39,
+     1292.25,
+     -90.41,
+     1.01
+    ],
+    [
+     114.47,
+     1288.58,
+     -92.91,
+     0.99
+    ],
+    [
+     107.46,
+     1285.08,
+     -95.37,
+     0.97
+    ],
+    [
+     100.31,
+     1281.97,
+     -97.97,
+     0.94
+    ],
+    [
+     93.12,
+     1278.96,
+     -100.6,
+     0.92
+    ],
+    [
+     85.92,
+     1276.0,
+     -103.23,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXL09",
+   "source": "SSA_BIF_L",
+   "target": "TDA_END_L",
+   "vessel_name": "Thoracodorsal Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 127.17,
+   "radius_mm": 1.02,
+   "oxygenated": true,
+   "centerline": [
+    [
+     165.0,
+     1300.0,
+     -40.0,
+     1.15
+    ],
+    [
+     166.57,
+     1287.78,
+     -46.92,
+     1.12
+    ],
+    [
+     167.86,
+     1275.39,
+     -53.59,
+     1.09
+    ],
+    [
+     167.7,
+     1262.32,
+     -58.93,
+     1.07
+    ],
+    [
+     166.34,
+     1248.92,
+     -63.19,
+     1.04
+    ],
+    [
+     164.63,
+     1235.35,
+     -66.74,
+     1.01
+    ],
+    [
+     163.05,
+     1221.63,
+     -69.73,
+     0.98
+    ],
+    [
+     161.4,
+     1207.77,
+     -71.99,
+     0.96
+    ],
+    [
+     159.69,
+     1193.88,
+     -73.96,
+     0.93
+    ],
+    [
+     158.0,
+     1180.0,
+     -76.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXL10",
+   "source": "AXA_END_L",
+   "target": "ACHA_END_L",
+   "vessel_name": "Anterior Circumflex Humeral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 39.32,
+   "radius_mm": 0.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     204.0,
+     1310.0,
+     20.0,
+     0.9
+    ],
+    [
+     206.31,
+     1313.55,
+     18.93,
+     0.88
+    ],
+    [
+     208.61,
+     1317.12,
+     17.9,
+     0.86
+    ],
+    [
+     210.97,
+     1320.59,
+     16.66,
+     0.83
+    ],
+    [
+     213.46,
+     1323.79,
+     15.02,
+     0.81
+    ],
+    [
+     216.13,
+     1326.68,
+     13.11,
+     0.79
+    ],
+    [
+     218.54,
+     1329.38,
+     10.68,
+     0.77
+    ],
+    [
+     220.14,
+     1331.84,
+     7.46,
+     0.74
+    ],
+    [
+     221.09,
+     1333.93,
+     3.74,
+     0.72
+    ],
+    [
+     222.0,
+     1336.0,
+     0.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "AXL11",
+   "source": "AX_PCHA_L",
+   "target": "PCHA_END_L",
+   "vessel_name": "Posterior Circumflex Humeral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 86.05,
+   "radius_mm": 1.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     198.8,
+     1321.76,
+     17.8,
+     1.69
+    ],
+    [
+     190.91,
+     1319.97,
+     12.85,
+     1.65
+    ],
+    [
+     188.58,
+     1318.27,
+     3.73,
+     1.6
+    ],
+    [
+     188.96,
+     1317.97,
+     -5.83,
+     1.56
+    ],
+    [
+     192.36,
+     1321.3,
+     -14.12,
+     1.52
+    ],
+    [
+     198.12,
+     1326.08,
+     -20.06,
+     1.47
+    ],
+    [
+     206.26,
+     1330.81,
+     -21.69,
+     1.43
+    ],
+    [
+     214.49,
+     1335.28,
+     -19.74,
+     1.39
+    ],
+    [
+     220.66,
+     1338.86,
+     -13.38,
+     1.34
+    ],
+    [
+     226.0,
+     1342.0,
+     -6.0,
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "AYL01",
+   "source": "PECT_BIF_L",
+   "target": "PECT2_END_L",
+   "vessel_name": "Pectoral Branch, Second (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 59.78,
+   "radius_mm": 0.9,
+   "oxygenated": true,
+   "centerline": [
+    [
+     155.0,
+     1395.0,
+     42.03,
+     1.0
+    ],
+    [
+     153.28,
+     1388.89,
+     43.97,
+     0.98
+    ],
+    [
+     151.55,
+     1382.77,
+     45.91,
+     0.96
+    ],
+    [
+     149.84,
+     1376.66,
+     47.85,
+     0.93
+    ],
+    [
+     148.15,
+     1370.54,
+     49.82,
+     0.91
+    ],
+    [
+     146.49,
+     1364.43,
+     51.83,
+     0.89
+    ],
+    [
+     144.86,
+     1358.32,
+     53.86,
+     0.87
+    ],
+    [
+     143.24,
+     1352.22,
+     55.91,
+     0.84
+    ],
+    [
+     141.62,
+     1346.11,
+     57.96,
+     0.82
+    ],
+    [
+     140.0,
+     1340.0,
+     60.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "AYL02",
+   "source": "CSA_BIF_L",
+   "target": "CSA2_END_L",
+   "vessel_name": "Circumflex Scapular Artery, Side Branch (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 57.69,
+   "radius_mm": 0.7,
+   "oxygenated": true,
+   "centerline": [
+    [
+     128.22,
+     1296.0,
+     -87.78,
+     0.8
+    ],
+    [
+     125.51,
+     1290.27,
+     -88.77,
+     0.78
+    ],
+    [
+     122.87,
+     1284.51,
+     -89.74,
+     0.76
+    ],
+    [
+     120.21,
+     1278.77,
+     -90.71,
+     0.73
+    ],
+    [
+     117.43,
+     1273.08,
+     -91.73,
+     0.71
+    ],
+    [
+     114.42,
+     1267.53,
+     -92.83,
+     0.69
+    ],
+    [
+     111.07,
+     1262.2,
+     -94.05,
+     0.67
+    ],
+    [
+     107.45,
+     1257.08,
+     -95.37,
+     0.64
+    ],
+    [
+     103.71,
+     1252.06,
+     -96.74,
+     0.62
+    ],
+    [
+     100.01,
+     1247.0,
+     -98.08,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "BRL01",
+   "source": "BR_PBA_L",
+   "target": "PBA_BIF_L",
+   "vessel_name": "Profunda Brachii Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 127.8,
+   "radius_mm": 1.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     207.21,
+     1284.92,
+     20.96,
+     2.0
+    ],
+    [
+     195.14,
+     1280.02,
+     15.3,
+     1.96
+    ],
+    [
+     192.41,
+     1272.26,
+     4.06,
+     1.91
+    ],
+    [
+     195.16,
+     1263.36,
+     -6.64,
+     1.87
+    ],
+    [
+     201.81,
+     1253.38,
+     -14.28,
+     1.82
+    ],
+    [
+     209.18,
+     1242.0,
+     -18.57,
+     1.78
+    ],
+    [
+     216.78,
+     1230.09,
+     -20.57,
+     1.73
+    ],
+    [
+     223.02,
+     1217.42,
+     -22.41,
+     1.69
+    ],
+    [
+     226.83,
+     1203.8,
+     -24.26,
+     1.64
+    ],
+    [
+     230.0,
+     1190.0,
+     -26.0,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "BRL02",
+   "source": "PBA_BIF_L",
+   "target": "ANAST_MID_L",
+   "vessel_name": "Middle Collateral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 96.16,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     230.0,
+     1190.0,
+     -26.0,
+     1.0
+    ],
+    [
+     231.46,
+     1179.41,
+     -26.07,
+     0.97
+    ],
+    [
+     232.9,
+     1168.83,
+     -26.12,
+     0.93
+    ],
+    [
+     234.2,
+     1158.22,
+     -25.95,
+     0.9
+    ],
+    [
+     235.26,
+     1147.6,
+     -25.65,
+     0.87
+    ],
+    [
+     236.22,
+     1136.96,
+     -25.21,
+     0.83
+    ],
+    [
+     237.26,
+     1126.35,
+     -24.57,
+     0.8
+    ],
+    [
+     238.58,
+     1115.8,
+     -23.5,
+     0.77
+    ],
+    [
+     240.25,
+     1105.38,
+     -21.82,
+     0.73
+    ],
+    [
+     242.0,
+     1095.0,
+     -20.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "BRL03",
+   "source": "PBA_BIF_L",
+   "target": "ANAST_LAT_L",
+   "vessel_name": "Radial Collateral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 88.84,
+   "radius_mm": 0.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     230.0,
+     1190.0,
+     -26.0,
+     1.1
+    ],
+    [
+     233.9,
+     1183.24,
+     -19.95,
+     1.07
+    ],
+    [
+     237.82,
+     1176.52,
+     -13.86,
+     1.03
+    ],
+    [
+     241.54,
+     1169.07,
+     -8.58,
+     1.0
+    ],
+    [
+     244.87,
+     1160.47,
+     -5.09,
+     0.97
+    ],
+    [
+     247.83,
+     1151.31,
+     -2.9,
+     0.93
+    ],
+    [
+     250.46,
+     1142.06,
+     -0.66,
+     0.9
+    ],
+    [
+     252.63,
+     1133.0,
+     2.59,
+     0.87
+    ],
+    [
+     254.33,
+     1124.0,
+     6.28,
+     0.83
+    ],
+    [
+     256.0,
+     1115.0,
+     10.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "BRL04",
+   "source": "BR_SUC_L",
+   "target": "ANAST_POST_L",
+   "vessel_name": "Superior Ulnar Collateral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 162.04,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     210.72,
+     1249.99,
+     22.53,
+     1.2
+    ],
+    [
+     205.26,
+     1234.25,
+     15.69,
+     1.17
+    ],
+    [
+     201.85,
+     1217.84,
+     9.23,
+     1.13
+    ],
+    [
+     202.85,
+     1200.81,
+     3.48,
+     1.1
+    ],
+    [
+     205.47,
+     1183.63,
+     -1.23,
+     1.07
+    ],
+    [
+     208.4,
+     1166.07,
+     -3.92,
+     1.03
+    ],
+    [
+     211.77,
+     1148.42,
+     -5.2,
+     1.0
+    ],
+    [
+     213.93,
+     1130.65,
+     -7.15,
+     0.97
+    ],
+    [
+     215.03,
+     1112.82,
+     -9.56,
+     0.93
+    ],
+    [
+     216.0,
+     1095.0,
+     -12.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "BRL05",
+   "source": "BR_IUC_L",
+   "target": "ANAST_ANT_L",
+   "vessel_name": "Inferior Ulnar Collateral Artery, Anterior (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 22.64,
+   "radius_mm": 0.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     230.45,
+     1100.0,
+     25.73,
+     1.0
+    ],
+    [
+     228.35,
+     1100.1,
+     24.35,
+     0.99
+    ],
+    [
+     226.23,
+     1100.27,
+     23.0,
+     0.98
+    ],
+    [
+     224.14,
+     1100.31,
+     21.61,
+     0.97
+    ],
+    [
+     222.14,
+     1100.04,
+     20.11,
+     0.96
+    ],
+    [
+     220.32,
+     1099.34,
+     18.52,
+     0.94
+    ],
+    [
+     218.67,
+     1098.35,
+     16.89,
+     0.93
+    ],
+    [
+     217.11,
+     1097.24,
+     15.26,
+     0.92
+    ],
+    [
+     215.58,
+     1096.09,
+     13.63,
+     0.91
+    ],
+    [
+     214.0,
+     1095.0,
+     12.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "BRL06",
+   "source": "ANAST_ANT_L",
+   "target": "IUC_END_L",
+   "vessel_name": "Inferior Ulnar Collateral Artery, Posterior (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 22.81,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     214.0,
+     1095.0,
+     12.0,
+     0.9
+    ],
+    [
+     212.73,
+     1093.44,
+     10.44,
+     0.89
+    ],
+    [
+     211.45,
+     1091.8,
+     8.99,
+     0.88
+    ],
+    [
+     210.18,
+     1090.2,
+     7.5,
+     0.87
+    ],
+    [
+     208.94,
+     1088.79,
+     5.79,
+     0.86
+    ],
+    [
+     207.87,
+     1087.93,
+     3.67,
+     0.84
+    ],
+    [
+     207.16,
+     1087.99,
+     1.25,
+     0.83
+    ],
+    [
+     206.74,
+     1088.59,
+     -1.18,
+     0.82
+    ],
+    [
+     206.4,
+     1089.35,
+     -3.58,
+     0.81
+    ],
+    [
+     206.0,
+     1090.0,
+     -6.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "RCL01",
+   "source": "RAD_RR_L",
+   "target": "ANAST_LAT_L",
+   "vessel_name": "Radial Recurrent Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 83.42,
+   "radius_mm": 0.86,
+   "oxygenated": true,
+   "centerline": [
+    [
+     240.49,
+     1039.67,
+     26.61,
+     0.92
+    ],
+    [
+     247.84,
+     1045.33,
+     26.49,
+     0.91
+    ],
+    [
+     253.33,
+     1052.62,
+     25.51,
+     0.89
+    ],
+    [
+     255.94,
+     1061.28,
+     23.47,
+     0.88
+    ],
+    [
+     257.4,
+     1070.16,
+     21.2,
+     0.87
+    ],
+    [
+     258.37,
+     1079.13,
+     19.02,
+     0.85
+    ],
+    [
+     258.54,
+     1088.16,
+     16.88,
+     0.84
+    ],
+    [
+     258.18,
+     1097.18,
+     14.7,
+     0.83
+    ],
+    [
+     257.35,
+     1106.13,
+     12.4,
+     0.81
+    ],
+    [
+     256.0,
+     1115.0,
+     10.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "RCL02",
+   "source": "ULN_CIA_L",
+   "target": "ANAST_ANT_L",
+   "vessel_name": "Ulnar Recurrent Artery, Anterior (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 66.38,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     234.0,
+     1035.0,
+     22.0,
+     0.9
+    ],
+    [
+     229.22,
+     1040.47,
+     20.7,
+     0.89
+    ],
+    [
+     225.13,
+     1046.54,
+     19.91,
+     0.88
+    ],
+    [
+     221.89,
+     1053.17,
+     20.09,
+     0.87
+    ],
+    [
+     219.11,
+     1059.99,
+     20.44,
+     0.86
+    ],
+    [
+     216.79,
+     1067.0,
+     20.35,
+     0.84
+    ],
+    [
+     215.22,
+     1074.09,
+     19.14,
+     0.83
+    ],
+    [
+     214.57,
+     1081.12,
+     16.98,
+     0.82
+    ],
+    [
+     214.34,
+     1088.04,
+     14.45,
+     0.81
+    ],
+    [
+     214.0,
+     1095.0,
+     12.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "RCL03",
+   "source": "ULN_CIA_L",
+   "target": "ANAST_POST_L",
+   "vessel_name": "Ulnar Recurrent Artery, Posterior (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 88.41,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     234.0,
+     1035.0,
+     22.0,
+     0.9
+    ],
+    [
+     229.49,
+     1040.6,
+     15.24,
+     0.89
+    ],
+    [
+     225.2,
+     1046.2,
+     8.34,
+     0.88
+    ],
+    [
+     221.76,
+     1051.36,
+     0.68,
+     0.87
+    ],
+    [
+     218.81,
+     1055.77,
+     -7.64,
+     0.86
+    ],
+    [
+     216.15,
+     1060.66,
+     -15.78,
+     0.84
+    ],
+    [
+     214.02,
+     1067.85,
+     -21.95,
+     0.83
+    ],
+    [
+     213.98,
+     1077.42,
+     -20.72,
+     0.82
+    ],
+    [
+     215.01,
+     1086.18,
+     -16.29,
+     0.81
+    ],
+    [
+     216.0,
+     1095.0,
+     -12.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "RCL04",
+   "source": "PIA_IRA_L",
+   "target": "ANAST_MID_L",
+   "vessel_name": "Interosseous Recurrent Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 97.86,
+   "radius_mm": 0.65,
+   "oxygenated": true,
+   "centerline": [
+    [
+     251.27,
+     999.58,
+     -8.1,
+     0.7
+    ],
+    [
+     251.59,
+     1008.93,
+     -10.65,
+     0.69
+    ],
+    [
+     251.92,
+     1018.26,
+     -13.24,
+     0.68
+    ],
+    [
+     252.04,
+     1027.68,
+     -15.52,
+     0.67
+    ],
+    [
+     251.76,
+     1037.2,
+     -17.35,
+     0.66
+    ],
+    [
+     251.21,
+     1046.76,
+     -18.86,
+     0.64
+    ],
+    [
+     250.39,
+     1056.36,
+     -19.83,
+     0.63
+    ],
+    [
+     249.21,
+     1065.98,
+     -19.91,
+     0.62
+    ],
+    [
+     247.63,
+     1075.5,
+     -19.01,
+     0.61
+    ],
+    [
+     242.0,
+     1095.0,
+     -20.0,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "AXR01",
+   "source": "AX_STA_R",
+   "target": "SUPTHOR_END_R",
+   "vessel_name": "Superior Thoracic Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 50.62,
+   "radius_mm": 1.1,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -146.39,
+     1394.42,
+     5.84,
+     1.2
+    ],
+    [
+     -145.04,
+     1394.06,
+     11.29,
+     1.18
+    ],
+    [
+     -143.76,
+     1393.87,
+     16.76,
+     1.16
+    ],
+    [
+     -142.41,
+     1393.51,
+     22.21,
+     1.13
+    ],
+    [
+     -140.85,
+     1392.67,
+     27.55,
+     1.11
+    ],
+    [
+     -138.97,
+     1391.01,
+     32.58,
+     1.09
+    ],
+    [
+     -136.83,
+     1388.59,
+     37.18,
+     1.07
+    ],
+    [
+     -134.57,
+     1385.76,
+     41.48,
+     1.04
+    ],
+    [
+     -132.26,
+     1382.82,
+     45.69,
+     1.02
+    ],
+    [
+     -130.0,
+     1380.0,
+     50.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "AXR02",
+   "source": "AX_TAA_R",
+   "target": "TAA_BIF_R",
+   "vessel_name": "Thoracoacromial Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 31.29,
+   "radius_mm": 1.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -148.33,
+     1386.46,
+     11.75,
+     2.0
+    ],
+    [
+     -150.47,
+     1386.7,
+     14.48,
+     1.97
+    ],
+    [
+     -152.61,
+     1386.93,
+     17.21,
+     1.93
+    ],
+    [
+     -154.78,
+     1387.85,
+     19.76,
+     1.9
+    ],
+    [
+     -156.84,
+     1389.67,
+     21.88,
+     1.87
+    ],
+    [
+     -158.75,
+     1391.95,
+     23.67,
+     1.83
+    ],
+    [
+     -160.58,
+     1394.43,
+     25.28,
+     1.8
+    ],
+    [
+     -162.37,
+     1396.99,
+     26.82,
+     1.77
+    ],
+    [
+     -164.16,
+     1399.54,
+     28.37,
+     1.73
+    ],
+    [
+     -166.0,
+     1402.0,
+     30.0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "AXR03",
+   "source": "TAA_BIF_R",
+   "target": "ACR_END_R",
+   "vessel_name": "Acromial Branch (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.49,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -166.0,
+     1402.0,
+     30.0,
+     1.2
+    ],
+    [
+     -170.51,
+     1403.66,
+     29.49,
+     1.17
+    ],
+    [
+     -175.03,
+     1405.27,
+     28.88,
+     1.13
+    ],
+    [
+     -179.5,
+     1406.18,
+     27.34,
+     1.1
+    ],
+    [
+     -183.69,
+     1406.09,
+     24.93,
+     1.07
+    ],
+    [
+     -187.57,
+     1405.84,
+     22.06,
+     1.03
+    ],
+    [
+     -191.18,
+     1406.25,
+     18.88,
+     1.0
+    ],
+    [
+     -194.29,
+     1407.34,
+     15.35,
+     0.97
+    ],
+    [
+     -197.13,
+     1408.69,
+     11.66,
+     0.93
+    ],
+    [
+     -200.0,
+     1410.0,
+     8.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXR04",
+   "source": "TAA_BIF_R",
+   "target": "DELT_END_R",
+   "vessel_name": "Deltoid Branch (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 67.08,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -166.0,
+     1402.0,
+     30.0,
+     1.2
+    ],
+    [
+     -170.61,
+     1396.47,
+     31.93,
+     1.17
+    ],
+    [
+     -174.97,
+     1390.57,
+     33.17,
+     1.13
+    ],
+    [
+     -178.94,
+     1384.27,
+     33.45,
+     1.1
+    ],
+    [
+     -182.71,
+     1377.84,
+     33.3,
+     1.07
+    ],
+    [
+     -186.36,
+     1371.35,
+     32.96,
+     1.03
+    ],
+    [
+     -189.88,
+     1364.8,
+     32.4,
+     1.0
+    ],
+    [
+     -193.27,
+     1358.21,
+     31.63,
+     0.97
+    ],
+    [
+     -196.62,
+     1351.6,
+     30.79,
+     0.93
+    ],
+    [
+     -200.0,
+     1345.0,
+     30.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXR05A",
+   "source": "TAA_BIF_R",
+   "target": "PECT_BIF_R",
+   "vessel_name": "Pectoral Branch (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 17.75,
+   "radius_mm": 1.25,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -166.0,
+     1402.0,
+     30.0,
+     1.3
+    ],
+    [
+     -164.14,
+     1400.92,
+     32.03,
+     1.29
+    ],
+    [
+     -162.28,
+     1399.83,
+     34.06,
+     1.27
+    ],
+    [
+     -160.44,
+     1398.7,
+     36.08,
+     1.25
+    ],
+    [
+     -158.59,
+     1397.56,
+     38.09,
+     1.24
+    ],
+    [
+     -156.77,
+     1396.34,
+     40.08,
+     1.22
+    ],
+    [
+     -155.0,
+     1395.0,
+     42.03,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "AXR05B",
+   "source": "PECT_BIF_R",
+   "target": "PECT_END_R",
+   "vessel_name": "Pectoral Branch (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 53.55,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -155.0,
+     1395.0,
+     42.03,
+     1.2
+    ],
+    [
+     -149.86,
+     1390.46,
+     47.74,
+     1.15
+    ],
+    [
+     -144.9,
+     1385.46,
+     53.23,
+     1.1
+    ],
+    [
+     -139.9,
+     1379.87,
+     58.07,
+     1.05
+    ],
+    [
+     -134.88,
+     1373.54,
+     61.85,
+     1.0
+    ],
+    [
+     -129.95,
+     1366.77,
+     64.92,
+     0.95
+    ],
+    [
+     -125.0,
+     1360.0,
+     68.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXR06",
+   "source": "AX_LTA_R",
+   "target": "LTA_END_R",
+   "vessel_name": "Lateral Thoracic Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 129.57,
+   "radius_mm": 1.2,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -171.64,
+     1367.61,
+     21.53,
+     1.4
+    ],
+    [
+     -170.39,
+     1353.27,
+     21.75,
+     1.36
+    ],
+    [
+     -168.36,
+     1339.13,
+     23.46,
+     1.31
+    ],
+    [
+     -165.96,
+     1325.14,
+     25.9,
+     1.27
+    ],
+    [
+     -163.62,
+     1311.15,
+     28.34,
+     1.22
+    ],
+    [
+     -161.62,
+     1297.04,
+     30.38,
+     1.18
+    ],
+    [
+     -160.03,
+     1282.82,
+     31.97,
+     1.13
+    ],
+    [
+     -158.66,
+     1268.55,
+     33.34,
+     1.09
+    ],
+    [
+     -157.35,
+     1254.27,
+     34.65,
+     1.04
+    ],
+    [
+     -156.0,
+     1240.0,
+     36.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "AXR07",
+   "source": "AX_SSA_R",
+   "target": "SSA_BIF_R",
+   "vessel_name": "Subscapular Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 74.64,
+   "radius_mm": 1.77,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -189.98,
+     1339.98,
+     16.24,
+     1.93
+    ],
+    [
+     -188.64,
+     1334.36,
+     10.29,
+     1.89
+    ],
+    [
+     -187.25,
+     1328.77,
+     4.32,
+     1.86
+    ],
+    [
+     -185.41,
+     1323.5,
+     -1.81,
+     1.82
+    ],
+    [
+     -183.23,
+     1318.49,
+     -8.05,
+     1.78
+    ],
+    [
+     -180.69,
+     1313.76,
+     -14.38,
+     1.75
+    ],
+    [
+     -177.58,
+     1309.52,
+     -20.78,
+     1.71
+    ],
+    [
+     -173.68,
+     1306.03,
+     -27.21,
+     1.67
+    ],
+    [
+     -169.33,
+     1303.03,
+     -33.6,
+     1.64
+    ],
+    [
+     -165.0,
+     1300.0,
+     -40.0,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "AXR08A",
+   "source": "SSA_BIF_R",
+   "target": "CSA_BIF_R",
+   "vessel_name": "Circumflex Scapular Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 65.29,
+   "radius_mm": 1.11,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -165.0,
+     1300.0,
+     -40.0,
+     1.2
+    ],
+    [
+     -160.95,
+     1303.14,
+     -49.63,
+     1.17
+    ],
+    [
+     -156.33,
+     1305.07,
+     -59.31,
+     1.14
+    ],
+    [
+     -151.38,
+     1305.61,
+     -69.01,
+     1.11
+    ],
+    [
+     -145.21,
+     1304.46,
+     -77.89,
+     1.09
+    ],
+    [
+     -137.22,
+     1301.11,
+     -84.34,
+     1.06
+    ],
+    [
+     -128.22,
+     1296.0,
+     -87.78,
+     1.03
+    ]
+   ]
+  },
+  {
+   "id": "AXR08B",
+   "source": "CSA_BIF_R",
+   "target": "CSA_END_R",
+   "vessel_name": "Circumflex Scapular Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 49.32,
+   "radius_mm": 0.97,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -128.22,
+     1296.0,
+     -87.78,
+     1.03
+    ],
+    [
+     -121.39,
+     1292.25,
+     -90.41,
+     1.01
+    ],
+    [
+     -114.47,
+     1288.58,
+     -92.91,
+     0.99
+    ],
+    [
+     -107.46,
+     1285.08,
+     -95.37,
+     0.97
+    ],
+    [
+     -100.31,
+     1281.97,
+     -97.97,
+     0.94
+    ],
+    [
+     -93.12,
+     1278.96,
+     -100.6,
+     0.92
+    ],
+    [
+     -85.92,
+     1276.0,
+     -103.23,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXR09",
+   "source": "SSA_BIF_R",
+   "target": "TDA_END_R",
+   "vessel_name": "Thoracodorsal Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 127.17,
+   "radius_mm": 1.02,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -165.0,
+     1300.0,
+     -40.0,
+     1.15
+    ],
+    [
+     -166.57,
+     1287.78,
+     -46.92,
+     1.12
+    ],
+    [
+     -167.86,
+     1275.39,
+     -53.59,
+     1.09
+    ],
+    [
+     -167.7,
+     1262.32,
+     -58.93,
+     1.07
+    ],
+    [
+     -166.34,
+     1248.92,
+     -63.19,
+     1.04
+    ],
+    [
+     -164.63,
+     1235.35,
+     -66.74,
+     1.01
+    ],
+    [
+     -163.05,
+     1221.63,
+     -69.73,
+     0.98
+    ],
+    [
+     -161.4,
+     1207.77,
+     -71.99,
+     0.96
+    ],
+    [
+     -159.69,
+     1193.88,
+     -73.96,
+     0.93
+    ],
+    [
+     -158.0,
+     1180.0,
+     -76.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "AXR10",
+   "source": "AXA_END_R",
+   "target": "ACHA_END_R",
+   "vessel_name": "Anterior Circumflex Humeral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 39.32,
+   "radius_mm": 0.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -204.0,
+     1310.0,
+     20.0,
+     0.9
+    ],
+    [
+     -206.31,
+     1313.55,
+     18.93,
+     0.88
+    ],
+    [
+     -208.61,
+     1317.12,
+     17.9,
+     0.86
+    ],
+    [
+     -210.97,
+     1320.59,
+     16.66,
+     0.83
+    ],
+    [
+     -213.46,
+     1323.79,
+     15.02,
+     0.81
+    ],
+    [
+     -216.13,
+     1326.68,
+     13.11,
+     0.79
+    ],
+    [
+     -218.54,
+     1329.38,
+     10.68,
+     0.77
+    ],
+    [
+     -220.14,
+     1331.84,
+     7.46,
+     0.74
+    ],
+    [
+     -221.09,
+     1333.93,
+     3.74,
+     0.72
+    ],
+    [
+     -222.0,
+     1336.0,
+     0.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "AXR11",
+   "source": "AX_PCHA_R",
+   "target": "PCHA_END_R",
+   "vessel_name": "Posterior Circumflex Humeral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 86.05,
+   "radius_mm": 1.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -198.8,
+     1321.76,
+     17.8,
+     1.69
+    ],
+    [
+     -190.91,
+     1319.97,
+     12.85,
+     1.65
+    ],
+    [
+     -188.58,
+     1318.27,
+     3.73,
+     1.6
+    ],
+    [
+     -188.96,
+     1317.97,
+     -5.83,
+     1.56
+    ],
+    [
+     -192.36,
+     1321.3,
+     -14.12,
+     1.52
+    ],
+    [
+     -198.12,
+     1326.08,
+     -20.06,
+     1.47
+    ],
+    [
+     -206.26,
+     1330.81,
+     -21.69,
+     1.43
+    ],
+    [
+     -214.49,
+     1335.28,
+     -19.74,
+     1.39
+    ],
+    [
+     -220.66,
+     1338.86,
+     -13.38,
+     1.34
+    ],
+    [
+     -226.0,
+     1342.0,
+     -6.0,
+     1.3
+    ]
+   ]
+  },
+  {
+   "id": "AYR01",
+   "source": "PECT_BIF_R",
+   "target": "PECT2_END_R",
+   "vessel_name": "Pectoral Branch, Second (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 59.78,
+   "radius_mm": 0.9,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -155.0,
+     1395.0,
+     42.03,
+     1.0
+    ],
+    [
+     -153.28,
+     1388.89,
+     43.97,
+     0.98
+    ],
+    [
+     -151.55,
+     1382.77,
+     45.91,
+     0.96
+    ],
+    [
+     -149.84,
+     1376.66,
+     47.85,
+     0.93
+    ],
+    [
+     -148.15,
+     1370.54,
+     49.82,
+     0.91
+    ],
+    [
+     -146.49,
+     1364.43,
+     51.83,
+     0.89
+    ],
+    [
+     -144.86,
+     1358.32,
+     53.86,
+     0.87
+    ],
+    [
+     -143.24,
+     1352.22,
+     55.91,
+     0.84
+    ],
+    [
+     -141.62,
+     1346.11,
+     57.96,
+     0.82
+    ],
+    [
+     -140.0,
+     1340.0,
+     60.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "AYR02",
+   "source": "CSA_BIF_R",
+   "target": "CSA2_END_R",
+   "vessel_name": "Circumflex Scapular Artery, Side Branch (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 57.69,
+   "radius_mm": 0.7,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -128.22,
+     1296.0,
+     -87.78,
+     0.8
+    ],
+    [
+     -125.51,
+     1290.27,
+     -88.77,
+     0.78
+    ],
+    [
+     -122.87,
+     1284.51,
+     -89.74,
+     0.76
+    ],
+    [
+     -120.21,
+     1278.77,
+     -90.71,
+     0.73
+    ],
+    [
+     -117.43,
+     1273.08,
+     -91.73,
+     0.71
+    ],
+    [
+     -114.42,
+     1267.53,
+     -92.83,
+     0.69
+    ],
+    [
+     -111.07,
+     1262.2,
+     -94.05,
+     0.67
+    ],
+    [
+     -107.45,
+     1257.08,
+     -95.37,
+     0.64
+    ],
+    [
+     -103.71,
+     1252.06,
+     -96.74,
+     0.62
+    ],
+    [
+     -100.01,
+     1247.0,
+     -98.08,
+     0.6
+    ]
+   ]
+  },
+  {
+   "id": "BRR01",
+   "source": "BR_PBA_R",
+   "target": "PBA_BIF_R",
+   "vessel_name": "Profunda Brachii Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 127.8,
+   "radius_mm": 1.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -207.21,
+     1284.92,
+     20.96,
+     2.0
+    ],
+    [
+     -195.14,
+     1280.02,
+     15.3,
+     1.96
+    ],
+    [
+     -192.41,
+     1272.26,
+     4.06,
+     1.91
+    ],
+    [
+     -195.16,
+     1263.36,
+     -6.64,
+     1.87
+    ],
+    [
+     -201.81,
+     1253.38,
+     -14.28,
+     1.82
+    ],
+    [
+     -209.18,
+     1242.0,
+     -18.57,
+     1.78
+    ],
+    [
+     -216.78,
+     1230.09,
+     -20.57,
+     1.73
+    ],
+    [
+     -223.02,
+     1217.42,
+     -22.41,
+     1.69
+    ],
+    [
+     -226.83,
+     1203.8,
+     -24.26,
+     1.64
+    ],
+    [
+     -230.0,
+     1190.0,
+     -26.0,
+     1.6
+    ]
+   ]
+  },
+  {
+   "id": "BRR02",
+   "source": "PBA_BIF_R",
+   "target": "ANAST_MID_R",
+   "vessel_name": "Middle Collateral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 96.16,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -230.0,
+     1190.0,
+     -26.0,
+     1.0
+    ],
+    [
+     -231.46,
+     1179.41,
+     -26.07,
+     0.97
+    ],
+    [
+     -232.9,
+     1168.83,
+     -26.12,
+     0.93
+    ],
+    [
+     -234.2,
+     1158.22,
+     -25.95,
+     0.9
+    ],
+    [
+     -235.26,
+     1147.6,
+     -25.65,
+     0.87
+    ],
+    [
+     -236.22,
+     1136.96,
+     -25.21,
+     0.83
+    ],
+    [
+     -237.26,
+     1126.35,
+     -24.57,
+     0.8
+    ],
+    [
+     -238.58,
+     1115.8,
+     -23.5,
+     0.77
+    ],
+    [
+     -240.25,
+     1105.38,
+     -21.82,
+     0.73
+    ],
+    [
+     -242.0,
+     1095.0,
+     -20.0,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "BRR03",
+   "source": "PBA_BIF_R",
+   "target": "ANAST_LAT_R",
+   "vessel_name": "Radial Collateral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 88.84,
+   "radius_mm": 0.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -230.0,
+     1190.0,
+     -26.0,
+     1.1
+    ],
+    [
+     -233.9,
+     1183.24,
+     -19.95,
+     1.07
+    ],
+    [
+     -237.82,
+     1176.52,
+     -13.86,
+     1.03
+    ],
+    [
+     -241.54,
+     1169.07,
+     -8.58,
+     1.0
+    ],
+    [
+     -244.87,
+     1160.47,
+     -5.09,
+     0.97
+    ],
+    [
+     -247.83,
+     1151.31,
+     -2.9,
+     0.93
+    ],
+    [
+     -250.46,
+     1142.06,
+     -0.66,
+     0.9
+    ],
+    [
+     -252.63,
+     1133.0,
+     2.59,
+     0.87
+    ],
+    [
+     -254.33,
+     1124.0,
+     6.28,
+     0.83
+    ],
+    [
+     -256.0,
+     1115.0,
+     10.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "BRR04",
+   "source": "BR_SUC_R",
+   "target": "ANAST_POST_R",
+   "vessel_name": "Superior Ulnar Collateral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 162.04,
+   "radius_mm": 1.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -210.72,
+     1249.99,
+     22.53,
+     1.2
+    ],
+    [
+     -205.26,
+     1234.25,
+     15.69,
+     1.17
+    ],
+    [
+     -201.85,
+     1217.84,
+     9.23,
+     1.13
+    ],
+    [
+     -202.85,
+     1200.81,
+     3.48,
+     1.1
+    ],
+    [
+     -205.47,
+     1183.63,
+     -1.23,
+     1.07
+    ],
+    [
+     -208.4,
+     1166.07,
+     -3.92,
+     1.03
+    ],
+    [
+     -211.77,
+     1148.42,
+     -5.2,
+     1.0
+    ],
+    [
+     -213.93,
+     1130.65,
+     -7.15,
+     0.97
+    ],
+    [
+     -215.03,
+     1112.82,
+     -9.56,
+     0.93
+    ],
+    [
+     -216.0,
+     1095.0,
+     -12.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "BRR05",
+   "source": "BR_IUC_R",
+   "target": "ANAST_ANT_R",
+   "vessel_name": "Inferior Ulnar Collateral Artery, Anterior (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 22.64,
+   "radius_mm": 0.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -230.45,
+     1100.0,
+     25.73,
+     1.0
+    ],
+    [
+     -228.35,
+     1100.1,
+     24.35,
+     0.99
+    ],
+    [
+     -226.23,
+     1100.27,
+     23.0,
+     0.98
+    ],
+    [
+     -224.14,
+     1100.31,
+     21.61,
+     0.97
+    ],
+    [
+     -222.14,
+     1100.04,
+     20.11,
+     0.96
+    ],
+    [
+     -220.32,
+     1099.34,
+     18.52,
+     0.94
+    ],
+    [
+     -218.67,
+     1098.35,
+     16.89,
+     0.93
+    ],
+    [
+     -217.11,
+     1097.24,
+     15.26,
+     0.92
+    ],
+    [
+     -215.58,
+     1096.09,
+     13.63,
+     0.91
+    ],
+    [
+     -214.0,
+     1095.0,
+     12.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "BRR06",
+   "source": "ANAST_ANT_R",
+   "target": "IUC_END_R",
+   "vessel_name": "Inferior Ulnar Collateral Artery, Posterior (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 22.81,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -214.0,
+     1095.0,
+     12.0,
+     0.9
+    ],
+    [
+     -212.73,
+     1093.44,
+     10.44,
+     0.89
+    ],
+    [
+     -211.45,
+     1091.8,
+     8.99,
+     0.88
+    ],
+    [
+     -210.18,
+     1090.2,
+     7.5,
+     0.87
+    ],
+    [
+     -208.94,
+     1088.79,
+     5.79,
+     0.86
+    ],
+    [
+     -207.87,
+     1087.93,
+     3.67,
+     0.84
+    ],
+    [
+     -207.16,
+     1087.99,
+     1.25,
+     0.83
+    ],
+    [
+     -206.74,
+     1088.59,
+     -1.18,
+     0.82
+    ],
+    [
+     -206.4,
+     1089.35,
+     -3.58,
+     0.81
+    ],
+    [
+     -206.0,
+     1090.0,
+     -6.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "RCR01",
+   "source": "RAD_RR_R",
+   "target": "ANAST_LAT_R",
+   "vessel_name": "Radial Recurrent Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 83.42,
+   "radius_mm": 0.86,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -240.49,
+     1039.67,
+     26.61,
+     0.92
+    ],
+    [
+     -247.84,
+     1045.33,
+     26.49,
+     0.91
+    ],
+    [
+     -253.33,
+     1052.62,
+     25.51,
+     0.89
+    ],
+    [
+     -255.94,
+     1061.28,
+     23.47,
+     0.88
+    ],
+    [
+     -257.4,
+     1070.16,
+     21.2,
+     0.87
+    ],
+    [
+     -258.37,
+     1079.13,
+     19.02,
+     0.85
+    ],
+    [
+     -258.54,
+     1088.16,
+     16.88,
+     0.84
+    ],
+    [
+     -258.18,
+     1097.18,
+     14.7,
+     0.83
+    ],
+    [
+     -257.35,
+     1106.13,
+     12.4,
+     0.81
+    ],
+    [
+     -256.0,
+     1115.0,
+     10.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "RCR02",
+   "source": "ULN_CIA_R",
+   "target": "ANAST_ANT_R",
+   "vessel_name": "Ulnar Recurrent Artery, Anterior (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 66.38,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -234.0,
+     1035.0,
+     22.0,
+     0.9
+    ],
+    [
+     -229.22,
+     1040.47,
+     20.7,
+     0.89
+    ],
+    [
+     -225.13,
+     1046.54,
+     19.91,
+     0.88
+    ],
+    [
+     -221.89,
+     1053.17,
+     20.09,
+     0.87
+    ],
+    [
+     -219.11,
+     1059.99,
+     20.44,
+     0.86
+    ],
+    [
+     -216.79,
+     1067.0,
+     20.35,
+     0.84
+    ],
+    [
+     -215.22,
+     1074.09,
+     19.14,
+     0.83
+    ],
+    [
+     -214.57,
+     1081.12,
+     16.98,
+     0.82
+    ],
+    [
+     -214.34,
+     1088.04,
+     14.45,
+     0.81
+    ],
+    [
+     -214.0,
+     1095.0,
+     12.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "RCR03",
+   "source": "ULN_CIA_R",
+   "target": "ANAST_POST_R",
+   "vessel_name": "Ulnar Recurrent Artery, Posterior (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 88.41,
+   "radius_mm": 0.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -234.0,
+     1035.0,
+     22.0,
+     0.9
+    ],
+    [
+     -229.49,
+     1040.6,
+     15.24,
+     0.89
+    ],
+    [
+     -225.2,
+     1046.2,
+     8.34,
+     0.88
+    ],
+    [
+     -221.76,
+     1051.36,
+     0.68,
+     0.87
+    ],
+    [
+     -218.81,
+     1055.77,
+     -7.64,
+     0.86
+    ],
+    [
+     -216.15,
+     1060.66,
+     -15.78,
+     0.84
+    ],
+    [
+     -214.02,
+     1067.85,
+     -21.95,
+     0.83
+    ],
+    [
+     -213.98,
+     1077.42,
+     -20.72,
+     0.82
+    ],
+    [
+     -215.01,
+     1086.18,
+     -16.29,
+     0.81
+    ],
+    [
+     -216.0,
+     1095.0,
+     -12.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "RCR04",
+   "source": "PIA_IRA_R",
+   "target": "ANAST_MID_R",
+   "vessel_name": "Interosseous Recurrent Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 97.86,
+   "radius_mm": 0.65,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -251.27,
+     999.58,
+     -8.1,
+     0.7
+    ],
+    [
+     -251.59,
+     1008.93,
+     -10.65,
+     0.69
+    ],
+    [
+     -251.92,
+     1018.26,
+     -13.24,
+     0.68
+    ],
+    [
+     -252.04,
+     1027.68,
+     -15.52,
+     0.67
+    ],
+    [
+     -251.76,
+     1037.2,
+     -17.35,
+     0.66
+    ],
+    [
+     -251.21,
+     1046.76,
+     -18.86,
+     0.64
+    ],
+    [
+     -250.39,
+     1056.36,
+     -19.83,
+     0.63
+    ],
+    [
+     -249.21,
+     1065.98,
+     -19.91,
+     0.62
+    ],
+    [
+     -247.63,
+     1075.5,
+     -19.01,
+     0.61
+    ],
+    [
+     -242.0,
+     1095.0,
+     -20.0,
+     0.6
     ]
    ]
   }

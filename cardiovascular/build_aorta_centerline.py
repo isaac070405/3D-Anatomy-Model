@@ -383,6 +383,76 @@ for sdn, sg, pre in (("left", 1, "L"), ("right", -1, "R")):
     add_branches(tail, f"LT{pre}", "lower_limb")
 
 
+# ---- shoulder and arm branches: left paths from anatomy-part1.js (viewer metres x1000), right side mirrored in x ----
+# Sourced radii: subscapular origin D 3.86 mm, circumflex scapular origin 2.41, thoracodorsal origin 2.29 (MDCT angiography, 92 patients, 10.1002/micr.22499);
+# posterior circumflex humeral D 3.38 mm (CT angiography, 54 shoulders, 10.1055/s-0044-1787774); radial recurrent D 1.84 mm at 20 mm from its origin (18 cadavers, 10.1055/s-0031-1301071).
+# Every other radius here is an estimate (the viewer draws these vessels thicker than adult anatomy, so its radii are not used).
+Wv = lambda x, y, z: [1000 * (0.055 + 0.93937 * x - 0.3429 * z), 1000 * (1.292 + y), 1000 * (-0.106 + 0.3429 * x + 0.93937 * z)]  # scapula-local (m) to world (mm), left
+
+
+def split_nearest(vname, target, mid_id, mid_label, region):
+    """Split whichever piece of the vessel called vname passes closest to target (mm)."""
+    best = min((e for e in edges if e["vessel_name"] == vname),
+               key=lambda e: min(np.linalg.norm(np.array(q[:3]) - np.array(target)) for q in e["centerline"]))
+    split_edge(best["id"], target, mid_id, mid_label, region)
+
+
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    N_ = lambda nid: f"{nid}_{sx}"
+    M_ = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    lab = lambda t: f"{t} ({sdn})"
+    ax, br = f"Axillary Artery ({sdn})", f"Brachial Artery ({sdn})"
+    for nid, tgt, nm in (("AX_STA", [148, 1394, 6], "Superior Thoracic Artery Origin"), ("AX_TAA", [146, 1386, 12], "Thoracoacromial Artery Origin"),
+                         ("AX_LTA", [172, 1368, 22], "Lateral Thoracic Artery Origin"), ("AX_SSA", [190, 1340, 16], "Subscapular Artery Origin"),
+                         ("AX_PCHA", [200, 1322, 16], "Posterior Circumflex Humeral Artery Origin")):
+        split_nearest(ax, [tgt[0] * sg, tgt[1], tgt[2]], N_(nid), lab(nm), "upper_limb")
+    for nid, tgt, nm in (("BR_PBA", [208, 1285, 22], "Profunda Brachii Origin"), ("BR_SUC", [212, 1250, 22], "Superior Ulnar Collateral Origin"),
+                         ("BR_IUC", [230, 1100, 26], "Inferior Ulnar Collateral Origin")):
+        split_nearest(br, [tgt[0] * sg, tgt[1], tgt[2]], N_(nid), lab(nm), "upper_limb")
+    split_nearest(f"Radial Artery ({sdn})", [242 * sg, 1040, 26], N_("RAD_RR"), lab("Radial Recurrent Artery Origin"), "upper_limb")
+    split_nearest(f"Posterior Interosseous Artery ({sdn})", [252 * sg, 1000, -9], N_("PIA_IRA"), lab("Interosseous Recurrent Artery Origin"), "upper_limb")
+    wp = lambda *a: Wv(*a)
+    AXB = [  # (name, source, target, target label, target type, control points after the source, r0, r1)
+        ("Superior Thoracic Artery", "AX_STA", "SUPTHOR_END", "Superior Thoracic Artery, Chest Wall", "junction", [[140, 1392, 30], [130, 1380, 50]], 1.2, 1.0),
+        ("Thoracoacromial Artery", "AX_TAA", "TAA_BIF", "Thoracoacromial Artery, Branching", "bifurcation", [[155, 1388, 20], [166, 1402, 30]], 2.0, 1.7),
+        ("Acromial Branch", "TAA_BIF", "ACR_END", "Acromial Branch, Acromion", "junction", [[178, 1406, 28], [190, 1406, 20], [200, 1410, 8]], 1.2, 0.9),
+        ("Deltoid Branch", "TAA_BIF", "DELT_END", "Deltoid Branch, Deltoid", "junction", [[174, 1392, 33], [186, 1372, 33], [200, 1345, 30]], 1.2, 0.9),
+        ("Pectoral Branch", "TAA_BIF", "PECT_END", "Pectoral Branch, Pectoralis", "junction", [[155, 1395, 42], [140, 1380, 58], [125, 1360, 68]], 1.3, 0.9),
+        ("Lateral Thoracic Artery", "AX_LTA", "LTA_END", "Lateral Thoracic Artery, Chest Wall", "junction", [[170, 1350, 22], [162, 1300, 30], [156, 1240, 36]], 1.4, 1.0),
+        ("Subscapular Artery", "AX_SSA", "SSA_BIF", "Subscapular Artery, Branching", "bifurcation", [[186, 1325, 0], [178, 1310, -20], [165, 1300, -40]], 1.93, 1.6),
+        ("Circumflex Scapular Artery", "SSA_BIF", "CSA_END", "Circumflex Scapular Artery, Infraspinous Fossa", "junction",
+         [[157, 1305, -58], wp(0.092, 0.012, -0.006), wp(0.075, 0.004, -0.008), wp(0.055, -0.006, -0.008), wp(0.03, -0.016, -0.008)], 1.2, 0.9),
+        ("Thoracodorsal Artery", "SSA_BIF", "TDA_END", "Thoracodorsal Artery, Latissimus Dorsi", "junction", [[168, 1270, -56], [164, 1230, -68], [158, 1180, -76]], 1.15, 0.9),
+        ("Anterior Circumflex Humeral Artery", "AXA_END", "ACHA_END", "Anterior Circumflex Humeral Artery, Humeral Neck", "junction", [[212, 1322, 16], [219, 1330, 10], [222, 1336, 0]], 0.9, 0.7),
+        ("Posterior Circumflex Humeral Artery", "AX_PCHA", "PCHA_END", "Posterior Circumflex Humeral Artery, Deltoid", "junction",
+         [[191, 1320, 13], [189, 1318, -6], [198, 1326, -20], [214, 1335, -20], [226, 1342, -6]], 1.69, 1.3),
+    ]
+    add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in AXB], f"AX{sx}", "upper_limb")
+    # second pectoral branch and the circumflex scapular side branch leave their parents' own curves
+    split_nearest(f"Pectoral Branch ({sdn})", [155 * sg, 1395, 42], N_("PECT_BIF"), lab("Pectoral Branch, Second Branch Origin"), "upper_limb")
+    split_nearest(f"Circumflex Scapular Artery ({sdn})", M_([wp(0.075, 0.004, -0.008)])[0], N_("CSA_BIF"), lab("Circumflex Scapular Artery, Side Branch Origin"), "upper_limb")
+    add_branches([(f"Pectoral Branch, Second ({sdn})", N_("PECT_BIF"), N_("PECT2_END"), lab("Pectoral Branch, Second Branch End"), "junction", M_([[148, 1370, 50], [140, 1340, 60]]), 1.0, 0.8),
+                  (f"Circumflex Scapular Artery, Side Branch ({sdn})", N_("CSA_BIF"), N_("CSA2_END"), lab("Circumflex Scapular Side Branch, Scapula"), "junction",
+                   M_([wp(0.06, -0.025, -0.008), wp(0.045, -0.045, -0.008)]), 0.8, 0.6)], f"AY{sx}", "upper_limb")
+    # brachial branches and the elbow arterial anastomosis (shared end nodes where the viewer paths meet)
+    BRB = [
+        ("Profunda Brachii Artery", "BR_PBA", "PBA_BIF", "Profunda Brachii, Branching", "bifurcation", [[194, 1279, 14], [194, 1266, -4], [204, 1250, -16], [222, 1220, -22], [230, 1190, -26]], 2.0, 1.6),
+        ("Middle Collateral Artery", "PBA_BIF", "ANAST_MID", "Elbow Anastomosis, Posterior Medial Point", "junction", [[234, 1160, -26], [238, 1120, -24], [242, 1095, -20]], 1.0, 0.7),
+        ("Radial Collateral Artery", "PBA_BIF", "ANAST_LAT", "Elbow Anastomosis, Lateral Point", "junction", [[242, 1168, -8], [251, 1140, 0], [256, 1115, 10]], 1.1, 0.8),
+        ("Superior Ulnar Collateral Artery", "BR_SUC", "ANAST_POST", "Elbow Anastomosis, Posterior Point", "junction", [[202, 1220, 10], [206, 1180, -2], [213, 1140, -6], [216, 1095, -12]], 1.2, 0.9),
+        ("Inferior Ulnar Collateral Artery, Anterior", "BR_IUC", "ANAST_ANT", "Elbow Anastomosis, Anterior Point", "junction", [[222, 1100, 20], [214, 1095, 12]], 1.0, 0.9),
+        ("Inferior Ulnar Collateral Artery, Posterior", "ANAST_ANT", "IUC_END", "Inferior Ulnar Collateral Artery, Medial Epicondyle", "junction", [[208, 1088, 4], [206, 1090, -6]], 0.9, 0.8),
+    ]
+    add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in BRB], f"BR{sx}", "upper_limb")
+    RCB = [
+        ("Radial Recurrent Artery", "RAD_RR", "ANAST_LAT", "Elbow Anastomosis, Lateral Point", "junction", [[252, 1050, 26], [258, 1075, 20], [258, 1100, 14], [256, 1115, 10]], 0.92, 0.8),
+        ("Ulnar Recurrent Artery, Anterior", "ULN_CIA", "ANAST_ANT", "Elbow Anastomosis, Anterior Point", "junction", [[226, 1045, 20], [216, 1070, 20], [214, 1095, 12]], 0.9, 0.8),
+        ("Ulnar Recurrent Artery, Posterior", "ULN_CIA", "ANAST_POST", "Elbow Anastomosis, Posterior Point", "junction", [[224, 1048, 6], [214, 1068, -22], [216, 1095, -12]], 0.9, 0.8),
+        ("Interosseous Recurrent Artery", "PIA_IRA", "ANAST_MID", "Elbow Anastomosis, Posterior Medial Point", "junction", [[252, 1030, -16], [250, 1060, -20], [246, 1085, -18]], 0.7, 0.6),
+    ]
+    add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in RCB], f"RC{sx}", "upper_limb")
+
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
