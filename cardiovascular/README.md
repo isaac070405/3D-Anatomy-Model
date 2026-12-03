@@ -194,14 +194,16 @@ Estimates: all sinuses (superior sagittal 3.0, straight 2.0, transverse and sigm
 
 ### Vein sources, stage 4 (portal system)
 
-Paths are the viewer's portal vein splines (anatomy-part1.js). Edges use `vessel_type` "portal_vein" and `circuit` "hepatic_portal", and all three drain to the porta hepatis node. The viewer draws no inferior mesenteric vein, left or right portal branches, or hepatic veins, so none is modelled.
+Paths are the viewer's portal vein splines (anatomy-part1.js). Edges use `vessel_type` "portal_vein" and `circuit` "hepatic_portal", and all three drain to the porta hepatis node. The viewer draws no inferior mesenteric vein or right and left portal branches, so those three edges (`VPV04` to `VPV06`) are hand-drawn and listed below the table.
 
 | Source | Finding | Use |
 |---|---|---|
 | Huang 2023, Abdom Radiol, [10.1007/s00261-023-03892-3](https://doi.org/10.1007/s00261-023-03892-3), PMC full text | 4D flow MRI, 44 healthy fasting adults, effective diameter. Splenic vein 11.9 mm (hilum) and 11.8 mm (confluence), superior mesenteric vein 13.7 mm, portal vein 15.8 mm (confluence) and 16.4 mm (near the bifurcation). Right portal vein 15.7 mm, left 13.4 mm. | Splenic vein r 5.95 to 5.9, SMV r 6.85, portal vein r 7.9 to 8.2. |
 | Stamm 2016, Abdom Radiol, [10.1007/s00261-016-0785-9](https://doi.org/10.1007/s00261-016-0785-9), abstract only | CT, 191 healthy adults. Main portal vein 15.5 +/- 1.9 mm, above the old 13 mm limit. | Consistent with the MRI value. |
 
-All three radii are sourced, so this system has no estimates. The splenic vein is 204 mm in the model, which is about the adult length range, and the portal vein is 87 mm.
+The three trunk radii are sourced. The splenic vein is 204 mm in the model, which is about the adult length range, and the portal vein is 87 mm.
+
+Added to stage 4: right portal vein `VPV04` (r 7.85, 21.0 mm, from Huang 2023 diameter 15.7 mm and the 20.96 mm male cast length, PMID 30637156, [10.5115/acb.2018.51.4.232](https://doi.org/10.5115/acb.2018.51.4.232)) and left portal vein `VPV05` (r 6.7, 33.7 mm, diameter 13.4 mm and 34.5 mm male cast length). Inferior mesenteric vein `VPV06` has r 2.7 from a CT diameter of 5.4 +/- 0.9 mm in 28 rectal cancer patients without venous invasion (PMID 31582328, [10.1016/j.carj.2019.06.006](https://doi.org/10.1016/j.carj.2019.06.006), abstract only, patient series). Its 153.5 mm path and the join with the splenic vein (which now splits into `VPV02A` and `VPV02B`) are estimates. Hemiazygos and accessory hemiazygos veins have no adult diameter in the PubMed results, so they stay unmodelled.
 
 ### Vein sources, stage 5 (cardiac veins)
 
@@ -278,4 +280,4 @@ Estimates: right hepatic vein start radius 3.2 and its 89 mm path, the common tr
 
 ## Venous summary
 
-The vein graph holds 132 edges from six stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system, coronary sinus, right hepatic vein and internal cerebral veins. All other vein radii are labelled estimates. Not modelled: lumbar, hemiazygos and inferior mesenteric veins, the superficial cerebral and basal veins, the right and left portal branches, and the minor cardiac veins.
+The vein graph holds 136 edges from six stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system and its right and left branches, coronary sinus, right hepatic vein and internal cerebral veins. All other vein radii are labelled estimates, including the inferior mesenteric vein path. Not modelled: lumbar and hemiazygos veins, the superficial cerebral and basal veins, and the minor cardiac veins.
