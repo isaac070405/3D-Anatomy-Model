@@ -1,7 +1,7 @@
 {
  "directed": true,
  "metadata": {
-  "system": "Systemic arteries and veins (aorta and branches, caval, portal and cardiac veins), edges directed with blood flow",
+  "system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins), edges directed with blood flow",
   "units": "mm, mL/s",
   "coordinate_space": "world_mm",
   "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending thoracic and abdominal aorta from Hager 2002 and Ezenwugo 2020, arch branch origins from Chassin-Trubert 2020, other findings from cardiovascular/research_findings.md; remaining radii are estimates",
@@ -2169,9 +2169,9 @@
    "type": "bifurcation",
    "region": "abdomen",
    "pos": [
-    -24.43,
-    1180.11,
-    16.85
+    -26.0,
+    1140.0,
+    -10.0
    ]
   },
   {
@@ -3404,6 +3404,83 @@
     10.49,
     1257.81,
     -5.2
+   ]
+  },
+  {
+   "id": "HV_TRUNK",
+   "label": "Middle and Left Hepatic Vein Common Trunk Start",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    -21.0,
+    1133.0,
+    -3.0
+   ]
+  },
+  {
+   "id": "RHV_START",
+   "label": "Right Hepatic Vein Start, Right Lobe",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -92.0,
+    1086.0,
+    14.0
+   ]
+  },
+  {
+   "id": "MHV_START",
+   "label": "Middle Hepatic Vein Start, Interlobar Plane",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -8.0,
+    1084.0,
+    46.0
+   ]
+  },
+  {
+   "id": "LHV_START",
+   "label": "Left Hepatic Vein Start, Left Lobe",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    48.0,
+    1104.0,
+    50.0
+   ]
+  },
+  {
+   "id": "ICV_CONFLUENCE",
+   "label": "Confluence of the Internal Cerebral Veins, Great Cerebral Vein Start",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    0.0,
+    1650.0,
+    -22.0
+   ]
+  },
+  {
+   "id": "ICV_START_L",
+   "label": "Internal Cerebral Vein Start, Foramen of Monro (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    3.0,
+    1664.0,
+    12.0
+   ]
+  },
+  {
+   "id": "ICV_START_R",
+   "label": "Internal Cerebral Vein Start, Foramen of Monro (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -3.0,
+    1664.0,
+    12.0
    ]
   }
  ],
@@ -17612,7 +17689,7 @@
    "circuit": "systemic",
    "vessel_type": "vein",
    "depth_layer": "deep_visceral",
-   "length_mm": 134.11,
+   "length_mm": 85.7,
    "radius_mm": 9.5,
    "oxygenated": false,
    "centerline": [
@@ -17623,45 +17700,45 @@
      9.5
     ],
     [
-     -19.78,
-     1077.25,
-     -29.1,
+     -19.11,
+     1070.37,
+     -29.59,
      9.5
     ],
     [
-     -21.62,
-     1096.19,
-     -26.75,
+     -20.29,
+     1082.52,
+     -28.62,
      9.5
     ],
     [
-     -23.62,
-     1114.62,
-     -21.93,
+     -21.46,
+     1094.6,
+     -27.02,
      9.5
     ],
     [
-     -25.51,
-     1132.08,
-     -14.27,
-     9.5
-    ],
-    [
-     -26.1,
-     1148.43,
-     -4.34,
-     9.5
-    ],
-    [
-     -25.38,
-     1163.33,
-     7.71,
-     9.5
-    ],
-    [
+     -22.69,
+     1106.5,
      -24.43,
-     1180.11,
-     16.85,
+     9.5
+    ],
+    [
+     -24.03,
+     1118.07,
+     -20.66,
+     9.5
+    ],
+    [
+     -25.25,
+     1129.21,
+     -15.73,
+     9.5
+    ],
+    [
+     -26.0,
+     1140.0,
+     -10.0,
      9.5
     ]
    ]
@@ -17670,54 +17747,54 @@
    "id": "VCA03",
    "source": "IVC_HEPATIC",
    "target": "RA_IVC_ORIFICE",
-   "vessel_name": "Intrahepatic Inferior Vena Cava",
+   "vessel_name": "Suprahepatic Inferior Vena Cava",
    "circuit": "systemic",
    "vessel_type": "vein",
    "depth_layer": "deep_visceral",
-   "length_mm": 62.53,
+   "length_mm": 110.99,
    "radius_mm": 9.5,
    "oxygenated": false,
    "centerline": [
     [
-     -24.43,
-     1180.11,
-     16.85,
+     -26.0,
+     1140.0,
+     -10.0,
      9.5
     ],
     [
-     -23.9,
-     1188.39,
-     20.16,
+     -25.97,
+     1152.86,
+     -0.76,
      9.5
     ],
     [
-     -23.33,
-     1196.76,
-     23.23,
+     -25.26,
+     1165.28,
+     9.08,
      9.5
     ],
     [
-     -22.73,
-     1205.15,
-     26.23,
+     -24.48,
+     1179.26,
+     16.49,
      9.5
     ],
     [
-     -22.12,
-     1213.49,
-     29.38,
+     -23.52,
+     1194.01,
+     22.24,
      9.5
     ],
     [
-     -21.46,
-     1221.7,
-     32.84,
+     -22.46,
+     1208.9,
+     27.61,
      9.5
     ],
     [
-     -20.73,
-     1229.85,
-     36.42,
+     -21.3,
+     1223.53,
+     33.64,
      9.5
     ],
     [
@@ -25659,6 +25736,524 @@
      1257.81,
      -5.2,
      0.9
+    ]
+   ]
+  },
+  {
+   "id": "VLV01",
+   "source": "RHV_START",
+   "target": "IVC_HEPATIC",
+   "vessel_name": "Right Hepatic Vein",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 88.74,
+   "radius_mm": 3.76,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -92.0,
+     1086.0,
+     14.0,
+     3.2
+    ],
+    [
+     -84.09,
+     1091.43,
+     11.73,
+     3.32
+    ],
+    [
+     -76.22,
+     1096.9,
+     9.4,
+     3.45
+    ],
+    [
+     -68.62,
+     1102.59,
+     6.75,
+     3.57
+    ],
+    [
+     -61.29,
+     1108.46,
+     3.73,
+     3.7
+    ],
+    [
+     -54.1,
+     1114.47,
+     0.67,
+     3.82
+    ],
+    [
+     -46.97,
+     1120.66,
+     -2.18,
+     3.95
+    ],
+    [
+     -39.95,
+     1127.05,
+     -4.83,
+     4.07
+    ],
+    [
+     -32.98,
+     1133.53,
+     -7.41,
+     4.2
+    ],
+    [
+     -26.0,
+     1140.0,
+     -10.0,
+     4.32
+    ]
+   ]
+  },
+  {
+   "id": "VLV02",
+   "source": "HV_TRUNK",
+   "target": "IVC_HEPATIC",
+   "vessel_name": "Middle and Left Hepatic Vein Common Trunk",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 11.09,
+   "radius_mm": 3.8,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -21.0,
+     1133.0,
+     -3.0,
+     3.8
+    ],
+    [
+     -21.56,
+     1133.78,
+     -3.78,
+     3.8
+    ],
+    [
+     -22.11,
+     1134.56,
+     -4.56,
+     3.8
+    ],
+    [
+     -22.67,
+     1135.33,
+     -5.33,
+     3.8
+    ],
+    [
+     -23.22,
+     1136.11,
+     -6.11,
+     3.8
+    ],
+    [
+     -23.78,
+     1136.89,
+     -6.89,
+     3.8
+    ],
+    [
+     -24.33,
+     1137.67,
+     -7.67,
+     3.8
+    ],
+    [
+     -24.89,
+     1138.44,
+     -8.44,
+     3.8
+    ],
+    [
+     -25.44,
+     1139.22,
+     -9.22,
+     3.8
+    ],
+    [
+     -26.0,
+     1140.0,
+     -10.0,
+     3.8
+    ]
+   ]
+  },
+  {
+   "id": "VLV03",
+   "source": "MHV_START",
+   "target": "HV_TRUNK",
+   "vessel_name": "Middle Hepatic Vein",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 71.24,
+   "radius_mm": 2.95,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -8.0,
+     1084.0,
+     46.0,
+     2.5
+    ],
+    [
+     -9.21,
+     1090.14,
+     41.15,
+     2.6
+    ],
+    [
+     -10.43,
+     1096.28,
+     36.3,
+     2.7
+    ],
+    [
+     -11.66,
+     1102.35,
+     31.38,
+     2.8
+    ],
+    [
+     -12.89,
+     1108.38,
+     26.39,
+     2.9
+    ],
+    [
+     -14.09,
+     1114.4,
+     21.4,
+     3.0
+    ],
+    [
+     -15.44,
+     1120.11,
+     16.08,
+     3.1
+    ],
+    [
+     -17.11,
+     1125.0,
+     10.09,
+     3.2
+    ],
+    [
+     -19.04,
+     1129.05,
+     3.57,
+     3.3
+    ],
+    [
+     -21.0,
+     1133.0,
+     -3.0,
+     3.4
+    ]
+   ]
+  },
+  {
+   "id": "VLV04",
+   "source": "LHV_START",
+   "target": "HV_TRUNK",
+   "vessel_name": "Left Hepatic Vein",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 91.76,
+   "radius_mm": 2.7,
+   "oxygenated": false,
+   "centerline": [
+    [
+     48.0,
+     1104.0,
+     50.0,
+     2.2
+    ],
+    [
+     40.0,
+     1107.15,
+     44.51,
+     2.31
+    ],
+    [
+     32.05,
+     1110.31,
+     38.98,
+     2.42
+    ],
+    [
+     24.35,
+     1113.6,
+     33.16,
+     2.53
+    ],
+    [
+     16.94,
+     1117.02,
+     27.05,
+     2.64
+    ],
+    [
+     9.56,
+     1120.43,
+     20.89,
+     2.76
+    ],
+    [
+     2.02,
+     1123.69,
+     14.85,
+     2.87
+    ],
+    [
+     -5.63,
+     1126.82,
+     8.89,
+     2.98
+    ],
+    [
+     -13.32,
+     1129.9,
+     2.95,
+     3.09
+    ],
+    [
+     -21.0,
+     1133.0,
+     -3.0,
+     3.2
+    ]
+   ]
+  },
+  {
+   "id": "VCB01",
+   "source": "ICV_START_L",
+   "target": "ICV_CONFLUENCE",
+   "vessel_name": "Internal Cerebral Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 38.15,
+   "radius_mm": 0.89,
+   "oxygenated": false,
+   "centerline": [
+    [
+     3.0,
+     1664.0,
+     12.0,
+     0.75
+    ],
+    [
+     3.02,
+     1663.51,
+     7.79,
+     0.78
+    ],
+    [
+     3.04,
+     1663.05,
+     3.57,
+     0.81
+    ],
+    [
+     3.02,
+     1662.35,
+     -0.61,
+     0.84
+    ],
+    [
+     2.97,
+     1661.19,
+     -4.69,
+     0.87
+    ],
+    [
+     2.92,
+     1659.71,
+     -8.66,
+     0.91
+    ],
+    [
+     2.7,
+     1657.89,
+     -12.48,
+     0.94
+    ],
+    [
+     2.07,
+     1655.59,
+     -15.98,
+     0.97
+    ],
+    [
+     1.06,
+     1652.83,
+     -19.02,
+     1.0
+    ],
+    [
+     0.0,
+     1650.0,
+     -22.0,
+     1.03
+    ]
+   ]
+  },
+  {
+   "id": "VCB02",
+   "source": "ICV_START_R",
+   "target": "ICV_CONFLUENCE",
+   "vessel_name": "Internal Cerebral Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 38.15,
+   "radius_mm": 0.89,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -3.0,
+     1664.0,
+     12.0,
+     0.75
+    ],
+    [
+     -3.02,
+     1663.51,
+     7.79,
+     0.78
+    ],
+    [
+     -3.04,
+     1663.05,
+     3.57,
+     0.81
+    ],
+    [
+     -3.02,
+     1662.35,
+     -0.61,
+     0.84
+    ],
+    [
+     -2.97,
+     1661.19,
+     -4.69,
+     0.87
+    ],
+    [
+     -2.92,
+     1659.71,
+     -8.66,
+     0.91
+    ],
+    [
+     -2.7,
+     1657.89,
+     -12.48,
+     0.94
+    ],
+    [
+     -2.07,
+     1655.59,
+     -15.98,
+     0.97
+    ],
+    [
+     -1.06,
+     1652.83,
+     -19.02,
+     1.0
+    ],
+    [
+     0.0,
+     1650.0,
+     -22.0,
+     1.03
+    ]
+   ]
+  },
+  {
+   "id": "VCB03",
+   "source": "ICV_CONFLUENCE",
+   "target": "STRAIGHT_START",
+   "vessel_name": "Great Cerebral Vein (Vein of Galen)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 9.43,
+   "radius_mm": 1.52,
+   "oxygenated": false,
+   "centerline": [
+    [
+     0.0,
+     1650.0,
+     -22.0,
+     1.03
+    ],
+    [
+     0.0,
+     1650.56,
+     -22.89,
+     1.14
+    ],
+    [
+     0.0,
+     1651.11,
+     -23.78,
+     1.25
+    ],
+    [
+     0.0,
+     1651.67,
+     -24.67,
+     1.35
+    ],
+    [
+     0.0,
+     1652.22,
+     -25.56,
+     1.46
+    ],
+    [
+     0.0,
+     1652.78,
+     -26.44,
+     1.57
+    ],
+    [
+     0.0,
+     1653.33,
+     -27.33,
+     1.68
+    ],
+    [
+     0.0,
+     1653.89,
+     -28.22,
+     1.78
+    ],
+    [
+     0.0,
+     1654.44,
+     -29.11,
+     1.89
+    ],
+    [
+     0.0,
+     1655.0,
+     -30.0,
+     2.0
     ]
    ]
   }
