@@ -141,9 +141,10 @@ ARCH = [
      [[50, 1410, 0], [100, 1426, 10], [150, 1402, 0]], 5.0, 4.0),
 ]
 ABD = [
+    # ostial radii (start of celiac, SMA, renals) = half the median ostial diameters of 50 non-dilated aortas, Mazzaccaro 2015 (10.1016/j.ejvs.2014.10.005) Table 2: CT 7.2, SMA 7.3, RRA 5.4, LRA 5.4 mm
     # celiac trunk (Adachi Type I: common hepatic, splenic and left gastric arteries arise together), paths from the viewer
     ("Celiac Trunk", "AO_CELIAC", "CELIAC_BIF", "Celiac Trifurcation", "bifurcation",
-     [[26, 1113, -20], [30, 1108, -8]], 3.5, 3.2),
+     [[26, 1113, -20], [30, 1108, -8]], 3.6, 3.2),
     ("Common Hepatic Artery", "CELIAC_BIF", "HEPATIC_BIF", "Gastroduodenal and Proper Hepatic Bifurcation", "bifurcation",
      [[12, 1104, 0], [-14, 1102, 6], [-30, 1104, 10]], 2.5, 2.2),
     ("Splenic Artery", "CELIAC_BIF", "SPLENIC_HILUM", "Splenic Hilum", "junction",
@@ -151,12 +152,12 @@ ABD = [
     ("Left Gastric Artery", "CELIAC_BIF", "LGA_END", "Left Gastric Artery, Lesser Curvature", "junction",
      [[32, 1122, -5], [34, 1138, -2]], 1.6, 1.2),
     ("Superior Mesenteric Artery", "AO_SMA", "SMA_END", "Superior Mesenteric Artery, Ileocolic End", "junction",
-     [[8, 1030, -18], [5, 990, 0], [4, 965, 24], [2, 940, 32]], 4.0, 2.5),
+     [[8, 1030, -18], [5, 990, 0], [4, 965, 24], [2, 940, 32]], 3.65, 2.5),
     # renal arteries end at the hilum of the viewer's kidney model (anatomy-part2.js)
     ("Right Renal Artery", "AO_RENAL", "RENAL_HILUM_R", "Right Renal Hilum", "junction",
-     [[-8, 1058, -45], [-30, 1054, -47], [-53.6, 1051.5, -50.7]], 3.0, 2.6),
+     [[-8, 1058, -45], [-30, 1054, -47], [-53.6, 1051.5, -50.7]], 2.7, 2.6),
     ("Left Renal Artery", "AO_RENAL", "RENAL_HILUM_L", "Left Renal Hilum", "junction",
-     [[34, 1061, -36], [53.6, 1065.5, -50.7]], 3.0, 2.6),
+     [[34, 1061, -36], [53.6, 1065.5, -50.7]], 2.7, 2.6),
     ("Inferior Mesenteric Artery", "AO_IMA", "IMA_END", "Inferior Mesenteric Artery, Sigmoid End", "junction",
      [[20, 930, -12], [30, 915, -10]], 1.8, 1.5),
 ]
