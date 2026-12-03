@@ -1,0 +1,1055 @@
+{
+ "directed": true,
+ "metadata": {
+  "system": "Aorta (thoracic and abdominal), systemic circulation",
+  "units": "mm, mL/s",
+  "coordinate_space": "world_mm",
+  "source": "path from anatomy-part1.js AP spline; radii from adult literature at landmarks"
+ },
+ "nodes": [
+  {
+   "id": "AO_VALVE",
+   "label": "Aortic Valve Annulus",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    6.0,
+    1288.0,
+    42.0
+   ]
+  },
+  {
+   "id": "AO_STJ",
+   "label": "Sinotubular Junction",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    4.24,
+    1312.86,
+    43.9
+   ]
+  },
+  {
+   "id": "AO_BRACHIO",
+   "label": "Brachiocephalic Trunk Origin",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    16.05,
+    1380.14,
+    27.57
+   ]
+  },
+  {
+   "id": "AO_LCCA",
+   "label": "Left Common Carotid Origin",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    21.54,
+    1385.68,
+    19.58
+   ]
+  },
+  {
+   "id": "AO_LSA",
+   "label": "Left Subclavian Origin",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    31.48,
+    1386.28,
+    0.21
+   ]
+  },
+  {
+   "id": "AO_ISTHMUS",
+   "label": "Aortic Isthmus",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    37.51,
+    1376.85,
+    -16.18
+   ]
+  },
+  {
+   "id": "AO_HIATUS",
+   "label": "Aortic Hiatus (T12)",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    21.21,
+    1135.0,
+    -29.97
+   ]
+  },
+  {
+   "id": "AO_CELIAC",
+   "label": "Celiac Trunk Origin",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    20.0,
+    1120.0,
+    -30.0
+   ]
+  },
+  {
+   "id": "AO_SMA",
+   "label": "Superior Mesenteric Origin",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    17.11,
+    1085.0,
+    -30.26
+   ]
+  },
+  {
+   "id": "AO_RENAL",
+   "label": "Renal Arteries Origin",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    14.74,
+    1058.0,
+    -30.18
+   ]
+  },
+  {
+   "id": "AO_IMA",
+   "label": "Inferior Mesenteric Origin",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    3.67,
+    945.0,
+    -23.88
+   ]
+  },
+  {
+   "id": "AO_BIF",
+   "label": "Aortic Bifurcation (L4)",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    0.0,
+    900.0,
+    -20.0
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "AOE01",
+   "source": "AO_VALVE",
+   "target": "AO_STJ",
+   "vessel_name": "Aortic Root (Sinuses of Valsalva)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 25.0,
+   "radius_mm": 14.57,
+   "oxygenated": true,
+   "centerline": [
+    [
+     6.0,
+     1288.0,
+     42.0,
+     11.5
+    ],
+    [
+     5.88,
+     1290.27,
+     42.12,
+     12.64
+    ],
+    [
+     5.74,
+     1292.53,
+     42.27,
+     13.77
+    ],
+    [
+     5.59,
+     1294.79,
+     42.43,
+     14.91
+    ],
+    [
+     5.42,
+     1297.05,
+     42.61,
+     16.05
+    ],
+    [
+     5.25,
+     1299.31,
+     42.8,
+     16.27
+    ],
+    [
+     5.07,
+     1301.57,
+     43.0,
+     15.89
+    ],
+    [
+     4.89,
+     1303.82,
+     43.2,
+     15.52
+    ],
+    [
+     4.72,
+     1306.08,
+     43.39,
+     15.14
+    ],
+    [
+     4.55,
+     1308.34,
+     43.57,
+     14.76
+    ],
+    [
+     4.39,
+     1310.6,
+     43.75,
+     14.38
+    ],
+    [
+     4.24,
+     1312.86,
+     43.9,
+     14.0
+    ]
+   ]
+  },
+  {
+   "id": "AOE02",
+   "source": "AO_STJ",
+   "target": "AO_BRACHIO",
+   "vessel_name": "Ascending Aorta",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 73.38,
+   "radius_mm": 14.25,
+   "oxygenated": true,
+   "centerline": [
+    [
+     4.24,
+     1312.86,
+     43.9,
+     14.0
+    ],
+    [
+     3.93,
+     1319.52,
+     44.21,
+     14.05
+    ],
+    [
+     3.88,
+     1326.2,
+     44.2,
+     14.09
+    ],
+    [
+     4.15,
+     1332.85,
+     43.79,
+     14.14
+    ],
+    [
+     4.57,
+     1339.49,
+     43.25,
+     14.18
+    ],
+    [
+     5.14,
+     1346.1,
+     42.57,
+     14.23
+    ],
+    [
+     5.91,
+     1352.66,
+     41.62,
+     14.27
+    ],
+    [
+     6.96,
+     1359.11,
+     40.26,
+     14.32
+    ],
+    [
+     8.41,
+     1365.31,
+     38.28,
+     14.36
+    ],
+    [
+     10.42,
+     1370.97,
+     35.4,
+     14.41
+    ],
+    [
+     13.04,
+     1375.89,
+     31.74,
+     14.45
+    ],
+    [
+     16.05,
+     1380.14,
+     27.57,
+     14.5
+    ]
+   ]
+  },
+  {
+   "id": "AOE03",
+   "source": "AO_BRACHIO",
+   "target": "AO_LCCA",
+   "vessel_name": "Aortic Arch, Proximal",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 11.19,
+   "radius_mm": 14.0,
+   "oxygenated": true,
+   "centerline": [
+    [
+     16.05,
+     1380.14,
+     27.57,
+     14.5
+    ],
+    [
+     17.11,
+     1381.42,
+     26.08,
+     14.3
+    ],
+    [
+     18.2,
+     1382.62,
+     24.53,
+     14.1
+    ],
+    [
+     19.3,
+     1383.74,
+     22.93,
+     13.9
+    ],
+    [
+     20.42,
+     1384.76,
+     21.28,
+     13.7
+    ],
+    [
+     21.54,
+     1385.68,
+     19.58,
+     13.5
+    ]
+   ]
+  },
+  {
+   "id": "AOE04",
+   "source": "AO_LCCA",
+   "target": "AO_LSA",
+   "vessel_name": "Aortic Arch, Middle",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 22.32,
+   "radius_mm": 13.0,
+   "oxygenated": true,
+   "centerline": [
+    [
+     21.54,
+     1385.68,
+     19.58,
+     13.5
+    ],
+    [
+     22.55,
+     1386.41,
+     17.98,
+     13.41
+    ],
+    [
+     23.56,
+     1387.04,
+     16.33,
+     13.32
+    ],
+    [
+     24.56,
+     1387.54,
+     14.64,
+     13.23
+    ],
+    [
+     25.53,
+     1387.89,
+     12.89,
+     13.14
+    ],
+    [
+     26.46,
+     1388.07,
+     11.1,
+     13.05
+    ],
+    [
+     27.37,
+     1388.07,
+     9.28,
+     12.95
+    ],
+    [
+     28.25,
+     1387.93,
+     7.46,
+     12.86
+    ],
+    [
+     29.09,
+     1387.66,
+     5.63,
+     12.77
+    ],
+    [
+     29.92,
+     1387.29,
+     3.81,
+     12.68
+    ],
+    [
+     30.71,
+     1386.83,
+     2.01,
+     12.59
+    ],
+    [
+     31.48,
+     1386.28,
+     0.21,
+     12.5
+    ]
+   ]
+  },
+  {
+   "id": "AOE05",
+   "source": "AO_LSA",
+   "target": "AO_ISTHMUS",
+   "vessel_name": "Aortic Arch, Distal",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 20.0,
+   "radius_mm": 11.75,
+   "oxygenated": true,
+   "centerline": [
+    [
+     31.48,
+     1386.28,
+     0.21,
+     12.5
+    ],
+    [
+     32.15,
+     1385.71,
+     -1.38,
+     12.36
+    ],
+    [
+     32.8,
+     1385.09,
+     -2.97,
+     12.23
+    ],
+    [
+     33.42,
+     1384.41,
+     -4.53,
+     12.09
+    ],
+    [
+     34.03,
+     1383.68,
+     -6.08,
+     11.95
+    ],
+    [
+     34.61,
+     1382.88,
+     -7.61,
+     11.82
+    ],
+    [
+     35.17,
+     1382.03,
+     -9.11,
+     11.68
+    ],
+    [
+     35.7,
+     1381.12,
+     -10.6,
+     11.55
+    ],
+    [
+     36.2,
+     1380.15,
+     -12.05,
+     11.41
+    ],
+    [
+     36.68,
+     1379.12,
+     -13.47,
+     11.27
+    ],
+    [
+     37.12,
+     1378.02,
+     -14.85,
+     11.14
+    ],
+    [
+     37.51,
+     1376.85,
+     -16.18,
+     11.0
+    ]
+   ]
+  },
+  {
+   "id": "AOE06",
+   "source": "AO_ISTHMUS",
+   "target": "AO_HIATUS",
+   "vessel_name": "Descending Thoracic Aorta",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 245.54,
+   "radius_mm": 10.75,
+   "oxygenated": true,
+   "centerline": [
+    [
+     37.51,
+     1376.85,
+     -16.18,
+     11.0
+    ],
+    [
+     37.84,
+     1357.41,
+     -26.37,
+     10.95
+    ],
+    [
+     35.62,
+     1335.59,
+     -30.71,
+     10.91
+    ],
+    [
+     33.29,
+     1313.41,
+     -32.13,
+     10.86
+    ],
+    [
+     30.95,
+     1291.18,
+     -32.04,
+     10.82
+    ],
+    [
+     29.26,
+     1268.88,
+     -31.93,
+     10.77
+    ],
+    [
+     28.17,
+     1246.55,
+     -31.36,
+     10.73
+    ],
+    [
+     27.24,
+     1224.23,
+     -30.59,
+     10.68
+    ],
+    [
+     26.12,
+     1201.9,
+     -30.03,
+     10.64
+    ],
+    [
+     24.63,
+     1179.59,
+     -29.86,
+     10.59
+    ],
+    [
+     22.97,
+     1157.29,
+     -29.88,
+     10.55
+    ],
+    [
+     21.21,
+     1135.0,
+     -29.97,
+     10.5
+    ]
+   ]
+  },
+  {
+   "id": "AOE07",
+   "source": "AO_HIATUS",
+   "target": "AO_CELIAC",
+   "vessel_name": "Abdominal Aorta, Celiac Segment",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 15.05,
+   "radius_mm": 10.35,
+   "oxygenated": true,
+   "centerline": [
+    [
+     21.21,
+     1135.0,
+     -29.97,
+     10.5
+    ],
+    [
+     21.1,
+     1133.64,
+     -29.97,
+     10.47
+    ],
+    [
+     20.99,
+     1132.27,
+     -29.98,
+     10.45
+    ],
+    [
+     20.88,
+     1130.91,
+     -29.98,
+     10.42
+    ],
+    [
+     20.77,
+     1129.55,
+     -29.99,
+     10.39
+    ],
+    [
+     20.66,
+     1128.18,
+     -29.99,
+     10.36
+    ],
+    [
+     20.55,
+     1126.82,
+     -29.99,
+     10.34
+    ],
+    [
+     20.44,
+     1125.45,
+     -30.0,
+     10.31
+    ],
+    [
+     20.33,
+     1124.09,
+     -30.0,
+     10.28
+    ],
+    [
+     20.22,
+     1122.73,
+     -30.0,
+     10.25
+    ],
+    [
+     20.11,
+     1121.36,
+     -30.0,
+     10.23
+    ],
+    [
+     20.0,
+     1120.0,
+     -30.0,
+     10.2
+    ]
+   ]
+  },
+  {
+   "id": "AOE08",
+   "source": "AO_CELIAC",
+   "target": "AO_SMA",
+   "vessel_name": "Abdominal Aorta, Celiac to SMA",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 35.12,
+   "radius_mm": 10.1,
+   "oxygenated": true,
+   "centerline": [
+    [
+     20.0,
+     1120.0,
+     -30.0,
+     10.2
+    ],
+    [
+     19.74,
+     1116.82,
+     -30.0,
+     10.18
+    ],
+    [
+     19.49,
+     1113.64,
+     -30.01,
+     10.16
+    ],
+    [
+     19.23,
+     1110.45,
+     -30.03,
+     10.15
+    ],
+    [
+     18.97,
+     1107.27,
+     -30.05,
+     10.13
+    ],
+    [
+     18.71,
+     1104.09,
+     -30.08,
+     10.11
+    ],
+    [
+     18.45,
+     1100.91,
+     -30.11,
+     10.09
+    ],
+    [
+     18.18,
+     1097.73,
+     -30.14,
+     10.07
+    ],
+    [
+     17.92,
+     1094.54,
+     -30.17,
+     10.05
+    ],
+    [
+     17.65,
+     1091.36,
+     -30.2,
+     10.04
+    ],
+    [
+     17.39,
+     1088.18,
+     -30.23,
+     10.02
+    ],
+    [
+     17.11,
+     1085.0,
+     -30.26,
+     10.0
+    ]
+   ]
+  },
+  {
+   "id": "AOE09",
+   "source": "AO_SMA",
+   "target": "AO_RENAL",
+   "vessel_name": "Abdominal Aorta, SMA to Renal",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 27.1,
+   "radius_mm": 9.75,
+   "oxygenated": true,
+   "centerline": [
+    [
+     17.11,
+     1085.0,
+     -30.26,
+     10.0
+    ],
+    [
+     16.9,
+     1082.54,
+     -30.28,
+     9.95
+    ],
+    [
+     16.69,
+     1080.09,
+     -30.29,
+     9.91
+    ],
+    [
+     16.48,
+     1077.63,
+     -30.3,
+     9.86
+    ],
+    [
+     16.27,
+     1075.18,
+     -30.3,
+     9.82
+    ],
+    [
+     16.05,
+     1072.73,
+     -30.3,
+     9.77
+    ],
+    [
+     15.84,
+     1070.27,
+     -30.3,
+     9.73
+    ],
+    [
+     15.62,
+     1067.82,
+     -30.29,
+     9.68
+    ],
+    [
+     15.4,
+     1065.36,
+     -30.27,
+     9.64
+    ],
+    [
+     15.18,
+     1062.91,
+     -30.25,
+     9.59
+    ],
+    [
+     14.96,
+     1060.45,
+     -30.22,
+     9.55
+    ],
+    [
+     14.74,
+     1058.0,
+     -30.18,
+     9.5
+    ]
+   ]
+  },
+  {
+   "id": "AOE10",
+   "source": "AO_RENAL",
+   "target": "AO_IMA",
+   "vessel_name": "Abdominal Aorta, Infrarenal",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 113.73,
+   "radius_mm": 9.15,
+   "oxygenated": true,
+   "centerline": [
+    [
+     14.74,
+     1058.0,
+     -30.18,
+     9.5
+    ],
+    [
+     13.79,
+     1047.71,
+     -29.93,
+     9.44
+    ],
+    [
+     12.79,
+     1037.42,
+     -29.57,
+     9.37
+    ],
+    [
+     11.77,
+     1027.14,
+     -29.12,
+     9.31
+    ],
+    [
+     10.72,
+     1016.87,
+     -28.6,
+     9.25
+    ],
+    [
+     9.66,
+     1006.6,
+     -28.03,
+     9.18
+    ],
+    [
+     8.6,
+     996.34,
+     -27.41,
+     9.12
+    ],
+    [
+     7.55,
+     986.07,
+     -26.76,
+     9.05
+    ],
+    [
+     6.51,
+     975.81,
+     -26.08,
+     8.99
+    ],
+    [
+     5.52,
+     965.54,
+     -25.38,
+     8.93
+    ],
+    [
+     4.57,
+     955.27,
+     -24.66,
+     8.86
+    ],
+    [
+     3.67,
+     945.0,
+     -23.88,
+     8.8
+    ]
+   ]
+  },
+  {
+   "id": "AOE11",
+   "source": "AO_IMA",
+   "target": "AO_BIF",
+   "vessel_name": "Abdominal Aorta, Distal",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 45.32,
+   "radius_mm": 8.4,
+   "oxygenated": true,
+   "centerline": [
+    [
+     3.67,
+     945.0,
+     -23.88,
+     8.8
+    ],
+    [
+     3.33,
+     940.91,
+     -23.54,
+     8.73
+    ],
+    [
+     2.99,
+     936.82,
+     -23.2,
+     8.65
+    ],
+    [
+     2.65,
+     932.73,
+     -22.85,
+     8.58
+    ],
+    [
+     2.32,
+     928.64,
+     -22.5,
+     8.51
+    ],
+    [
+     1.99,
+     924.54,
+     -22.14,
+     8.44
+    ],
+    [
+     1.66,
+     920.45,
+     -21.78,
+     8.36
+    ],
+    [
+     1.33,
+     916.36,
+     -21.41,
+     8.29
+    ],
+    [
+     1.0,
+     912.27,
+     -21.05,
+     8.22
+    ],
+    [
+     0.67,
+     908.18,
+     -20.7,
+     8.15
+    ],
+    [
+     0.34,
+     904.09,
+     -20.34,
+     8.07
+    ],
+    [
+     0.0,
+     900.0,
+     -20.0,
+     8.0
+    ]
+   ]
+  }
+ ]
+}

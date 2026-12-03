@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Builds data/aorta_centerline.json: the thoracic and abdominal aorta as graph edges with 4D centerlines.
+
+Path: the aorta spline of the viewer (AP in "Anatomical 3D Model/anatomy-part1.js", metres) so the centerline
+sits inside the existing heart and spine. Coordinates are converted to mm, the schema unit of this project.
+Radii: literature adult values, set at anatomical landmarks and interpolated by arc length.
+Run: python3 build_aorta_centerline.py   (needs numpy)
+"""
+import json
+import numpy as np
+from pathlib import Path
+
+# aorta control points from anatomy-part1.js (x right-to-left, y up, z front), metres
+AP = np.array([[0.006, 1.288, 0.042], [0.004, 1.33, 0.044], [0.01, 1.37, 0.036], [0.026, 1.388, 0.012],
+               [0.038, 1.375, -0.018], [0.036, 1.34, -0.03], [0.03, 1.28, -0.032], [0.026, 1.2, -0.03],
+               [0.02, 1.12, -0.03], [0.014, 1.05, -0.03], [0.005, 0.96, -0.025], [0, 0.9, -0.02]]) * 1000.0
+
+# arch branch origins taken from the viewer's brachiocephalic trunk, left common carotid and left subclavian paths (mm)
+BRANCH_PTS = {"AO_BRACHIO": [12, 1386, 30], "AO_LCCA": [22, 1390, 22], "AO_LSA": [34, 1384, 2]}
+
+
+def centripetal_catmull_rom(p, per_seg=200, alpha=0.5):
+    """Dense polyline through p (Barry-Goldman), end points duplicated by reflection."""
+    pts = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    out = []
+    for i in range(1, len(pts) - 2):
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[i + 1], pts[i + 2]
+        t0 = 0.0
+        t1 = t0 + np.linalg.norm(p1 - p0) ** alpha
+        t2 = t1 + np.linalg.norm(p2 - p1) ** alpha
+        t3 = t2 + np.linalg.norm(p3 - p2) ** alpha
+        for t in np.linspace(t1, t2, per_seg, endpoint=False):
+            a1 = (t1 - t) / (t1 - t0) * p0 + (t - t0) / (t1 - t0) * p1
+            a2 = (t2 - t) / (t2 - t1) * p1 + (t - t1) / (t2 - t1) * p2
+            a3 = (t3 - t) / (t3 - t2) * p2 + (t - t2) / (t3 - t2) * p3
+            b1 = (t2 - t) / (t2 - t0) * a1 + (t - t0) / (t2 - t0) * a2
+            b2 = (t3 - t) / (t3 - t1) * a2 + (t - t1) / (t3 - t1) * a3
+            out.append((t2 - t) / (t2 - t1) * b1 + (t - t1) / (t2 - t1) * b2)
+    out.append(p[-1])
+    return np.array(out)
+
+
+dense = centripetal_catmull_rom(AP)
+seg = np.linalg.norm(np.diff(dense, axis=0), axis=1)
+arc = np.concatenate([[0.0], np.cumsum(seg)])           # arc length (mm) of every dense point
+
+
+def at(s):
+    """Point on the centerline at arc length s (mm)."""
+    return np.array([np.interp(s, arc, dense[:, k]) for k in range(3)])
+
+
+def s_nearest(xyz):
+    return float(arc[np.argmin(np.linalg.norm(dense - np.array(xyz, float), axis=1))])
+
+
+def s_at_y(y):
+    """Arc length where the descending centerline crosses height y (last crossing, going downward)."""
+    i = np.where((dense[:-1, 1] >= y) & (dense[1:, 1] < y))[0][-1]
+    f = (dense[i, 1] - y) / (dense[i, 1] - dense[i + 1, 1])
+    return float(arc[i] + f * seg[i])
+
+
+# landmarks: id, label, type, region, arc position (mm), lumen radius (mm)
+s_stj = 25.0                                              # sinotubular junction, 25 mm above the valve plane
+s_br, s_lc, s_ls = (s_nearest(BRANCH_PTS[k]) for k in ("AO_BRACHIO", "AO_LCCA", "AO_LSA"))
+s_isth = s_ls + 20.0                                      # isthmus, just beyond the ligamentum arteriosum
+L = [
+    ("AO_VALVE", "Aortic Valve Annulus", "junction", "thorax", 0.0, 11.5),
+    ("AO_STJ", "Sinotubular Junction", "junction", "thorax", s_stj, 14.0),
+    ("AO_BRACHIO", "Brachiocephalic Trunk Origin", "bifurcation", "thorax", s_br, 14.5),
+    ("AO_LCCA", "Left Common Carotid Origin", "bifurcation", "thorax", s_lc, 13.5),
+    ("AO_LSA", "Left Subclavian Origin", "bifurcation", "thorax", s_ls, 12.5),
+    ("AO_ISTHMUS", "Aortic Isthmus", "junction", "thorax", s_isth, 11.0),
+    ("AO_HIATUS", "Aortic Hiatus (T12)", "junction", "abdomen", s_at_y(1135), 10.5),
+    ("AO_CELIAC", "Celiac Trunk Origin", "bifurcation", "abdomen", s_at_y(1120), 10.2),
+    ("AO_SMA", "Superior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(1085), 10.0),
+    ("AO_RENAL", "Renal Arteries Origin", "bifurcation", "abdomen", s_at_y(1058), 9.5),
+    ("AO_IMA", "Inferior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(945), 8.8),
+    ("AO_BIF", "Aortic Bifurcation (L4)", "bifurcation", "abdomen", float(arc[-1]), 8.0),
+]
+assert all(L[i][4] < L[i + 1][4] for i in range(len(L) - 1)), "landmarks out of order"
+
+# (edge name, from id, to id, extra radius knots as (mm from edge start, radius mm))
+EDGES = [
+    ("Aortic Root (Sinuses of Valsalva)", "AO_VALVE", "AO_STJ", [(10.0, 16.5)]),   # sinus bulge, diameter 33 mm
+    ("Ascending Aorta", "AO_STJ", "AO_BRACHIO", []),
+    ("Aortic Arch, Proximal", "AO_BRACHIO", "AO_LCCA", []),
+    ("Aortic Arch, Middle", "AO_LCCA", "AO_LSA", []),
+    ("Aortic Arch, Distal", "AO_LSA", "AO_ISTHMUS", []),
+    ("Descending Thoracic Aorta", "AO_ISTHMUS", "AO_HIATUS", []),
+    ("Abdominal Aorta, Celiac Segment", "AO_HIATUS", "AO_CELIAC", []),
+    ("Abdominal Aorta, Celiac to SMA", "AO_CELIAC", "AO_SMA", []),
+    ("Abdominal Aorta, SMA to Renal", "AO_SMA", "AO_RENAL", []),
+    ("Abdominal Aorta, Infrarenal", "AO_RENAL", "AO_IMA", []),
+    ("Abdominal Aorta, Distal", "AO_IMA", "AO_BIF", []),
+]
+byid = {n[0]: n for n in L}
+SAMPLES = 12
+
+
+def r2(v):
+    return round(float(v), 2)
+
+
+nodes = [{"id": n[0], "label": n[1], "type": n[2], "region": n[3], "pos": [r2(c) for c in at(n[4])]} for n in L]
+edges = []
+for k, (name, a, b, knots) in enumerate(EDGES, start=1):
+    sa, sb = byid[a][4], byid[b][4]
+    ra, rb = byid[a][5], byid[b][5]
+    kx = [0.0] + [kn[0] for kn in knots] + [sb - sa]
+    ky = [ra] + [kn[1] for kn in knots] + [rb]
+    n = SAMPLES if sb - sa > 15 else 6
+    ss = np.linspace(sa, sb, n)
+    cl = [[*(r2(c) for c in at(s)), r2(np.interp(s - sa, kx, ky))] for s in ss]
+    length = sum(np.linalg.norm(np.array(cl[i][:3]) - np.array(cl[i - 1][:3])) for i in range(1, len(cl)))
+    edges.append({"id": f"AOE{k:02d}", "source": a, "target": b, "vessel_name": name, "circuit": "systemic",
+                  "vessel_type": "artery", "depth_layer": "deep_visceral", "length_mm": r2(length),
+                  "radius_mm": r2(np.mean([p[3] for p in cl])), "oxygenated": True, "centerline": cl})
+
+out = {"directed": True,
+       "metadata": {"system": "Aorta (thoracic and abdominal), systemic circulation", "units": "mm, mL/s",
+                    "coordinate_space": "world_mm",
+                    "source": "path from anatomy-part1.js AP spline; radii from adult literature at landmarks"},
+       "nodes": nodes, "edges": edges}
+dest = Path(__file__).parent / "data" / "aorta_centerline.json"
+dest.write_text(json.dumps(out, indent=1))
+print(f"{len(nodes)} nodes, {len(edges)} edges, total length {sum(e['length_mm'] for e in edges):.0f} mm -> {dest}")
+for e in edges:
+    print(f"{e['id']} {e['vessel_name']:<36} {e['length_mm']:>6.1f} mm  r {e['centerline'][0][3]}->{e['centerline'][-1][3]}")
