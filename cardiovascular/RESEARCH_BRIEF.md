@@ -4,7 +4,7 @@ Task: find published adult human measurements that replace the estimated values 
 
 ## Context
 
-- The model is a directed vessel graph in `cardiovascular/data/aorta_centerline.json` (320 nodes, 334 edges). Each edge carries `radius_mm` as a start and end pair.
+- The model is a directed vessel graph in `cardiovascular/data/aorta_centerline.json` (331 nodes, 341 edges). Each edge carries `radius_mm` as a start and end pair.
 - `cardiovascular/build_aorta_centerline.py` generates the JSON. Every radius is set per edge in that file, and each unsourced one is labelled "estimate" in a code comment.
 - `cardiovascular/README.md` lists the sources already used, with DOIs. Do not re-research those (section "Sources" and the "Vein sources" subsections).
 - The reader is a Year 3 Bachelor of Science student (Nutrition Sciences and Marine Science, University of Sydney), so the write-up uses an academic register.

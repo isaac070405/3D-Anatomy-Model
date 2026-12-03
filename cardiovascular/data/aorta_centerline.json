@@ -3617,6 +3617,91 @@
     1664.0,
     12.0
    ]
+  },
+  {
+   "id": "CH_LV",
+   "label": "Left Ventricle",
+   "type": "chamber",
+   "region": "thorax",
+   "pos": [
+    40,
+    1214,
+    38
+   ],
+   "reference": {
+    "end_diastolic_volume_index_mL_per_m2": {
+     "men": "60 to 109",
+     "women": "56 to 96"
+    },
+    "internal_diameter_end_diastole_mm": {
+     "men": "45 [43 to 49]",
+     "women": "43 [41 to 46]"
+    },
+    "posterior_wall_thickness_mm": {
+     "men": "9 [8 to 11]"
+    },
+    "interventricular_septum_thickness_mm": {
+     "men": "10 [9 to 12]",
+     "women": "9 [7 to 10]"
+    },
+    "sources": [
+     "PMID 38377242",
+     "PMID 37354384"
+    ]
+   }
+  },
+  {
+   "id": "CH_RV",
+   "label": "Right Ventricle",
+   "type": "chamber",
+   "region": "thorax",
+   "pos": [
+    -10,
+    1224,
+    66
+   ],
+   "reference": {
+    "end_diastolic_volume_index_mL_per_m2": {
+     "men": "64 to 115",
+     "women": "57 to 99"
+    },
+    "sources": [
+     "PMID 38377242"
+    ]
+   }
+  },
+  {
+   "id": "CH_LA",
+   "label": "Left Atrium",
+   "type": "chamber",
+   "region": "thorax",
+   "pos": [
+    12,
+    1292,
+    0
+   ],
+   "reference": {
+    "mean_volume_mL": "37 +/- 8",
+    "volume_index_upper_limit_mL_per_m2": 38,
+    "sources": [
+     "PMID 16501294",
+     "PMID 37354384"
+    ]
+   }
+  },
+  {
+   "id": "CH_RA",
+   "label": "Right Atrium",
+   "type": "chamber",
+   "region": "thorax",
+   "pos": [
+    -27,
+    1262,
+    40
+   ],
+   "reference": {
+    "sources": []
+   }
   }
  ],
  "edges": [
