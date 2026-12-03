@@ -308,6 +308,81 @@ for sd, sg, pre in (("L", 1, "ARL"), ("R", -1, "ARR")):
     side = [(a, f"SCA_END_{sd}" if b == "SCA_END" else b, *rest) for a, b, *rest in side]
     add_branches(side, pre, "upper_limb")
 
+# ---- pelvis and leg arteries: left-leg paths from anatomy-part1.js (femoral artery spline) and anatomy-extras.js (iliac, popliteal, leg arteries), right leg mirrored in x ----
+# The viewer draws one femoral spline from the aortic end to the knee and labels its first part common iliac (to y 880 mm) and external iliac (below).
+# Radii = half the median inner diameters (mean of left and right) of 636 men on contrast-enhanced MRA, Reference values study, PLoS One 2018 (10.1371/journal.pone.0197559) Table 2:
+# common iliac 9.7 mm, internal iliac 5.1, external iliac 8.1, proximal femoral 8.1, distal femoral 5.9, popliteal 5.2, anterior tibial 3.5, posterior tibial 3.1, fibular 3.0 mm.
+# Ultrasound check, 228 healthy adults, 10.1016/j.advms.2019.10.001: common femoral 8.1 mm (agrees), dorsalis pedis 2.0 mm, posterior tibial 2.1 mm, popliteal 6.1 mm (larger than MRA 5.2 mm, so the MRA value is used throughout for one method).
+# Profunda origin 4.7 to 5.2 cm below the mid-inguinal point, cadavers n=41, 10.47717/turkjsurg.2025.6571. Every radius not named above (taper ends, profunda, epigastric, tibioperoneal trunk) is an estimate.
+FEM = [[0, 900, -20], [40, 870, 0], [85, 800, 22], [86, 700, 24], [80, 620, 6], [84, 580, -10]]
+LEG_TAIL = [  # (name, source, target, target label, target type, control points after the source, r0, r1)
+    ("Popliteal Artery", "ADDUCTOR_HIATUS", "POP_BIF", "Popliteal Bifurcation, Anterior Tibial Origin", "bifurcation",
+     [[90, 540, -24], [95, 500, -34], [98, 460, -40], [100, 420, -32], [100, 390, -24]], 2.6, 2.4),
+    ("Tibioperoneal Trunk", "POP_BIF", "TPT_END", "Tibioperoneal Trunk End", "bifurcation",
+     [[99.5, 380, -25], [99, 370, -26]], 1.9, 1.7),
+    ("Anterior Tibial Artery", "POP_BIF", "ATA_END", "Anterior Tibial Artery, Dorsalis Pedis Origin", "bifurcation",
+     [[112, 386, -14], [115.2, 380, -4], [117, 340, 6], [116, 260, 12], [112, 180, 16], [108, 100, 20]], 1.75, 1.25),
+    ("Posterior Tibial Artery", "TPT_END", "PTA_END", "Posterior Tibial Artery, Ankle", "junction",
+     [[98, 340, -26], [94, 280, -28], [90, 200, -30], [88, 130, -28], [87, 85, -22], [88, 62, -24]], 1.55, 1.05),
+    ("Fibular Artery", "TPT_END", "FIB_END", "Fibular Artery, Ankle", "junction",
+     [[108, 340, -26], [116, 280, -24], [120, 200, -24], [121, 120, -24], [120, 90, -24]], 1.5, 1.1),
+    ("Dorsalis Pedis Artery", "ATA_END", "DPA_FOOT_END", "Dorsalis Pedis Artery, First Metatarsal Space", "junction",
+     [[104, 75, 32], [100, 58, 42], [97, 50, 58], [95, 46, 75]], 1.0, 0.9),
+]
+
+
+def spline_chain(ctrl, cuts, ids, labels, types, radii, prefix, sd, region):
+    """Cut one smooth spline into consecutive edges. cuts are arc positions (mm) of the interior nodes, ids has one more entry than cuts at both ends."""
+    d = centripetal_catmull_rom(np.array(ctrl, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    marks = [0.0] + list(cuts) + [a[-1]]
+    for k, nid in enumerate(ids):
+        if nid not in pos_of:
+            pos_of[nid] = [r2(np.interp(marks[k], a, d[:, c])) for c in range(3)]
+            nodes.append({"id": nid, "label": labels[nid], "type": types[nid], "region": region, "pos": pos_of[nid]})
+    for k, (name, r0, r1) in enumerate(radii, start=1):
+        ss = np.linspace(marks[k - 1], marks[k], 8)
+        pts = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * (t - ss[0]) / (ss[-1] - ss[0]))] for t in ss]
+        pts[0][:3], pts[-1][:3] = pos_of[ids[k - 1]], pos_of[ids[k]]
+        ln = sum(np.linalg.norm(np.array(pts[j][:3]) - np.array(pts[j - 1][:3])) for j in range(1, len(pts)))
+        edges.append({"id": f"{prefix}{k:02d}", "source": ids[k - 1], "target": ids[k], "vessel_name": f"{name} ({sd})",
+                      "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral",
+                      "length_mm": r2(ln), "radius_mm": r2((r0 + r1) / 2), "oxygenated": True, "centerline": pts})
+
+
+for sdn, sg, pre in (("left", 1, "L"), ("right", -1, "R")):
+    sx = "L" if sg == 1 else "R"
+    ctrl = [[c[0] * sg, c[1], c[2]] for c in FEM]
+    dd = centripetal_catmull_rom(np.array(ctrl, float))
+    aa = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(dd, axis=0), axis=1))])
+    s_y = lambda y: float(aa[int(np.argmax(dd[:, 1] <= y))])
+    s_ing = s_y(850)
+    ids = ["AO_BIF", f"ILIAC_BIF_{sx}", f"INGUINAL_{sx}", f"PFA_ORIGIN_{sx}", f"ADDUCTOR_HIATUS_{sx}"]
+    labels = {ids[1]: f"Common Iliac Bifurcation ({sdn})", ids[2]: f"Inguinal Ligament, Femoral Artery Entry ({sdn})",
+              ids[3]: f"Profunda Femoris Origin ({sdn})", ids[4]: f"Adductor Hiatus, Popliteal Start ({sdn})"}
+    types = {ids[1]: "bifurcation", ids[2]: "junction", ids[3]: "bifurcation", ids[4]: "junction"}
+    spline_chain(ctrl, [s_y(880), s_ing, s_ing + 50.0], ids, labels, types,
+                 [("Common Iliac Artery", 4.85, 4.85), ("External Iliac Artery", 4.05, 4.05),
+                  ("Common Femoral Artery", 4.05, 4.05), ("Superficial Femoral Artery", 3.4, 2.95)], f"LG{pre}", sdn, "lower_limb")
+    sfx = lambda x: f"{x}_{sx}"
+    specs = [
+        ("Internal Iliac Artery", ids[1], sfx("IIA_END"), f"Internal Iliac Artery, Pelvic End ({sdn})", "junction",
+         [[12 * sg, -20, -20], [20 * sg, -45, -36], [24 * sg, -70, -50]], 2.55, 2.0),
+        ("Inferior Epigastric Artery", ids[2], sfx("IEA_END"), f"Inferior Epigastric Artery, Rectus Sheath ({sdn})", "junction",
+         [[50 * sg, 868, 74], [45 * sg, 920, 90], [40 * sg, 980, 96]], 1.5, 1.2),
+        ("Profunda Femoris Artery", ids[3], sfx("PFA_END"), f"Profunda Femoris Artery, Perforator End ({sdn})", "junction",
+         [[88 * sg, 770, 2], [86 * sg, 730, -12], [84 * sg, 690, -18], [82 * sg, 650, -18]], 2.5, 1.8),
+    ]
+    # the internal iliac points are offsets from the bifurcation in the viewer: make them absolute
+    b = pos_of[ids[1]]
+    specs[0] = (*specs[0][:5], [[b[0] + c[0], b[1] + c[1], b[2] + c[2]] for c in specs[0][5]], *specs[0][6:])
+    add_branches(specs, f"LB{pre}", "lower_limb")
+    tail = [(nm, ids[4] if sa == "ADDUCTOR_HIATUS" else sfx(sa), sfx(ta), f"{tl} ({sdn})", tt,
+             [[c[0] * sg, c[1], c[2]] for c in ct], r0, r1) for nm, sa, ta, tl, tt, ct, r0, r1 in LEG_TAIL]
+    tail = [(f"{nm} ({sdn})", *rest) for nm, *rest in tail]
+    add_branches(tail, f"LT{pre}", "lower_limb")
+
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",

@@ -881,6 +881,292 @@
     802.0,
     24.0
    ]
+  },
+  {
+   "id": "ILIAC_BIF_L",
+   "label": "Common Iliac Bifurcation (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    29.28,
+    879.87,
+    -5.33
+   ]
+  },
+  {
+   "id": "INGUINAL_L",
+   "label": "Inguinal Ligament, Femoral Artery Entry (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    57.38,
+    849.69,
+    8.49
+   ]
+  },
+  {
+   "id": "PFA_ORIGIN_L",
+   "label": "Profunda Femoris Origin (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    82.18,
+    808.21,
+    20.57
+   ]
+  },
+  {
+   "id": "ADDUCTOR_HIATUS_L",
+   "label": "Adductor Hiatus, Popliteal Start (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    84.0,
+    580.0,
+    -10.0
+   ]
+  },
+  {
+   "id": "IIA_END_L",
+   "label": "Internal Iliac Artery, Pelvic End (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    53.28,
+    809.87,
+    -55.33
+   ]
+  },
+  {
+   "id": "IEA_END_L",
+   "label": "Inferior Epigastric Artery, Rectus Sheath (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    40.0,
+    980.0,
+    96.0
+   ]
+  },
+  {
+   "id": "PFA_END_L",
+   "label": "Profunda Femoris Artery, Perforator End (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    82.0,
+    650.0,
+    -18.0
+   ]
+  },
+  {
+   "id": "POP_BIF_L",
+   "label": "Popliteal Bifurcation, Anterior Tibial Origin (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    100.0,
+    390.0,
+    -24.0
+   ]
+  },
+  {
+   "id": "TPT_END_L",
+   "label": "Tibioperoneal Trunk End (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    99.0,
+    370.0,
+    -26.0
+   ]
+  },
+  {
+   "id": "ATA_END_L",
+   "label": "Anterior Tibial Artery, Dorsalis Pedis Origin (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    108.0,
+    100.0,
+    20.0
+   ]
+  },
+  {
+   "id": "PTA_END_L",
+   "label": "Posterior Tibial Artery, Ankle (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    88.0,
+    62.0,
+    -24.0
+   ]
+  },
+  {
+   "id": "FIB_END_L",
+   "label": "Fibular Artery, Ankle (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    120.0,
+    90.0,
+    -24.0
+   ]
+  },
+  {
+   "id": "DPA_FOOT_END_L",
+   "label": "Dorsalis Pedis Artery, First Metatarsal Space (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    95.0,
+    46.0,
+    75.0
+   ]
+  },
+  {
+   "id": "ILIAC_BIF_R",
+   "label": "Common Iliac Bifurcation (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -29.28,
+    879.87,
+    -5.33
+   ]
+  },
+  {
+   "id": "INGUINAL_R",
+   "label": "Inguinal Ligament, Femoral Artery Entry (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -57.38,
+    849.69,
+    8.49
+   ]
+  },
+  {
+   "id": "PFA_ORIGIN_R",
+   "label": "Profunda Femoris Origin (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -82.18,
+    808.21,
+    20.57
+   ]
+  },
+  {
+   "id": "ADDUCTOR_HIATUS_R",
+   "label": "Adductor Hiatus, Popliteal Start (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -84.0,
+    580.0,
+    -10.0
+   ]
+  },
+  {
+   "id": "IIA_END_R",
+   "label": "Internal Iliac Artery, Pelvic End (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -53.28,
+    809.87,
+    -55.33
+   ]
+  },
+  {
+   "id": "IEA_END_R",
+   "label": "Inferior Epigastric Artery, Rectus Sheath (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -40.0,
+    980.0,
+    96.0
+   ]
+  },
+  {
+   "id": "PFA_END_R",
+   "label": "Profunda Femoris Artery, Perforator End (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -82.0,
+    650.0,
+    -18.0
+   ]
+  },
+  {
+   "id": "POP_BIF_R",
+   "label": "Popliteal Bifurcation, Anterior Tibial Origin (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -100.0,
+    390.0,
+    -24.0
+   ]
+  },
+  {
+   "id": "TPT_END_R",
+   "label": "Tibioperoneal Trunk End (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -99.0,
+    370.0,
+    -26.0
+   ]
+  },
+  {
+   "id": "ATA_END_R",
+   "label": "Anterior Tibial Artery, Dorsalis Pedis Origin (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -108.0,
+    100.0,
+    20.0
+   ]
+  },
+  {
+   "id": "PTA_END_R",
+   "label": "Posterior Tibial Artery, Ankle (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -88.0,
+    62.0,
+    -24.0
+   ]
+  },
+  {
+   "id": "FIB_END_R",
+   "label": "Fibular Artery, Ankle (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -120.0,
+    90.0,
+    -24.0
+   ]
+  },
+  {
+   "id": "DPA_FOOT_END_R",
+   "label": "Dorsalis Pedis Artery, First Metatarsal Space (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -95.0,
+    46.0,
+    75.0
+   ]
   }
  ],
  "edges": [
@@ -6825,6 +7111,1834 @@
      802.0,
      24.0,
      1.0
+    ]
+   ]
+  },
+  {
+   "id": "LGL01",
+   "source": "AO_BIF",
+   "target": "ILIAC_BIF_L",
+   "vessel_name": "Common Iliac Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 38.45,
+   "radius_mm": 4.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     0.0,
+     900.0,
+     -20.0,
+     4.85
+    ],
+    [
+     4.13,
+     897.02,
+     -17.93,
+     4.85
+    ],
+    [
+     8.33,
+     894.18,
+     -15.83,
+     4.85
+    ],
+    [
+     12.57,
+     891.41,
+     -13.7,
+     4.85
+    ],
+    [
+     16.82,
+     888.66,
+     -11.57,
+     4.85
+    ],
+    [
+     21.05,
+     885.86,
+     -9.45,
+     4.85
+    ],
+    [
+     25.21,
+     882.95,
+     -7.37,
+     4.85
+    ],
+    [
+     29.28,
+     879.87,
+     -5.33,
+     4.85
+    ]
+   ]
+  },
+  {
+   "id": "LGL02",
+   "source": "ILIAC_BIF_L",
+   "target": "INGUINAL_L",
+   "vessel_name": "External Iliac Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.58,
+   "radius_mm": 4.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     29.28,
+     879.87,
+     -5.33,
+     4.05
+    ],
+    [
+     33.74,
+     876.14,
+     -3.11,
+     4.05
+    ],
+    [
+     37.99,
+     872.11,
+     -1.0,
+     4.05
+    ],
+    [
+     42.02,
+     867.8,
+     1.0,
+     4.05
+    ],
+    [
+     45.97,
+     863.39,
+     2.94,
+     4.05
+    ],
+    [
+     49.85,
+     858.91,
+     4.83,
+     4.05
+    ],
+    [
+     53.66,
+     854.34,
+     6.69,
+     4.05
+    ],
+    [
+     57.38,
+     849.69,
+     8.49,
+     4.05
+    ]
+   ]
+  },
+  {
+   "id": "LGL03",
+   "source": "INGUINAL_L",
+   "target": "PFA_ORIGIN_L",
+   "vessel_name": "Common Femoral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 50.0,
+   "radius_mm": 4.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     57.38,
+     849.69,
+     8.49,
+     4.05
+    ],
+    [
+     61.53,
+     844.23,
+     10.5,
+     4.05
+    ],
+    [
+     65.52,
+     838.63,
+     12.43,
+     4.05
+    ],
+    [
+     69.34,
+     832.89,
+     14.28,
+     4.05
+    ],
+    [
+     72.96,
+     826.99,
+     16.04,
+     4.05
+    ],
+    [
+     76.34,
+     820.91,
+     17.69,
+     4.05
+    ],
+    [
+     79.43,
+     814.66,
+     19.2,
+     4.05
+    ],
+    [
+     82.18,
+     808.21,
+     20.57,
+     4.05
+    ]
+   ]
+  },
+  {
+   "id": "LGL04",
+   "source": "PFA_ORIGIN_L",
+   "target": "ADDUCTOR_HIATUS_L",
+   "vessel_name": "Superficial Femoral Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 234.94,
+   "radius_mm": 3.17,
+   "oxygenated": true,
+   "centerline": [
+    [
+     82.18,
+     808.21,
+     20.57,
+     3.4
+    ],
+    [
+     88.96,
+     775.72,
+     24.68,
+     3.34
+    ],
+    [
+     88.65,
+     742.17,
+     25.93,
+     3.27
+    ],
+    [
+     86.39,
+     708.67,
+     24.76,
+     3.21
+    ],
+    [
+     84.36,
+     675.45,
+     20.35,
+     3.14
+    ],
+    [
+     81.14,
+     642.89,
+     12.7,
+     3.08
+    ],
+    [
+     80.37,
+     610.81,
+     2.88,
+     3.01
+    ],
+    [
+     84.0,
+     580.0,
+     -10.0,
+     2.95
+    ]
+   ]
+  },
+  {
+   "id": "LBL01",
+   "source": "ILIAC_BIF_L",
+   "target": "IIA_END_L",
+   "vessel_name": "Internal Iliac Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 90.47,
+   "radius_mm": 2.27,
+   "oxygenated": true,
+   "centerline": [
+    [
+     29.28,
+     879.87,
+     -5.33,
+     2.55
+    ],
+    [
+     33.34,
+     873.53,
+     -11.99,
+     2.49
+    ],
+    [
+     37.4,
+     867.2,
+     -18.66,
+     2.43
+    ],
+    [
+     41.08,
+     860.31,
+     -24.98,
+     2.37
+    ],
+    [
+     44.17,
+     852.57,
+     -30.6,
+     2.31
+    ],
+    [
+     46.8,
+     844.34,
+     -35.73,
+     2.24
+    ],
+    [
+     49.03,
+     835.9,
+     -40.72,
+     2.18
+    ],
+    [
+     50.77,
+     827.34,
+     -45.69,
+     2.12
+    ],
+    [
+     52.03,
+     818.61,
+     -50.51,
+     2.06
+    ],
+    [
+     53.28,
+     809.87,
+     -55.33,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "LBL02",
+   "source": "INGUINAL_L",
+   "target": "IEA_END_L",
+   "vessel_name": "Inferior Epigastric Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 184.75,
+   "radius_mm": 1.35,
+   "oxygenated": true,
+   "centerline": [
+    [
+     57.38,
+     849.69,
+     8.49,
+     1.5
+    ],
+    [
+     55.23,
+     853.68,
+     28.56,
+     1.47
+    ],
+    [
+     53.11,
+     857.06,
+     48.75,
+     1.43
+    ],
+    [
+     50.85,
+     863.6,
+     68.06,
+     1.4
+    ],
+    [
+     48.61,
+     878.8,
+     81.18,
+     1.37
+    ],
+    [
+     46.8,
+     898.56,
+     86.48,
+     1.33
+    ],
+    [
+     45.11,
+     918.81,
+     89.77,
+     1.3
+    ],
+    [
+     43.36,
+     939.09,
+     92.77,
+     1.27
+    ],
+    [
+     41.68,
+     959.55,
+     94.39,
+     1.23
+    ],
+    [
+     40.0,
+     980.0,
+     96.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "LBL03",
+   "source": "PFA_ORIGIN_L",
+   "target": "PFA_END_L",
+   "vessel_name": "Profunda Femoris Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 165.97,
+   "radius_mm": 2.15,
+   "oxygenated": true,
+   "centerline": [
+    [
+     82.18,
+     808.21,
+     20.57,
+     2.5
+    ],
+    [
+     85.09,
+     791.94,
+     12.38,
+     2.42
+    ],
+    [
+     87.59,
+     775.51,
+     4.39,
+     2.34
+    ],
+    [
+     87.99,
+     758.49,
+     -2.66,
+     2.27
+    ],
+    [
+     86.77,
+     741.15,
+     -8.84,
+     2.19
+    ],
+    [
+     85.67,
+     723.35,
+     -13.52,
+     2.11
+    ],
+    [
+     84.76,
+     705.18,
+     -16.51,
+     2.03
+    ],
+    [
+     83.84,
+     686.84,
+     -18.2,
+     1.96
+    ],
+    [
+     82.92,
+     668.42,
+     -18.34,
+     1.88
+    ],
+    [
+     82.0,
+     650.0,
+     -18.0,
+     1.8
+    ]
+   ]
+  },
+  {
+   "id": "LTL01",
+   "source": "ADDUCTOR_HIATUS_L",
+   "target": "POP_BIF_L",
+   "vessel_name": "Popliteal Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 196.9,
+   "radius_mm": 2.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     84.0,
+     580.0,
+     -10.0,
+     2.6
+    ],
+    [
+     87.12,
+     559.63,
+     -17.39,
+     2.58
+    ],
+    [
+     90.13,
+     539.08,
+     -24.27,
+     2.56
+    ],
+    [
+     92.93,
+     518.13,
+     -29.96,
+     2.53
+    ],
+    [
+     95.3,
+     496.88,
+     -34.64,
+     2.51
+    ],
+    [
+     97.0,
+     475.48,
+     -38.87,
+     2.49
+    ],
+    [
+     98.39,
+     453.71,
+     -39.55,
+     2.47
+    ],
+    [
+     99.55,
+     432.32,
+     -35.13,
+     2.44
+    ],
+    [
+     100.12,
+     411.11,
+     -29.79,
+     2.42
+    ],
+    [
+     100.0,
+     390.0,
+     -24.0,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "LTL02",
+   "source": "POP_BIF_L",
+   "target": "TPT_END_L",
+   "vessel_name": "Tibioperoneal Trunk (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 20.12,
+   "radius_mm": 1.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     100.0,
+     390.0,
+     -24.0,
+     1.9
+    ],
+    [
+     99.89,
+     387.78,
+     -24.22,
+     1.88
+    ],
+    [
+     99.78,
+     385.56,
+     -24.44,
+     1.86
+    ],
+    [
+     99.67,
+     383.33,
+     -24.67,
+     1.83
+    ],
+    [
+     99.56,
+     381.11,
+     -24.89,
+     1.81
+    ],
+    [
+     99.44,
+     378.89,
+     -25.11,
+     1.79
+    ],
+    [
+     99.33,
+     376.67,
+     -25.33,
+     1.77
+    ],
+    [
+     99.22,
+     374.44,
+     -25.56,
+     1.74
+    ],
+    [
+     99.11,
+     372.22,
+     -25.78,
+     1.72
+    ],
+    [
+     99.0,
+     370.0,
+     -26.0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "LTL03",
+   "source": "POP_BIF_L",
+   "target": "ATA_END_L",
+   "vessel_name": "Anterior Tibial Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 307.84,
+   "radius_mm": 1.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     100.0,
+     390.0,
+     -24.0,
+     1.75
+    ],
+    [
+     115.92,
+     374.75,
+     -1.27,
+     1.69
+    ],
+    [
+     116.98,
+     341.04,
+     5.83,
+     1.64
+    ],
+    [
+     117.0,
+     306.7,
+     9.39,
+     1.58
+    ],
+    [
+     116.35,
+     272.23,
+     11.3,
+     1.53
+    ],
+    [
+     115.11,
+     237.78,
+     13.26,
+     1.47
+    ],
+    [
+     113.26,
+     203.34,
+     14.89,
+     1.42
+    ],
+    [
+     111.44,
+     168.89,
+     16.56,
+     1.36
+    ],
+    [
+     109.72,
+     134.45,
+     18.28,
+     1.31
+    ],
+    [
+     108.0,
+     100.0,
+     20.0,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "LTL04",
+   "source": "TPT_END_L",
+   "target": "PTA_END_L",
+   "vessel_name": "Posterior Tibial Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 308.78,
+   "radius_mm": 1.3,
+   "oxygenated": true,
+   "centerline": [
+    [
+     99.0,
+     370.0,
+     -26.0,
+     1.55
+    ],
+    [
+     97.77,
+     335.7,
+     -26.09,
+     1.49
+    ],
+    [
+     95.41,
+     301.47,
+     -27.26,
+     1.44
+    ],
+    [
+     93.27,
+     267.22,
+     -28.4,
+     1.38
+    ],
+    [
+     91.47,
+     232.96,
+     -29.5,
+     1.33
+    ],
+    [
+     89.95,
+     198.67,
+     -30.0,
+     1.27
+    ],
+    [
+     88.86,
+     164.36,
+     -29.63,
+     1.22
+    ],
+    [
+     88.0,
+     130.08,
+     -28.01,
+     1.16
+    ],
+    [
+     87.06,
+     96.14,
+     -23.03,
+     1.11
+    ],
+    [
+     88.0,
+     62.0,
+     -24.0,
+     1.05
+    ]
+   ]
+  },
+  {
+   "id": "LTL05",
+   "source": "TPT_END_L",
+   "target": "FIB_END_L",
+   "vessel_name": "Fibular Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 282.04,
+   "radius_mm": 1.3,
+   "oxygenated": true,
+   "centerline": [
+    [
+     99.0,
+     370.0,
+     -26.0,
+     1.5
+    ],
+    [
+     108.0,
+     340.0,
+     -26.0,
+     1.46
+    ],
+    [
+     112.94,
+     309.08,
+     -24.91,
+     1.41
+    ],
+    [
+     116.19,
+     277.92,
+     -23.97,
+     1.37
+    ],
+    [
+     118.26,
+     246.65,
+     -23.83,
+     1.32
+    ],
+    [
+     119.51,
+     215.33,
+     -23.96,
+     1.28
+    ],
+    [
+     120.43,
+     184.0,
+     -24.0,
+     1.23
+    ],
+    [
+     120.95,
+     152.67,
+     -24.0,
+     1.19
+    ],
+    [
+     121.01,
+     121.32,
+     -24.0,
+     1.14
+    ],
+    [
+     120.0,
+     90.0,
+     -24.0,
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "LTL06",
+   "source": "ATA_END_L",
+   "target": "DPA_FOOT_END_L",
+   "vessel_name": "Dorsalis Pedis Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 84.01,
+   "radius_mm": 0.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     108.0,
+     100.0,
+     20.0,
+     1.0
+    ],
+    [
+     106.72,
+     91.62,
+     23.94,
+     0.99
+    ],
+    [
+     105.44,
+     83.24,
+     27.87,
+     0.98
+    ],
+    [
+     104.0,
+     74.99,
+     32.01,
+     0.97
+    ],
+    [
+     102.22,
+     66.75,
+     36.05,
+     0.96
+    ],
+    [
+     100.3,
+     59.06,
+     40.95,
+     0.94
+    ],
+    [
+     98.6,
+     53.78,
+     48.4,
+     0.93
+    ],
+    [
+     97.16,
+     50.37,
+     56.98,
+     0.92
+    ],
+    [
+     96.0,
+     47.87,
+     65.9,
+     0.91
+    ],
+    [
+     95.0,
+     46.0,
+     75.0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "LGR01",
+   "source": "AO_BIF",
+   "target": "ILIAC_BIF_R",
+   "vessel_name": "Common Iliac Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 38.45,
+   "radius_mm": 4.85,
+   "oxygenated": true,
+   "centerline": [
+    [
+     0.0,
+     900.0,
+     -20.0,
+     4.85
+    ],
+    [
+     -4.13,
+     897.02,
+     -17.93,
+     4.85
+    ],
+    [
+     -8.33,
+     894.18,
+     -15.83,
+     4.85
+    ],
+    [
+     -12.57,
+     891.41,
+     -13.7,
+     4.85
+    ],
+    [
+     -16.82,
+     888.66,
+     -11.57,
+     4.85
+    ],
+    [
+     -21.05,
+     885.86,
+     -9.45,
+     4.85
+    ],
+    [
+     -25.21,
+     882.95,
+     -7.37,
+     4.85
+    ],
+    [
+     -29.28,
+     879.87,
+     -5.33,
+     4.85
+    ]
+   ]
+  },
+  {
+   "id": "LGR02",
+   "source": "ILIAC_BIF_R",
+   "target": "INGUINAL_R",
+   "vessel_name": "External Iliac Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 43.58,
+   "radius_mm": 4.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -29.28,
+     879.87,
+     -5.33,
+     4.05
+    ],
+    [
+     -33.74,
+     876.14,
+     -3.11,
+     4.05
+    ],
+    [
+     -37.99,
+     872.11,
+     -1.0,
+     4.05
+    ],
+    [
+     -42.02,
+     867.8,
+     1.0,
+     4.05
+    ],
+    [
+     -45.97,
+     863.39,
+     2.94,
+     4.05
+    ],
+    [
+     -49.85,
+     858.91,
+     4.83,
+     4.05
+    ],
+    [
+     -53.66,
+     854.34,
+     6.69,
+     4.05
+    ],
+    [
+     -57.38,
+     849.69,
+     8.49,
+     4.05
+    ]
+   ]
+  },
+  {
+   "id": "LGR03",
+   "source": "INGUINAL_R",
+   "target": "PFA_ORIGIN_R",
+   "vessel_name": "Common Femoral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 50.0,
+   "radius_mm": 4.05,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -57.38,
+     849.69,
+     8.49,
+     4.05
+    ],
+    [
+     -61.53,
+     844.23,
+     10.5,
+     4.05
+    ],
+    [
+     -65.52,
+     838.63,
+     12.43,
+     4.05
+    ],
+    [
+     -69.34,
+     832.89,
+     14.28,
+     4.05
+    ],
+    [
+     -72.96,
+     826.99,
+     16.04,
+     4.05
+    ],
+    [
+     -76.34,
+     820.91,
+     17.69,
+     4.05
+    ],
+    [
+     -79.43,
+     814.66,
+     19.2,
+     4.05
+    ],
+    [
+     -82.18,
+     808.21,
+     20.57,
+     4.05
+    ]
+   ]
+  },
+  {
+   "id": "LGR04",
+   "source": "PFA_ORIGIN_R",
+   "target": "ADDUCTOR_HIATUS_R",
+   "vessel_name": "Superficial Femoral Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 234.94,
+   "radius_mm": 3.17,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -82.18,
+     808.21,
+     20.57,
+     3.4
+    ],
+    [
+     -88.96,
+     775.72,
+     24.68,
+     3.34
+    ],
+    [
+     -88.65,
+     742.17,
+     25.93,
+     3.27
+    ],
+    [
+     -86.39,
+     708.67,
+     24.76,
+     3.21
+    ],
+    [
+     -84.36,
+     675.45,
+     20.35,
+     3.14
+    ],
+    [
+     -81.14,
+     642.89,
+     12.7,
+     3.08
+    ],
+    [
+     -80.37,
+     610.81,
+     2.88,
+     3.01
+    ],
+    [
+     -84.0,
+     580.0,
+     -10.0,
+     2.95
+    ]
+   ]
+  },
+  {
+   "id": "LBR01",
+   "source": "ILIAC_BIF_R",
+   "target": "IIA_END_R",
+   "vessel_name": "Internal Iliac Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 90.47,
+   "radius_mm": 2.27,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -29.28,
+     879.87,
+     -5.33,
+     2.55
+    ],
+    [
+     -33.34,
+     873.53,
+     -11.99,
+     2.49
+    ],
+    [
+     -37.4,
+     867.2,
+     -18.66,
+     2.43
+    ],
+    [
+     -41.08,
+     860.31,
+     -24.98,
+     2.37
+    ],
+    [
+     -44.17,
+     852.57,
+     -30.6,
+     2.31
+    ],
+    [
+     -46.8,
+     844.34,
+     -35.73,
+     2.24
+    ],
+    [
+     -49.03,
+     835.9,
+     -40.72,
+     2.18
+    ],
+    [
+     -50.77,
+     827.34,
+     -45.69,
+     2.12
+    ],
+    [
+     -52.03,
+     818.61,
+     -50.51,
+     2.06
+    ],
+    [
+     -53.28,
+     809.87,
+     -55.33,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "LBR02",
+   "source": "INGUINAL_R",
+   "target": "IEA_END_R",
+   "vessel_name": "Inferior Epigastric Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 184.75,
+   "radius_mm": 1.35,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -57.38,
+     849.69,
+     8.49,
+     1.5
+    ],
+    [
+     -55.23,
+     853.68,
+     28.56,
+     1.47
+    ],
+    [
+     -53.11,
+     857.06,
+     48.75,
+     1.43
+    ],
+    [
+     -50.85,
+     863.6,
+     68.06,
+     1.4
+    ],
+    [
+     -48.61,
+     878.8,
+     81.18,
+     1.37
+    ],
+    [
+     -46.8,
+     898.56,
+     86.48,
+     1.33
+    ],
+    [
+     -45.11,
+     918.81,
+     89.77,
+     1.3
+    ],
+    [
+     -43.36,
+     939.09,
+     92.77,
+     1.27
+    ],
+    [
+     -41.68,
+     959.55,
+     94.39,
+     1.23
+    ],
+    [
+     -40.0,
+     980.0,
+     96.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "LBR03",
+   "source": "PFA_ORIGIN_R",
+   "target": "PFA_END_R",
+   "vessel_name": "Profunda Femoris Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 165.97,
+   "radius_mm": 2.15,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -82.18,
+     808.21,
+     20.57,
+     2.5
+    ],
+    [
+     -85.09,
+     791.94,
+     12.38,
+     2.42
+    ],
+    [
+     -87.59,
+     775.51,
+     4.39,
+     2.34
+    ],
+    [
+     -87.99,
+     758.49,
+     -2.66,
+     2.27
+    ],
+    [
+     -86.77,
+     741.15,
+     -8.84,
+     2.19
+    ],
+    [
+     -85.67,
+     723.35,
+     -13.52,
+     2.11
+    ],
+    [
+     -84.76,
+     705.18,
+     -16.51,
+     2.03
+    ],
+    [
+     -83.84,
+     686.84,
+     -18.2,
+     1.96
+    ],
+    [
+     -82.92,
+     668.42,
+     -18.34,
+     1.88
+    ],
+    [
+     -82.0,
+     650.0,
+     -18.0,
+     1.8
+    ]
+   ]
+  },
+  {
+   "id": "LTR01",
+   "source": "ADDUCTOR_HIATUS_R",
+   "target": "POP_BIF_R",
+   "vessel_name": "Popliteal Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 196.9,
+   "radius_mm": 2.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -84.0,
+     580.0,
+     -10.0,
+     2.6
+    ],
+    [
+     -87.12,
+     559.63,
+     -17.39,
+     2.58
+    ],
+    [
+     -90.13,
+     539.08,
+     -24.27,
+     2.56
+    ],
+    [
+     -92.93,
+     518.13,
+     -29.96,
+     2.53
+    ],
+    [
+     -95.3,
+     496.88,
+     -34.64,
+     2.51
+    ],
+    [
+     -97.0,
+     475.48,
+     -38.87,
+     2.49
+    ],
+    [
+     -98.39,
+     453.71,
+     -39.55,
+     2.47
+    ],
+    [
+     -99.55,
+     432.32,
+     -35.13,
+     2.44
+    ],
+    [
+     -100.12,
+     411.11,
+     -29.79,
+     2.42
+    ],
+    [
+     -100.0,
+     390.0,
+     -24.0,
+     2.4
+    ]
+   ]
+  },
+  {
+   "id": "LTR02",
+   "source": "POP_BIF_R",
+   "target": "TPT_END_R",
+   "vessel_name": "Tibioperoneal Trunk (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 20.12,
+   "radius_mm": 1.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -100.0,
+     390.0,
+     -24.0,
+     1.9
+    ],
+    [
+     -99.89,
+     387.78,
+     -24.22,
+     1.88
+    ],
+    [
+     -99.78,
+     385.56,
+     -24.44,
+     1.86
+    ],
+    [
+     -99.67,
+     383.33,
+     -24.67,
+     1.83
+    ],
+    [
+     -99.56,
+     381.11,
+     -24.89,
+     1.81
+    ],
+    [
+     -99.44,
+     378.89,
+     -25.11,
+     1.79
+    ],
+    [
+     -99.33,
+     376.67,
+     -25.33,
+     1.77
+    ],
+    [
+     -99.22,
+     374.44,
+     -25.56,
+     1.74
+    ],
+    [
+     -99.11,
+     372.22,
+     -25.78,
+     1.72
+    ],
+    [
+     -99.0,
+     370.0,
+     -26.0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "LTR03",
+   "source": "POP_BIF_R",
+   "target": "ATA_END_R",
+   "vessel_name": "Anterior Tibial Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 307.84,
+   "radius_mm": 1.5,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -100.0,
+     390.0,
+     -24.0,
+     1.75
+    ],
+    [
+     -115.92,
+     374.75,
+     -1.27,
+     1.69
+    ],
+    [
+     -116.98,
+     341.04,
+     5.83,
+     1.64
+    ],
+    [
+     -117.0,
+     306.7,
+     9.39,
+     1.58
+    ],
+    [
+     -116.35,
+     272.23,
+     11.3,
+     1.53
+    ],
+    [
+     -115.11,
+     237.78,
+     13.26,
+     1.47
+    ],
+    [
+     -113.26,
+     203.34,
+     14.89,
+     1.42
+    ],
+    [
+     -111.44,
+     168.89,
+     16.56,
+     1.36
+    ],
+    [
+     -109.72,
+     134.45,
+     18.28,
+     1.31
+    ],
+    [
+     -108.0,
+     100.0,
+     20.0,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "LTR04",
+   "source": "TPT_END_R",
+   "target": "PTA_END_R",
+   "vessel_name": "Posterior Tibial Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 308.78,
+   "radius_mm": 1.3,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -99.0,
+     370.0,
+     -26.0,
+     1.55
+    ],
+    [
+     -97.77,
+     335.7,
+     -26.09,
+     1.49
+    ],
+    [
+     -95.41,
+     301.47,
+     -27.26,
+     1.44
+    ],
+    [
+     -93.27,
+     267.22,
+     -28.4,
+     1.38
+    ],
+    [
+     -91.47,
+     232.96,
+     -29.5,
+     1.33
+    ],
+    [
+     -89.95,
+     198.67,
+     -30.0,
+     1.27
+    ],
+    [
+     -88.86,
+     164.36,
+     -29.63,
+     1.22
+    ],
+    [
+     -88.0,
+     130.08,
+     -28.01,
+     1.16
+    ],
+    [
+     -87.06,
+     96.14,
+     -23.03,
+     1.11
+    ],
+    [
+     -88.0,
+     62.0,
+     -24.0,
+     1.05
+    ]
+   ]
+  },
+  {
+   "id": "LTR05",
+   "source": "TPT_END_R",
+   "target": "FIB_END_R",
+   "vessel_name": "Fibular Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 282.04,
+   "radius_mm": 1.3,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -99.0,
+     370.0,
+     -26.0,
+     1.5
+    ],
+    [
+     -108.0,
+     340.0,
+     -26.0,
+     1.46
+    ],
+    [
+     -112.94,
+     309.08,
+     -24.91,
+     1.41
+    ],
+    [
+     -116.19,
+     277.92,
+     -23.97,
+     1.37
+    ],
+    [
+     -118.26,
+     246.65,
+     -23.83,
+     1.32
+    ],
+    [
+     -119.51,
+     215.33,
+     -23.96,
+     1.28
+    ],
+    [
+     -120.43,
+     184.0,
+     -24.0,
+     1.23
+    ],
+    [
+     -120.95,
+     152.67,
+     -24.0,
+     1.19
+    ],
+    [
+     -121.01,
+     121.32,
+     -24.0,
+     1.14
+    ],
+    [
+     -120.0,
+     90.0,
+     -24.0,
+     1.1
+    ]
+   ]
+  },
+  {
+   "id": "LTR06",
+   "source": "ATA_END_R",
+   "target": "DPA_FOOT_END_R",
+   "vessel_name": "Dorsalis Pedis Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 84.01,
+   "radius_mm": 0.95,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -108.0,
+     100.0,
+     20.0,
+     1.0
+    ],
+    [
+     -106.72,
+     91.62,
+     23.94,
+     0.99
+    ],
+    [
+     -105.44,
+     83.24,
+     27.87,
+     0.98
+    ],
+    [
+     -104.0,
+     74.99,
+     32.01,
+     0.97
+    ],
+    [
+     -102.22,
+     66.75,
+     36.05,
+     0.96
+    ],
+    [
+     -100.3,
+     59.06,
+     40.95,
+     0.94
+    ],
+    [
+     -98.6,
+     53.78,
+     48.4,
+     0.93
+    ],
+    [
+     -97.16,
+     50.37,
+     56.98,
+     0.92
+    ],
+    [
+     -96.0,
+     47.87,
+     65.9,
+     0.91
+    ],
+    [
+     -95.0,
+     46.0,
+     75.0,
+     0.9
     ]
    ]
   }
