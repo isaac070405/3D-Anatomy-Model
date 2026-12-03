@@ -23,7 +23,7 @@ diseased geometry; a modeller who prefers cadaver work for its clean population 
 and post-mortem collapse instead. Neither modality is the safe default, and the choice has to be made per
 vessel.
 
-![Figure 1](research_findings_support/review_figure1.webp)
+![Figure 1](figures/review_figure1.webp)
 
 **Figure 1.** Evidence landscape across 146 register items. (a) Items with at least one retrieved adult
 measurement against items with none, by section of the audit: A, estimated radii; B, segment lengths;
@@ -221,7 +221,7 @@ the suprascapular artery (1.55), the radial artery (1.41), the abdominal aorta a
 and the middle cardiac vein (1.33). The failure mode is systematic rather than random: small vessels drawn
 for visibility are too thick, and vessels adjacent to much larger ones are drawn too thin by comparison.
 
-![Figure 2](research_findings_support/review_figure2.webp)
+![Figure 2](figures/review_figure2.webp)
 
 **Figure 2.** Published radii against the values currently used in a 327-edge vessel graph. (a) Paired
 comparison on a logarithmic radius axis; filled markers are the published measurement recommended by this
