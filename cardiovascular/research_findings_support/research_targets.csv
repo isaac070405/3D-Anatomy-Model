@@ -1,0 +1,130 @@
+section,group,item,model_edge_ids,model_radius_mm,model_length_mm,in_model
+A,Aorta,Descending thoracic aorta,AOE06,10.65-10.5,245.5,True
+A,Aorta,Abdominal aorta at diaphragm / celiac segment,AOE07,10.5-10.2,15.1,True
+A,Aorta,"Abdominal aorta, celiac to SMA",AOE08,10.2-10,35.1,True
+A,Aorta,"Abdominal aorta, SMA to renal (suprarenal)",AOE09,10-9.5,27.1,True
+A,Aorta,"Abdominal aorta, infrarenal",AOE10,9.5-8.8,113.7,True
+A,Aorta,"Abdominal aorta, distal / at bifurcation",AOE11,8.8-8,45.3,True
+A,Aortic branches,Brachiocephalic trunk,ABE01,6.5-6,47.1,True
+A,Aortic branches,Left common carotid artery,ABE04,3.05-2.95,141.6,True
+A,Aortic branches,Left subclavian artery,ABE05A|ABE05BA|ABE05BB,4.67-4.75,141.1,True
+A,Aortic branches,Celiac trunk,ABD01|AOE07|AOE08,3.6-10.2,77.4,True
+A,Aortic branches,Superior mesenteric artery,ABD05,3.65-2.5,162.1,True
+A,Aortic branches,Renal artery,ABD06|ABD07,2.7-2.4,119.1,True
+A,Aortic branches,Inferior mesenteric artery,ABD08,1.8-1.5,43.4,True
+A,Aortic branches,Intercostal artery,(not modelled),,,False
+A,Arm arteries,Axillary artery,ARL01A|ARL01BA|ARL01BBA|ARL01BBBA|ARL01BBBBA|ARL01BBBBB|ARR01A|ARR01BA|ARR01BBA|ARR01BBBA|ARR01BBBBA|ARR01BBBBB|HNL09|HNR09,1.3-3.97,331.8,True
+A,Arm arteries,Brachial artery,ARL02A|ARL02BA|ARL02BBA|ARL02BBB|ARR02A|ARR02BA|ARR02BBA|ARR02BBB,2.67-2.96,508.9,True
+A,Arm arteries,Radial artery,ARL05A|ARL05B|ARR05A|ARR05B,1.59-1.59,541.1,True
+A,Arm arteries,Ulnar artery,ARL03|ARL04|ARR03|ARR04,1.6-1.6,468.2,True
+A,Arm arteries,Common interosseous artery,ARL06|ARL07|ARL08A|ARL08B|ARR06|ARR07|ARR08A|ARR08B|RCL04|RCR04,0.7-0.9,948.3,True
+A,Arm arteries,Superficial and deep palmar arch,ARL09|ARL10|ARR09|ARR10,1.1-1,218.1,True
+A,Arm arteries,Thoracoacromial artery,AXL02|AXR02,2-1.7,62.6,True
+A,Arm arteries,Subscapular artery,AXL07|AXR07,1.93-1.6,149.3,True
+A,Arm arteries,Anterior/posterior circumflex humeral artery,AXL10|AXL11|AXR10|AXR11,0.9-1.3,250.7,True
+A,Arm arteries,Profunda brachii artery,BRL01|BRR01,2-1.6,255.6,True
+A,Head and neck arteries,Vertebral artery,HNL10|HNR10,1.9-1.7,448.9,True
+A,Head and neck arteries,Facial artery,HNL06|HNR06,1.1-0.6,290.8,True
+A,Head and neck arteries,Lingual artery,HNL05|HNR05,1.1-0.8,87.2,True
+A,Head and neck arteries,Maxillary artery,HNL09|HNR09,1.3-1.1,92.3,True
+A,Head and neck arteries,Superficial temporal artery,HNL08|HNR08,0.85-0.8,227.6,True
+A,Head and neck arteries,Thyrocervical trunk,TCL01|TCR01,1.9-1.7,59.6,True
+A,Head and neck arteries,Inferior thyroid artery,TCL02|TCR02,1-0.8,100.9,True
+A,Head and neck arteries,Suprascapular artery,TCL03|TCR03,1.4-1,529.9,True
+A,Head and neck arteries,Dorsal scapular artery,TCL06A|TCL06BA|TCL06BB|TCR06A|TCR06BA|TCR06BB|TDL01|TDL02|TDR01|TDR02,0.6-0.79,785.8,True
+A,Leg arteries,Profunda femoris artery,LBL03|LBR03,2.5-1.8,331.9,True
+A,Leg arteries,Inferior epigastric artery,LBL02|LBR02,1.5-1.2,369.5,True
+A,Leg arteries,Tibioperoneal trunk,LTL02|LTR02,1.9-1.7,40.2,True
+A,Coronary,"Left anterior descending, distal taper",COR02,1.85-0.95,150.0,True
+A,Coronary,"Left circumflex, distal taper",COR03,1.7-1,141.6,True
+A,Coronary,"Right coronary artery, distal taper",COR04,1.95-1.2,178.6,True
+A,Coronary,Left main coronary artery,COR01,2.25-2.25,32.3,True
+A,Systemic veins,Brachiocephalic vein,VBCL1|VBCR1,7-7,105.6,True
+A,Systemic veins,Subclavian vein,VSCL1A|VSCL1B|VSCR1A|VSCR1B,5-5,252.0,True
+A,Systemic veins,Renal vein,VRNL1A|VRNL1B|VRNR1,4-4,118.8,True
+A,Systemic veins,Gonadal vein,VGOL1|VGOR1,1.5-2,454.4,True
+A,Systemic veins,External iliac vein,VLGL02|VLGR02,5.5-5.5,81.6,True
+A,Systemic veins,Internal iliac vein,VIIL1|VIIR1,3.5-3.5,184.6,True
+A,Systemic veins,Femoral vein,VLGL01A|VLGR01A,3.45-3.45,556.6,True
+A,Systemic veins,"Azygos vein, taper to arch",VAZ01,1.93-3,454.4,True
+A,Systemic veins,Popliteal vein,VPOL1A|VPOL1B|VPOR1A|VPOR1B,3.5-3.5,402.7,True
+A,Arm veins,Radial vein,VRVL1|VRVR1,1.2-1.2,428.3,True
+A,Arm veins,Ulnar vein,VUVL1|VUVR1,1.2-1.2,437.8,True
+A,Arm veins,Brachial vein,VBRL1|VBRL2|VBRR1|VBRR2|VMAL1|VMAR1,1.2-2,1459.4,True
+A,Arm veins,Cephalic vein,VBCL1|VBCR1|VCEL1A|VCEL1B|VCER1A|VCER1B,1.8-7,1357.4,True
+A,Arm veins,Basilic vein,VBAL1A|VBAL1B|VBAR1A|VBAR1B,2-3,1029.8,True
+A,Arm veins,Median cubital vein,VMCL1A|VMCL1B|VMCR1A|VMCR1B,1.5-1.5,144.6,True
+A,Arm veins,Median antebrachial vein,VMAL1|VMAR1,1.2-1.2,405.0,True
+A,Leg veins,Tibial veins,VATL1|VATR1|VPTL1|VPTR1,1.5-2.5,1371.3,True
+A,Leg veins,Small saphenous vein,VSSL1|VSSR1,1.5-2.5,801.1,True
+A,Leg veins,Great saphenous vein below junction,VGSL1|VGSR1,1.6-2.1,1572.6,True
+A,Dural sinuses,Superior sagittal sinus,VHSSS1,3-3,175.8,True
+A,Dural sinuses,Straight sinus,VHSTR1,2-2,60.0,True
+A,Dural sinuses,Transverse sinus,VHTSL1|VHTSR1,3-3,133.9,True
+A,Dural sinuses,Sigmoid sinus,VHSGL1|VHSGR1,3-3,178.3,True
+A,Dural sinuses,Inferior petrosal sinus,VHIPL1|VHIPR1,1.5-1.5,118.1,True
+A,Face and neck veins,External jugular vein,VHEJL1|VHEJR1,2-2,305.0,True
+A,Face and neck veins,Facial vein,VHCFL1A|VHCFL1B|VHCFR1A|VHCFR1B|VHDFL1|VHDFR1|VHFAL1A|VHFAL1B|VHFAR1A|VHFAR1B,0.8-2.5,418.4,True
+A,Face and neck veins,Lingual vein,VHLIL1|VHLIR1,0.9-0.9,116.5,True
+A,Face and neck veins,Superficial temporal vein,VHTVL1|VHTVR1,1-1,126.0,True
+A,Face and neck veins,Retromandibular vein,VHRAL1|VHRAR1|VHRML1A|VHRML1B|VHRMR1A|VHRMR1B,1.5-2,212.6,True
+A,Face and neck veins,Maxillary vein,VHMXL1A|VHMXL1B|VHMXR1A|VHMXR1B,1.1-1.1,53.6,True
+A,Face and neck veins,Supraorbital vein,VHSOL1|VHSOR1,0.8-0.8,59.2,True
+A,Face and neck veins,Supratrochlear vein,VHSRL1|VHSRR1,0.8-0.8,74.6,True
+A,Face and neck veins,Angular vein,VHANL1|VHANR1,1.1-1.1,83.3,True
+A,Face and neck veins,Inferior ophthalmic vein,VHOIL1|VHOIR1,0.9-0.9,132.6,True
+A,Cardiac veins,Middle cardiac vein,VCV03,1.2-1.2,102.6,True
+A,Aortic root,Sinus of Valsalva bulge radius,AOE01,11-12.7,25.0,True
+B,Length mismatch,Common iliac artery length,LGL01|LGR01,4.85-4.85,76.9,True
+B,Length mismatch,External iliac artery length,LGL02|LGR02,4.05-4.05,87.2,True
+B,Length mismatch,Common iliac vein length,VLGL03|VLGR03,6.35-6.55,62.8,True
+B,Length mismatch,External iliac vein length,VLGL02|VLGR02,5.5-5.5,81.6,True
+B,Length mismatch,Great cardiac vein length,VCV01,1.38-1.38,229.2,True
+B,Length mismatch,Ascending aorta length,AOE02,12.7-12.7,73.4,True
+B,Length mismatch,Abdominal aorta total length,AOE07|AOE08|AOE09|AOE10|AOE11,8.8-10.2,236.3,True
+B,Length mismatch,Left anterior descending length,COR02,1.85-0.95,150.0,True
+B,Length mismatch,Left circumflex length,COR03,1.7-1,141.6,True
+B,Length mismatch,Right coronary artery length,COR04,1.95-1.2,178.6,True
+C,Hepatic veins,"Hepatic vein, right",,,,False
+C,Hepatic veins,"Hepatic vein, middle",,,,False
+C,Hepatic veins,"Hepatic vein, left",,,,False
+C,Portal branches,Right portal vein branch,,,,False
+C,Portal branches,Left portal vein branch,,,,False
+C,Posterior abdominal,Lumbar veins,,,,False
+C,Posterior abdominal,Hemiazygos vein,,,,False
+C,Posterior abdominal,Accessory hemiazygos vein,,,,False
+C,Portal tributaries,Inferior mesenteric vein,,,,False
+C,Cerebral veins,Superficial middle cerebral vein,,,,False
+C,Cerebral veins,Internal cerebral vein,,,,False
+C,Cerebral veins,Great cerebral vein of Galen,,,,False
+C,Cerebral veins,Basal vein of Rosenthal,,,,False
+C,Cerebral veins,Emissary veins,,,,False
+C,Minor cardiac veins,Anterior cardiac veins,,,,False
+C,Minor cardiac veins,Posterior vein of left ventricle,,,,False
+C,Minor cardiac veins,Left marginal vein,,,,False
+C,Minor cardiac veins,Small cardiac vein,,,,False
+C,Minor cardiac veins,Oblique vein of left atrium (Marshall),,,,False
+C,Leg veins,Profunda femoris vein,,,,False
+C,Leg veins,Perforating veins,,,,False
+C,Neck veins,Vertebral vein,,,,False
+C,Neck veins,Occipital vein,,,,False
+C,Neck veins,Thyroid veins,,,,False
+D,Pulmonary arteries,Pulmonary trunk,,,,False
+D,Pulmonary arteries,Right pulmonary artery,,,,False
+D,Pulmonary arteries,Left pulmonary artery,,,,False
+D,Pulmonary arteries,Lobar pulmonary arteries,,,,False
+D,Pulmonary arteries,Pulmonary bifurcation angle,,,,False
+D,Pulmonary veins,Right superior pulmonary vein,,,,False
+D,Pulmonary veins,Right inferior pulmonary vein,,,,False
+D,Pulmonary veins,Left superior pulmonary vein,,,,False
+D,Pulmonary veins,Left inferior pulmonary vein,,,,False
+D,Pulmonary veins,Common pulmonary venous ostium frequency,,,,False
+D,Chambers,Right atrium dimensions and volume,,,,False
+D,Chambers,Right ventricle EDV and wall thickness,,,,False
+D,Chambers,Left atrium dimensions and volume,,,,False
+D,Chambers,"Left ventricle EDV, wall thickness and axes",,,,False
+D,Chambers,Interventricular septal thickness,,,,False
+D,Valve annuli,Tricuspid annulus diameter,,,,False
+D,Valve annuli,Pulmonary annulus diameter,,,,False
+D,Valve annuli,Mitral annulus diameter,,,,False
+D,Valve annuli,Aortic annulus diameter,,,,False
