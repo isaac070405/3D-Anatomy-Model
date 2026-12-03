@@ -35,7 +35,7 @@ Core dependencies are numpy, matplotlib, networkx, scipy, plotly and trimesh. Th
 | `src/anatomy_cardiovasc_network/blender/` | `export_vascular_graph.py` (Blender curves to JSON), `import_curves.py` (JSON to Blender curves) |
 | `js/VascularNetworkLoader.js` | Three.js module (`VascularNetworkManager`) |
 | `js/viewer-integration-snippet.js` | Wiring example for the viewer |
-| `research/` | Literature findings (CSV and summary), the research brief and support tables |
+| [`research/`](https://github.com/isaac070405/3D-Anatomy-Model/tree/main/anatomy-cardiovasc-network/research) | Literature findings (CSV and summary), the research brief and support tables |
 | `figures/` | Output of `anatomy-cardiovasc figures` |
 | `tests/` | Smoke tests for the loader, flow model and each figure |
 
@@ -247,7 +247,7 @@ Estimate: middle cardiac vein r 1.2 mm. The radius steps from 1.38 to 4.35 mm at
 
 ## Length comparison with the literature
 
-Path lengths come from the viewer splines and are not rescaled. The review in `research/research_findings.md` found adult length data only for the coronary arteries, and those are CT visualised segments, so they are lower bounds.
+Path lengths come from the viewer splines and are not rescaled. The review in [`research/research_findings.md`](https://github.com/isaac070405/3D-Anatomy-Model/blob/main/anatomy-cardiovasc-network/research/research_findings.md) found adult length data only for the coronary arteries, and those are CT visualised segments, so they are lower bounds.
 
 | Artery | Model path (mm) | Literature (mm) | Source | Ratio |
 |---|---|---|---|---|
