@@ -495,6 +495,135 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
                   (f"Dorsal Scapular Branch 2 ({sdn})", N_("DSA_B2"), N_("DSA_B2_END"), lab("Dorsal Scapular Branch 2 End"), "junction", M_([Wv(0.025, -0.05, -0.008), Wv(0.04, -0.06, -0.008)]), 0.6, 0.5)], f"TD{sx}", "head_neck")
 
 
+
+# ---- veins, stage 1: caval trunks, brachiocephalic, jugular, subclavian, axillary, azygos, renal, gonadal, iliac and femoral veins ----
+# Paths are the viewer's vein splines (anatomy-part1.js, anatomy-part2.js, anatomy-extras.js; metres x1000 = mm), reversed so every edge runs toward the heart.
+# Patient right is x negative. Sourced radii (diameter / 2):
+#   SVC: median cross-sectional area 297.2 mm2, 1336 chest CTs (10.1177/02841851231181468), equivalent radius 9.73 mm.
+#   IVC: adult normal 17 to 21 mm (10.4103/njcp.njcp_1801_21, introduction), mid value 19 mm.
+#   Common iliac vein: right 13.1 mm, left 12.7 mm, 10.1016/j.jvsv.2025.102282 (adolescents and young adults, MR venography).
+#   Axillary vein: 8.4 mm, CT, arm without fistula (10.5301/jva.5000035).
+#   Internal jugular vein: 9.2 mm supine neutral, ultrasound (10.1007/BF03018243). Other series give 6.3 mm open at 0 degrees on low-field MRI (10.1002/jmri.28182) and 13.5 mm (10.1136/emj.2004.019257).
+#   Azygos vein at its origin: 3.86 mm, meta-analysis of 40 studies (10.5603/fm.101166).
+# Every other vein radius here is an estimate. Lengths follow the viewer paths, so they differ from adult dissection values.
+def vein_edge(eid, name, pts, src, tgt, region, r0, r1, vtype="vein", circuit="systemic", layer="deep_visceral"):
+    pts = [list(map(float, q)) for q in pts]
+    d = centripetal_catmull_rom(np.array(pts, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    ss = np.linspace(0.0, a[-1], 10)
+    cl = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * t / a[-1])] for t in ss]
+    cl[0][:3], cl[-1][:3] = pos_of[src], pos_of[tgt]
+    ln = sum(np.linalg.norm(np.array(cl[j][:3]) - np.array(cl[j - 1][:3])) for j in range(1, len(cl)))
+    edges.append({"id": eid, "source": src, "target": tgt, "vessel_name": name, "circuit": circuit, "vessel_type": vtype,
+                  "depth_layer": layer, "length_mm": r2(ln), "radius_mm": r2((r0 + r1) / 2), "oxygenated": False, "centerline": cl})
+
+
+def vein_node(nid, label, ntype, region, pos):
+    if nid not in pos_of:
+        pos_of[nid] = [r2(c) for c in pos]
+        nodes.append({"id": nid, "label": label, "type": ntype, "region": region, "pos": pos_of[nid]})
+
+
+def vein_chain(ctrl, cuts, ids, labels, types, segs, prefix, region):
+    """Cut one spline into consecutive vein edges. cuts: arc positions (mm) of interior nodes. segs: (name, r0, r1) per edge."""
+    d = centripetal_catmull_rom(np.array(ctrl, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    marks = [0.0] + list(cuts) + [a[-1]]
+    for k, nid in enumerate(ids):
+        vein_node(nid, labels[nid], types[nid], region, [np.interp(marks[k], a, d[:, c]) for c in range(3)])
+    for k, (name, r0, r1) in enumerate(segs, start=1):
+        ss = np.linspace(marks[k - 1], marks[k], 8)
+        pts = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * (t - ss[0]) / (ss[-1] - ss[0]))] for t in ss]
+        pts[0][:3], pts[-1][:3] = pos_of[ids[k - 1]], pos_of[ids[k]]
+        ln = sum(np.linalg.norm(np.array(pts[j][:3]) - np.array(pts[j - 1][:3])) for j in range(1, len(pts)))
+        edges.append({"id": f"{prefix}{k:02d}", "source": ids[k - 1], "target": ids[k], "vessel_name": name, "circuit": "systemic",
+                      "vessel_type": "vein", "depth_layer": "deep_visceral", "length_mm": r2(ln), "radius_mm": r2((r0 + r1) / 2),
+                      "oxygenated": False, "centerline": pts})
+
+
+def arc_at_y(ctrl, y):
+    d = centripetal_catmull_rom(np.array(ctrl, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    return float(a[int(np.argmin(np.abs(d[:, 1] - y)))])
+
+
+# inferior vena cava: confluence of the common iliac veins up to the right atrium (viewer path anatomy-part1.js, midline to right of midline)
+IVC = [[0, 900, -22], [-12, 1000, -30], [-22, 1100, -26], [-26, 1140, -10], [-25, 1170, 12], [-22, 1215, 30], [-20, 1238, 40]]
+ivc_ids = ["IVC_CONFLUENCE", "IVC_RENAL", "IVC_HEPATIC", "RA_IVC_ORIFICE"]
+ivc_lab = {"IVC_CONFLUENCE": "IVC Confluence of the Common Iliac Veins (L5)", "IVC_RENAL": "IVC at the Renal Veins (L1)",
+           "IVC_HEPATIC": "IVC at the Hepatic Veins", "RA_IVC_ORIFICE": "Right Atrium, IVC Orifice"}
+ivc_typ = {"IVC_CONFLUENCE": "bifurcation", "IVC_RENAL": "bifurcation", "IVC_HEPATIC": "bifurcation", "RA_IVC_ORIFICE": "junction"}
+vein_chain(IVC, [arc_at_y(IVC, 1058), arc_at_y(IVC, 1180)], ivc_ids, ivc_lab, ivc_typ,
+           [("Infrarenal Inferior Vena Cava", 9.5, 9.5), ("Renal Segment of the Inferior Vena Cava", 9.5, 9.5),
+            ("Intrahepatic Inferior Vena Cava", 9.5, 9.5)], "VCA", "abdomen")
+# note: the hepatic segment edge VCA03 ends at the right atrium orifice
+
+# superior vena cava: confluence of the brachiocephalic veins to the right atrium
+vein_node("SVC_ORIGIN", "SVC Origin, Confluence of the Brachiocephalic Veins", "bifurcation", "thorax", [-24, 1405, 30])
+vein_node("RA_SVC_ORIFICE", "Right Atrium, SVC Orifice", "junction", "thorax", [-26, 1295, 44])
+vein_edge("VSV01", "Superior Vena Cava", [[-24, 1405, 30], [-26, 1370, 36], [-27, 1330, 40], [-26, 1295, 44]],
+          "SVC_ORIGIN", "RA_SVC_ORIFICE", "thorax", 9.73, 9.73)
+
+# azygos vein: viewer path with the arch re-routed to enter the superior vena cava at about T4 (the viewer arch ends 25 mm above the SVC origin); joins by splitting the SVC
+split_edge("VSV01", [-27, 1340, 38], "AZYGOS_JOIN", "SVC at the Azygos Arch", "thorax")
+vein_node("AZYGOS_ORIGIN", "Azygos Vein Origin (right ascending lumbar and subcostal veins)", "junction", "abdomen", [-18, 990, -40])
+vein_edge("VAZ01", "Azygos Vein", [[-18, 990, -40], [-20, 1100, -45], [-20, 1250, -45], [-20, 1360, -35], [-24, 1372, -8], [-26, 1343, 30]],
+          "AZYGOS_ORIGIN", "AZYGOS_JOIN", "thorax", 1.93, 3.0)
+
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    M = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    sfx = lambda t: f"{t}_{sx}"
+    # confluence of the internal jugular and subclavian veins (viewer origin of both: (+-32, 1430, 16 to 18))
+    conf = sfx("BCV_ORIGIN")
+    vein_node(conf, f"Brachiocephalic Vein Origin, Jugulosubclavian Confluence ({sdn})", "bifurcation", "thorax", [32 * sg, 1430, 16])
+    if sg == 1:   # left brachiocephalic vein crosses to the right, anterior to the arch branches
+        bcv = [[32, 1430, 16], [30, 1422, 26], [10, 1414, 34], [-12, 1410, 34], [-24, 1405, 30]]
+    else:
+        bcv = [[-32, 1430, 18], [-28, 1410, 26], [-24, 1400, 30]]
+    vein_edge(f"VBC{sx}1", f"Brachiocephalic Vein ({sdn})", bcv, conf, "SVC_ORIGIN", "thorax", 7.0, 7.0)
+    # internal jugular vein: jugular bulb at the skull base to the confluence
+    vein_node(sfx("IJV_BULB"), f"Jugular Bulb, Internal Jugular Vein Start ({sdn})", "junction", "head_neck", [26 * sg, 1565, -22])
+    vein_edge(f"VIJ{sx}1", f"Internal Jugular Vein ({sdn})", M([[26, 1565, -22], [30, 1545, -10], [38, 1500, 6], [32, 1430, 16]]),
+              sfx("IJV_BULB"), conf, "head_neck", 4.6, 4.6)
+    # subclavian vein: first rib to the confluence; axillary vein beyond it
+    vein_node(sfx("SCV_START"), f"Subclavian Vein Start at the First Rib ({sdn})", "junction", "thorax", [150 * sg, 1394, 20])
+    vein_edge(f"VSC{sx}1", f"Subclavian Vein ({sdn})", M([[150, 1394, 20], [110, 1400, 20], [70, 1412, 26], [32, 1430, 16]]),
+              sfx("SCV_START"), conf, "thorax", 5.0, 5.0)
+    vein_node(sfx("AXV_DIST"), f"Axillary Vein, Distal End ({sdn})", "junction", "upper_limb", [194 * sg, 1310, 16])
+    vein_edge(f"VAX{sx}1", f"Axillary Vein ({sdn})", M([[194, 1310, 16], [178, 1345, 30], [166, 1372, 32], [158, 1388, 30], [150, 1394, 20]]),
+              sfx("AXV_DIST"), sfx("SCV_START"), "upper_limb", 4.2, 4.2)
+    # renal vein: kidney hilum to the IVC, anterior to the renal artery (left vein crosses anterior to the aorta)
+    vein_node(sfx("RENAL_VEIN_HILUM"), f"Renal Vein Hilum ({sdn})", "junction", "abdomen", [53.6 * sg, 1062 if sg == 1 else 1054, -42])
+    rv = [[53.6, 1062, -42], [34, 1062, -26], [12, 1062, -20], [-16, 1060, -26]] if sg == 1 else [[-53.6, 1054, -42], [-36, 1056, -34], [-18, 1058, -30]]
+    vein_edge(f"VRN{sx}1", f"Renal Vein ({sdn})", rv, sfx("RENAL_VEIN_HILUM"), "IVC_RENAL", "abdomen", 4.0, 4.0)
+    # gonadal (testicular) vein: viewer path, drains to the IVC on the right and to the left renal vein on the left
+    vein_node(sfx("GV_ORIGIN"), f"Gonadal Vein Origin, Pampiniform End ({sdn})", "junction", "abdomen", [56 * sg, 859, 64])
+    if sg == 1:
+        split_edge("VRNL1", [36, 1050, -26], "GONADAL_JOIN_L", "Left Renal Vein at the Gonadal Vein", "abdomen")
+        gv_end, gv_tail = "GONADAL_JOIN_L", [[36, 1000, -28], [36, 1046, -26]]
+    else:
+        split_edge("VCA01", [-22, 1020, -22], "GONADAL_JOIN_R", "IVC at the Right Gonadal Vein", "abdomen")
+        gv_end, gv_tail = "GONADAL_JOIN_R", [[-30, 990, -26], [-22, 1020, -22]]
+    vein_edge(f"VGO{sx}1", f"Gonadal Vein ({sdn})",
+              [[56 * sg, 859, 64], [64 * sg, 871, 44], [60 * sg, 900, 10], [52 * sg, 950, -21]] + gv_tail[:-1] + [pos_of[gv_end]],
+              sfx("GV_ORIGIN"), gv_end, "abdomen", 1.5, 2.0)
+    # iliac and femoral veins: viewer femoral vein path (right as drawn, left mirrored), reversed toward the IVC
+    fem = [[0, 900, -25], [-30, 872, -26], [-74, 800, 8], [-74, 700, 10], [-70, 620, -4], [-74, 580, -22]]
+    ctrl = [[-c[0] * sg, c[1], c[2]] for c in reversed(fem)]          # right path x is negative, so -c[0]*sg gives patient-left positive
+    ids = [sfx("FV_ADDUCTOR"), sfx("FV_INGUINAL"), sfx("ILIAC_VEIN_BIF"), "IVC_CONFLUENCE"]
+    lab = {ids[0]: f"Femoral Vein at the Adductor Hiatus ({sdn})", ids[1]: f"Femoral Vein at the Inguinal Ligament ({sdn})",
+           ids[2]: f"Internal and External Iliac Vein Junction ({sdn})", "IVC_CONFLUENCE": ivc_lab["IVC_CONFLUENCE"]}
+    typ = {ids[0]: "junction", ids[1]: "junction", ids[2]: "bifurcation", "IVC_CONFLUENCE": "bifurcation"}
+    crc = 6.55 if sg == -1 else 6.35
+    vein_chain(ctrl, [arc_at_y(ctrl, 850), arc_at_y(ctrl, 880)], ids, lab, typ,
+               [(f"Femoral Vein ({sdn})", 4.5, 4.5), (f"External Iliac Vein ({sdn})", 5.5, 5.5), (f"Common Iliac Vein ({sdn})", crc, crc)],
+               f"VLG{sx}", "lower_limb")
+    b = pos_of[ids[2]]
+    internal = [[b[0] + 14 * sg, b[1] - 20, b[2] - 24], [b[0] + 22 * sg, b[1] - 45, b[2] - 40], [b[0] + 26 * sg, b[1] - 68, b[2] - 54]]
+    vein_node(sfx("IIV_END"), f"Internal Iliac Vein, Pelvic End ({sdn})", "junction", "pelvis", internal[-1])
+    vein_edge(f"VII{sx}1", f"Internal Iliac Vein ({sdn})", list(reversed([b] + internal)), sfx("IIV_END"), ids[2], "pelvis", 3.5, 3.5)
+
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",

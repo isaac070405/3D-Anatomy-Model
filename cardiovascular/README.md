@@ -151,3 +151,20 @@ Estimates: axillary, brachial and forearm trunk radii from the arm section, plus
 | Transverse cervical artery, Otolaryngol Head Neck Surg 2022, [10.1177/01945998211000432](https://doi.org/10.1177/01945998211000432), abstract only | 22 cadaver necks. D 2.5 mm (range 1.8 to 3.4), length 3.6 cm. | Consistent. |
 
 Estimates: taper ends of all four coronary arteries, thyrocervical trunk (1.9 to 1.7), inferior thyroid, suprascapular, dorsal scapular and its two small branches. The viewer's coronary tubes start at valve level, 15 mm below the ostia (15 mm above the annulus, Xu 2023), so each coronary edge begins at the ostium node and passes through the viewer's first point. Both ostium nodes sit on the aortic axis at the same point. Not modelled (no viewer path): diagonal, marginal, septal, sinoatrial, conus and posterior descending branches, and the coronary veins.
+
+### Vein sources, stage 1 (caval trunks, brachiocephalic, jugular, subclavian, axillary, azygos, renal, gonadal, iliac, femoral)
+
+Veins run in the direction of flow toward the heart (`vessel_type` "vein", `oxygenated` false). Paths are the viewer's vein splines, reversed. Right-side veins are the x mirror of the left where the viewer draws one side. Caval trunks end at the right atrium orifice nodes `RA_SVC_ORIFICE` and `RA_IVC_ORIFICE` (no chamber node exists yet).
+
+| Source | Finding | Use |
+|---|---|---|
+| Chooprasert 2023, Acta Radiol, [10.1177/02841851231181468](https://doi.org/10.1177/02841851231181468), abstract only | 1336 chest CTs. Median SVC cross-sectional area 297.2 mm2. | SVC r 9.73 mm (equivalent circle). |
+| Horoz 2022, Niger J Clin Pract, [10.4103/njcp.njcp_1801_21](https://doi.org/10.4103/njcp.njcp_1801_21), introduction only | Adult IVC normal range 1.7 to 2.1 cm. | IVC r 9.5 mm (19 mm, mid value). |
+| Jvsv 2025, [10.1016/j.jvsv.2025.102282](https://doi.org/10.1016/j.jvsv.2025.102282), abstract only | Asymptomatic adolescents and young adults. Common iliac vein D 13.1 mm right, 12.7 mm left. | Common iliac vein r 6.55 right, 6.35 left. |
+| Yau and Rajan 2012, J Vasc Access, [10.5301/jva.5000035](https://doi.org/10.5301/jva.5000035), abstract only | CT in 32 dialysis patients. Axillary vein D 8.4 mm on the side without a fistula (11.4 mm with one). | Axillary vein r 4.2 mm. |
+| Parry 2004, Can J Anaesth, [10.1007/BF03018243](https://doi.org/10.1007/BF03018243) | Right internal jugular vein D 9.2 +/- 2.2 mm supine, ultrasound, 21 volunteers. | Internal jugular r 4.6 mm. |
+| van Zandwijk 2022, J Magn Reson Imaging, [10.1002/jmri.28182](https://doi.org/10.1002/jmri.28182) | Low-field MRI, 15 volunteers. Open internal jugular vein D 6.3 mm left, 6.6 mm right at 0 degrees. | Lower bound. Method and posture change the value, so a constant 4.6 mm is kept. |
+| Clenaghan 2005, Emerg Med J, [10.1136/emj.2004.019257](https://doi.org/10.1136/emj.2004.019257) | Right internal jugular vein D 13.5 mm supine, ultrasound, 20 volunteers. | Upper bound. |
+| Plutecki 2025, Folia Morphol, [10.5603/fm.101166](https://doi.org/10.5603/fm.101166), abstract only | Meta-analysis, 40 studies. Azygos vein D 3.86 mm at its origin. | Azygos r 1.93 mm at the origin. |
+
+Estimates (no source found): brachiocephalic vein (7.0), subclavian vein (5.0), renal veins (4.0), gonadal veins (1.5 to 2.0), femoral vein (4.5), external iliac vein (5.5), internal iliac vein (3.5), azygos taper to the arch (3.0). The right iliac and the renal vein papers found gave no usable diameter in the abstract. Lengths follow the viewer paths, so the common and external iliac veins are about half the adult length, as for the iliac arteries. The azygos arch is re-routed to enter the SVC at about T4, because the viewer arch ends 25 mm above the SVC origin. Not yet modelled: hepatic, lumbar, hemiazygos, inferior mesenteric, arm and leg deep and superficial veins, head and neck veins and sinuses, portal system, cardiac veins.

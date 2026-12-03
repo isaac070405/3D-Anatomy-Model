@@ -2135,6 +2135,336 @@
     1232.0,
     -99.8
    ]
+  },
+  {
+   "id": "IVC_CONFLUENCE",
+   "label": "IVC Confluence of the Common Iliac Veins (L5)",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    0.0,
+    900.0,
+    -22.0
+   ]
+  },
+  {
+   "id": "IVC_RENAL",
+   "label": "IVC at the Renal Veins (L1)",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    -17.93,
+    1058.19,
+    -30.14
+   ]
+  },
+  {
+   "id": "IVC_HEPATIC",
+   "label": "IVC at the Hepatic Veins",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    -24.43,
+    1180.11,
+    16.85
+   ]
+  },
+  {
+   "id": "RA_IVC_ORIFICE",
+   "label": "Right Atrium, IVC Orifice",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -20.0,
+    1238.0,
+    40.0
+   ]
+  },
+  {
+   "id": "SVC_ORIGIN",
+   "label": "SVC Origin, Confluence of the Brachiocephalic Veins",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    -24.0,
+    1405.0,
+    30.0
+   ]
+  },
+  {
+   "id": "RA_SVC_ORIFICE",
+   "label": "Right Atrium, SVC Orifice",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    -26.0,
+    1295.0,
+    44.0
+   ]
+  },
+  {
+   "id": "AZYGOS_JOIN",
+   "label": "SVC at the Azygos Arch",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    -26.92,
+    1340.11,
+    39.03
+   ]
+  },
+  {
+   "id": "AZYGOS_ORIGIN",
+   "label": "Azygos Vein Origin (right ascending lumbar and subcostal veins)",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -18.0,
+    990.0,
+    -40.0
+   ]
+  },
+  {
+   "id": "BCV_ORIGIN_L",
+   "label": "Brachiocephalic Vein Origin, Jugulosubclavian Confluence (left)",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    32.0,
+    1430.0,
+    16.0
+   ]
+  },
+  {
+   "id": "IJV_BULB_L",
+   "label": "Jugular Bulb, Internal Jugular Vein Start (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    26.0,
+    1565.0,
+    -22.0
+   ]
+  },
+  {
+   "id": "SCV_START_L",
+   "label": "Subclavian Vein Start at the First Rib (left)",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    150.0,
+    1394.0,
+    20.0
+   ]
+  },
+  {
+   "id": "AXV_DIST_L",
+   "label": "Axillary Vein, Distal End (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    194.0,
+    1310.0,
+    16.0
+   ]
+  },
+  {
+   "id": "RENAL_VEIN_HILUM_L",
+   "label": "Renal Vein Hilum (left)",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    53.6,
+    1062.0,
+    -42.0
+   ]
+  },
+  {
+   "id": "GV_ORIGIN_L",
+   "label": "Gonadal Vein Origin, Pampiniform End (left)",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    56.0,
+    859.0,
+    64.0
+   ]
+  },
+  {
+   "id": "GONADAL_JOIN_L",
+   "label": "Left Renal Vein at the Gonadal Vein",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    35.47,
+    1061.99,
+    -26.86
+   ]
+  },
+  {
+   "id": "FV_ADDUCTOR_L",
+   "label": "Femoral Vein at the Adductor Hiatus (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    74.0,
+    580.0,
+    -22.0
+   ]
+  },
+  {
+   "id": "FV_INGUINAL_L",
+   "label": "Femoral Vein at the Inguinal Ligament (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    47.42,
+    850.05,
+    -15.79
+   ]
+  },
+  {
+   "id": "ILIAC_VEIN_BIF_L",
+   "label": "Internal and External Iliac Vein Junction (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    22.67,
+    880.0,
+    -27.09
+   ]
+  },
+  {
+   "id": "IIV_END_L",
+   "label": "Internal Iliac Vein, Pelvic End (left)",
+   "type": "junction",
+   "region": "pelvis",
+   "pos": [
+    48.67,
+    812.0,
+    -81.09
+   ]
+  },
+  {
+   "id": "BCV_ORIGIN_R",
+   "label": "Brachiocephalic Vein Origin, Jugulosubclavian Confluence (right)",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    -32.0,
+    1430.0,
+    16.0
+   ]
+  },
+  {
+   "id": "IJV_BULB_R",
+   "label": "Jugular Bulb, Internal Jugular Vein Start (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -26.0,
+    1565.0,
+    -22.0
+   ]
+  },
+  {
+   "id": "SCV_START_R",
+   "label": "Subclavian Vein Start at the First Rib (right)",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    -150.0,
+    1394.0,
+    20.0
+   ]
+  },
+  {
+   "id": "AXV_DIST_R",
+   "label": "Axillary Vein, Distal End (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -194.0,
+    1310.0,
+    16.0
+   ]
+  },
+  {
+   "id": "RENAL_VEIN_HILUM_R",
+   "label": "Renal Vein Hilum (right)",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -53.6,
+    1054.0,
+    -42.0
+   ]
+  },
+  {
+   "id": "GV_ORIGIN_R",
+   "label": "Gonadal Vein Origin, Pampiniform End (right)",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -56.0,
+    859.0,
+    64.0
+   ]
+  },
+  {
+   "id": "GONADAL_JOIN_R",
+   "label": "IVC at the Right Gonadal Vein",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    -14.2,
+    1020.66,
+    -30.36
+   ]
+  },
+  {
+   "id": "FV_ADDUCTOR_R",
+   "label": "Femoral Vein at the Adductor Hiatus (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -74.0,
+    580.0,
+    -22.0
+   ]
+  },
+  {
+   "id": "FV_INGUINAL_R",
+   "label": "Femoral Vein at the Inguinal Ligament (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -47.42,
+    850.05,
+    -15.79
+   ]
+  },
+  {
+   "id": "ILIAC_VEIN_BIF_R",
+   "label": "Internal and External Iliac Vein Junction (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -22.67,
+    880.0,
+    -27.09
+   ]
+  },
+  {
+   "id": "IIV_END_R",
+   "label": "Internal Iliac Vein, Pelvic End (right)",
+   "type": "junction",
+   "region": "pelvis",
+   "pos": [
+    -48.67,
+    812.0,
+    -81.09
+   ]
   }
  ],
  "edges": [
@@ -16219,6 +16549,1874 @@
      1232.0,
      -99.8,
      0.5
+    ]
+   ]
+  },
+  {
+   "id": "VCA01A",
+   "source": "IVC_CONFLUENCE",
+   "target": "GONADAL_JOIN_R",
+   "vessel_name": "Infrarenal Inferior Vena Cava",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 121.84,
+   "radius_mm": 9.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     0.0,
+     900.0,
+     -22.0,
+     9.5
+    ],
+    [
+     -2.44,
+     920.08,
+     -23.81,
+     9.5
+    ],
+    [
+     -4.91,
+     940.13,
+     -25.8,
+     9.5
+    ],
+    [
+     -7.37,
+     960.2,
+     -27.69,
+     9.5
+    ],
+    [
+     -9.76,
+     980.31,
+     -29.18,
+     9.5
+    ],
+    [
+     -12.05,
+     1000.47,
+     -30.02,
+     9.5
+    ],
+    [
+     -14.2,
+     1020.66,
+     -30.36,
+     9.5
+    ]
+   ]
+  },
+  {
+   "id": "VCA01B",
+   "source": "GONADAL_JOIN_R",
+   "target": "IVC_RENAL",
+   "vessel_name": "Infrarenal Inferior Vena Cava",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 37.72,
+   "radius_mm": 9.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -14.2,
+     1020.66,
+     -30.36,
+     9.5
+    ],
+    [
+     -14.83,
+     1026.91,
+     -30.44,
+     9.5
+    ],
+    [
+     -15.46,
+     1033.17,
+     -30.47,
+     9.5
+    ],
+    [
+     -16.09,
+     1039.42,
+     -30.45,
+     9.5
+    ],
+    [
+     -16.71,
+     1045.68,
+     -30.36,
+     9.5
+    ],
+    [
+     -17.32,
+     1051.93,
+     -30.25,
+     9.5
+    ],
+    [
+     -17.93,
+     1058.19,
+     -30.14,
+     9.5
+    ]
+   ]
+  },
+  {
+   "id": "VCA02",
+   "source": "IVC_RENAL",
+   "target": "IVC_HEPATIC",
+   "vessel_name": "Renal Segment of the Inferior Vena Cava",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 134.11,
+   "radius_mm": 9.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -17.93,
+     1058.19,
+     -30.14,
+     9.5
+    ],
+    [
+     -19.78,
+     1077.25,
+     -29.1,
+     9.5
+    ],
+    [
+     -21.62,
+     1096.19,
+     -26.75,
+     9.5
+    ],
+    [
+     -23.62,
+     1114.62,
+     -21.93,
+     9.5
+    ],
+    [
+     -25.51,
+     1132.08,
+     -14.27,
+     9.5
+    ],
+    [
+     -26.1,
+     1148.43,
+     -4.34,
+     9.5
+    ],
+    [
+     -25.38,
+     1163.33,
+     7.71,
+     9.5
+    ],
+    [
+     -24.43,
+     1180.11,
+     16.85,
+     9.5
+    ]
+   ]
+  },
+  {
+   "id": "VCA03",
+   "source": "IVC_HEPATIC",
+   "target": "RA_IVC_ORIFICE",
+   "vessel_name": "Intrahepatic Inferior Vena Cava",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 62.53,
+   "radius_mm": 9.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -24.43,
+     1180.11,
+     16.85,
+     9.5
+    ],
+    [
+     -23.9,
+     1188.39,
+     20.16,
+     9.5
+    ],
+    [
+     -23.33,
+     1196.76,
+     23.23,
+     9.5
+    ],
+    [
+     -22.73,
+     1205.15,
+     26.23,
+     9.5
+    ],
+    [
+     -22.12,
+     1213.49,
+     29.38,
+     9.5
+    ],
+    [
+     -21.46,
+     1221.7,
+     32.84,
+     9.5
+    ],
+    [
+     -20.73,
+     1229.85,
+     36.42,
+     9.5
+    ],
+    [
+     -20.0,
+     1238.0,
+     40.0,
+     9.5
+    ]
+   ]
+  },
+  {
+   "id": "VSV01A",
+   "source": "SVC_ORIGIN",
+   "target": "AZYGOS_JOIN",
+   "vessel_name": "Superior Vena Cava",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 65.63,
+   "radius_mm": 9.73,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -24.0,
+     1405.0,
+     30.0,
+     9.73
+    ],
+    [
+     -24.66,
+     1394.25,
+     31.93,
+     9.73
+    ],
+    [
+     -25.31,
+     1383.51,
+     33.88,
+     9.73
+    ],
+    [
+     -25.87,
+     1372.72,
+     35.61,
+     9.73
+    ],
+    [
+     -26.32,
+     1361.88,
+     36.98,
+     9.73
+    ],
+    [
+     -26.68,
+     1351.0,
+     38.05,
+     9.73
+    ],
+    [
+     -26.92,
+     1340.11,
+     39.03,
+     9.73
+    ]
+   ]
+  },
+  {
+   "id": "VSV01B",
+   "source": "AZYGOS_JOIN",
+   "target": "RA_SVC_ORIFICE",
+   "vessel_name": "Superior Vena Cava",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 45.4,
+   "radius_mm": 9.73,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -26.92,
+     1340.11,
+     39.03,
+     9.73
+    ],
+    [
+     -27.0,
+     1332.58,
+     39.74,
+     9.73
+    ],
+    [
+     -26.95,
+     1325.05,
+     40.54,
+     9.73
+    ],
+    [
+     -26.79,
+     1317.54,
+     41.38,
+     9.73
+    ],
+    [
+     -26.53,
+     1310.02,
+     42.26,
+     9.73
+    ],
+    [
+     -26.27,
+     1302.51,
+     43.13,
+     9.73
+    ],
+    [
+     -26.0,
+     1295.0,
+     44.0,
+     9.73
+    ]
+   ]
+  },
+  {
+   "id": "VAZ01",
+   "source": "AZYGOS_ORIGIN",
+   "target": "AZYGOS_JOIN",
+   "vessel_name": "Azygos Vein",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 454.39,
+   "radius_mm": 2.46,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -18.0,
+     990.0,
+     -40.0,
+     1.93
+    ],
+    [
+     -19.03,
+     1040.06,
+     -42.59,
+     2.05
+    ],
+    [
+     -19.9,
+     1090.14,
+     -44.74,
+     2.17
+    ],
+    [
+     -20.18,
+     1140.26,
+     -45.8,
+     2.29
+    ],
+    [
+     -20.12,
+     1190.4,
+     -46.21,
+     2.41
+    ],
+    [
+     -20.01,
+     1240.52,
+     -45.38,
+     2.52
+    ],
+    [
+     -19.64,
+     1290.64,
+     -44.41,
+     2.64
+    ],
+    [
+     -19.28,
+     1340.65,
+     -41.65,
+     2.76
+    ],
+    [
+     -23.81,
+     1372.15,
+     -9.71,
+     2.88
+    ],
+    [
+     -26.92,
+     1340.11,
+     39.03,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "VBCL1",
+   "source": "BCV_ORIGIN_L",
+   "target": "SVC_ORIGIN",
+   "vessel_name": "Brachiocephalic Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 72.23,
+   "radius_mm": 7.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     32.0,
+     1430.0,
+     16.0,
+     7.0
+    ],
+    [
+     31.59,
+     1425.02,
+     22.32,
+     7.0
+    ],
+    [
+     28.01,
+     1420.55,
+     27.66,
+     7.0
+    ],
+    [
+     21.3,
+     1417.53,
+     30.91,
+     7.0
+    ],
+    [
+     13.94,
+     1415.14,
+     33.14,
+     7.0
+    ],
+    [
+     6.27,
+     1413.12,
+     34.53,
+     7.0
+    ],
+    [
+     -1.68,
+     1411.88,
+     34.85,
+     7.0
+    ],
+    [
+     -9.61,
+     1410.6,
+     34.33,
+     7.0
+    ],
+    [
+     -17.08,
+     1408.14,
+     32.67,
+     7.0
+    ],
+    [
+     -24.0,
+     1405.0,
+     30.0,
+     7.0
+    ]
+   ]
+  },
+  {
+   "id": "VIJL1",
+   "source": "IJV_BULB_L",
+   "target": "BCV_ORIGIN_L",
+   "vessel_name": "Internal Jugular Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 143.25,
+   "radius_mm": 4.6,
+   "oxygenated": false,
+   "centerline": [
+    [
+     26.0,
+     1565.0,
+     -22.0,
+     4.6
+    ],
+    [
+     28.69,
+     1551.75,
+     -13.59,
+     4.6
+    ],
+    [
+     31.55,
+     1537.69,
+     -6.72,
+     4.6
+    ],
+    [
+     34.83,
+     1523.19,
+     -1.03,
+     4.6
+    ],
+    [
+     37.33,
+     1508.23,
+     3.8,
+     4.6
+    ],
+    [
+     38.08,
+     1492.8,
+     7.59,
+     4.6
+    ],
+    [
+     37.2,
+     1477.13,
+     10.21,
+     4.6
+    ],
+    [
+     35.54,
+     1461.42,
+     12.19,
+     4.6
+    ],
+    [
+     33.64,
+     1445.71,
+     14.0,
+     4.6
+    ],
+    [
+     32.0,
+     1430.0,
+     16.0,
+     4.6
+    ]
+   ]
+  },
+  {
+   "id": "VSCL1",
+   "source": "SCV_START_L",
+   "target": "BCV_ORIGIN_L",
+   "vessel_name": "Subclavian Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 126.05,
+   "radius_mm": 5.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     150.0,
+     1394.0,
+     20.0,
+     5.0
+    ],
+    [
+     136.11,
+     1395.86,
+     19.77,
+     5.0
+    ],
+    [
+     122.23,
+     1397.74,
+     19.57,
+     5.0
+    ],
+    [
+     108.48,
+     1400.34,
+     20.13,
+     5.0
+    ],
+    [
+     95.09,
+     1403.74,
+     22.44,
+     5.0
+    ],
+    [
+     81.94,
+     1407.74,
+     25.15,
+     5.0
+    ],
+    [
+     68.8,
+     1412.47,
+     25.93,
+     5.0
+    ],
+    [
+     56.17,
+     1418.03,
+     23.6,
+     5.0
+    ],
+    [
+     44.1,
+     1424.02,
+     19.77,
+     5.0
+    ],
+    [
+     32.0,
+     1430.0,
+     16.0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "id": "VAXL1",
+   "source": "AXV_DIST_L",
+   "target": "SCV_START_L",
+   "vessel_name": "Axillary Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 102.82,
+   "radius_mm": 4.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     194.0,
+     1310.0,
+     16.0,
+     4.2
+    ],
+    [
+     189.56,
+     1319.7,
+     20.18,
+     4.2
+    ],
+    [
+     185.13,
+     1329.35,
+     24.5,
+     4.2
+    ],
+    [
+     180.64,
+     1339.17,
+     28.33,
+     4.2
+    ],
+    [
+     176.06,
+     1349.35,
+     30.86,
+     4.2
+    ],
+    [
+     171.49,
+     1359.8,
+     31.92,
+     4.2
+    ],
+    [
+     166.81,
+     1370.26,
+     32.04,
+     4.2
+    ],
+    [
+     162.08,
+     1380.69,
+     31.82,
+     4.2
+    ],
+    [
+     156.42,
+     1389.73,
+     28.45,
+     4.2
+    ],
+    [
+     150.0,
+     1394.0,
+     20.0,
+     4.2
+    ]
+   ]
+  },
+  {
+   "id": "VRNL1A",
+   "source": "RENAL_VEIN_HILUM_L",
+   "target": "GONADAL_JOIN_L",
+   "vessel_name": "Renal Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 23.66,
+   "radius_mm": 4.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     53.6,
+     1062.0,
+     -42.0,
+     4.0
+    ],
+    [
+     50.65,
+     1062.0,
+     -39.38,
+     4.0
+    ],
+    [
+     47.71,
+     1062.0,
+     -36.75,
+     4.0
+    ],
+    [
+     44.8,
+     1062.0,
+     -34.09,
+     4.0
+    ],
+    [
+     41.87,
+     1062.0,
+     -31.45,
+     4.0
+    ],
+    [
+     38.74,
+     1062.0,
+     -29.05,
+     4.0
+    ],
+    [
+     35.47,
+     1061.99,
+     -26.86,
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "VRNL1B",
+   "source": "GONADAL_JOIN_L",
+   "target": "IVC_RENAL",
+   "vessel_name": "Renal Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 57.08,
+   "radius_mm": 4.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     35.47,
+     1061.99,
+     -26.86,
+     4.0
+    ],
+    [
+     26.83,
+     1062.07,
+     -22.86,
+     4.0
+    ],
+    [
+     17.61,
+     1062.12,
+     -20.51,
+     4.0
+    ],
+    [
+     8.11,
+     1061.82,
+     -20.15,
+     4.0
+    ],
+    [
+     -1.23,
+     1061.2,
+     -21.94,
+     4.0
+    ],
+    [
+     -10.12,
+     1060.19,
+     -25.06,
+     4.0
+    ],
+    [
+     -17.93,
+     1058.19,
+     -30.14,
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "VGOL1",
+   "source": "GV_ORIGIN_L",
+   "target": "GONADAL_JOIN_L",
+   "vessel_name": "Gonadal Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 244.33,
+   "radius_mm": 1.75,
+   "oxygenated": false,
+   "centerline": [
+    [
+     56.0,
+     859.0,
+     64.0,
+     1.5
+    ],
+    [
+     64.23,
+     872.43,
+     42.02,
+     1.56
+    ],
+    [
+     62.09,
+     889.15,
+     20.74,
+     1.61
+    ],
+    [
+     58.74,
+     909.11,
+     2.63,
+     1.67
+    ],
+    [
+     55.62,
+     931.61,
+     -12.31,
+     1.72
+    ],
+    [
+     50.32,
+     955.99,
+     -22.94,
+     1.78
+    ],
+    [
+     41.06,
+     981.21,
+     -26.94,
+     1.83
+    ],
+    [
+     35.08,
+     1007.63,
+     -28.3,
+     1.89
+    ],
+    [
+     34.78,
+     1034.81,
+     -27.83,
+     1.94
+    ],
+    [
+     35.47,
+     1061.99,
+     -26.86,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "VLGL01",
+   "source": "FV_ADDUCTOR_L",
+   "target": "FV_INGUINAL_L",
+   "vessel_name": "Femoral Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 287.58,
+   "radius_mm": 4.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     74.0,
+     580.0,
+     -22.0,
+     4.5
+    ],
+    [
+     70.08,
+     617.2,
+     -4.9,
+     4.5
+    ],
+    [
+     71.53,
+     657.18,
+     4.63,
+     4.5
+    ],
+    [
+     73.94,
+     697.94,
+     9.84,
+     4.5
+    ],
+    [
+     76.51,
+     738.97,
+     12.15,
+     4.5
+    ],
+    [
+     77.2,
+     780.06,
+     11.03,
+     4.5
+    ],
+    [
+     67.04,
+     818.4,
+     1.66,
+     4.5
+    ],
+    [
+     47.42,
+     850.05,
+     -15.79,
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "VLGL02",
+   "source": "FV_INGUINAL_L",
+   "target": "ILIAC_VEIN_BIF_L",
+   "vessel_name": "External Iliac Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 40.82,
+   "radius_mm": 5.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     47.42,
+     850.05,
+     -15.79,
+     5.5
+    ],
+    [
+     44.23,
+     854.28,
+     -18.21,
+     5.5
+    ],
+    [
+     40.94,
+     858.52,
+     -20.51,
+     5.5
+    ],
+    [
+     37.55,
+     862.77,
+     -22.62,
+     5.5
+    ],
+    [
+     34.06,
+     867.07,
+     -24.45,
+     5.5
+    ],
+    [
+     30.47,
+     871.44,
+     -25.86,
+     5.5
+    ],
+    [
+     26.7,
+     875.81,
+     -26.73,
+     5.5
+    ],
+    [
+     22.67,
+     880.0,
+     -27.09,
+     5.5
+    ]
+   ]
+  },
+  {
+   "id": "VLGL03",
+   "source": "ILIAC_VEIN_BIF_L",
+   "target": "IVC_CONFLUENCE",
+   "vessel_name": "Common Iliac Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 31.38,
+   "radius_mm": 6.35,
+   "oxygenated": false,
+   "centerline": [
+    [
+     22.67,
+     880.0,
+     -27.09,
+     6.35
+    ],
+    [
+     19.54,
+     883.0,
+     -27.07,
+     6.35
+    ],
+    [
+     16.33,
+     885.89,
+     -26.83,
+     6.35
+    ],
+    [
+     13.06,
+     888.71,
+     -26.46,
+     6.35
+    ],
+    [
+     9.76,
+     891.48,
+     -26.01,
+     6.35
+    ],
+    [
+     6.47,
+     894.27,
+     -25.56,
+     6.35
+    ],
+    [
+     3.21,
+     897.09,
+     -25.2,
+     6.35
+    ],
+    [
+     0.0,
+     900.0,
+     -22.0,
+     6.35
+    ]
+   ]
+  },
+  {
+   "id": "VIIL1",
+   "source": "IIV_END_L",
+   "target": "ILIAC_VEIN_BIF_L",
+   "vessel_name": "Internal Iliac Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 92.3,
+   "radius_mm": 3.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     48.67,
+     812.0,
+     -81.09,
+     3.5
+    ],
+    [
+     47.31,
+     820.7,
+     -75.83,
+     3.5
+    ],
+    [
+     45.88,
+     829.38,
+     -70.56,
+     3.5
+    ],
+    [
+     43.93,
+     837.97,
+     -65.29,
+     3.5
+    ],
+    [
+     41.6,
+     846.61,
+     -60.29,
+     3.5
+    ],
+    [
+     38.82,
+     854.96,
+     -55.02,
+     3.5
+    ],
+    [
+     35.42,
+     862.4,
+     -48.85,
+     3.5
+    ],
+    [
+     31.36,
+     868.64,
+     -41.8,
+     3.5
+    ],
+    [
+     26.99,
+     874.28,
+     -34.42,
+     3.5
+    ],
+    [
+     22.67,
+     880.0,
+     -27.09,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "VBCR1",
+   "source": "BCV_ORIGIN_R",
+   "target": "SVC_ORIGIN",
+   "vessel_name": "Brachiocephalic Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 33.41,
+   "radius_mm": 7.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -32.0,
+     1430.0,
+     16.0,
+     7.0
+    ],
+    [
+     -31.36,
+     1426.6,
+     19.36,
+     7.0
+    ],
+    [
+     -30.76,
+     1423.2,
+     20.72,
+     7.0
+    ],
+    [
+     -30.16,
+     1419.8,
+     22.08,
+     7.0
+    ],
+    [
+     -29.52,
+     1416.41,
+     23.44,
+     7.0
+    ],
+    [
+     -28.79,
+     1413.03,
+     24.79,
+     7.0
+    ],
+    [
+     -27.9,
+     1409.68,
+     26.13,
+     7.0
+    ],
+    [
+     -26.74,
+     1406.41,
+     27.44,
+     7.0
+    ],
+    [
+     -25.37,
+     1403.2,
+     28.72,
+     7.0
+    ],
+    [
+     -24.0,
+     1405.0,
+     30.0,
+     7.0
+    ]
+   ]
+  },
+  {
+   "id": "VIJR1",
+   "source": "IJV_BULB_R",
+   "target": "BCV_ORIGIN_R",
+   "vessel_name": "Internal Jugular Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 143.25,
+   "radius_mm": 4.6,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -26.0,
+     1565.0,
+     -22.0,
+     4.6
+    ],
+    [
+     -28.69,
+     1551.75,
+     -13.59,
+     4.6
+    ],
+    [
+     -31.55,
+     1537.69,
+     -6.72,
+     4.6
+    ],
+    [
+     -34.83,
+     1523.19,
+     -1.03,
+     4.6
+    ],
+    [
+     -37.33,
+     1508.23,
+     3.8,
+     4.6
+    ],
+    [
+     -38.08,
+     1492.8,
+     7.59,
+     4.6
+    ],
+    [
+     -37.2,
+     1477.13,
+     10.21,
+     4.6
+    ],
+    [
+     -35.54,
+     1461.42,
+     12.19,
+     4.6
+    ],
+    [
+     -33.64,
+     1445.71,
+     14.0,
+     4.6
+    ],
+    [
+     -32.0,
+     1430.0,
+     16.0,
+     4.6
+    ]
+   ]
+  },
+  {
+   "id": "VSCR1",
+   "source": "SCV_START_R",
+   "target": "BCV_ORIGIN_R",
+   "vessel_name": "Subclavian Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 126.05,
+   "radius_mm": 5.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -150.0,
+     1394.0,
+     20.0,
+     5.0
+    ],
+    [
+     -136.11,
+     1395.86,
+     19.77,
+     5.0
+    ],
+    [
+     -122.23,
+     1397.74,
+     19.57,
+     5.0
+    ],
+    [
+     -108.48,
+     1400.34,
+     20.13,
+     5.0
+    ],
+    [
+     -95.09,
+     1403.74,
+     22.44,
+     5.0
+    ],
+    [
+     -81.94,
+     1407.74,
+     25.15,
+     5.0
+    ],
+    [
+     -68.8,
+     1412.47,
+     25.93,
+     5.0
+    ],
+    [
+     -56.17,
+     1418.03,
+     23.6,
+     5.0
+    ],
+    [
+     -44.1,
+     1424.02,
+     19.77,
+     5.0
+    ],
+    [
+     -32.0,
+     1430.0,
+     16.0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "id": "VAXR1",
+   "source": "AXV_DIST_R",
+   "target": "SCV_START_R",
+   "vessel_name": "Axillary Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 102.82,
+   "radius_mm": 4.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -194.0,
+     1310.0,
+     16.0,
+     4.2
+    ],
+    [
+     -189.56,
+     1319.7,
+     20.18,
+     4.2
+    ],
+    [
+     -185.13,
+     1329.35,
+     24.5,
+     4.2
+    ],
+    [
+     -180.64,
+     1339.17,
+     28.33,
+     4.2
+    ],
+    [
+     -176.06,
+     1349.35,
+     30.86,
+     4.2
+    ],
+    [
+     -171.49,
+     1359.8,
+     31.92,
+     4.2
+    ],
+    [
+     -166.81,
+     1370.26,
+     32.04,
+     4.2
+    ],
+    [
+     -162.08,
+     1380.69,
+     31.82,
+     4.2
+    ],
+    [
+     -156.42,
+     1389.73,
+     28.45,
+     4.2
+    ],
+    [
+     -150.0,
+     1394.0,
+     20.0,
+     4.2
+    ]
+   ]
+  },
+  {
+   "id": "VRNR1",
+   "source": "RENAL_VEIN_HILUM_R",
+   "target": "IVC_RENAL",
+   "vessel_name": "Renal Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 38.07,
+   "radius_mm": 4.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -53.6,
+     1054.0,
+     -42.0,
+     4.0
+    ],
+    [
+     -49.81,
+     1054.43,
+     -40.2,
+     4.0
+    ],
+    [
+     -46.04,
+     1054.86,
+     -38.33,
+     4.0
+    ],
+    [
+     -42.25,
+     1055.29,
+     -36.52,
+     4.0
+    ],
+    [
+     -38.39,
+     1055.73,
+     -34.87,
+     4.0
+    ],
+    [
+     -34.42,
+     1056.18,
+     -33.5,
+     4.0
+    ],
+    [
+     -30.35,
+     1056.63,
+     -32.45,
+     4.0
+    ],
+    [
+     -26.24,
+     1057.09,
+     -31.61,
+     4.0
+    ],
+    [
+     -22.11,
+     1057.54,
+     -30.84,
+     4.0
+    ],
+    [
+     -17.93,
+     1058.19,
+     -30.14,
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "VGOR1",
+   "source": "GV_ORIGIN_R",
+   "target": "GONADAL_JOIN_R",
+   "vessel_name": "Gonadal Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 210.08,
+   "radius_mm": 1.75,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -56.0,
+     859.0,
+     64.0,
+     1.5
+    ],
+    [
+     -63.81,
+     870.22,
+     45.1,
+     1.56
+    ],
+    [
+     -63.13,
+     884.23,
+     26.49,
+     1.61
+    ],
+    [
+     -59.96,
+     900.25,
+     9.78,
+     1.67
+    ],
+    [
+     -57.94,
+     918.84,
+     -4.24,
+     1.72
+    ],
+    [
+     -55.08,
+     938.8,
+     -16.05,
+     1.78
+    ],
+    [
+     -47.82,
+     959.54,
+     -23.57,
+     1.83
+    ],
+    [
+     -36.03,
+     979.65,
+     -25.2,
+     1.89
+    ],
+    [
+     -24.76,
+     1000.0,
+     -27.38,
+     1.94
+    ],
+    [
+     -14.2,
+     1020.66,
+     -30.36,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "VLGR01",
+   "source": "FV_ADDUCTOR_R",
+   "target": "FV_INGUINAL_R",
+   "vessel_name": "Femoral Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 287.58,
+   "radius_mm": 4.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -74.0,
+     580.0,
+     -22.0,
+     4.5
+    ],
+    [
+     -70.08,
+     617.2,
+     -4.9,
+     4.5
+    ],
+    [
+     -71.53,
+     657.18,
+     4.63,
+     4.5
+    ],
+    [
+     -73.94,
+     697.94,
+     9.84,
+     4.5
+    ],
+    [
+     -76.51,
+     738.97,
+     12.15,
+     4.5
+    ],
+    [
+     -77.2,
+     780.06,
+     11.03,
+     4.5
+    ],
+    [
+     -67.04,
+     818.4,
+     1.66,
+     4.5
+    ],
+    [
+     -47.42,
+     850.05,
+     -15.79,
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "VLGR02",
+   "source": "FV_INGUINAL_R",
+   "target": "ILIAC_VEIN_BIF_R",
+   "vessel_name": "External Iliac Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 40.82,
+   "radius_mm": 5.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -47.42,
+     850.05,
+     -15.79,
+     5.5
+    ],
+    [
+     -44.23,
+     854.28,
+     -18.21,
+     5.5
+    ],
+    [
+     -40.94,
+     858.52,
+     -20.51,
+     5.5
+    ],
+    [
+     -37.55,
+     862.77,
+     -22.62,
+     5.5
+    ],
+    [
+     -34.06,
+     867.07,
+     -24.45,
+     5.5
+    ],
+    [
+     -30.47,
+     871.44,
+     -25.86,
+     5.5
+    ],
+    [
+     -26.7,
+     875.81,
+     -26.73,
+     5.5
+    ],
+    [
+     -22.67,
+     880.0,
+     -27.09,
+     5.5
+    ]
+   ]
+  },
+  {
+   "id": "VLGR03",
+   "source": "ILIAC_VEIN_BIF_R",
+   "target": "IVC_CONFLUENCE",
+   "vessel_name": "Common Iliac Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 31.38,
+   "radius_mm": 6.55,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -22.67,
+     880.0,
+     -27.09,
+     6.55
+    ],
+    [
+     -19.54,
+     883.0,
+     -27.07,
+     6.55
+    ],
+    [
+     -16.33,
+     885.89,
+     -26.83,
+     6.55
+    ],
+    [
+     -13.06,
+     888.71,
+     -26.46,
+     6.55
+    ],
+    [
+     -9.76,
+     891.48,
+     -26.01,
+     6.55
+    ],
+    [
+     -6.47,
+     894.27,
+     -25.56,
+     6.55
+    ],
+    [
+     -3.21,
+     897.09,
+     -25.2,
+     6.55
+    ],
+    [
+     0.0,
+     900.0,
+     -22.0,
+     6.55
+    ]
+   ]
+  },
+  {
+   "id": "VIIR1",
+   "source": "IIV_END_R",
+   "target": "ILIAC_VEIN_BIF_R",
+   "vessel_name": "Internal Iliac Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 92.3,
+   "radius_mm": 3.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -48.67,
+     812.0,
+     -81.09,
+     3.5
+    ],
+    [
+     -47.31,
+     820.7,
+     -75.83,
+     3.5
+    ],
+    [
+     -45.88,
+     829.38,
+     -70.56,
+     3.5
+    ],
+    [
+     -43.93,
+     837.97,
+     -65.29,
+     3.5
+    ],
+    [
+     -41.6,
+     846.61,
+     -60.29,
+     3.5
+    ],
+    [
+     -38.82,
+     854.96,
+     -55.02,
+     3.5
+    ],
+    [
+     -35.42,
+     862.4,
+     -48.85,
+     3.5
+    ],
+    [
+     -31.36,
+     868.64,
+     -41.8,
+     3.5
+    ],
+    [
+     -26.99,
+     874.28,
+     -34.42,
+     3.5
+    ],
+    [
+     -22.67,
+     880.0,
+     -27.09,
+     3.5
     ]
    ]
   }
