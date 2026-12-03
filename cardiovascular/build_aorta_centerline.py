@@ -453,6 +453,48 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in RCB], f"RC{sx}", "upper_limb")
 
 
+# ---- coronary arteries: viewer paths (anatomy-part1.js), joined to the ostium nodes on the aortic axis (15 mm above the annulus, Xu 2023) ----
+# Sourced radii (half the lumen diameter): left main 4.5 mm, proximal LAD 3.7, distal LAD 1.9, circumflex 3.4 (right dominant), right coronary 3.9 (right dominant),
+# angiograms of 83 normal studies, Circulation 1992 (10.1161/01.cir.86.1.232). Left main length 9.1 mm (angiography, 10.7759/cureus.45023) and 10.5 mm (CT, 10.4244/EIJV12I7A139).
+# The viewer starts its coronary tubes at valve level, 15 mm below the ostia, so the left main here is longer than in adults. Taper ends are estimates.
+COR = [
+    ("Left Main Coronary Artery", "AO_LCA_OSTIUM", "LM_BIF", "Left Main Bifurcation", "bifurcation", [[12, 1288, 46], [16, 1292, 60]], 2.25, 2.25),
+    ("Left Anterior Descending Artery", "LM_BIF", "LAD_END", "Left Anterior Descending Artery, Apical End", "junction",
+     [[20, 1292, 70], [22, 1265, 88], [30, 1230, 92], [42, 1195, 86], [56, 1168, 72]], 1.85, 0.95),
+    ("Left Circumflex Artery", "LM_BIF", "LCX_END", "Left Circumflex Artery, Posterolateral End", "junction",
+     [[45, 1290, 45], [62, 1270, 30], [68, 1240, 12], [64, 1200, -2]], 1.7, 1.0),
+    ("Right Coronary Artery", "AO_RCA_OSTIUM", "RCA_END", "Right Coronary Artery, Posterior Interventricular End", "junction",
+     [[2, 1290, 55], [-12, 1285, 70], [-30, 1262, 68], [-42, 1235, 60], [-35, 1200, 45], [-12, 1170, 30]], 1.95, 1.2),
+]
+add_branches(COR, "COR", "thorax")
+
+# ---- thyrocervical trunk and branches: left paths from anatomy-part1.js, right side mirrored ----
+# Sourced: transverse cervical artery D 2.65 mm (72 cadaver necks, 10.1097/PRS.0000000000003085) and 2.5 mm (22 necks, 10.1177/01945998211000432), length 4 to 7 cm.
+# Trunk, inferior thyroid, suprascapular and dorsal scapular radii are estimates (the viewer radii are thicker than adult anatomy).
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    N_ = lambda nid: f"{nid}_{sx}"
+    M_ = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    lab = lambda t: f"{t} ({sdn})"
+    split_nearest(f"{'Left' if sg == 1 else 'Right'} Subclavian Artery", [64 * sg, 1418, 3], N_("TC_ORIGIN"), lab("Thyrocervical Trunk Origin"), "head_neck")
+    TCB = [
+        ("Thyrocervical Trunk", "TC_ORIGIN", "TCT_BIF", "Thyrocervical Trunk, Branching", "bifurcation", [[65, 1438, 5], [66, 1452, 4]], 1.9, 1.7),
+        ("Inferior Thyroid Artery", "TCT_BIF", "ITA_END", "Inferior Thyroid Artery, Thyroid Gland", "junction", [[50, 1460, 2], [35, 1470, 6], [24, 1476, 12]], 1.0, 0.8),
+        ("Suprascapular Artery", "TCT_BIF", "SSCA_END", "Suprascapular Artery, Infraspinous Fossa", "junction",
+         [[85, 1450, 4], [105, 1440, -2], [118, 1410, -30], [122, 1378, -58], Wv(0.073, 0.06, 0.003), Wv(0.074, 0.056, -0.005), Wv(0.083, 0.054, -0.013),
+          Wv(0.103, 0.044, -0.012), Wv(0.09, 0.026, -0.011), Wv(0.07, 0.01, -0.01), Wv(0.05, -0.004, -0.01)], 1.4, 1.0),
+        ("Transverse Cervical Artery", "TCT_BIF", "TCA_BIF", "Transverse Cervical Artery, Dorsal Scapular Origin", "bifurcation", [[80, 1462, -8], [95, 1462, -30]], 1.33, 1.25),
+        ("Superficial Branch of Transverse Cervical Artery", "TCA_BIF", "TCA_END", "Transverse Cervical Artery, Trapezius", "junction",
+         [[100, 1452, -55], [98, 1430, -80], [92, 1400, -100]], 1.25, 1.0),
+        ("Dorsal Scapular Artery", "TCA_BIF", "DSA_END", "Dorsal Scapular Artery, Medial Scapular Border", "junction",
+         [[78, 1450, -60], [62, 1420, -88], Wv(-0.004, 0.065, -0.008), Wv(-0.008, 0.03, -0.008), Wv(-0.004, -0.01, -0.008), Wv(0.008, -0.05, -0.008), Wv(0.026, -0.078, -0.008)], 1.0, 0.7),
+    ]
+    add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in TCB], f"TC{sx}", "head_neck")
+    for nid, tgt, nm in (("DSA_B1", Wv(-0.006, 0, -0.008), "Dorsal Scapular Branch 1 Origin"), ("DSA_B2", Wv(0.004, -0.04, -0.008), "Dorsal Scapular Branch 2 Origin")):
+        split_nearest(f"Dorsal Scapular Artery ({sdn})", [tgt[0] * sg, tgt[1], tgt[2]], N_(nid), lab(nm), "head_neck")
+    add_branches([(f"Dorsal Scapular Branch 1 ({sdn})", N_("DSA_B1"), N_("DSA_B1_END"), lab("Dorsal Scapular Branch 1 End"), "junction", M_([Wv(0.015, -0.02, -0.008), Wv(0.035, -0.03, -0.008)]), 0.6, 0.5),
+                  (f"Dorsal Scapular Branch 2 ({sdn})", N_("DSA_B2"), N_("DSA_B2_END"), lab("Dorsal Scapular Branch 2 End"), "junction", M_([Wv(0.025, -0.05, -0.008), Wv(0.04, -0.06, -0.008)]), 0.6, 0.5)], f"TD{sx}", "head_neck")
+
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",

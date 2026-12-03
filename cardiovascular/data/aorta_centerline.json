@@ -1849,6 +1849,292 @@
     1090.0,
     -6.0
    ]
+  },
+  {
+   "id": "LM_BIF",
+   "label": "Left Main Bifurcation",
+   "type": "bifurcation",
+   "region": "thorax",
+   "pos": [
+    16.0,
+    1292.0,
+    60.0
+   ]
+  },
+  {
+   "id": "LAD_END",
+   "label": "Left Anterior Descending Artery, Apical End",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    56.0,
+    1168.0,
+    72.0
+   ]
+  },
+  {
+   "id": "LCX_END",
+   "label": "Left Circumflex Artery, Posterolateral End",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    64.0,
+    1200.0,
+    -2.0
+   ]
+  },
+  {
+   "id": "RCA_END",
+   "label": "Right Coronary Artery, Posterior Interventricular End",
+   "type": "junction",
+   "region": "thorax",
+   "pos": [
+    -12.0,
+    1170.0,
+    30.0
+   ]
+  },
+  {
+   "id": "TC_ORIGIN_L",
+   "label": "Thyrocervical Trunk Origin (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    64.07,
+    1417.79,
+    3.15
+   ]
+  },
+  {
+   "id": "TCT_BIF_L",
+   "label": "Thyrocervical Trunk, Branching (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    66.0,
+    1452.0,
+    4.0
+   ]
+  },
+  {
+   "id": "ITA_END_L",
+   "label": "Inferior Thyroid Artery, Thyroid Gland (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    24.0,
+    1476.0,
+    12.0
+   ]
+  },
+  {
+   "id": "SSCA_END_L",
+   "label": "Suprascapular Artery, Infraspinous Fossa (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    105.4,
+    1288.0,
+    -98.25
+   ]
+  },
+  {
+   "id": "TCA_BIF_L",
+   "label": "Transverse Cervical Artery, Dorsal Scapular Origin (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    95.0,
+    1462.0,
+    -30.0
+   ]
+  },
+  {
+   "id": "TCA_END_L",
+   "label": "Transverse Cervical Artery, Trapezius (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    92.0,
+    1400.0,
+    -100.0
+   ]
+  },
+  {
+   "id": "DSA_END_L",
+   "label": "Dorsal Scapular Artery, Medial Scapular Border (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    82.17,
+    1214.0,
+    -104.6
+   ]
+  },
+  {
+   "id": "DSA_B1_L",
+   "label": "Dorsal Scapular Branch 1 Origin (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    52.28,
+    1291.97,
+    -115.45
+   ]
+  },
+  {
+   "id": "DSA_B2_L",
+   "label": "Dorsal Scapular Branch 2 Origin (left)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    61.43,
+    1251.94,
+    -112.17
+   ]
+  },
+  {
+   "id": "DSA_B1_END_L",
+   "label": "Dorsal Scapular Branch 1 End (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    90.62,
+    1262.0,
+    -101.51
+   ]
+  },
+  {
+   "id": "DSA_B2_END_L",
+   "label": "Dorsal Scapular Branch 2 End (left)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    95.32,
+    1232.0,
+    -99.8
+   ]
+  },
+  {
+   "id": "TC_ORIGIN_R",
+   "label": "Thyrocervical Trunk Origin (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -64.8,
+    1429.42,
+    11.94
+   ]
+  },
+  {
+   "id": "TCT_BIF_R",
+   "label": "Thyrocervical Trunk, Branching (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -66.0,
+    1452.0,
+    4.0
+   ]
+  },
+  {
+   "id": "ITA_END_R",
+   "label": "Inferior Thyroid Artery, Thyroid Gland (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -24.0,
+    1476.0,
+    12.0
+   ]
+  },
+  {
+   "id": "SSCA_END_R",
+   "label": "Suprascapular Artery, Infraspinous Fossa (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -105.4,
+    1288.0,
+    -98.25
+   ]
+  },
+  {
+   "id": "TCA_BIF_R",
+   "label": "Transverse Cervical Artery, Dorsal Scapular Origin (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -95.0,
+    1462.0,
+    -30.0
+   ]
+  },
+  {
+   "id": "TCA_END_R",
+   "label": "Transverse Cervical Artery, Trapezius (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -92.0,
+    1400.0,
+    -100.0
+   ]
+  },
+  {
+   "id": "DSA_END_R",
+   "label": "Dorsal Scapular Artery, Medial Scapular Border (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -82.17,
+    1214.0,
+    -104.6
+   ]
+  },
+  {
+   "id": "DSA_B1_R",
+   "label": "Dorsal Scapular Branch 1 Origin (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -52.28,
+    1291.97,
+    -115.45
+   ]
+  },
+  {
+   "id": "DSA_B2_R",
+   "label": "Dorsal Scapular Branch 2 Origin (right)",
+   "type": "bifurcation",
+   "region": "head_neck",
+   "pos": [
+    -61.43,
+    1251.94,
+    -112.17
+   ]
+  },
+  {
+   "id": "DSA_B1_END_R",
+   "label": "Dorsal Scapular Branch 1 End (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -90.62,
+    1262.0,
+    -101.51
+   ]
+  },
+  {
+   "id": "DSA_B2_END_R",
+   "label": "Dorsal Scapular Branch 2 End (right)",
+   "type": "junction",
+   "region": "head_neck",
+   "pos": [
+    -95.32,
+    1232.0,
+    -99.8
+   ]
   }
  ],
  "edges": [
@@ -2967,15 +3253,15 @@
    ]
   },
   {
-   "id": "ABE03B",
+   "id": "ABE03BA",
    "source": "VA_ORIGIN_R",
-   "target": "SCA_END_R",
+   "target": "TC_ORIGIN_R",
    "vessel_name": "Right Subclavian Artery",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 105.66,
-   "radius_mm": 4.35,
+   "length_mm": 14.61,
+   "radius_mm": 4.65,
    "oxygenated": true,
    "centerline": [
     [
@@ -2985,34 +3271,90 @@
      4.7
     ],
     [
-     -67.77,
-     1429.1,
-     12.03,
-     4.59
+     -52.66,
+     1430.23,
+     11.49,
+     4.68
     ],
     [
-     -85.12,
-     1426.12,
-     12.3,
-     4.46
+     -55.09,
+     1430.09,
+     11.58,
+     4.67
     ],
     [
-     -101.99,
-     1421.49,
-     10.37,
-     4.35
+     -57.52,
+     1429.95,
+     11.68,
+     4.65
     ],
     [
-     -118.17,
-     1415.32,
-     7.16,
-     4.23
+     -59.95,
+     1429.8,
+     11.77,
+     4.64
     ],
     [
-     -134.03,
-     1408.57,
-     3.5,
-     4.12
+     -62.37,
+     1429.62,
+     11.86,
+     4.62
+    ],
+    [
+     -64.8,
+     1429.42,
+     11.94,
+     4.61
+    ]
+   ]
+  },
+  {
+   "id": "ABE03BB",
+   "source": "TC_ORIGIN_R",
+   "target": "SCA_END_R",
+   "vessel_name": "Right Subclavian Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 91.05,
+   "radius_mm": 4.3,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -64.8,
+     1429.42,
+     11.94,
+     4.61
+    ],
+    [
+     -79.81,
+     1427.22,
+     12.39,
+     4.5
+    ],
+    [
+     -94.54,
+     1423.75,
+     11.44,
+     4.4
+    ],
+    [
+     -108.78,
+     1419.06,
+     9.15,
+     4.3
+    ],
+    [
+     -122.59,
+     1413.49,
+     6.17,
+     4.2
+    ],
+    [
+     -136.24,
+     1407.65,
+     3.01,
+     4.1
     ],
     [
      -150.0,
@@ -3153,15 +3495,15 @@
    ]
   },
   {
-   "id": "ABE05B",
+   "id": "ABE05BA",
    "source": "VA_ORIGIN_L",
-   "target": "SCA_END_L",
+   "target": "TC_ORIGIN_L",
    "vessel_name": "Left Subclavian Artery",
    "circuit": "systemic",
    "vessel_type": "artery",
    "depth_layer": "deep_visceral",
-   "length_mm": 105.01,
-   "radius_mm": 4.37,
+   "length_mm": 10.54,
+   "radius_mm": 4.71,
    "oxygenated": true,
    "centerline": [
     [
@@ -3171,34 +3513,90 @@
      4.75
     ],
     [
-     70.33,
-     1420.51,
-     4.7,
-     4.62
+     56.39,
+     1413.99,
+     1.22,
+     4.74
     ],
     [
-     86.77,
-     1425.18,
-     8.58,
-     4.5
+     57.92,
+     1414.74,
+     1.6,
+     4.72
     ],
     [
-     104.14,
-     1425.25,
-     9.79,
-     4.37
+     59.46,
+     1415.51,
+     1.99,
+     4.71
     ],
     [
-     120.32,
-     1419.2,
-     7.42,
-     4.25
+     60.99,
+     1416.28,
+     2.38,
+     4.7
     ],
     [
-     135.05,
-     1410.46,
-     3.63,
-     4.12
+     62.52,
+     1417.04,
+     2.76,
+     4.69
+    ],
+    [
+     64.07,
+     1417.79,
+     3.15,
+     4.67
+    ]
+   ]
+  },
+  {
+   "id": "ABE05BB",
+   "source": "TC_ORIGIN_L",
+   "target": "SCA_END_L",
+   "vessel_name": "Left Subclavian Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 94.47,
+   "radius_mm": 4.33,
+   "oxygenated": true,
+   "centerline": [
+    [
+     64.07,
+     1417.79,
+     3.15,
+     4.67
+    ],
+    [
+     78.39,
+     1423.28,
+     6.8,
+     4.56
+    ],
+    [
+     93.68,
+     1425.83,
+     9.42,
+     4.45
+    ],
+    [
+     109.22,
+     1423.94,
+     9.38,
+     4.33
+    ],
+    [
+     123.41,
+     1417.59,
+     6.74,
+     4.22
+    ],
+    [
+     136.55,
+     1409.59,
+     3.26,
+     4.11
     ],
     [
      150.0,
@@ -14153,6 +14551,1674 @@
      1095.0,
      -20.0,
      0.6
+    ]
+   ]
+  },
+  {
+   "id": "COR01",
+   "source": "AO_LCA_OSTIUM",
+   "target": "LM_BIF",
+   "vessel_name": "Left Main Coronary Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 32.33,
+   "radius_mm": 2.25,
+   "oxygenated": true,
+   "centerline": [
+    [
+     4.96,
+     1302.92,
+     43.12,
+     2.25
+    ],
+    [
+     6.41,
+     1299.63,
+     43.5,
+     2.25
+    ],
+    [
+     7.79,
+     1296.3,
+     43.67,
+     2.25
+    ],
+    [
+     9.2,
+     1292.98,
+     43.92,
+     2.25
+    ],
+    [
+     10.74,
+     1289.8,
+     44.62,
+     2.25
+    ],
+    [
+     12.44,
+     1287.71,
+     46.82,
+     2.25
+    ],
+    [
+     13.62,
+     1288.12,
+     50.17,
+     2.25
+    ],
+    [
+     14.43,
+     1289.37,
+     53.46,
+     2.25
+    ],
+    [
+     15.17,
+     1290.78,
+     56.7,
+     2.25
+    ],
+    [
+     16.0,
+     1292.0,
+     60.0,
+     2.25
+    ]
+   ]
+  },
+  {
+   "id": "COR02",
+   "source": "LM_BIF",
+   "target": "LAD_END",
+   "vessel_name": "Left Anterior Descending Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 150.03,
+   "radius_mm": 1.4,
+   "oxygenated": true,
+   "centerline": [
+    [
+     16.0,
+     1292.0,
+     60.0,
+     1.85
+    ],
+    [
+     20.78,
+     1288.24,
+     74.38,
+     1.75
+    ],
+    [
+     21.21,
+     1274.32,
+     83.75,
+     1.65
+    ],
+    [
+     23.08,
+     1258.82,
+     89.85,
+     1.55
+    ],
+    [
+     26.66,
+     1242.54,
+     91.93,
+     1.45
+    ],
+    [
+     31.07,
+     1226.31,
+     91.84,
+     1.35
+    ],
+    [
+     36.14,
+     1210.4,
+     89.91,
+     1.25
+    ],
+    [
+     41.96,
+     1195.1,
+     86.03,
+     1.15
+    ],
+    [
+     48.8,
+     1181.2,
+     79.55,
+     1.05
+    ],
+    [
+     56.0,
+     1168.0,
+     72.0,
+     0.95
+    ]
+   ]
+  },
+  {
+   "id": "COR03",
+   "source": "LM_BIF",
+   "target": "LCX_END",
+   "vessel_name": "Left Circumflex Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 141.59,
+   "radius_mm": 1.35,
+   "oxygenated": true,
+   "centerline": [
+    [
+     16.0,
+     1292.0,
+     60.0,
+     1.7
+    ],
+    [
+     30.15,
+     1292.18,
+     53.06,
+     1.62
+    ],
+    [
+     43.9,
+     1290.5,
+     45.71,
+     1.54
+    ],
+    [
+     54.5,
+     1282.01,
+     37.94,
+     1.47
+    ],
+    [
+     61.81,
+     1270.38,
+     30.25,
+     1.39
+    ],
+    [
+     66.03,
+     1257.72,
+     21.92,
+     1.31
+    ],
+    [
+     67.77,
+     1244.18,
+     14.06,
+     1.23
+    ],
+    [
+     67.72,
+     1229.74,
+     7.79,
+     1.16
+    ],
+    [
+     65.92,
+     1214.88,
+     2.85,
+     1.08
+    ],
+    [
+     64.0,
+     1200.0,
+     -2.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "COR04",
+   "source": "AO_RCA_OSTIUM",
+   "target": "RCA_END",
+   "vessel_name": "Right Coronary Artery",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 178.64,
+   "radius_mm": 1.57,
+   "oxygenated": true,
+   "centerline": [
+    [
+     4.96,
+     1302.92,
+     43.12,
+     1.95
+    ],
+    [
+     1.0,
+     1289.14,
+     56.57,
+     1.87
+    ],
+    [
+     -12.38,
+     1284.69,
+     70.18,
+     1.78
+    ],
+    [
+     -25.1,
+     1269.6,
+     69.66,
+     1.7
+    ],
+    [
+     -35.39,
+     1252.91,
+     65.83,
+     1.62
+    ],
+    [
+     -41.99,
+     1235.09,
+     60.03,
+     1.53
+    ],
+    [
+     -40.64,
+     1216.69,
+     52.54,
+     1.45
+    ],
+    [
+     -34.69,
+     1199.33,
+     44.69,
+     1.37
+    ],
+    [
+     -24.1,
+     1184.16,
+     37.24,
+     1.28
+    ],
+    [
+     -12.0,
+     1170.0,
+     30.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "TCL01",
+   "source": "TC_ORIGIN_L",
+   "target": "TCT_BIF_L",
+   "vessel_name": "Thyrocervical Trunk (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 34.4,
+   "radius_mm": 1.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     64.07,
+     1417.79,
+     3.15,
+     1.9
+    ],
+    [
+     64.24,
+     1421.59,
+     3.54,
+     1.88
+    ],
+    [
+     64.4,
+     1425.38,
+     3.97,
+     1.86
+    ],
+    [
+     64.56,
+     1429.18,
+     4.4,
+     1.83
+    ],
+    [
+     64.74,
+     1432.98,
+     4.75,
+     1.81
+    ],
+    [
+     64.93,
+     1436.79,
+     4.97,
+     1.79
+    ],
+    [
+     65.16,
+     1440.61,
+     4.96,
+     1.77
+    ],
+    [
+     65.43,
+     1444.41,
+     4.71,
+     1.74
+    ],
+    [
+     65.72,
+     1448.2,
+     4.34,
+     1.72
+    ],
+    [
+     66.0,
+     1452.0,
+     4.0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "TCL02",
+   "source": "TCT_BIF_L",
+   "target": "ITA_END_L",
+   "vessel_name": "Inferior Thyroid Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 50.45,
+   "radius_mm": 0.9,
+   "oxygenated": true,
+   "centerline": [
+    [
+     66.0,
+     1452.0,
+     4.0,
+     1.0
+    ],
+    [
+     61.01,
+     1454.42,
+     3.18,
+     0.98
+    ],
+    [
+     56.01,
+     1456.82,
+     2.33,
+     0.96
+    ],
+    [
+     51.05,
+     1459.4,
+     1.96,
+     0.93
+    ],
+    [
+     46.3,
+     1462.32,
+     2.46,
+     0.91
+    ],
+    [
+     41.77,
+     1465.44,
+     3.57,
+     0.89
+    ],
+    [
+     37.33,
+     1468.51,
+     5.09,
+     0.87
+    ],
+    [
+     32.84,
+     1471.27,
+     6.97,
+     0.84
+    ],
+    [
+     28.41,
+     1473.67,
+     9.43,
+     0.82
+    ],
+    [
+     24.0,
+     1476.0,
+     12.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "TCL03",
+   "source": "TCT_BIF_L",
+   "target": "SSCA_END_L",
+   "vessel_name": "Suprascapular Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 264.93,
+   "radius_mm": 1.2,
+   "oxygenated": true,
+   "centerline": [
+    [
+     66.0,
+     1452.0,
+     4.0,
+     1.4
+    ],
+    [
+     95.98,
+     1445.97,
+     2.07,
+     1.36
+    ],
+    [
+     112.83,
+     1427.01,
+     -13.9,
+     1.31
+    ],
+    [
+     119.21,
+     1404.84,
+     -34.65,
+     1.27
+    ],
+    [
+     121.75,
+     1381.57,
+     -55.03,
+     1.22
+    ],
+    [
+     121.87,
+     1356.84,
+     -73.74,
+     1.18
+    ],
+    [
+     140.07,
+     1345.1,
+     -89.39,
+     1.13
+    ],
+    [
+     151.29,
+     1326.64,
+     -83.05,
+     1.09
+    ],
+    [
+     129.27,
+     1305.92,
+     -89.73,
+     1.04
+    ],
+    [
+     105.4,
+     1288.0,
+     -98.25,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "TCL04",
+   "source": "TCT_BIF_L",
+   "target": "TCA_BIF_L",
+   "vessel_name": "Transverse Cervical Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 47.8,
+   "radius_mm": 1.29,
+   "oxygenated": true,
+   "centerline": [
+    [
+     66.0,
+     1452.0,
+     4.0,
+     1.33
+    ],
+    [
+     69.54,
+     1454.74,
+     1.14,
+     1.32
+    ],
+    [
+     73.08,
+     1457.62,
+     -1.59,
+     1.31
+    ],
+    [
+     76.62,
+     1460.21,
+     -4.57,
+     1.3
+    ],
+    [
+     80.11,
+     1462.04,
+     -8.12,
+     1.29
+    ],
+    [
+     83.36,
+     1462.8,
+     -12.25,
+     1.29
+    ],
+    [
+     86.37,
+     1462.84,
+     -16.62,
+     1.28
+    ],
+    [
+     89.24,
+     1462.55,
+     -21.09,
+     1.27
+    ],
+    [
+     92.08,
+     1462.18,
+     -25.56,
+     1.26
+    ],
+    [
+     95.0,
+     1462.0,
+     -30.0,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "TCL05",
+   "source": "TCA_BIF_L",
+   "target": "TCA_END_L",
+   "vessel_name": "Superficial Branch of Transverse Cervical Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 97.53,
+   "radius_mm": 1.12,
+   "oxygenated": true,
+   "centerline": [
+    [
+     95.0,
+     1462.0,
+     -30.0,
+     1.25
+    ],
+    [
+     97.28,
+     1458.49,
+     -40.0,
+     1.22
+    ],
+    [
+     99.38,
+     1454.7,
+     -49.93,
+     1.19
+    ],
+    [
+     100.16,
+     1449.2,
+     -59.21,
+     1.17
+    ],
+    [
+     99.76,
+     1442.44,
+     -67.67,
+     1.14
+    ],
+    [
+     98.75,
+     1434.96,
+     -75.45,
+     1.11
+    ],
+    [
+     97.49,
+     1426.89,
+     -82.57,
+     1.08
+    ],
+    [
+     95.81,
+     1418.12,
+     -88.71,
+     1.06
+    ],
+    [
+     93.89,
+     1409.04,
+     -94.31,
+     1.03
+    ],
+    [
+     92.0,
+     1400.0,
+     -100.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "TCL06A",
+   "source": "TCA_BIF_L",
+   "target": "DSA_B1_L",
+   "vessel_name": "Dorsal Scapular Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 214.99,
+   "radius_mm": 0.89,
+   "oxygenated": true,
+   "centerline": [
+    [
+     95.0,
+     1462.0,
+     -30.0,
+     1.0
+    ],
+    [
+     78.28,
+     1450.34,
+     -59.46,
+     0.97
+    ],
+    [
+     64.63,
+     1427.2,
+     -83.06,
+     0.93
+    ],
+    [
+     57.63,
+     1396.74,
+     -100.62,
+     0.89
+    ],
+    [
+     54.33,
+     1363.2,
+     -112.87,
+     0.86
+    ],
+    [
+     50.89,
+     1327.78,
+     -117.0,
+     0.82
+    ],
+    [
+     52.28,
+     1291.97,
+     -115.45,
+     0.79
+    ]
+   ]
+  },
+  {
+   "id": "TCL06BA",
+   "source": "DSA_B1_L",
+   "target": "DSA_B2_L",
+   "vessel_name": "Dorsal Scapular Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 41.24,
+   "radius_mm": 0.77,
+   "oxygenated": true,
+   "centerline": [
+    [
+     52.28,
+     1291.97,
+     -115.45,
+     0.79
+    ],
+    [
+     53.42,
+     1285.2,
+     -115.06,
+     0.78
+    ],
+    [
+     54.64,
+     1278.45,
+     -114.63,
+     0.77
+    ],
+    [
+     56.06,
+     1271.75,
+     -114.12,
+     0.77
+    ],
+    [
+     57.66,
+     1265.09,
+     -113.54,
+     0.76
+    ],
+    [
+     59.43,
+     1258.48,
+     -112.89,
+     0.75
+    ],
+    [
+     61.43,
+     1251.94,
+     -112.17,
+     0.74
+    ]
+   ]
+  },
+  {
+   "id": "TCL06BB",
+   "source": "DSA_B2_L",
+   "target": "DSA_END_L",
+   "vessel_name": "Dorsal Scapular Artery (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 44.06,
+   "radius_mm": 0.72,
+   "oxygenated": true,
+   "centerline": [
+    [
+     61.43,
+     1251.94,
+     -112.17,
+     0.74
+    ],
+    [
+     63.98,
+     1245.12,
+     -111.24,
+     0.74
+    ],
+    [
+     66.95,
+     1238.49,
+     -110.15,
+     0.73
+    ],
+    [
+     70.49,
+     1232.19,
+     -108.86,
+     0.72
+    ],
+    [
+     74.36,
+     1226.11,
+     -107.45,
+     0.71
+    ],
+    [
+     78.24,
+     1220.04,
+     -106.03,
+     0.71
+    ],
+    [
+     82.17,
+     1214.0,
+     -104.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "TDL01",
+   "source": "DSA_B1_L",
+   "target": "DSA_B1_END_L",
+   "vessel_name": "Dorsal Scapular Branch 1 (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 51.26,
+   "radius_mm": 0.55,
+   "oxygenated": true,
+   "centerline": [
+    [
+     52.28,
+     1291.97,
+     -115.45,
+     0.6
+    ],
+    [
+     56.06,
+     1287.94,
+     -114.08,
+     0.59
+    ],
+    [
+     59.76,
+     1283.82,
+     -112.74,
+     0.58
+    ],
+    [
+     63.5,
+     1279.73,
+     -111.39,
+     0.57
+    ],
+    [
+     67.38,
+     1275.81,
+     -109.99,
+     0.56
+    ],
+    [
+     71.54,
+     1272.23,
+     -108.48,
+     0.54
+    ],
+    [
+     76.07,
+     1269.21,
+     -106.83,
+     0.53
+    ],
+    [
+     80.87,
+     1266.68,
+     -105.08,
+     0.52
+    ],
+    [
+     85.77,
+     1264.39,
+     -103.29,
+     0.51
+    ],
+    [
+     90.62,
+     1262.0,
+     -101.51,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "TDL02",
+   "source": "DSA_B2_L",
+   "target": "DSA_B2_END_L",
+   "vessel_name": "Dorsal Scapular Branch 2 (left)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 41.34,
+   "radius_mm": 0.55,
+   "oxygenated": true,
+   "centerline": [
+    [
+     61.43,
+     1251.94,
+     -112.17,
+     0.6
+    ],
+    [
+     65.35,
+     1250.02,
+     -110.74,
+     0.59
+    ],
+    [
+     69.29,
+     1248.15,
+     -109.3,
+     0.58
+    ],
+    [
+     73.23,
+     1246.27,
+     -107.86,
+     0.57
+    ],
+    [
+     77.13,
+     1244.3,
+     -106.44,
+     0.56
+    ],
+    [
+     80.95,
+     1242.17,
+     -105.04,
+     0.54
+    ],
+    [
+     84.65,
+     1239.8,
+     -103.69,
+     0.53
+    ],
+    [
+     88.23,
+     1237.25,
+     -102.39,
+     0.52
+    ],
+    [
+     91.76,
+     1234.61,
+     -101.1,
+     0.51
+    ],
+    [
+     95.32,
+     1232.0,
+     -99.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "TCR01",
+   "source": "TC_ORIGIN_R",
+   "target": "TCT_BIF_R",
+   "vessel_name": "Thyrocervical Trunk (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 25.23,
+   "radius_mm": 1.8,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -64.8,
+     1429.42,
+     11.94,
+     1.9
+    ],
+    [
+     -64.84,
+     1431.5,
+     10.06,
+     1.88
+    ],
+    [
+     -64.86,
+     1433.5,
+     8.1,
+     1.86
+    ],
+    [
+     -64.91,
+     1435.65,
+     6.3,
+     1.83
+    ],
+    [
+     -65.01,
+     1438.11,
+     4.96,
+     1.81
+    ],
+    [
+     -65.17,
+     1440.82,
+     4.29,
+     1.79
+    ],
+    [
+     -65.37,
+     1443.61,
+     4.07,
+     1.77
+    ],
+    [
+     -65.58,
+     1446.41,
+     4.05,
+     1.74
+    ],
+    [
+     -65.79,
+     1449.2,
+     4.08,
+     1.72
+    ],
+    [
+     -66.0,
+     1452.0,
+     4.0,
+     1.7
+    ]
+   ]
+  },
+  {
+   "id": "TCR02",
+   "source": "TCT_BIF_R",
+   "target": "ITA_END_R",
+   "vessel_name": "Inferior Thyroid Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 50.45,
+   "radius_mm": 0.9,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -66.0,
+     1452.0,
+     4.0,
+     1.0
+    ],
+    [
+     -61.01,
+     1454.42,
+     3.18,
+     0.98
+    ],
+    [
+     -56.01,
+     1456.82,
+     2.33,
+     0.96
+    ],
+    [
+     -51.05,
+     1459.4,
+     1.96,
+     0.93
+    ],
+    [
+     -46.3,
+     1462.32,
+     2.46,
+     0.91
+    ],
+    [
+     -41.77,
+     1465.44,
+     3.57,
+     0.89
+    ],
+    [
+     -37.33,
+     1468.51,
+     5.09,
+     0.87
+    ],
+    [
+     -32.84,
+     1471.27,
+     6.97,
+     0.84
+    ],
+    [
+     -28.41,
+     1473.67,
+     9.43,
+     0.82
+    ],
+    [
+     -24.0,
+     1476.0,
+     12.0,
+     0.8
+    ]
+   ]
+  },
+  {
+   "id": "TCR03",
+   "source": "TCT_BIF_R",
+   "target": "SSCA_END_R",
+   "vessel_name": "Suprascapular Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 264.93,
+   "radius_mm": 1.2,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -66.0,
+     1452.0,
+     4.0,
+     1.4
+    ],
+    [
+     -95.98,
+     1445.97,
+     2.07,
+     1.36
+    ],
+    [
+     -112.83,
+     1427.01,
+     -13.9,
+     1.31
+    ],
+    [
+     -119.21,
+     1404.84,
+     -34.65,
+     1.27
+    ],
+    [
+     -121.75,
+     1381.57,
+     -55.03,
+     1.22
+    ],
+    [
+     -121.87,
+     1356.84,
+     -73.74,
+     1.18
+    ],
+    [
+     -140.07,
+     1345.1,
+     -89.39,
+     1.13
+    ],
+    [
+     -151.29,
+     1326.64,
+     -83.05,
+     1.09
+    ],
+    [
+     -129.27,
+     1305.92,
+     -89.73,
+     1.04
+    ],
+    [
+     -105.4,
+     1288.0,
+     -98.25,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "TCR04",
+   "source": "TCT_BIF_R",
+   "target": "TCA_BIF_R",
+   "vessel_name": "Transverse Cervical Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 47.8,
+   "radius_mm": 1.29,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -66.0,
+     1452.0,
+     4.0,
+     1.33
+    ],
+    [
+     -69.54,
+     1454.74,
+     1.14,
+     1.32
+    ],
+    [
+     -73.08,
+     1457.62,
+     -1.59,
+     1.31
+    ],
+    [
+     -76.62,
+     1460.21,
+     -4.57,
+     1.3
+    ],
+    [
+     -80.11,
+     1462.04,
+     -8.12,
+     1.29
+    ],
+    [
+     -83.36,
+     1462.8,
+     -12.25,
+     1.29
+    ],
+    [
+     -86.37,
+     1462.84,
+     -16.62,
+     1.28
+    ],
+    [
+     -89.24,
+     1462.55,
+     -21.09,
+     1.27
+    ],
+    [
+     -92.08,
+     1462.18,
+     -25.56,
+     1.26
+    ],
+    [
+     -95.0,
+     1462.0,
+     -30.0,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "TCR05",
+   "source": "TCA_BIF_R",
+   "target": "TCA_END_R",
+   "vessel_name": "Superficial Branch of Transverse Cervical Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 97.53,
+   "radius_mm": 1.12,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -95.0,
+     1462.0,
+     -30.0,
+     1.25
+    ],
+    [
+     -97.28,
+     1458.49,
+     -40.0,
+     1.22
+    ],
+    [
+     -99.38,
+     1454.7,
+     -49.93,
+     1.19
+    ],
+    [
+     -100.16,
+     1449.2,
+     -59.21,
+     1.17
+    ],
+    [
+     -99.76,
+     1442.44,
+     -67.67,
+     1.14
+    ],
+    [
+     -98.75,
+     1434.96,
+     -75.45,
+     1.11
+    ],
+    [
+     -97.49,
+     1426.89,
+     -82.57,
+     1.08
+    ],
+    [
+     -95.81,
+     1418.12,
+     -88.71,
+     1.06
+    ],
+    [
+     -93.89,
+     1409.04,
+     -94.31,
+     1.03
+    ],
+    [
+     -92.0,
+     1400.0,
+     -100.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "TCR06A",
+   "source": "TCA_BIF_R",
+   "target": "DSA_B1_R",
+   "vessel_name": "Dorsal Scapular Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 214.99,
+   "radius_mm": 0.89,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -95.0,
+     1462.0,
+     -30.0,
+     1.0
+    ],
+    [
+     -78.28,
+     1450.34,
+     -59.46,
+     0.97
+    ],
+    [
+     -64.63,
+     1427.2,
+     -83.06,
+     0.93
+    ],
+    [
+     -57.63,
+     1396.74,
+     -100.62,
+     0.89
+    ],
+    [
+     -54.33,
+     1363.2,
+     -112.87,
+     0.86
+    ],
+    [
+     -50.89,
+     1327.78,
+     -117.0,
+     0.82
+    ],
+    [
+     -52.28,
+     1291.97,
+     -115.45,
+     0.79
+    ]
+   ]
+  },
+  {
+   "id": "TCR06BA",
+   "source": "DSA_B1_R",
+   "target": "DSA_B2_R",
+   "vessel_name": "Dorsal Scapular Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 41.24,
+   "radius_mm": 0.77,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -52.28,
+     1291.97,
+     -115.45,
+     0.79
+    ],
+    [
+     -53.42,
+     1285.2,
+     -115.06,
+     0.78
+    ],
+    [
+     -54.64,
+     1278.45,
+     -114.63,
+     0.77
+    ],
+    [
+     -56.06,
+     1271.75,
+     -114.12,
+     0.77
+    ],
+    [
+     -57.66,
+     1265.09,
+     -113.54,
+     0.76
+    ],
+    [
+     -59.43,
+     1258.48,
+     -112.89,
+     0.75
+    ],
+    [
+     -61.43,
+     1251.94,
+     -112.17,
+     0.74
+    ]
+   ]
+  },
+  {
+   "id": "TCR06BB",
+   "source": "DSA_B2_R",
+   "target": "DSA_END_R",
+   "vessel_name": "Dorsal Scapular Artery (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 44.06,
+   "radius_mm": 0.72,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -61.43,
+     1251.94,
+     -112.17,
+     0.74
+    ],
+    [
+     -63.98,
+     1245.12,
+     -111.24,
+     0.74
+    ],
+    [
+     -66.95,
+     1238.49,
+     -110.15,
+     0.73
+    ],
+    [
+     -70.49,
+     1232.19,
+     -108.86,
+     0.72
+    ],
+    [
+     -74.36,
+     1226.11,
+     -107.45,
+     0.71
+    ],
+    [
+     -78.24,
+     1220.04,
+     -106.03,
+     0.71
+    ],
+    [
+     -82.17,
+     1214.0,
+     -104.6,
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "TDR01",
+   "source": "DSA_B1_R",
+   "target": "DSA_B1_END_R",
+   "vessel_name": "Dorsal Scapular Branch 1 (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 51.26,
+   "radius_mm": 0.55,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -52.28,
+     1291.97,
+     -115.45,
+     0.6
+    ],
+    [
+     -56.06,
+     1287.94,
+     -114.08,
+     0.59
+    ],
+    [
+     -59.76,
+     1283.82,
+     -112.74,
+     0.58
+    ],
+    [
+     -63.5,
+     1279.73,
+     -111.39,
+     0.57
+    ],
+    [
+     -67.38,
+     1275.81,
+     -109.99,
+     0.56
+    ],
+    [
+     -71.54,
+     1272.23,
+     -108.48,
+     0.54
+    ],
+    [
+     -76.07,
+     1269.21,
+     -106.83,
+     0.53
+    ],
+    [
+     -80.87,
+     1266.68,
+     -105.08,
+     0.52
+    ],
+    [
+     -85.77,
+     1264.39,
+     -103.29,
+     0.51
+    ],
+    [
+     -90.62,
+     1262.0,
+     -101.51,
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "TDR02",
+   "source": "DSA_B2_R",
+   "target": "DSA_B2_END_R",
+   "vessel_name": "Dorsal Scapular Branch 2 (right)",
+   "circuit": "systemic",
+   "vessel_type": "artery",
+   "depth_layer": "deep_visceral",
+   "length_mm": 41.34,
+   "radius_mm": 0.55,
+   "oxygenated": true,
+   "centerline": [
+    [
+     -61.43,
+     1251.94,
+     -112.17,
+     0.6
+    ],
+    [
+     -65.35,
+     1250.02,
+     -110.74,
+     0.59
+    ],
+    [
+     -69.29,
+     1248.15,
+     -109.3,
+     0.58
+    ],
+    [
+     -73.23,
+     1246.27,
+     -107.86,
+     0.57
+    ],
+    [
+     -77.13,
+     1244.3,
+     -106.44,
+     0.56
+    ],
+    [
+     -80.95,
+     1242.17,
+     -105.04,
+     0.54
+    ],
+    [
+     -84.65,
+     1239.8,
+     -103.69,
+     0.53
+    ],
+    [
+     -88.23,
+     1237.25,
+     -102.39,
+     0.52
+    ],
+    [
+     -91.76,
+     1234.61,
+     -101.1,
+     0.51
+    ],
+    [
+     -95.32,
+     1232.0,
+     -99.8,
+     0.5
     ]
    ]
   }
