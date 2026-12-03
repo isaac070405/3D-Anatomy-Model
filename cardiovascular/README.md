@@ -227,6 +227,43 @@ Path lengths come from the viewer splines and are not rescaled. The review in `r
 
 No adult length was found for the common and external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta, so the shortened iliac paths stay undocumented. The summary in `research_findings.md` quotes an abdominal aorta length of 177.1 mm, but no row in `research_findings.csv` carries it, so it is not used here.
 
+## Pulmonary circuit, chambers and valve annuli (data for the next build stage)
+
+None of these structures is in `data/aorta_centerline.json` yet. Values come from `research_findings.csv` (Section D), all from PubMed abstracts. Radius is half the printed diameter.
+
+### Recommended value per vessel
+
+| Structure | Measure | Value | Radius (mm) | Method, population | PMID |
+|---|---|---|---|---|---|
+| Pulmonary trunk | mean diameter | 25.9 mm (men 26.5, women 25.8) | 12.95 | CT, healthy | 25955036 |
+| Right pulmonary artery | mean diameter | 20.3 mm | 10.15 | CT, non-COPD subjects. The abstract prints "cm", so mm is assumed. | 29496074 |
+| Left pulmonary artery | mean diameter | 19.7 mm | 9.85 | CT, non-COPD subjects. The abstract prints "cm", so mm is assumed. | 29496074 |
+| Right superior pulmonary vein | ostial diameter | 17.6 mm, first bifurcation 14.5 mm | 8.8 | Multidetector CT, pre-ablation patients. The printed 95% CI (13.64 to 15.36) excludes the mean. | 17236990 |
+| Left superior pulmonary vein | ostial diameter | 16.6 mm, first bifurcation 17.6 mm | 8.3 | Multidetector CT, pre-ablation patients | 17236990 |
+| Right inferior pulmonary vein | ostial diameter | 17.1 mm, first bifurcation 7.0 mm | 8.55 | Multidetector CT, pre-ablation patients | 17236990 |
+| Left inferior pulmonary vein | ostial diameter | 14.8 mm, first bifurcation 13.5 mm | 7.4 | Multidetector CT, pre-ablation patients | 17236990 |
+| Left ventricle | end-diastolic volume index | men 60 to 109, women 56 to 96 mL/m² | | Cardiac MRI meta-analysis, 52 studies, healthy adults | 38377242 |
+| Right ventricle | end-diastolic volume index | men 64 to 115, women 57 to 99 mL/m² | | Cardiac MRI meta-analysis, 52 studies, healthy adults | 38377242 |
+| Interventricular septum | end-diastolic thickness, median [IQR] | men 10 [9 to 12], women 9 [7 to 10] mm | | Echocardiography, 202 men and 284 women, healthy | 37354384 |
+| Left ventricle | internal diameter, end-diastole | men 45 [43 to 49], women 43 [41 to 46] mm | | Echocardiography, healthy | 37354384 |
+| Left ventricle | posterior wall thickness, men | 9 [8 to 11] mm | | Echocardiography, healthy | 37354384 |
+| Left atrium | mean volume | 37 ± 8 mL | | Echocardiography, healthy Japanese adults | 16501294 |
+
+The pulmonary veins come from a patient series, and the two pulmonary artery diameters carry the unit warning above.
+
+### Items with no usable adult source (current gap)
+
+- Pulmonary trunk bifurcation angle. Current gap.
+- Lobar pulmonary arteries. Current gap.
+- Common pulmonary venous ostium frequency. Current gap.
+- Tricuspid annulus diameter, healthy adults. Current gap.
+- Mitral annulus diameter, healthy adults. Current gap.
+- Pulmonary valve annulus diameter, healthy adults. Current gap.
+- Aortic annulus diameter, healthy adults. Current gap. The aortic root here keeps the annulus D 22.0 mm from Xu 2023.
+- Right atrium volume and dimensions. Current gap.
+
+Every annulus figure the search returned came from a surgical or transcatheter patient cohort, so none is listed as normal.
+
 ## Venous summary
 
 The vein graph holds 125 edges (about 15,700 mm) from five stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system and coronary sinus. All other vein radii are labelled estimates. Not modelled: hepatic, lumbar, hemiazygos and inferior mesenteric veins, the cerebral veins, the right and left portal branches, and the minor cardiac veins.
