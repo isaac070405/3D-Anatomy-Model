@@ -114,7 +114,7 @@ No paper was found for brachiocephalic, carotid, subclavian, axillary, brachial 
 | Paper | Finding | Status in this model |
 |---|---|---|
 | Reference carotid diameters, Nigerian adults, Folia Morphol 2021, [10.5603/FM.a2021.0062](https://doi.org/10.5603/FM.a2021.0062) | 104 healthy adults (mean age 28). Lumen D: common carotid 6.1 mm, internal 6.0, external 4.9. | Applied: common carotid r 3.05, internal carotid start 3.0, external carotid start 2.45 mm. Replaces the earlier arch estimate of 4.2 mm. |
-| Carotid ultrasound, healthy adults, J Med Assoc Thai or similar (PMID 17203830, no DOI listed) | 123 adults (mean age 35.7). Common carotid lumen D 5.78 (left), 5.86 mm (right). | Consistent with the value above. |
+| Carotid ultrasound in non-smoking healthy adults (PubMed 17203830, no DOI listed, journal not checked) | 123 adults (mean age 35.7). Common carotid lumen D 5.78 (left), 5.86 mm (right). | Consistent with the value above. |
 | Maxillary to MCA bypass cadaver study, J Craniofac Surg 2015, [10.1097/SCS.0000000000001521](https://doi.org/10.1097/SCS.0000000000001521) | 20 sides. Outer D: maxillary artery 2.60 mm, superficial temporal trunk 1.70. | Applied as outer radii (1.3 and 0.85 mm). Lumen radii are smaller. |
 | Basilar artery morphometry, Asian J Neurosurg 2018, [10.4103/ajns.AJNS_321_16](https://doi.org/10.4103/ajns.AJNS_321_16) | 38 fixed brains. Basilar length 25.58 mm, external D 3.05 mm. | Applied as outer radius 1.5 mm. Model basilar length 29.6 mm. |
 
