@@ -862,6 +862,31 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
 vein_edge("VCB03", "Great Cerebral Vein (Vein of Galen)", [[0, 1650, -22], [0, 1655, -30]],
           "ICV_CONFLUENCE", "STRAIGHT_START", "head_neck", 1.03, 2.0)
 
+# ---- heart chambers: one reference node each, no edges (viewer chamber centres, anatomy-part1.js lines 709 to 716, mm) ----
+# Values are adult reference data from cardiovascular/research_findings.csv, Section D, stored under "reference" and not used for geometry.
+# Ventricular volume indices: cardiac MRI meta-analysis of 52 studies, healthy adults, Zhan 2024 (PMID 38377242), papillary muscles and trabeculations counted in the volume.
+# Septum, left ventricular internal diameter and posterior wall: echocardiography, 202 men and 284 women, Vandroux 2023 (PMID 37354384); West African cohort, median [IQR].
+# Left atrium: mean volume 37 +/- 8 mL, healthy adults, Yamaguchi 2006 (PMID 16501294); indexed upper limit 38 mL/m2 (PMID 37354384).
+# No adult right atrium volume and no healthy-adult valve annulus diameter was found, so none is stored.
+CHAMBERS = [
+    ("CH_LV", "Left Ventricle", [40, 1214, 38], {
+        "end_diastolic_volume_index_mL_per_m2": {"men": "60 to 109", "women": "56 to 96"},
+        "internal_diameter_end_diastole_mm": {"men": "45 [43 to 49]", "women": "43 [41 to 46]"},
+        "posterior_wall_thickness_mm": {"men": "9 [8 to 11]"},
+        "interventricular_septum_thickness_mm": {"men": "10 [9 to 12]", "women": "9 [7 to 10]"},
+        "sources": ["PMID 38377242", "PMID 37354384"]}),
+    ("CH_RV", "Right Ventricle", [-10, 1224, 66], {
+        "end_diastolic_volume_index_mL_per_m2": {"men": "64 to 115", "women": "57 to 99"},
+        "sources": ["PMID 38377242"]}),
+    ("CH_LA", "Left Atrium", [12, 1292, 0], {
+        "mean_volume_mL": "37 +/- 8", "volume_index_upper_limit_mL_per_m2": 38,
+        "sources": ["PMID 16501294", "PMID 37354384"]}),
+    ("CH_RA", "Right Atrium", [-27, 1262, 40], {"sources": []}),
+]
+for cid, clabel, cpos, cref in CHAMBERS:
+    pos_of[cid] = cpos
+    nodes.append({"id": cid, "label": clabel, "type": "chamber", "region": "thorax", "pos": cpos, "reference": cref})
+
 out = {"directed": True,
        "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins) and the pulmonary trunk, arteries and veins, edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
