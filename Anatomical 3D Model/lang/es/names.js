@@ -21,6 +21,9 @@ Maxilla|Maxilar
 Nasal bone|Hueso nasal
 Inferior nasal concha|Cornete nasal inferior
 Vomer|Vómer
+Ethmoid bone|Etmoides
+Lacrimal bone|Lagrimal (hueso)
+Palatine bone|Palatino (hueso)
 Hard palate|Paladar duro
 Pterygoid process|Apófisis pterigoides
 Mandible|Mandíbula

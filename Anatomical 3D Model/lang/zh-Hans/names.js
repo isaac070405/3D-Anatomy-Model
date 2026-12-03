@@ -21,6 +21,9 @@ Maxilla|上颌骨
 Nasal bone|鼻骨
 Inferior nasal concha|下鼻甲
 Vomer|犁骨
+Ethmoid bone|筛骨
+Lacrimal bone|泪骨
+Palatine bone|腭骨
 Hard palate|硬腭
 Pterygoid process|翼突
 Mandible|下颌骨
