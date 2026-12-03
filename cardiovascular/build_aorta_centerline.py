@@ -183,10 +183,42 @@ def add_branches(specs, prefix, region):
 add_branches(ARCH, "ABE", "thorax")
 add_branches(ABD, "ABD", "abdomen")
 
+# ---- upper-limb arteries beyond the subclavians: left-arm paths from anatomy-part1.js (viewer metres x1000), right arm mirrored in x ----
+# (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
+ARM = [
+    ("Axillary Artery", "SCA_END", "AXA_END", "Axillary Artery, Teres Major Border", "junction",
+     [[146, 1386, 12], [172, 1368, 22], [190, 1340, 16], [204, 1310, 20]], 4.0, 3.6),
+    ("Brachial Artery", "AXA_END", "BRACH_BIF", "Brachial Bifurcation, Cubital Fossa", "bifurcation",
+     [[210, 1260, 22], [214, 1200, 25], [224, 1140, 25], [232, 1090, 26], [237, 1058, 27]], 3.0, 2.6),
+    ("Ulnar Artery, Proximal", "BRACH_BIF", "ULN_CIA", "Common Interosseous Origin", "bifurcation",
+     [[234, 1035, 22]], 1.7, 1.6),
+    ("Ulnar Artery, Distal", "ULN_CIA", "ULN_END", "Ulnar Artery, Wrist", "bifurcation",
+     [[234, 1000, 18], [240, 950, 18], [248, 900, 20], [256, 866, 26], [262, 848, 40], [264, 832, 36]], 1.6, 1.3),
+    ("Radial Artery", "BRACH_BIF", "RAD_END", "Radial Artery, Deep Palmar Arch Origin", "bifurcation",
+     [[244, 1020, 26], [250, 980, 24], [257, 930, 25], [274, 890, 28], [279, 862, 31], [285, 850, 30], [294, 840, 22],
+      [296, 828, 10], [290, 814, 2], [290, 804, 6], [290, 798, 14]], 1.5, 1.1),
+    ("Common Interosseous Artery", "ULN_CIA", "CIA_BIF", "Common Interosseous Bifurcation", "bifurcation",
+     [[238, 1025, 16], [242, 1020, 12]], 1.0, 0.9),
+    ("Anterior Interosseous Artery", "CIA_BIF", "AIA_END", "Anterior Interosseous Artery, Pronator Quadratus", "junction",
+     [[237, 995, 10], [239.4, 950, 10.4], [247.5, 880, 13.7], [252, 866, 12]], 0.9, 0.7),
+    ("Posterior Interosseous Artery", "CIA_BIF", "PIA_END", "Posterior Interosseous Artery, Wrist", "junction",
+     [[246, 1012, 0], [252, 1000, -9], [257.6, 950, -5.4], [268.4, 880, 0.5], [270, 845, 0], [270, 832, 1]], 0.8, 0.6),
+    ("Superficial Palmar Arch", "ULN_END", "SPA_END", "Superficial Palmar Arch, Radial End", "junction",
+     [[263, 815, 36], [266, 800, 35], [274, 793, 34], [283, 797, 34], [290, 808, 32]], 1.2, 1.0),
+    ("Deep Palmar Arch", "RAD_END", "DPA_END", "Deep Palmar Arch, Ulnar End", "junction",
+     [[285, 796, 25], [274, 797, 27], [264, 799, 26], [256, 802, 24]], 1.1, 1.0),
+]
+for sd, sg, pre in (("L", 1, "ARL"), ("R", -1, "ARR")):
+    side = [(f"{nm} ({'left' if sd == 'L' else 'right'})",
+             sa if sa == "SCA_END" else f"{sa}_{sd}", f"{ta}_{sd}", f"{tl} ({'left' if sd == 'L' else 'right'})", tt,
+             [[c[0] * sg, c[1], c[2]] for c in ct], r0, r1) for nm, sa, ta, tl, tt, ct, r0, r1 in ARM]
+    side = [(a, f"SCA_END_{sd}" if b == "SCA_END" else b, *rest) for a, b, *rest in side]
+    add_branches(side, pre, "upper_limb")
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
-                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending, abdominal, branch radii are estimates",
+                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending, abdominal, branch and arm radii are estimates",
                     "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120"]},
        "nodes": nodes, "edges": edges}
 dest = Path(__file__).parent / "data" / "aorta_centerline.json"
