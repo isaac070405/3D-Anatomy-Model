@@ -12,4 +12,4 @@ Notes:
 - Data files are CSV and carry a source ID, DOI or PMID, licence status and evidence grade (A to D) on every value.
 - `part1-organ-size/scripts/extract_model_geometry.mjs` imports `./js/anatomy-part1.js` and `./js/anatomy-part2-geom.js`. Those paths come from the research workspace. In this repo the files sit in `Anatomical 3D Model/`, so copy the script there and edit the two import paths before running it.
 - Reference values from paywalled papers are numbers only, taken from PubMed abstracts.
-- Part 2 keeps its data files in `cardiovascular/` next to the builder that uses them.
+- Part 2 keeps its data files in `anatomy-cardiovasc-network/research/`, and the builder in `anatomy-cardiovasc-network/src/` that uses them.

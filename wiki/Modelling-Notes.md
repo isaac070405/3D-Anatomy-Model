@@ -9,7 +9,7 @@
 - The male and female skin are the Blender Studio Realistic base meshes (`assets/Male_Realistic_BaseMesh.glb`, `Female_Realistic_BaseMesh.glb`, CC0). They have no skeleton, so capsule bones measured on each mesh feed the limb retarget and layered fit.
 - The menstrual cycle slider (day 1 to 28) is on the Close-ups page and changes endometrial thickness, the dominant follicle on the right ovary, the released oocyte on day 14 and the corpus luteum in the luteal phase.
 
-- The `cardiovascular/` folder holds a graph-based arterial network (nodes, edges and 4D centerlines with radii in mm) with a Blender exporter and a three.js loader. Radii cite PubMed sources where one was found and are estimates elsewhere (see `cardiovascular/README.md`). The viewer does not load it yet.
+- The `anatomy-cardiovasc-network/` folder holds a graph-based arterial network (nodes, edges and 4D centerlines with radii in mm) with a Blender exporter and a three.js loader. Radii cite PubMed sources where one was found and are estimates elsewhere (see `cardiovascular/README.md`). The viewer does not load it yet.
 
 ---
 [← Anatomy review additions](Anatomy-Review-Additions) · [Home](Home)

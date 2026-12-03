@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anatomy-cardiovasc-network"
+version = "0.1.0"
+description = "Research-sourced cardiovascular vessel graph for the 3D Anatomy Model, with figure and 3D mesh export code"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "See ../LICENSE" }
+dependencies = ["numpy", "matplotlib", "networkx", "scipy", "plotly", "trimesh"]
+
+[project.optional-dependencies]
+png = ["kaleido"]          # PNG copies of the Plotly figures; needs a Chrome or Chromium binary
+test = ["pytest"]
+
+[project.scripts]
+anatomy-cardiovasc = "anatomy_cardiovasc_network.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+anatomy_cardiovasc_network = ["data/*.json", "blender/*.py"]
