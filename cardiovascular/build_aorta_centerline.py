@@ -782,6 +782,21 @@ vein_edge("VPV02", "Splenic Vein", [[120, 1070, -48], [90, 1065, -50], [50, 1045
 vein_edge("VPV03", "Portal Vein", [[-8, 1000, -12], [-20, 1030, 0], [-32, 1055, 25], [-40, 1065, 32]],
           "PORTAL_CONFLUENCE", "PORTA_HEPATIS", "abdomen", 7.9, 8.2, vtype="portal_vein", circuit="hepatic_portal")
 
+# Portal branches: right 15.7 mm and left 13.4 mm effective diameter, 4D flow MRI, 44 healthy adults (Huang 2023, 10.1007/s00261-023-03892-3), radius = half.
+# Path lengths: right 20.96 mm and left 34.5 mm in men, silicone casts of 40 livers (PMID 30637156, doi 10.5115/acb.2018.51.4.232); the end points inside the viewer liver are hand-drawn.
+vein_node("RPV_END", "Right Portal Vein End, Right Lobe Division", "junction", "abdomen", [-60, 1070, 28])
+vein_node("LPV_END", "Left Portal Vein End, Umbilical Portion", "junction", "abdomen", [-8, 1073, 38])
+vein_edge("VPV04", "Right Portal Vein", [[-40, 1065, 32], [-50, 1068, 30], [-60, 1070, 28]],
+          "PORTA_HEPATIS", "RPV_END", "abdomen", 7.85, 7.85, vtype="portal_vein", circuit="hepatic_portal")
+vein_edge("VPV05", "Left Portal Vein", [[-40, 1065, 32], [-26, 1069, 36], [-8, 1073, 38]],
+          "PORTA_HEPATIS", "LPV_END", "abdomen", 6.7, 6.7, vtype="portal_vein", circuit="hepatic_portal")
+# Inferior mesenteric vein: radius 2.7 mm (D 5.4 +/- 0.9 mm, CT, 28 rectal cancer patients without venous invasion, PMID 31582328, doi 10.1016/j.carj.2019.06.006).
+# The viewer draws no such vein, so path, length and the join with the splenic vein are estimates.
+split_edge("VPV02", [30, 1035, -42], "IMV_JOIN", "Splenic Vein at the Inferior Mesenteric Vein", "abdomen")
+vein_node("IMV_START", "Inferior Mesenteric Vein Start, Superior Rectal Vein", "junction", "abdomen", [40, 900, 20])
+vein_edge("VPV06", "Inferior Mesenteric Vein", [[40, 900, 20], [42, 950, 10], [38, 1000, -20], [30, 1035, -42]],
+          "IMV_START", "IMV_JOIN", "abdomen", 2.7, 2.7, vtype="portal_vein", circuit="hepatic_portal")
+
 
 
 # ---- veins, stage 5: cardiac veins (viewer paths, anatomy-part1.js lines 767 to 769, mm) ----
