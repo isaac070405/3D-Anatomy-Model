@@ -151,3 +151,70 @@ Estimates: axillary, brachial and forearm trunk radii from the arm section, plus
 | Transverse cervical artery, Otolaryngol Head Neck Surg 2022, [10.1177/01945998211000432](https://doi.org/10.1177/01945998211000432), abstract only | 22 cadaver necks. D 2.5 mm (range 1.8 to 3.4), length 3.6 cm. | Consistent. |
 
 Estimates: taper ends of all four coronary arteries, thyrocervical trunk (1.9 to 1.7), inferior thyroid, suprascapular, dorsal scapular and its two small branches. The viewer's coronary tubes start at valve level, 15 mm below the ostia (15 mm above the annulus, Xu 2023), so each coronary edge begins at the ostium node and passes through the viewer's first point. Both ostium nodes sit on the aortic axis at the same point. Not modelled (no viewer path): diagonal, marginal, septal, sinoatrial, conus and posterior descending branches, and the coronary veins.
+
+### Vein sources, stage 1 (caval trunks, brachiocephalic, jugular, subclavian, axillary, azygos, renal, gonadal, iliac, femoral)
+
+Veins run in the direction of flow toward the heart (`vessel_type` "vein", `oxygenated` false). Paths are the viewer's vein splines, reversed. Right-side veins are the x mirror of the left where the viewer draws one side. Caval trunks end at the right atrium orifice nodes `RA_SVC_ORIFICE` and `RA_IVC_ORIFICE` (no chamber node exists yet).
+
+| Source | Finding | Use |
+|---|---|---|
+| Chooprasert 2023, Acta Radiol, [10.1177/02841851231181468](https://doi.org/10.1177/02841851231181468), abstract only | 1336 chest CTs. Median SVC cross-sectional area 297.2 mm2. | SVC r 9.73 mm (equivalent circle). |
+| Horoz 2022, Niger J Clin Pract, [10.4103/njcp.njcp_1801_21](https://doi.org/10.4103/njcp.njcp_1801_21), introduction only | Adult IVC normal range 1.7 to 2.1 cm. | IVC r 9.5 mm (19 mm, mid value). |
+| Jvsv 2025, [10.1016/j.jvsv.2025.102282](https://doi.org/10.1016/j.jvsv.2025.102282), abstract only | Asymptomatic adolescents and young adults. Common iliac vein D 13.1 mm right, 12.7 mm left. | Common iliac vein r 6.55 right, 6.35 left. |
+| Yau and Rajan 2012, J Vasc Access, [10.5301/jva.5000035](https://doi.org/10.5301/jva.5000035), abstract only | CT in 32 dialysis patients. Axillary vein D 8.4 mm on the side without a fistula (11.4 mm with one). | Axillary vein r 4.2 mm. |
+| Parry 2004, Can J Anaesth, [10.1007/BF03018243](https://doi.org/10.1007/BF03018243) | Right internal jugular vein D 9.2 +/- 2.2 mm supine, ultrasound, 21 volunteers. | Internal jugular r 4.6 mm. |
+| van Zandwijk 2022, J Magn Reson Imaging, [10.1002/jmri.28182](https://doi.org/10.1002/jmri.28182) | Low-field MRI, 15 volunteers. Open internal jugular vein D 6.3 mm left, 6.6 mm right at 0 degrees. | Lower bound. Method and posture change the value, so a constant 4.6 mm is kept. |
+| Clenaghan 2005, Emerg Med J, [10.1136/emj.2004.019257](https://doi.org/10.1136/emj.2004.019257) | Right internal jugular vein D 13.5 mm supine, ultrasound, 20 volunteers. | Upper bound. |
+| Plutecki 2025, Folia Morphol, [10.5603/fm.101166](https://doi.org/10.5603/fm.101166), abstract only | Meta-analysis, 40 studies. Azygos vein D 3.86 mm at its origin. | Azygos r 1.93 mm at the origin. |
+
+Estimates (no source found): brachiocephalic vein (7.0), subclavian vein (5.0), renal veins (4.0), gonadal veins (1.5 to 2.0), femoral vein (4.5), external iliac vein (5.5), internal iliac vein (3.5), azygos taper to the arch (3.0). The right iliac and the renal vein papers found gave no usable diameter in the abstract. Lengths follow the viewer paths, so the common and external iliac veins are about half the adult length, as for the iliac arteries. The azygos arch is re-routed to enter the SVC at about T4, because the viewer arch ends 25 mm above the SVC origin. Not yet modelled: hepatic, lumbar, hemiazygos, inferior mesenteric, arm and leg deep and superficial veins, head and neck veins and sinuses, portal system, cardiac veins.
+
+### Vein sources, stage 2 (arm and leg veins)
+
+Paths are the viewer's vein splines (anatomy-part1.js, anatomy-extras.js), reversed where needed so flow runs toward the heart. Superficial veins carry `depth_layer` "superficial". The viewer computes the saphenous veins from thigh and calf surface profiles at runtime, so both saphenous paths here are drawn by hand along the medial thigh and calf (estimate).
+
+| Source | Finding | Use |
+|---|---|---|
+| Jeanneret 2007, Eur J Vasc Endovasc Surg, [10.1016/j.ejvs.2007.03.018](https://doi.org/10.1016/j.ejvs.2007.03.018), abstract only | Duplex, 48 healthy volunteers, maximum diameter during Valsalva. Median common femoral vein 11.2 mm, femoral vein 6.9 mm, great saphenous vein 4.2 mm. | Common femoral r 5.6, femoral r 3.45, great saphenous r 2.1 at the saphenofemoral junction. These are upper bounds (Valsalva). |
+| van Loon 2021, Minerva Anestesiol, [10.23736/S0375-9393.21.15291-5](https://doi.org/10.23736/S0375-9393.21.15291-5), abstract only | 54 volunteers. Cephalic vein has the largest cross-section and diameter of the upper arm veins, basilic next. No diameters in the abstract. | Ranking only, so cephalic and basilic radii are estimates (basilic set larger because the viewer draws it larger). |
+
+Estimates: radial and ulnar veins (1.2), brachial veins (2.0), cephalic (1.8 to 2.5), basilic (2.0 to 3.0), median cubital (1.5), median antebrachial (1.2), dorsal network (1.2), popliteal (3.5), tibial veins (1.5 to 2.5), small saphenous (1.5 to 2.5), great saphenous taper below the junction (1.6). Not modelled: perforating veins, profunda femoris vein, and the digital and metacarpal veins.
+
+### Vein sources, stage 3 (head and neck veins and dural sinuses)
+
+Paths are the viewer's vein splines (anatomy-part1.js, anatomy-part2.js), reversed where needed so flow runs toward the heart. The dural sinuses drain to the jugular bulb nodes, which are the upper ends of the internal jugular veins. The face veins, external jugular and superficial temporal veins carry `depth_layer` "superficial".
+
+| Source | Finding | Use |
+|---|---|---|
+| Chen 1999, Lancet, [10.1016/S0140-6736(99)80013-0](https://doi.org/10.1016/S0140-6736(99)80013-0), abstract only | Colour Doppler. Superior ophthalmic vein D 2.6 +/- 0.4 mm in 13 healthy controls. | Superior ophthalmic vein r 1.3 mm. |
+| Nabavizadeh 2018, AJNR, [10.3174/ajnr.A5699](https://doi.org/10.3174/ajnr.A5699), abstract only | CT. Superior ophthalmic vein above 2.5 mm counts as dilated, and the control group matches extubated patients. | Consistent with 2.6 mm. |
+| Abeysekara 2008, ANZ J Surg, [10.1111/j.1445-2197.2007.04399.x](https://doi.org/10.1111/j.1445-2197.2007.04399.x), abstract only | 18 harvested common facial veins. Mean diameter 5 mm after distension with heparinised saline, length 4 to 6 cm. | Common facial vein r 2.5 mm. This is an upper bound because of the distension. |
+
+Estimates: all sinuses (superior sagittal 3.0, straight 2.0, transverse and sigmoid 3.0, inferior petrosal 1.5), inferior ophthalmic vein (0.9), supraorbital, supratrochlear and angular veins (0.8 to 1.1), facial vein (1.3 to 1.5), lingual vein (0.9), superficial temporal vein (1.0), retromandibular vein and its anterior division (2.0, 1.5), external jugular vein (2.0), deep facial vein (0.8), maxillary vein (1.1), inferior alveolar vein (0.5). No paper with a usable human diameter was found for these. The external jugular vein ends on the subclavian vein 14 mm from the viewer's end point so that it joins the vein. The inferior petrosal sinus has no viewer path and is drawn from the cavernous sinus to the jugular bulb. The ten pterygoid plexus loops are one node and the cavernous sinus is one node. Not modelled: cerebral, cerebellar and emissary veins, vertebral and occipital veins, thyroid veins, the internal jugular's lower tributaries, the superior and inferior sagittal tributaries, and the sphenoparietal, petrosal and occipital sinuses other than the inferior petrosal.
+
+### Vein sources, stage 4 (portal system)
+
+Paths are the viewer's portal vein splines (anatomy-part1.js). Edges use `vessel_type` "portal_vein" and `circuit` "hepatic_portal", and all three drain to the porta hepatis node. The viewer draws no inferior mesenteric vein, left or right portal branches, or hepatic veins, so none is modelled.
+
+| Source | Finding | Use |
+|---|---|---|
+| Huang 2023, Abdom Radiol, [10.1007/s00261-023-03892-3](https://doi.org/10.1007/s00261-023-03892-3), PMC full text | 4D flow MRI, 44 healthy fasting adults, effective diameter. Splenic vein 11.9 mm (hilum) and 11.8 mm (confluence), superior mesenteric vein 13.7 mm, portal vein 15.8 mm (confluence) and 16.4 mm (near the bifurcation). Right portal vein 15.7 mm, left 13.4 mm. | Splenic vein r 5.95 to 5.9, SMV r 6.85, portal vein r 7.9 to 8.2. |
+| Stamm 2016, Abdom Radiol, [10.1007/s00261-016-0785-9](https://doi.org/10.1007/s00261-016-0785-9), abstract only | CT, 191 healthy adults. Main portal vein 15.5 +/- 1.9 mm, above the old 13 mm limit. | Consistent with the MRI value. |
+
+All three radii are sourced, so this system has no estimates. The splenic vein is 204 mm in the model, which is about the adult length range, and the portal vein is 87 mm.
+
+### Vein sources, stage 5 (cardiac veins)
+
+Paths are the viewer's cardiac vein splines (anatomy-part1.js). The great cardiac vein runs from the apex to the coronary sinus start, the middle cardiac vein joins the coronary sinus, and the coronary sinus ends at the right atrium coronary sinus orifice node `RA_CS_ORIFICE`.
+
+| Source | Finding | Use |
+|---|---|---|
+| Malago 2012, Eur J Radiol, [10.1016/j.ejrad.2012.03.007](https://doi.org/10.1016/j.ejrad.2012.03.007), abstract only | 64-slice CT angiography, 301 patients. Coronary sinus mean D 8.7 mm without heart failure (276 patients), 9.93 mm with heart failure. | Coronary sinus r 4.35 mm. |
+| Kulkarni 2022, Cureus, [10.7759/cureus.23460](https://doi.org/10.7759/cureus.23460), PMC abstract | 52 fixed adult hearts. Great cardiac vein mean length 67.77 mm, width 2.76 mm. | Great cardiac vein r 1.38 mm. |
+| Ichikawa 2020, Jpn J Radiol, [10.1007/s11604-020-01013-4](https://doi.org/10.1007/s11604-020-01013-4), abstract only | CT, 120 adults with normal venae cavae. Coronary sinus D 6.8 mm. | Lower value than 8.7 mm. Method and population differ, so 8.7 mm is kept. |
+
+Estimate: middle cardiac vein r 1.2 mm. The radius steps from 1.38 to 4.35 mm at the coronary sinus start because the two sources use different methods (fixed hearts against CT). The viewer's great cardiac vein is 229 mm long against the cadaver mean of 68 mm, the same mismatch as the viewer's left anterior descending and circumflex arteries. Not modelled: anterior, posterior and left marginal cardiac veins, the small cardiac vein, Thebesian veins and the oblique vein of the left atrium, because the viewer draws no path for them.
+
+## Venous summary
+
+The vein graph holds 125 edges (about 15,700 mm) from five stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system and coronary sinus. All other vein radii are labelled estimates. Not modelled: hepatic, lumbar, hemiazygos and inferior mesenteric veins, the cerebral veins, the right and left portal branches, and the minor cardiac veins.

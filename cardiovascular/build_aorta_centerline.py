@@ -495,10 +495,307 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
                   (f"Dorsal Scapular Branch 2 ({sdn})", N_("DSA_B2"), N_("DSA_B2_END"), lab("Dorsal Scapular Branch 2 End"), "junction", M_([Wv(0.025, -0.05, -0.008), Wv(0.04, -0.06, -0.008)]), 0.6, 0.5)], f"TD{sx}", "head_neck")
 
 
+
+# ---- veins, stage 1: caval trunks, brachiocephalic, jugular, subclavian, axillary, azygos, renal, gonadal, iliac and femoral veins ----
+# Paths are the viewer's vein splines (anatomy-part1.js, anatomy-part2.js, anatomy-extras.js; metres x1000 = mm), reversed so every edge runs toward the heart.
+# Patient right is x negative. Sourced radii (diameter / 2):
+#   SVC: median cross-sectional area 297.2 mm2, 1336 chest CTs (10.1177/02841851231181468), equivalent radius 9.73 mm.
+#   IVC: adult normal 17 to 21 mm (10.4103/njcp.njcp_1801_21, introduction), mid value 19 mm.
+#   Common iliac vein: right 13.1 mm, left 12.7 mm, 10.1016/j.jvsv.2025.102282 (adolescents and young adults, MR venography).
+#   Axillary vein: 8.4 mm, CT, arm without fistula (10.5301/jva.5000035).
+#   Internal jugular vein: 9.2 mm supine neutral, ultrasound (10.1007/BF03018243). Other series give 6.3 mm open at 0 degrees on low-field MRI (10.1002/jmri.28182) and 13.5 mm (10.1136/emj.2004.019257).
+#   Azygos vein at its origin: 3.86 mm, meta-analysis of 40 studies (10.5603/fm.101166).
+# Every other vein radius here is an estimate. Lengths follow the viewer paths, so they differ from adult dissection values.
+def vein_edge(eid, name, pts, src, tgt, region, r0, r1, vtype="vein", circuit="systemic", layer="deep_visceral"):
+    pts = [list(map(float, q)) for q in pts]
+    d = centripetal_catmull_rom(np.array(pts, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    ss = np.linspace(0.0, a[-1], 10)
+    cl = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * t / a[-1])] for t in ss]
+    cl[0][:3], cl[-1][:3] = pos_of[src], pos_of[tgt]
+    ln = sum(np.linalg.norm(np.array(cl[j][:3]) - np.array(cl[j - 1][:3])) for j in range(1, len(cl)))
+    edges.append({"id": eid, "source": src, "target": tgt, "vessel_name": name, "circuit": circuit, "vessel_type": vtype,
+                  "depth_layer": layer, "length_mm": r2(ln), "radius_mm": r2((r0 + r1) / 2), "oxygenated": False, "centerline": cl})
+
+
+def vein_node(nid, label, ntype, region, pos):
+    if nid not in pos_of:
+        pos_of[nid] = [r2(c) for c in pos]
+        nodes.append({"id": nid, "label": label, "type": ntype, "region": region, "pos": pos_of[nid]})
+
+
+def vein_chain(ctrl, cuts, ids, labels, types, segs, prefix, region):
+    """Cut one spline into consecutive vein edges. cuts: arc positions (mm) of interior nodes. segs: (name, r0, r1) per edge."""
+    d = centripetal_catmull_rom(np.array(ctrl, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    marks = [0.0] + list(cuts) + [a[-1]]
+    for k, nid in enumerate(ids):
+        vein_node(nid, labels[nid], types[nid], region, [np.interp(marks[k], a, d[:, c]) for c in range(3)])
+    for k, (name, r0, r1) in enumerate(segs, start=1):
+        ss = np.linspace(marks[k - 1], marks[k], 8)
+        pts = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * (t - ss[0]) / (ss[-1] - ss[0]))] for t in ss]
+        pts[0][:3], pts[-1][:3] = pos_of[ids[k - 1]], pos_of[ids[k]]
+        ln = sum(np.linalg.norm(np.array(pts[j][:3]) - np.array(pts[j - 1][:3])) for j in range(1, len(pts)))
+        edges.append({"id": f"{prefix}{k:02d}", "source": ids[k - 1], "target": ids[k], "vessel_name": name, "circuit": "systemic",
+                      "vessel_type": "vein", "depth_layer": "deep_visceral", "length_mm": r2(ln), "radius_mm": r2((r0 + r1) / 2),
+                      "oxygenated": False, "centerline": pts})
+
+
+def arc_at_y(ctrl, y):
+    d = centripetal_catmull_rom(np.array(ctrl, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    return float(a[int(np.argmin(np.abs(d[:, 1] - y)))])
+
+
+# inferior vena cava: confluence of the common iliac veins up to the right atrium (viewer path anatomy-part1.js, midline to right of midline)
+IVC = [[0, 900, -22], [-12, 1000, -30], [-22, 1100, -26], [-26, 1140, -10], [-25, 1170, 12], [-22, 1215, 30], [-20, 1238, 40]]
+ivc_ids = ["IVC_CONFLUENCE", "IVC_RENAL", "IVC_HEPATIC", "RA_IVC_ORIFICE"]
+ivc_lab = {"IVC_CONFLUENCE": "IVC Confluence of the Common Iliac Veins (L5)", "IVC_RENAL": "IVC at the Renal Veins (L1)",
+           "IVC_HEPATIC": "IVC at the Hepatic Veins", "RA_IVC_ORIFICE": "Right Atrium, IVC Orifice"}
+ivc_typ = {"IVC_CONFLUENCE": "bifurcation", "IVC_RENAL": "bifurcation", "IVC_HEPATIC": "bifurcation", "RA_IVC_ORIFICE": "junction"}
+vein_chain(IVC, [arc_at_y(IVC, 1058), arc_at_y(IVC, 1180)], ivc_ids, ivc_lab, ivc_typ,
+           [("Infrarenal Inferior Vena Cava", 9.5, 9.5), ("Renal Segment of the Inferior Vena Cava", 9.5, 9.5),
+            ("Intrahepatic Inferior Vena Cava", 9.5, 9.5)], "VCA", "abdomen")
+# note: the hepatic segment edge VCA03 ends at the right atrium orifice
+
+# superior vena cava: confluence of the brachiocephalic veins to the right atrium
+vein_node("SVC_ORIGIN", "SVC Origin, Confluence of the Brachiocephalic Veins", "bifurcation", "thorax", [-24, 1405, 30])
+vein_node("RA_SVC_ORIFICE", "Right Atrium, SVC Orifice", "junction", "thorax", [-26, 1295, 44])
+vein_edge("VSV01", "Superior Vena Cava", [[-24, 1405, 30], [-26, 1370, 36], [-27, 1330, 40], [-26, 1295, 44]],
+          "SVC_ORIGIN", "RA_SVC_ORIFICE", "thorax", 9.73, 9.73)
+
+# azygos vein: viewer path with the arch re-routed to enter the superior vena cava at about T4 (the viewer arch ends 25 mm above the SVC origin); joins by splitting the SVC
+split_edge("VSV01", [-27, 1340, 38], "AZYGOS_JOIN", "SVC at the Azygos Arch", "thorax")
+vein_node("AZYGOS_ORIGIN", "Azygos Vein Origin (right ascending lumbar and subcostal veins)", "junction", "abdomen", [-18, 990, -40])
+vein_edge("VAZ01", "Azygos Vein", [[-18, 990, -40], [-20, 1100, -45], [-20, 1250, -45], [-20, 1360, -35], [-24, 1372, -8], [-26, 1343, 30]],
+          "AZYGOS_ORIGIN", "AZYGOS_JOIN", "thorax", 1.93, 3.0)
+
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    M = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    sfx = lambda t: f"{t}_{sx}"
+    # confluence of the internal jugular and subclavian veins (viewer origin of both: (+-32, 1430, 16 to 18))
+    conf = sfx("BCV_ORIGIN")
+    vein_node(conf, f"Brachiocephalic Vein Origin, Jugulosubclavian Confluence ({sdn})", "bifurcation", "thorax", [32 * sg, 1430, 16])
+    if sg == 1:   # left brachiocephalic vein crosses to the right, anterior to the arch branches
+        bcv = [[32, 1430, 16], [30, 1422, 26], [10, 1414, 34], [-12, 1410, 34], [-24, 1405, 30]]
+    else:
+        bcv = [[-32, 1430, 18], [-28, 1410, 26], [-24, 1400, 30]]
+    vein_edge(f"VBC{sx}1", f"Brachiocephalic Vein ({sdn})", bcv, conf, "SVC_ORIGIN", "thorax", 7.0, 7.0)
+    # internal jugular vein: jugular bulb at the skull base to the confluence
+    vein_node(sfx("IJV_BULB"), f"Jugular Bulb, Internal Jugular Vein Start ({sdn})", "junction", "head_neck", [26 * sg, 1565, -22])
+    vein_edge(f"VIJ{sx}1", f"Internal Jugular Vein ({sdn})", M([[26, 1565, -22], [30, 1545, -10], [38, 1500, 6], [32, 1430, 16]]),
+              sfx("IJV_BULB"), conf, "head_neck", 4.6, 4.6)
+    # subclavian vein: first rib to the confluence; axillary vein beyond it
+    vein_node(sfx("SCV_START"), f"Subclavian Vein Start at the First Rib ({sdn})", "junction", "thorax", [150 * sg, 1394, 20])
+    vein_edge(f"VSC{sx}1", f"Subclavian Vein ({sdn})", M([[150, 1394, 20], [110, 1400, 20], [70, 1412, 26], [32, 1430, 16]]),
+              sfx("SCV_START"), conf, "thorax", 5.0, 5.0)
+    vein_node(sfx("AXV_DIST"), f"Axillary Vein, Distal End ({sdn})", "junction", "upper_limb", [194 * sg, 1310, 16])
+    vein_edge(f"VAX{sx}1", f"Axillary Vein ({sdn})", M([[194, 1310, 16], [178, 1345, 30], [166, 1372, 32], [158, 1388, 30], [150, 1394, 20]]),
+              sfx("AXV_DIST"), sfx("SCV_START"), "upper_limb", 4.2, 4.2)
+    # renal vein: kidney hilum to the IVC, anterior to the renal artery (left vein crosses anterior to the aorta)
+    vein_node(sfx("RENAL_VEIN_HILUM"), f"Renal Vein Hilum ({sdn})", "junction", "abdomen", [53.6 * sg, 1062 if sg == 1 else 1054, -42])
+    rv = [[53.6, 1062, -42], [34, 1062, -26], [12, 1062, -20], [-16, 1060, -26]] if sg == 1 else [[-53.6, 1054, -42], [-36, 1056, -34], [-18, 1058, -30]]
+    vein_edge(f"VRN{sx}1", f"Renal Vein ({sdn})", rv, sfx("RENAL_VEIN_HILUM"), "IVC_RENAL", "abdomen", 4.0, 4.0)
+    # gonadal (testicular) vein: viewer path, drains to the IVC on the right and to the left renal vein on the left
+    vein_node(sfx("GV_ORIGIN"), f"Gonadal Vein Origin, Pampiniform End ({sdn})", "junction", "abdomen", [56 * sg, 859, 64])
+    if sg == 1:
+        split_edge("VRNL1", [36, 1050, -26], "GONADAL_JOIN_L", "Left Renal Vein at the Gonadal Vein", "abdomen")
+        gv_end, gv_tail = "GONADAL_JOIN_L", [[36, 1000, -28], [36, 1046, -26]]
+    else:
+        split_edge("VCA01", [-22, 1020, -22], "GONADAL_JOIN_R", "IVC at the Right Gonadal Vein", "abdomen")
+        gv_end, gv_tail = "GONADAL_JOIN_R", [[-30, 990, -26], [-22, 1020, -22]]
+    vein_edge(f"VGO{sx}1", f"Gonadal Vein ({sdn})",
+              [[56 * sg, 859, 64], [64 * sg, 871, 44], [60 * sg, 900, 10], [52 * sg, 950, -21]] + gv_tail[:-1] + [pos_of[gv_end]],
+              sfx("GV_ORIGIN"), gv_end, "abdomen", 1.5, 2.0)
+    # iliac and femoral veins: viewer femoral vein path (right as drawn, left mirrored), reversed toward the IVC
+    fem = [[0, 900, -25], [-30, 872, -26], [-74, 800, 8], [-74, 700, 10], [-70, 620, -4], [-74, 580, -22]]
+    ctrl = [[-c[0] * sg, c[1], c[2]] for c in reversed(fem)]          # right path x is negative, so -c[0]*sg gives patient-left positive
+    ids = [sfx("FV_ADDUCTOR"), sfx("FV_INGUINAL"), sfx("ILIAC_VEIN_BIF"), "IVC_CONFLUENCE"]
+    lab = {ids[0]: f"Femoral Vein at the Adductor Hiatus ({sdn})", ids[1]: f"Femoral Vein at the Inguinal Ligament ({sdn})",
+           ids[2]: f"Internal and External Iliac Vein Junction ({sdn})", "IVC_CONFLUENCE": ivc_lab["IVC_CONFLUENCE"]}
+    typ = {ids[0]: "junction", ids[1]: "junction", ids[2]: "bifurcation", "IVC_CONFLUENCE": "bifurcation"}
+    crc = 6.55 if sg == -1 else 6.35
+    vein_chain(ctrl, [arc_at_y(ctrl, 850), arc_at_y(ctrl, 880)], ids, lab, typ,
+               [(f"Femoral Vein ({sdn})", 4.5, 4.5), (f"External Iliac Vein ({sdn})", 5.5, 5.5), (f"Common Iliac Vein ({sdn})", crc, crc)],
+               f"VLG{sx}", "lower_limb")
+    b = pos_of[ids[2]]
+    internal = [[b[0] + 14 * sg, b[1] - 20, b[2] - 24], [b[0] + 22 * sg, b[1] - 45, b[2] - 40], [b[0] + 26 * sg, b[1] - 68, b[2] - 54]]
+    vein_node(sfx("IIV_END"), f"Internal Iliac Vein, Pelvic End ({sdn})", "junction", "pelvis", internal[-1])
+    vein_edge(f"VII{sx}1", f"Internal Iliac Vein ({sdn})", list(reversed([b] + internal)), sfx("IIV_END"), ids[2], "pelvis", 3.5, 3.5)
+
+
+
+# ---- veins, stage 2: arm and leg veins (viewer paths, anatomy-part1.js and anatomy-extras.js, left side in mm, right side mirrored in x) ----
+# Sourced radii (healthy veins, duplex, maximum diameter during a Valsalva manoeuvre, so upper bounds): common femoral vein 11.2 mm, femoral vein 6.9 mm,
+# great saphenous vein 4.2 mm (Jeanneret 2007, 10.1016/j.ejvs.2007.03.018). All other arm and leg vein radii are estimates.
+# The viewer draws no great or small saphenous path (its surface profile is computed at runtime), so both are drawn here along the medial thigh and calf.
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    M = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    sfx = lambda t: f"{t}_{sx}"
+    # deep arm veins: radial and ulnar comitantes join at the cubital fossa, then two brachial veins reach the distal axillary vein
+    vein_node(sfx("CVJ"), f"Deep Veins Junction, Cubital Fossa ({sdn})", "bifurcation", "upper_limb", [237 * sg, 1056, 27])
+    vein_node(sfx("RADV_START"), f"Radial Veins, Wrist End ({sdn})", "junction", "upper_limb", [289 * sg, 850, 27])
+    vein_node(sfx("ULNV_START"), f"Ulnar Veins, Wrist End ({sdn})", "junction", "upper_limb", [258 * sg, 848, 37])
+    vein_edge(f"VRV{sx}1", f"Radial Veins ({sdn})", M([[289, 850, 27], [283, 862, 28], [278, 890, 25], [261, 930, 22], [254, 980, 21], [248, 1020, 23], [237, 1056, 27]]),
+              sfx("RADV_START"), sfx("CVJ"), "upper_limb", 1.2, 1.2)
+    vein_edge(f"VUV{sx}1", f"Ulnar Veins ({sdn})", M([[258, 848, 37], [252, 866, 23], [244, 900, 17], [236, 950, 15], [230, 1000, 15], [230, 1035, 19], [237, 1056, 27]]),
+              sfx("ULNV_START"), sfx("CVJ"), "upper_limb", 1.2, 1.2)
+    vein_edge(f"VBR{sx}1", f"Brachial Vein, Medial ({sdn})", M([[237, 1056, 27], [226, 1090, 25], [218, 1140, 24], [208, 1200, 24], [204, 1260, 21], [194, 1310, 16]]),
+              sfx("CVJ"), sfx("AXV_DIST"), "upper_limb", 2.0, 2.0)
+    vein_edge(f"VBR{sx}2", f"Brachial Vein, Lateral ({sdn})", M([[237, 1056, 27], [238, 1090, 22], [230, 1140, 21], [220, 1200, 21], [219, 1260, 21], [213, 1280, 30], [199, 1300, 30], [194, 1310, 16]]),
+              sfx("CVJ"), sfx("AXV_DIST"), "upper_limb", 2.0, 2.0)
+    # superficial arm veins
+    vein_node(sfx("CEPH_START"), f"Cephalic Vein Start, Dorsal Hand ({sdn})", "junction", "upper_limb", [296 * sg, 800, 0])
+    vein_node(sfx("BAS_START"), f"Basilic Vein Start, Dorsal Hand ({sdn})", "junction", "upper_limb", [250 * sg, 800, 0])
+    vein_node(sfx("MAV_START"), f"Median Antebrachial Vein Start ({sdn})", "junction", "upper_limb", [270 * sg, 850, 35])
+    split_edge(f"VAX{sx}1", [158 * sg, 1388, 30], sfx("CEPH_JOIN"), f"Axillary Vein at the Cephalic Vein ({sdn})", "upper_limb")
+    vein_edge(f"VCE{sx}1", f"Cephalic Vein ({sdn})", M([[296, 800, 0], [296, 820, 6], [290, 860, 20], [282, 920, 30], [270, 980, 35], [262, 1030, 35], [256, 1080, 35],
+                                                          [248, 1140, 35], [240, 1200, 40], [228, 1270, 45], [205, 1340, 50], [185, 1385, 45], [170, 1398, 32], [158, 1388, 30]]),
+              sfx("CEPH_START"), sfx("CEPH_JOIN"), "upper_limb", 1.8, 2.5, layer="superficial")
+    vein_edge(f"VBA{sx}1", f"Basilic Vein ({sdn})", M([[250, 800, 0], [248, 830, 0], [238, 900, 12], [232, 960, 20], [226, 1020, 20], [218, 1080, 18], [210, 1130, 18],
+                                                         [204, 1180, 14], [197, 1240, 16], [192, 1290, 18], [194, 1310, 16]]),
+              sfx("BAS_START"), sfx("AXV_DIST"), "upper_limb", 2.0, 3.0, layer="superficial")
+    split_edge(f"VCE{sx}1", [262 * sg, 1030, 35], sfx("CEPH_MCV"), f"Cephalic Vein at the Median Cubital Vein ({sdn})", "upper_limb")
+    split_edge(f"VBA{sx}1", [218 * sg, 1080, 18], sfx("BAS_MCV"), f"Basilic Vein at the Median Cubital Vein ({sdn})", "upper_limb")
+    vein_edge(f"VMC{sx}1", f"Median Cubital Vein ({sdn})", M([[262, 1030, 35], [250, 1050, 35], [236, 1070, 30], [218, 1080, 18]]),
+              sfx("CEPH_MCV"), sfx("BAS_MCV"), "upper_limb", 1.5, 1.5, layer="superficial")
+    split_edge(f"VMC{sx}1", [250 * sg, 1050, 35], sfx("MCV_JOIN"), f"Median Cubital Vein at the Median Antebrachial Vein ({sdn})", "upper_limb")
+    vein_edge(f"VMA{sx}1", f"Median Antebrachial Vein ({sdn})", M([[270, 850, 35], [262, 910, 40], [254, 970, 40], [246, 1030, 38], [250, 1050, 35]]),
+              sfx("MAV_START"), sfx("MCV_JOIN"), "upper_limb", 1.2, 1.2, layer="superficial")
+    vein_edge(f"VDN{sx}1", f"Dorsal Venous Network of the Hand ({sdn})", M([[250, 800, 0], [260, 786, -4], [272, 782, -4], [285, 786, -4], [296, 800, 0]]),
+              sfx("BAS_START"), sfx("CEPH_START"), "upper_limb", 1.2, 1.2, layer="superficial")
+
+    # leg: popliteal and tibial veins (anatomy-extras.js), flow reversed toward the adductor hiatus
+    vein_node(sfx("POPV_START"), f"Popliteal Vein Start, Tibial Confluence ({sdn})", "bifurcation", "lower_limb", [103 * sg, 390, -40])
+    vein_node(sfx("PTV_ANKLE"), f"Posterior Tibial Veins, Ankle End ({sdn})", "junction", "lower_limb", [92 * sg, 62, -34])
+    vein_node(sfx("ATV_ANKLE"), f"Anterior Tibial Veins, Ankle End ({sdn})", "junction", "lower_limb", [110 * sg, 75, 36])
+    vein_edge(f"VPO{sx}1", f"Popliteal Vein ({sdn})", M([[103, 390, -40], [103, 420, -50], [101, 460, -56], [98, 500, -50], [88, 540, -40], [74, 580, -22]]),
+              sfx("POPV_START"), sfx("FV_ADDUCTOR"), "lower_limb", 3.5, 3.5)
+    vein_edge(f"VPT{sx}1", f"Posterior Tibial Veins ({sdn})", M([[92, 62, -34], [91, 85, -34], [92, 130, -40], [94, 200, -42], [98, 280, -40], [102, 340, -36], [103, 390, -40]]),
+              sfx("PTV_ANKLE"), sfx("POPV_START"), "lower_limb", 1.5, 2.5)
+    vein_edge(f"VAT{sx}1", f"Anterior Tibial Veins ({sdn})", M([[110, 75, 36], [114, 100, 26], [118, 200, 20], [121, 300, 12], [121, 360, 6], [115.5, 392, -8], [112, 395, -22], [103, 390, -40]]),
+              sfx("ATV_ANKLE"), sfx("POPV_START"), "lower_limb", 1.5, 2.5)
+    # small saphenous vein: lateral malleolus, back of the calf, joins the popliteal vein
+    split_edge(f"VPO{sx}1", [101 * sg, 460, -56], sfx("SPJ"), f"Saphenopopliteal Junction ({sdn})", "lower_limb")
+    vein_node(sfx("SSV_START"), f"Small Saphenous Vein Start, Lateral Malleolus ({sdn})", "junction", "lower_limb", [116 * sg, 62, -34])
+    vein_edge(f"VSS{sx}1", f"Small Saphenous Vein ({sdn})", M([[116, 62, -34], [112, 160, -52], [108, 280, -58], [106, 380, -62], [103, 450, -56]]),
+              sfx("SSV_START"), sfx("SPJ"), "lower_limb", 1.5, 2.5, layer="superficial")
+    # great saphenous vein: medial malleolus, medial calf and thigh, joins the femoral vein just below the inguinal ligament
+    fi = pos_of[sfx("FV_INGUINAL")]
+    split_edge(f"VLG{sx}01", [fi[0], fi[1] - 12, fi[2]], sfx("SFJ"), f"Saphenofemoral Junction ({sdn})", "lower_limb")
+    vein_node(sfx("GSV_START"), f"Great Saphenous Vein Start, Medial Malleolus ({sdn})", "junction", "lower_limb", [78 * sg, 65, -6])
+    vein_edge(f"VGS{sx}1", f"Great Saphenous Vein ({sdn})",
+              M([[78, 65, -6], [78, 150, -10], [80, 300, -12], [84, 420, -22], [76, 500, -32], [66, 590, -14], [52, 700, 0], [46, 800, 4]]) + [pos_of[sfx("SFJ")]],
+              sfx("GSV_START"), sfx("SFJ"), "lower_limb", 1.6, 2.1, layer="superficial")
+    # femoral vein radii: femoral vein below the junction, common femoral vein above it
+    for eid, rr, nm in ((f"VLG{sx}01A", 3.45, f"Femoral Vein ({sdn})"), (f"VLG{sx}01B", 5.6, f"Common Femoral Vein ({sdn})")):
+        e = next(q for q in edges if q["id"] == eid)
+        for q in e["centerline"]:
+            q[3] = rr
+        e["radius_mm"], e["vessel_name"] = rr, nm
+
+
+
+# ---- veins, stage 3: head and neck veins and dural sinuses (viewer paths, anatomy-part1.js lines 899 to 921 and anatomy-part2.js lines 832 to 847; left side in mm, right mirrored) ----
+# Sourced radii: superior ophthalmic vein 2.6 +/- 0.4 mm in healthy controls (colour Doppler, 10.1016/S0140-6736(99)80013-0);
+# common facial vein mean 5 mm after distension (17 harvested veins, 10.1111/j.1445-2197.2007.04399.x, an upper bound).
+# Every other head and neck vein radius is an estimate. The ten small pterygoid plexus loops are one node. The cavernous sinus is one node.
+# The viewer draws no petrosal sinus, so the inferior petrosal sinus is drawn from the cavernous sinus to the jugular bulb (estimate).
+# The external jugular vein ends on the subclavian vein 14 mm from the viewer's end point so that it joins the vein.
+vein_node("SSS_START", "Superior Sagittal Sinus Start", "junction", "head_neck", [0, 1712, 74])
+vein_node("SINUS_CONFLUENCE", "Confluence of the Sinuses", "bifurcation", "head_neck", [0, 1676, -86])
+vein_node("STRAIGHT_START", "Straight Sinus Start, Great Cerebral Vein", "junction", "head_neck", [0, 1655, -30])
+vein_edge("VHSSS1", "Superior Sagittal Sinus", [[0, 1712, 74], [0, 1716, 40], [0, 1716, 0], [0, 1712, -40], [0, 1700, -70], [0, 1676, -86]],
+          "SSS_START", "SINUS_CONFLUENCE", "head_neck", 3.0, 3.0)
+vein_edge("VHSTR1", "Straight Sinus", [[0, 1655, -30], [0, 1664, -60], [0, 1676, -86]], "STRAIGHT_START", "SINUS_CONFLUENCE", "head_neck", 2.0, 2.0)
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    M = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    sfx = lambda t: f"{t}_{sx}"
+    bulb = sfx("IJV_BULB")
+    # dural sinuses to the jugular bulb
+    vein_node(sfx("TS_SIG"), f"Transverse and Sigmoid Sinus Junction ({sdn})", "junction", "head_neck", [40 * sg, 1625, -78])
+    vein_edge(f"VHTS{sx}1", f"Transverse Sinus ({sdn})", M([[0, 1676, -86], [20, 1646, -88], [40, 1625, -78]]), "SINUS_CONFLUENCE", sfx("TS_SIG"), "head_neck", 3.0, 3.0)
+    vein_edge(f"VHSG{sx}1", f"Sigmoid Sinus ({sdn})", M([[40, 1625, -78], [46, 1595, -50], [36, 1570, -30], [26, 1565, -22]]), sfx("TS_SIG"), bulb, "head_neck", 3.0, 3.0)
+    # orbit and cavernous sinus
+    vein_node(sfx("CAV"), f"Cavernous Sinus ({sdn})", "bifurcation", "head_neck", [10.5 * sg, 1603, 20])
+    vein_node(sfx("NASOFRONTAL"), f"Nasofrontal Vein Junction ({sdn})", "bifurcation", "head_neck", [13 * sg, 1641, 85])
+    vein_node(sfx("SOV_START"), f"Supraorbital Vein Start ({sdn})", "junction", "head_neck", [30 * sg, 1665, 87])
+    vein_node(sfx("STV_START"), f"Supratrochlear Vein Start ({sdn})", "junction", "head_neck", [11 * sg, 1678, 89])
+    vein_node(sfx("IOV_START"), f"Inferior Ophthalmic Vein Start ({sdn})", "junction", "head_neck", [30 * sg, 1627, 76])
+    vein_edge(f"VHOS{sx}1", f"Superior Ophthalmic Vein ({sdn})", M([[13, 1641, 85], [22, 1649, 72], [28, 1646, 56], [20, 1625, 40], [12, 1607, 22]]), sfx("NASOFRONTAL"), sfx("CAV"), "head_neck", 1.3, 1.3)
+    vein_edge(f"VHOI{sx}1", f"Inferior Ophthalmic Vein ({sdn})", M([[30, 1627, 76], [28, 1626, 58], [22, 1614, 40], [12, 1605, 22]]), sfx("IOV_START"), sfx("CAV"), "head_neck", 0.9, 0.9)
+    vein_edge(f"VHIP{sx}1", f"Inferior Petrosal Sinus ({sdn})", M([[10.5, 1603, 20], [16, 1588, 2], [22, 1572, -12], [26, 1565, -22]]), sfx("CAV"), bulb, "head_neck", 1.5, 1.5)
+    # face: supraorbital, supratrochlear, angular, facial, common facial veins to the internal jugular vein
+    vein_node(sfx("ANG_END"), f"Angular Vein End, Facial Vein Start ({sdn})", "junction", "head_neck", [20 * sg, 1600, 84])
+    vein_node(sfx("FACIAL_END"), f"Facial Vein End, Common Facial Vein Start ({sdn})", "bifurcation", "head_neck", [42 * sg, 1525, 16])
+    vein_edge(f"VHSO{sx}1", f"Supraorbital Vein ({sdn})", M([[30, 1665, 87], [20, 1652, 87], [13, 1641, 85]]), sfx("SOV_START"), sfx("NASOFRONTAL"), "head_neck", 0.8, 0.8, layer="superficial")
+    vein_edge(f"VHSR{sx}1", f"Supratrochlear Vein ({sdn})", M([[11, 1678, 89], [12, 1660, 88], [13, 1641, 85]]), sfx("STV_START"), sfx("NASOFRONTAL"), "head_neck", 0.8, 0.8, layer="superficial")
+    vein_edge(f"VHAN{sx}1", f"Angular Vein ({sdn})", M([[13, 1641, 85], [16, 1620, 85], [20, 1600, 84]]), sfx("NASOFRONTAL"), sfx("ANG_END"), "head_neck", 1.1, 1.1, layer="superficial")
+    vein_edge(f"VHFA{sx}1", f"Facial Vein ({sdn})", M([[20, 1600, 84], [30, 1575, 76], [50, 1550, 54], [55, 1538, 46], [47, 1528, 30], [42, 1525, 16]]), sfx("ANG_END"), sfx("FACIAL_END"), "head_neck", 1.3, 1.5, layer="superficial")
+    split_edge(f"VIJ{sx}1", [37 * sg, 1508, 6], sfx("CFV_JOIN"), f"Internal Jugular Vein at the Common Facial Vein ({sdn})", "head_neck")
+    vein_edge(f"VHCF{sx}1", f"Common Facial Vein ({sdn})", M([[42, 1525, 16], [39, 1515, 10], [37, 1508, 6]]), sfx("FACIAL_END"), sfx("CFV_JOIN"), "head_neck", 2.5, 2.5, layer="superficial")
+    # lingual vein joins the common facial vein
+    split_edge(f"VHCF{sx}1", [38 * sg, 1518, 12], sfx("LING_JOIN"), f"Common Facial Vein at the Lingual Vein ({sdn})", "head_neck")
+    vein_node(sfx("LING_START"), f"Lingual Vein Start ({sdn})", "junction", "head_neck", [12 * sg, 1550, 50])
+    vein_edge(f"VHLI{sx}1", f"Lingual Vein ({sdn})", M([[12, 1550, 50], [22, 1534, 31], [36, 1522, 12]]), sfx("LING_START"), sfx("LING_JOIN"), "head_neck", 0.9, 0.9)
+    # superficial temporal, retromandibular and external jugular veins
+    vein_node(sfx("STEMP_START"), f"Superficial Temporal Vein Start ({sdn})", "junction", "head_neck", [81 * sg, 1680, -8])
+    vein_node(sfx("RMV_START"), f"Retromandibular Vein Start ({sdn})", "junction", "head_neck", [74 * sg, 1618, -13])
+    vein_node(sfx("RMV_BIF"), f"Retromandibular Vein Division ({sdn})", "bifurcation", "head_neck", [52 * sg, 1555, -4])
+    vein_edge(f"VHTV{sx}1", f"Superficial Temporal Vein ({sdn})", M([[81, 1680, -8], [80, 1645, -9], [74, 1618, -13]]), sfx("STEMP_START"), sfx("RMV_START"), "head_neck", 1.0, 1.0, layer="superficial")
+    vein_edge(f"VHRM{sx}1", f"Retromandibular Vein ({sdn})", M([[74, 1618, -13], [62, 1598, -14], [56, 1575, -10], [52, 1555, -4]]), sfx("RMV_START"), sfx("RMV_BIF"), "head_neck", 2.0, 2.0)
+    vein_edge(f"VHRA{sx}1", f"Retromandibular Vein, Anterior Division ({sdn})", M([[52, 1555, -4], [46, 1535, 10], [42, 1525, 16]]), sfx("RMV_BIF"), sfx("FACIAL_END"), "head_neck", 1.5, 1.5, layer="superficial")
+    split_edge(f"VSC{sx}1", [64 * sg, 1416, 24], sfx("EJV_JOIN"), f"Subclavian Vein at the External Jugular Vein ({sdn})", "head_neck")
+    vein_edge(f"VHEJ{sx}1", f"External Jugular Vein ({sdn})", M([[52, 1555, -4], [60, 1530, -12], [62, 1480, -10], [60, 1450, 10], [64, 1416, 24]]), sfx("RMV_BIF"), sfx("EJV_JOIN"), "head_neck", 2.0, 2.0, layer="superficial")
+    # deep face: pterygoid plexus, deep facial, maxillary, inferior alveolar veins
+    vein_node(sfx("PTERY"), f"Pterygoid Venous Plexus ({sdn})", "bifurcation", "head_neck", [47 * sg, 1598, 8])
+    split_edge(f"VHFA{sx}1", [40 * sg, 1563, 66], sfx("DFV_JOIN"), f"Facial Vein at the Deep Facial Vein ({sdn})", "head_neck")
+    vein_edge(f"VHDF{sx}1", f"Deep Facial Vein ({sdn})", M([[40, 1563, 66], [45, 1585, 36], [46, 1597, 16], [47, 1598, 8]]), sfx("DFV_JOIN"), sfx("PTERY"), "head_neck", 0.8, 0.8)
+    split_edge(f"VHRM{sx}1", [62 * sg, 1598, -14], sfx("RMV_MAX"), f"Retromandibular Vein at the Maxillary Vein ({sdn})", "head_neck")
+    vein_edge(f"VHMX{sx}1", f"Maxillary Vein ({sdn})", M([[47, 1598, 8], [55, 1598, -6], [62, 1598, -14]]), sfx("PTERY"), sfx("RMV_MAX"), "head_neck", 1.1, 1.1)
+    split_edge(f"VHMX{sx}1", [55 * sg, 1598, -5], sfx("IAV_JOIN"), f"Maxillary Vein at the Inferior Alveolar Vein ({sdn})", "head_neck")
+    vein_node(sfx("IAV_START"), f"Inferior Alveolar Vein Start ({sdn})", "junction", "head_neck", [20 * sg, 1539, 64])
+    vein_edge(f"VHIA{sx}1", f"Inferior Alveolar Vein ({sdn})", M([[20, 1539, 64], [35, 1543.5, 55], [50, 1551.5, 30], [58, 1566.5, 10], [55, 1598, -4]]), sfx("IAV_START"), sfx("IAV_JOIN"), "head_neck", 0.5, 0.5)
+
+
+
+# ---- veins, stage 4: portal system (viewer paths, anatomy-part1.js lines 1263 to 1265, mm) ----
+# Radii are half the effective diameters measured on 4D flow MRI in 44 healthy fasting adults (Huang 2023, 10.1007/s00261-023-03892-3, Table 4):
+# splenic vein 11.9 mm at the hilum and 11.8 mm at the confluence, superior mesenteric vein 13.7 mm, portal vein 15.8 mm at the confluence and 16.4 mm near the bifurcation.
+# Main portal vein on CT: 15.5 +/- 1.9 mm in 191 healthy adults (10.1007/s00261-016-0785-9), consistent.
+vein_node("SMV_START", "Superior Mesenteric Vein Start, Ileocolic Tributaries", "junction", "abdomen", [-8, 940, 32])
+vein_node("SPLENIC_HILUM", "Splenic Vein Start, Splenic Hilum", "junction", "abdomen", [120, 1070, -48])
+vein_node("PORTAL_CONFLUENCE", "Splenomesenteric Confluence", "bifurcation", "abdomen", [-8, 1000, -12])
+vein_node("PORTA_HEPATIS", "Porta Hepatis, Portal Vein End", "junction", "abdomen", [-40, 1065, 32])
+vein_edge("VPV01", "Superior Mesenteric Vein", [[-8, 940, 32], [-9, 965, 24], [-10, 990, 4], [-8, 1000, -12]],
+          "SMV_START", "PORTAL_CONFLUENCE", "abdomen", 6.85, 6.85, vtype="portal_vein", circuit="hepatic_portal")
+vein_edge("VPV02", "Splenic Vein", [[120, 1070, -48], [90, 1065, -50], [50, 1045, -48], [10, 1025, -36], [-8, 1000, -12]],
+          "SPLENIC_HILUM", "PORTAL_CONFLUENCE", "abdomen", 5.95, 5.9, vtype="portal_vein", circuit="hepatic_portal")
+vein_edge("VPV03", "Portal Vein", [[-8, 1000, -12], [-20, 1030, 0], [-32, 1055, 25], [-40, 1065, 32]],
+          "PORTAL_CONFLUENCE", "PORTA_HEPATIS", "abdomen", 7.9, 8.2, vtype="portal_vein", circuit="hepatic_portal")
+
+
+
+# ---- veins, stage 5: cardiac veins (viewer paths, anatomy-part1.js lines 767 to 769, mm) ----
+# Sourced radii: coronary sinus mean D 8.7 mm in 276 patients without heart failure (64-slice CT angiography, 10.1016/j.ejrad.2012.03.007);
+# great cardiac vein mean width 2.76 mm in 52 fixed adult hearts (cadaver, 10.7759/cureus.23460). The two methods differ, so radius steps from 1.38 to 4.35 at the junction.
+# Middle cardiac vein radius is an estimate. The anterior interventricular vein is the great cardiac vein's first segment here.
+vein_node("GCV_START", "Great Cardiac Vein Start, Apex", "junction", "thorax", [56, 1170, 76])
+vein_node("CS_START", "Coronary Sinus Start, Great Cardiac Vein Junction", "bifurcation", "thorax", [50, 1256, -4])
+vein_node("MCV_START", "Middle Cardiac Vein Start, Apex", "junction", "thorax", [30, 1165, 20])
+vein_node("RA_CS_ORIFICE", "Right Atrium, Coronary Sinus Orifice", "junction", "thorax", [-20, 1236, 30])
+vein_edge("VCV01", "Great Cardiac Vein", [[56, 1170, 76], [40, 1200, 90], [28, 1232, 95], [24, 1268, 90], [34, 1290, 60], [60, 1274, 26], [50, 1256, -4]],
+          "GCV_START", "CS_START", "thorax", 1.38, 1.38)
+vein_edge("VCV02", "Coronary Sinus", [[50, 1256, -4], [20, 1260, -8], [-10, 1248, 8], [-20, 1236, 30]],
+          "CS_START", "RA_CS_ORIFICE", "thorax", 4.35, 4.35)
+split_edge("VCV02", [12, 1252, -6], "MCV_JOIN", "Coronary Sinus at the Middle Cardiac Vein", "thorax")
+vein_edge("VCV03", "Middle Cardiac Vein", [[30, 1165, 20], [20, 1200, -4], [12, 1250, -6]], "MCV_START", "MCV_JOIN", "thorax", 1.2, 1.2)
+
+
 out = {"directed": True,
-       "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
+       "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal and cardiac veins), edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
-                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending, abdominal, branch and arm radii are estimates",
+                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending, abdominal, branch and arm radii are estimates",
                     "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120"]},
        "nodes": nodes, "edges": edges}
 dest = Path(__file__).parent / "data" / "aorta_centerline.json"
