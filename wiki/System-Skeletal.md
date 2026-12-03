@@ -35,7 +35,7 @@ This project follows the textbook count of 206 bones in an adult human (Gray 185
 - Not counted: teeth, the other sesamoid bones, sutural (Wormian) bones, and variant or accessory bones. The model draws the teeth and lists Sesamoid bones, so they appear in the sidebar without adding to the 206.
 - Not bones: the sidebar list also holds ligaments, menisci, discs, sutures, foramina and landmarks. The skeletal part count on [Home](Home#systems) counts sidebar entries, not bones.
 - The ossicles belong to the Eye and ear system in the model, so the Skeletal system alone holds 200 of the 206.
-- The ethmoid bone (1), lacrimal bones (2) and palatine bones (2) are drawn as small labelled meshes. Their shapes are schematic, and the ethmoid also keeps its separate parts (crista galli, cribriform plate, perpendicular plate, conchae) under the respiratory system. Their positions have not been checked in a browser.
+- The ethmoid bone (1), lacrimal bones (2) and palatine bones (2) are drawn as small labelled meshes. Their shapes are schematic: the ethmoid is a thin horizontal plate, and the lacrimal and palatine bones are small ellipsoids. Front and side views in a browser put them on the medial orbit wall, above the cribriform plates and beside the choana. The ethmoid also keeps its separate parts (crista galli, cribriform plate, perpendicular plate, conchae) under the respiratory system.
 - The sternum is drawn as two labelled parts (manubrium and body) and counted as one bone. Sacrum and coccyx are one mesh each.
 - 206 is a convention. The same paper puts the median adult at about 215 bones at 25 years, 190 at 45 to 64 years and 187 beyond 65, because the cranium, sternum, sacrum, coccyx and hyoid fuse with age.
 
