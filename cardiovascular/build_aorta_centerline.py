@@ -66,29 +66,33 @@ def s_at_y(y):
 # left coronary D 4.5 mm, right coronary D 4.0 mm, annulus to brachiocephalic centerline 49.6 mm, arch centerline 102.3 mm.
 CORONARY = [("AO_RCA_OSTIUM", "Right Coronary Ostium", 15.0, 2.0), ("AO_LCA_OSTIUM", "Left Coronary Ostium", 15.0, 2.25)]
 # landmarks: id, label, type, region, arc position (mm), lumen radius (mm)
+# Radii from AO_BRACHIO to AO_HIATUS = half the diameters of 70 healthy adults on non-contrast helical CT, Hager 2002 (PMID 12063451, doi 10.1067/mtc.2002.122310):
+# proximal to innominate 29.4, proximal arch 27.7, distal arch 26.1, isthmus 24.7, diaphragm 24.3 mm. Celiac, renal and bifurcation radii = half of 15.8, 14.0 and 12.9 mm,
+# ultrasound of 400 healthy adults, Ezenwugo 2020 (PMID 32134028, doi 10.4103/njcp.njcp_33_19); SMA and IMA are interpolated.
+# The CT (hiatus 12.15) to ultrasound (celiac 7.9) step is a method difference between two cohorts, not an anatomical narrowing.
 s_stj = 25.0                                              # sinotubular junction, 25 mm above the valve plane
 s_br, s_lc, s_ls = (s_nearest(BRANCH_PTS[k]) for k in ("AO_BRACHIO", "AO_LCCA", "AO_LSA"))
 s_isth = s_ls + 20.0                                      # isthmus, just beyond the ligamentum arteriosum
 L = [
     ("AO_VALVE", "Aortic Valve Annulus", "junction", "thorax", 0.0, 11.0),
     ("AO_STJ", "Sinotubular Junction", "junction", "thorax", s_stj, 12.7),
-    ("AO_BRACHIO", "Brachiocephalic Trunk Origin", "bifurcation", "thorax", s_br, 12.7),
-    ("AO_LCCA", "Left Common Carotid Origin", "bifurcation", "thorax", s_lc, 12.0),
-    ("AO_LSA", "Left Subclavian Origin", "bifurcation", "thorax", s_ls, 11.3),
-    ("AO_ISTHMUS", "Aortic Isthmus", "junction", "thorax", s_isth, 10.65),
-    ("AO_HIATUS", "Aortic Hiatus (T12)", "junction", "abdomen", s_at_y(1135), 10.5),
-    ("AO_CELIAC", "Celiac Trunk Origin", "bifurcation", "abdomen", s_at_y(1120), 10.2),
-    ("AO_SMA", "Superior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(1085), 10.0),
-    ("AO_RENAL", "Renal Arteries Origin", "bifurcation", "abdomen", s_at_y(1058), 9.5),
-    ("AO_IMA", "Inferior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(945), 8.8),
-    ("AO_BIF", "Aortic Bifurcation (L4)", "bifurcation", "abdomen", float(arc[-1]), 8.0),
+    ("AO_BRACHIO", "Brachiocephalic Trunk Origin", "bifurcation", "thorax", s_br, 14.7),
+    ("AO_LCCA", "Left Common Carotid Origin", "bifurcation", "thorax", s_lc, 13.85),
+    ("AO_LSA", "Left Subclavian Origin", "bifurcation", "thorax", s_ls, 13.05),
+    ("AO_ISTHMUS", "Aortic Isthmus", "junction", "thorax", s_isth, 12.35),
+    ("AO_HIATUS", "Aortic Hiatus (T12)", "junction", "abdomen", s_at_y(1135), 12.15),
+    ("AO_CELIAC", "Celiac Trunk Origin", "bifurcation", "abdomen", s_at_y(1120), 7.9),
+    ("AO_SMA", "Superior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(1085), 7.45),
+    ("AO_RENAL", "Renal Arteries Origin", "bifurcation", "abdomen", s_at_y(1058), 7.0),
+    ("AO_IMA", "Inferior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(945), 6.7),
+    ("AO_BIF", "Aortic Bifurcation (L4)", "bifurcation", "abdomen", float(arc[-1]), 6.45),
 ]
 assert all(L[i][4] < L[i + 1][4] for i in range(len(L) - 1)), "landmarks out of order"
 
 # (edge name, from id, to id, extra radius knots as (mm from edge start, radius mm))
 EDGES = [
-    ("Aortic Root (Sinuses of Valsalva)", "AO_VALVE", "AO_STJ", [(10.0, 15.0)]),   # sinus bulge, estimate (about 1.36 x annulus radius), not from a source
-    ("Ascending Aorta", "AO_STJ", "AO_BRACHIO", []),
+    ("Aortic Root (Sinuses of Valsalva)", "AO_VALVE", "AO_STJ", [(10.0, 14.9)]),   # sinus bulge radius 14.9 mm = half of 29.8 mm, healthy CT n=70, Hager 2002 (PMID 12063451)
+    ("Ascending Aorta", "AO_STJ", "AO_BRACHIO", [((s_br - s_stj) / 2, 15.45)]),   # ascending diameter 30.9 mm, Hager 2002
     ("Aortic Arch, Proximal", "AO_BRACHIO", "AO_LCCA", []),
     ("Aortic Arch, Middle", "AO_LCCA", "AO_LSA", []),
     ("Aortic Arch, Distal", "AO_LSA", "AO_ISTHMUS", []),
@@ -127,18 +131,18 @@ for k, (name, a, b, knots) in enumerate(EDGES, start=1):
 
 # ---- arch branches: paths follow the viewer's brachiocephalic trunk, common carotid and subclavian tubes (anatomy-part1.js), mm ----
 # (id, name, source node, target node id, target label, target type, control points after the source (mm), radius at start, radius at end)
-# Radii are estimates (viewer values and adult norms), no source yet. The first point of each path is the source node itself.
+# Origin radii of the brachiocephalic trunk (6.1), left common carotid (3.75) and left subclavian (4.0) = half of 12.2, 7.5 and 8.0 mm, CT angiography of 33 patients, Chassin-Trubert 2020 (PMID 32495679, doi 10.1177/1526602820931787); a patient series. Other radii are estimates. The first point of each path is the source node itself.
 ARCH = [
     ("Brachiocephalic Trunk", "AO_BRACHIO", "BCT_BIF", "Brachiocephalic Bifurcation", "bifurcation",
-     [[2, 1405, 26], [-8, 1420, 22]], 6.5, 6.0),
+     [[2, 1405, 26], [-8, 1420, 22]], 6.1, 6.0),
     ("Right Common Carotid Artery", "BCT_BIF", "CCA_BIF_R", "Right Carotid Bifurcation", "bifurcation",
      [[-16, 1460, 20], [-22, 1500, 22], [-26, 1527, 26]], 3.05, 2.95),
     ("Right Subclavian Artery", "BCT_BIF", "SCA_END_R", "Right Subclavian Artery, Lateral Border of First Rib", "junction",
      [[-40, 1430, 12], [-90, 1425, 12], [-150, 1402, 0]], 5.0, 4.0),
     ("Left Common Carotid Artery", "AO_LCCA", "CCA_BIF_L", "Left Carotid Bifurcation", "bifurcation",
-     [[24, 1430, 22], [26, 1480, 24], [26, 1527, 26]], 3.05, 2.95),
+     [[24, 1430, 22], [26, 1480, 24], [26, 1527, 26]], 3.75, 2.95),
     ("Left Subclavian Artery", "AO_LSA", "SCA_END_L", "Left Subclavian Artery, Lateral Border of First Rib", "junction",
-     [[50, 1410, 0], [100, 1426, 10], [150, 1402, 0]], 5.0, 4.0),
+     [[50, 1410, 0], [100, 1426, 10], [150, 1402, 0]], 4.0, 4.0),
 ]
 ABD = [
     # ostial radii (start of celiac, SMA, renals) = half the median ostial diameters of 50 non-dilated aortas, Mazzaccaro 2015 (10.1016/j.ejvs.2014.10.005) Table 2: CT 7.2, SMA 7.3, RRA 5.4, LRA 5.4 mm
@@ -218,7 +222,7 @@ split_edge("ABE05", [50, 1420, 5], "VA_ORIGIN_L", "Left Vertebral Artery Origin"
 # per side: (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
 # sourced radii here: common carotid 3.05 mm (lumen D 5.8 to 6.1 mm, PMID 17203830 and 34184750), internal carotid start 3.0 and external carotid start 2.45
 # (lumen D 6.0 and 4.9 mm, Nigerian adults, 10.5603/FM.a2021.0062), superficial temporal 0.85 and maxillary 1.3 (outer D 1.7 and 2.6 mm, 10.1097/SCS.0000000000001521),
-# basilar 1.5 (outer D 3.05 mm, 10.4103/ajns.AJNS_321_16). Every other head and neck radius is an estimate.
+# basilar 1.5 (outer D 3.05 mm, 10.4103/ajns.AJNS_321_16), facial artery trunk 1.53 (D 3.05 mm, cadavers n=74 sides, PMID 41366554). Every other head and neck radius is an estimate.
 HN_SIDE = [
     ("Internal Carotid Artery", "CCA_BIF", "ICA_END", "Internal Carotid Terminus", "bifurcation",
      [[26, 1550, 18], [26, 1568, 10], [22, 1585, 22], [16, 1605, 32], [12, 1615, 30]], 3.0, 2.0),
@@ -231,7 +235,7 @@ HN_SIDE = [
     ("Lingual Artery", "ECA_BR", "LING_END", "Lingual Artery, Tongue", "junction",
      [[22, 1534, 30], [14, 1540, 40], [8, 1550, 55]], 1.1, 0.8),
     ("Facial Artery", "ECA_BR", "FAC_END", "Facial Artery, Angular End", "junction",
-     [[40, 1534, 34], [50, 1537, 44], [54, 1548, 50], [42, 1560, 68], [26, 1568, 80], [20, 1595, 85], [14, 1625, 86]], 1.1, 0.6),
+     [[40, 1534, 34], [50, 1537, 44], [54, 1548, 50], [42, 1560, 68], [26, 1568, 80], [20, 1595, 85], [14, 1625, 86]], 1.53, 0.6),
     ("Occipital Artery", "ECA_BR", "OCC_END", "Occipital Artery, Scalp", "junction",
      [[40, 1560, -10], [50, 1580, -45], [40, 1610, -80]], 1.0, 0.7),
     ("Superficial Temporal Artery", "ECA_END", "STA_END", "Superficial Temporal Artery, Frontal End", "junction",
@@ -276,20 +280,22 @@ for sd, sg in (("L", 1), ("R", -1)):
 add_branches([("Anterior Communicating Artery", "ACOM_JUNC_R", "ACOM_JUNC_L", "Anterior Communicating Junction", "junction", [[0, 1622, 40]], 0.7, 0.7)], "HNA", "head_neck")
 
 # ---- upper-limb arteries beyond the subclavians: left-arm paths from anatomy-part1.js (viewer metres x1000), right arm mirrored in x ----
-# (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
+# (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates unless named here
+# Findings 2026 (cardiovascular/research_findings.md): radial lumen D 2.2 mm, healthy anaesthetised adults n=195 (PMID 26013978) and ulnar D 2.2 mm, healthy men (PMID 9842685) give the wrist radius 1.1;
+# axillary mean D 6.79 mm, CT of 48 patients (PMID 40094171) gives 3.4; brachial mean D 3.8 mm, 94 dialysis patients (PMID 32389064) gives 1.9; superficial palmar arch D 1.86 mm, cadavers n=40 (PMID 38167619) gives 0.93.
 ARM = [
     # wrist radii = half the mean internal diameters of 24 cadaver casts, Riekkinen 2003 (10.1016/S0003-4975(02)04557-5) Table 2: radial 3.2 right, 3.0 left (3.1 used); ulnar 2.5 and 2.4 (2.45 used)
     ("Axillary Artery", "SCA_END", "AXA_END", "Axillary Artery, Teres Major Border", "junction",
-     [[146, 1386, 12], [172, 1368, 22], [190, 1340, 16], [204, 1310, 20]], 4.0, 3.6),
+     [[146, 1386, 12], [172, 1368, 22], [190, 1340, 16], [204, 1310, 20]], 3.6, 3.2),
     ("Brachial Artery", "AXA_END", "BRACH_BIF", "Brachial Bifurcation, Cubital Fossa", "bifurcation",
-     [[210, 1260, 22], [214, 1200, 25], [224, 1140, 25], [232, 1090, 26], [237, 1058, 27]], 3.0, 2.6),
+     [[210, 1260, 22], [214, 1200, 25], [224, 1140, 25], [232, 1090, 26], [237, 1058, 27]], 2.0, 1.8),
     ("Ulnar Artery, Proximal", "BRACH_BIF", "ULN_CIA", "Common Interosseous Origin", "bifurcation",
      [[234, 1035, 22]], 1.7, 1.6),
     ("Ulnar Artery, Distal", "ULN_CIA", "ULN_END", "Ulnar Artery, Wrist", "bifurcation",
-     [[234, 1000, 18], [240, 950, 18], [248, 900, 20], [256, 866, 26], [262, 848, 40], [264, 832, 36]], 1.6, 1.22),
+     [[234, 1000, 18], [240, 950, 18], [248, 900, 20], [256, 866, 26], [262, 848, 40], [264, 832, 36]], 1.6, 1.1),
     ("Radial Artery", "BRACH_BIF", "RAD_END", "Radial Artery, Deep Palmar Arch Origin", "bifurcation",
      [[244, 1020, 26], [250, 980, 24], [257, 930, 25], [274, 890, 28], [279, 862, 31], [285, 850, 30], [294, 840, 22],
-      [296, 828, 10], [290, 814, 2], [290, 804, 6], [290, 798, 14]], 1.6, 1.55),
+      [296, 828, 10], [290, 814, 2], [290, 804, 6], [290, 798, 14]], 1.6, 1.1),
     ("Common Interosseous Artery", "ULN_CIA", "CIA_BIF", "Common Interosseous Bifurcation", "bifurcation",
      [[238, 1025, 16], [242, 1020, 12]], 1.0, 0.9),
     ("Anterior Interosseous Artery", "CIA_BIF", "AIA_END", "Anterior Interosseous Artery, Pronator Quadratus", "junction",
@@ -297,7 +303,7 @@ ARM = [
     ("Posterior Interosseous Artery", "CIA_BIF", "PIA_END", "Posterior Interosseous Artery, Wrist", "junction",
      [[246, 1012, 0], [252, 1000, -9], [257.6, 950, -5.4], [268.4, 880, 0.5], [270, 845, 0], [270, 832, 1]], 0.8, 0.6),
     ("Superficial Palmar Arch", "ULN_END", "SPA_END", "Superficial Palmar Arch, Radial End", "junction",
-     [[263, 815, 36], [266, 800, 35], [274, 793, 34], [283, 797, 34], [290, 808, 32]], 1.2, 1.0),
+     [[263, 815, 36], [266, 800, 35], [274, 793, 34], [283, 797, 34], [290, 808, 32]], 0.93, 0.93),
     ("Deep Palmar Arch", "RAD_END", "DPA_END", "Deep Palmar Arch, Ulnar End", "junction",
      [[285, 796, 25], [274, 797, 27], [264, 799, 26], [256, 802, 24]], 1.1, 1.0),
 ]
@@ -313,6 +319,7 @@ for sd, sg, pre in (("L", 1, "ARL"), ("R", -1, "ARR")):
 # Radii = half the median inner diameters (mean of left and right) of 636 men on contrast-enhanced MRA, Reference values study, PLoS One 2018 (10.1371/journal.pone.0197559) Table 2:
 # common iliac 9.7 mm, internal iliac 5.1, external iliac 8.1, proximal femoral 8.1, distal femoral 5.9, popliteal 5.2, anterior tibial 3.5, posterior tibial 3.1, fibular 3.0 mm.
 # Ultrasound check, 228 healthy adults, 10.1016/j.advms.2019.10.001: common femoral 8.1 mm (agrees), dorsalis pedis 2.0 mm, posterior tibial 2.1 mm, popliteal 6.1 mm (larger than MRA 5.2 mm, so the MRA value is used throughout for one method).
+# Profunda femoris mean D 5.62 mm (radius 2.81, used as 2.9 to 2.7 along the vessel), multidetector CT angiography n=400, Turan 2023 (PMID 35727119, doi 10.1080/00015458.2022.2092962); this replaces the estimate.
 # Profunda origin 4.7 to 5.2 cm below the mid-inguinal point, cadavers n=41, 10.47717/turkjsurg.2025.6571. Every radius not named above (taper ends, profunda, epigastric, tibioperoneal trunk) is an estimate.
 FEM = [[0, 900, -20], [40, 870, 0], [85, 800, 22], [86, 700, 24], [80, 620, 6], [84, 580, -10]]
 LEG_TAIL = [  # (name, source, target, target label, target type, control points after the source, r0, r1)
@@ -371,7 +378,7 @@ for sdn, sg, pre in (("left", 1, "L"), ("right", -1, "R")):
         ("Inferior Epigastric Artery", ids[2], sfx("IEA_END"), f"Inferior Epigastric Artery, Rectus Sheath ({sdn})", "junction",
          [[50 * sg, 868, 74], [45 * sg, 920, 90], [40 * sg, 980, 96]], 1.5, 1.2),
         ("Profunda Femoris Artery", ids[3], sfx("PFA_END"), f"Profunda Femoris Artery, Perforator End ({sdn})", "junction",
-         [[88 * sg, 770, 2], [86 * sg, 730, -12], [84 * sg, 690, -18], [82 * sg, 650, -18]], 2.5, 1.8),
+         [[88 * sg, 770, 2], [86 * sg, 730, -12], [84 * sg, 690, -18], [82 * sg, 650, -18]], 2.9, 2.7),
     ]
     # the internal iliac points are offsets from the bifurcation in the viewer: make them absolute
     b = pos_of[ids[1]]
@@ -505,7 +512,8 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
 #   Axillary vein: 8.4 mm, CT, arm without fistula (10.5301/jva.5000035).
 #   Internal jugular vein: 9.2 mm supine neutral, ultrasound (10.1007/BF03018243). Other series give 6.3 mm open at 0 degrees on low-field MRI (10.1002/jmri.28182) and 13.5 mm (10.1136/emj.2004.019257).
 #   Azygos vein at its origin: 3.86 mm, meta-analysis of 40 studies (10.5603/fm.101166).
-# Every other vein radius here is an estimate. Lengths follow the viewer paths, so they differ from adult dissection values.
+# Findings 2026 (cardiovascular/research_findings.md): superior sagittal sinus 3.2, transverse 3.1, sigmoid 3.85, inferior petrosal 0.7 (PMIDs 40656806, 34101849, 41469204); subclavian vein 4.74 (PMID 42034986, patients);
+# brachiocephalic vein 6.5 (PMID 17377181, patients); azygos arch end 3.19 (PMID 41256082, CT n=300). Every other vein radius here is an estimate. Lengths follow the viewer paths, so they differ from adult dissection values.
 def vein_edge(eid, name, pts, src, tgt, region, r0, r1, vtype="vein", circuit="systemic", layer="deep_visceral"):
     pts = [list(map(float, q)) for q in pts]
     d = centripetal_catmull_rom(np.array(pts, float))
@@ -568,7 +576,7 @@ vein_edge("VSV01", "Superior Vena Cava", [[-24, 1405, 30], [-26, 1370, 36], [-27
 split_edge("VSV01", [-27, 1340, 38], "AZYGOS_JOIN", "SVC at the Azygos Arch", "thorax")
 vein_node("AZYGOS_ORIGIN", "Azygos Vein Origin (right ascending lumbar and subcostal veins)", "junction", "abdomen", [-18, 990, -40])
 vein_edge("VAZ01", "Azygos Vein", [[-18, 990, -40], [-20, 1100, -45], [-20, 1250, -45], [-20, 1360, -35], [-24, 1372, -8], [-26, 1343, 30]],
-          "AZYGOS_ORIGIN", "AZYGOS_JOIN", "thorax", 1.93, 3.0)
+          "AZYGOS_ORIGIN", "AZYGOS_JOIN", "thorax", 1.93, 3.19)
 
 for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     M = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
@@ -580,7 +588,7 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
         bcv = [[32, 1430, 16], [30, 1422, 26], [10, 1414, 34], [-12, 1410, 34], [-24, 1405, 30]]
     else:
         bcv = [[-32, 1430, 18], [-28, 1410, 26], [-24, 1400, 30]]
-    vein_edge(f"VBC{sx}1", f"Brachiocephalic Vein ({sdn})", bcv, conf, "SVC_ORIGIN", "thorax", 7.0, 7.0)
+    vein_edge(f"VBC{sx}1", f"Brachiocephalic Vein ({sdn})", bcv, conf, "SVC_ORIGIN", "thorax", 6.5, 6.5)
     # internal jugular vein: jugular bulb at the skull base to the confluence
     vein_node(sfx("IJV_BULB"), f"Jugular Bulb, Internal Jugular Vein Start ({sdn})", "junction", "head_neck", [26 * sg, 1565, -22])
     vein_edge(f"VIJ{sx}1", f"Internal Jugular Vein ({sdn})", M([[26, 1565, -22], [30, 1545, -10], [38, 1500, 6], [32, 1430, 16]]),
@@ -588,7 +596,7 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     # subclavian vein: first rib to the confluence; axillary vein beyond it
     vein_node(sfx("SCV_START"), f"Subclavian Vein Start at the First Rib ({sdn})", "junction", "thorax", [150 * sg, 1394, 20])
     vein_edge(f"VSC{sx}1", f"Subclavian Vein ({sdn})", M([[150, 1394, 20], [110, 1400, 20], [70, 1412, 26], [32, 1430, 16]]),
-              sfx("SCV_START"), conf, "thorax", 5.0, 5.0)
+              sfx("SCV_START"), conf, "thorax", 4.74, 4.74)
     vein_node(sfx("AXV_DIST"), f"Axillary Vein, Distal End ({sdn})", "junction", "upper_limb", [194 * sg, 1310, 16])
     vein_edge(f"VAX{sx}1", f"Axillary Vein ({sdn})", M([[194, 1310, 16], [178, 1345, 30], [166, 1372, 32], [158, 1388, 30], [150, 1394, 20]]),
               sfx("AXV_DIST"), sfx("SCV_START"), "upper_limb", 4.2, 4.2)
@@ -706,7 +714,7 @@ vein_node("SSS_START", "Superior Sagittal Sinus Start", "junction", "head_neck",
 vein_node("SINUS_CONFLUENCE", "Confluence of the Sinuses", "bifurcation", "head_neck", [0, 1676, -86])
 vein_node("STRAIGHT_START", "Straight Sinus Start, Great Cerebral Vein", "junction", "head_neck", [0, 1655, -30])
 vein_edge("VHSSS1", "Superior Sagittal Sinus", [[0, 1712, 74], [0, 1716, 40], [0, 1716, 0], [0, 1712, -40], [0, 1700, -70], [0, 1676, -86]],
-          "SSS_START", "SINUS_CONFLUENCE", "head_neck", 3.0, 3.0)
+          "SSS_START", "SINUS_CONFLUENCE", "head_neck", 3.2, 3.2)
 vein_edge("VHSTR1", "Straight Sinus", [[0, 1655, -30], [0, 1664, -60], [0, 1676, -86]], "STRAIGHT_START", "SINUS_CONFLUENCE", "head_neck", 2.0, 2.0)
 for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     M = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
@@ -714,8 +722,8 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     bulb = sfx("IJV_BULB")
     # dural sinuses to the jugular bulb
     vein_node(sfx("TS_SIG"), f"Transverse and Sigmoid Sinus Junction ({sdn})", "junction", "head_neck", [40 * sg, 1625, -78])
-    vein_edge(f"VHTS{sx}1", f"Transverse Sinus ({sdn})", M([[0, 1676, -86], [20, 1646, -88], [40, 1625, -78]]), "SINUS_CONFLUENCE", sfx("TS_SIG"), "head_neck", 3.0, 3.0)
-    vein_edge(f"VHSG{sx}1", f"Sigmoid Sinus ({sdn})", M([[40, 1625, -78], [46, 1595, -50], [36, 1570, -30], [26, 1565, -22]]), sfx("TS_SIG"), bulb, "head_neck", 3.0, 3.0)
+    vein_edge(f"VHTS{sx}1", f"Transverse Sinus ({sdn})", M([[0, 1676, -86], [20, 1646, -88], [40, 1625, -78]]), "SINUS_CONFLUENCE", sfx("TS_SIG"), "head_neck", 3.1, 3.1)
+    vein_edge(f"VHSG{sx}1", f"Sigmoid Sinus ({sdn})", M([[40, 1625, -78], [46, 1595, -50], [36, 1570, -30], [26, 1565, -22]]), sfx("TS_SIG"), bulb, "head_neck", 3.85, 3.85)
     # orbit and cavernous sinus
     vein_node(sfx("CAV"), f"Cavernous Sinus ({sdn})", "bifurcation", "head_neck", [10.5 * sg, 1603, 20])
     vein_node(sfx("NASOFRONTAL"), f"Nasofrontal Vein Junction ({sdn})", "bifurcation", "head_neck", [13 * sg, 1641, 85])
@@ -724,7 +732,7 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     vein_node(sfx("IOV_START"), f"Inferior Ophthalmic Vein Start ({sdn})", "junction", "head_neck", [30 * sg, 1627, 76])
     vein_edge(f"VHOS{sx}1", f"Superior Ophthalmic Vein ({sdn})", M([[13, 1641, 85], [22, 1649, 72], [28, 1646, 56], [20, 1625, 40], [12, 1607, 22]]), sfx("NASOFRONTAL"), sfx("CAV"), "head_neck", 1.3, 1.3)
     vein_edge(f"VHOI{sx}1", f"Inferior Ophthalmic Vein ({sdn})", M([[30, 1627, 76], [28, 1626, 58], [22, 1614, 40], [12, 1605, 22]]), sfx("IOV_START"), sfx("CAV"), "head_neck", 0.9, 0.9)
-    vein_edge(f"VHIP{sx}1", f"Inferior Petrosal Sinus ({sdn})", M([[10.5, 1603, 20], [16, 1588, 2], [22, 1572, -12], [26, 1565, -22]]), sfx("CAV"), bulb, "head_neck", 1.5, 1.5)
+    vein_edge(f"VHIP{sx}1", f"Inferior Petrosal Sinus ({sdn})", M([[10.5, 1603, 20], [16, 1588, 2], [22, 1572, -12], [26, 1565, -22]]), sfx("CAV"), bulb, "head_neck", 0.7, 0.7)
     # face: supraorbital, supratrochlear, angular, facial, common facial veins to the internal jugular vein
     vein_node(sfx("ANG_END"), f"Angular Vein End, Facial Vein Start ({sdn})", "junction", "head_neck", [20 * sg, 1600, 84])
     vein_node(sfx("FACIAL_END"), f"Facial Vein End, Common Facial Vein Start ({sdn})", "bifurcation", "head_neck", [42 * sg, 1525, 16])
@@ -779,7 +787,7 @@ vein_edge("VPV03", "Portal Vein", [[-8, 1000, -12], [-20, 1030, 0], [-32, 1055, 
 # ---- veins, stage 5: cardiac veins (viewer paths, anatomy-part1.js lines 767 to 769, mm) ----
 # Sourced radii: coronary sinus mean D 8.7 mm in 276 patients without heart failure (64-slice CT angiography, 10.1016/j.ejrad.2012.03.007);
 # great cardiac vein mean width 2.76 mm in 52 fixed adult hearts (cadaver, 10.7759/cureus.23460). The two methods differ, so radius steps from 1.38 to 4.35 at the junction.
-# Middle cardiac vein radius is an estimate. The anterior interventricular vein is the great cardiac vein's first segment here.
+# Middle cardiac vein radius 0.9 mm (D 1.8 mm, 200 fixed hearts, PMID 30740749). The anterior interventricular vein is the great cardiac vein's first segment here.
 vein_node("GCV_START", "Great Cardiac Vein Start, Apex", "junction", "thorax", [56, 1170, 76])
 vein_node("CS_START", "Coronary Sinus Start, Great Cardiac Vein Junction", "bifurcation", "thorax", [50, 1256, -4])
 vein_node("MCV_START", "Middle Cardiac Vein Start, Apex", "junction", "thorax", [30, 1165, 20])
@@ -789,14 +797,14 @@ vein_edge("VCV01", "Great Cardiac Vein", [[56, 1170, 76], [40, 1200, 90], [28, 1
 vein_edge("VCV02", "Coronary Sinus", [[50, 1256, -4], [20, 1260, -8], [-10, 1248, 8], [-20, 1236, 30]],
           "CS_START", "RA_CS_ORIFICE", "thorax", 4.35, 4.35)
 split_edge("VCV02", [12, 1252, -6], "MCV_JOIN", "Coronary Sinus at the Middle Cardiac Vein", "thorax")
-vein_edge("VCV03", "Middle Cardiac Vein", [[30, 1165, 20], [20, 1200, -4], [12, 1250, -6]], "MCV_START", "MCV_JOIN", "thorax", 1.2, 1.2)
+vein_edge("VCV03", "Middle Cardiac Vein", [[30, 1165, 20], [20, 1200, -4], [12, 1250, -6]], "MCV_START", "MCV_JOIN", "thorax", 0.9, 0.9)
 
 
 out = {"directed": True,
        "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal and cardiac veins), edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
-                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending, abdominal, branch and arm radii are estimates",
-                    "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120"]},
+                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending thoracic and abdominal aorta from Hager 2002 and Ezenwugo 2020, arch branch origins from Chassin-Trubert 2020, other findings from cardiovascular/research_findings.md; remaining radii are estimates",
+                    "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120", "10.1067/mtc.2002.122310", "10.4103/njcp.njcp_33_19", "10.1177/1526602820931787", "10.1080/00015458.2022.2092962"]},
        "nodes": nodes, "edges": edges}
 dest = Path(__file__).parent / "data" / "aorta_centerline.json"
 dest.write_text(json.dumps(out, indent=1))
