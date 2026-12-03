@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anatomy-cardiovasc-network"
-version = "0.1.0"
+version = "0.1.1"
 description = "Research-sourced cardiovascular vessel graph for the 3D Anatomy Model, with figure and 3D mesh export code"
 readme = "README.md"
 requires-python = ">=3.9"
