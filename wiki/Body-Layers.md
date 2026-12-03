@@ -1,6 +1,6 @@
 # Body Layers
 
-`layers.html` opens the explorer on the layers panel. A depth slider peels 14 layers from the outside in, and each layer has its own toggle.
+`layers.html` redirects to `index.html?view=layers`, which opens the explorer and scrolls to the Body layers section. A depth slider peels 14 layers from the outside in, and each layer has its own toggle. Close-ups focuses sit outside the layers.
 
 | # | Layer |
 |--:|---|

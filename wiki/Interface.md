@@ -2,6 +2,10 @@
 
 Controls in the sidebar and the cross-section panel.
 
+## Pages
+
+Two tabs at the top of the panel switch pages. Explore Anatomy is the default. Close-ups (also `#closeups` in the address) shows one structure at a time with no sex setting: heart chambers and valves with a cutaway slider, the alveolar unit in three parts, the menstrual cycle slider, a bisected eye, the ear and the placenta. The eye, ear and placenta models exist only on that page.
+
 ## Sidebar sections
 
 - Find a part
@@ -54,6 +58,8 @@ The pack is the folder `lang/zh-Hant/`. `names.js` holds one `English name|中�
 - enlarge (⤢)
 - close (×)
 - optional cutting plane shown in the model
+- Cut the model with this plane: clips one half of the model in the main view and turns the camera to the side the cut looks out of
+- cut loops filled flat by tissue type (body outline, muscle, bone, organs, nerves, vessels)
 - colour key per system
 
 ---

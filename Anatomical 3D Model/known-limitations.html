@@ -32,6 +32,7 @@
   <li>The femoral artery and vein run from the aortic end through the pelvis as one tube, so the iliac part lies deeper than in a real body. They end at the adductor hiatus and continue as the popliteal vessels behind the knee. The tibial and fibular arteries are drawn as single paths, and the anterior tibial vessels touch the tibia and fibula where the two bones lie 1 to 2 mm apart.</li>
   <li>Only the larger named vessels are modelled. Smaller branches, the dorsal venous networks of the hand and foot, and most of the foot and hand vessels are missing or schematic.</li>
   <li>The lymphatic system is sparse: lymph nodes, the thymus, the spleen, the thoracic duct and a few vessels only.</li>
+  <li>The graph-based arterial network in the <code>cardiovascular/</code> folder (aorta, arch, visceral, limb, head and neck, coronary and thyrocervical branches) is not wired into the page. Its radii are sourced where a paper was found and estimated elsewhere, so the viewer still draws the older vessel meshes.</li>
   <li>The saphenous veins follow the surface of the fascial sleeves, so their depth is approximate.</li>
 </ul>
 
@@ -54,7 +55,7 @@
 <h2>Female reproductive system and breast</h2>
 <ul>
   <li>Female structures are schematic. The uterus, ovaries and tubes are simple forms, and the 16 breast lobes, acini and ducts are regular patterns, not a dissection.</li>
-  <li>The menstrual cycle slider changes endometrial thickness, the follicle and the corpus luteum on the right ovary only.</li>
+  <li>The menstrual cycle slider is on the Close-ups page. It changes endometrial thickness, the follicle and the corpus luteum on the right ovary only.</li>
 </ul>
 
 <h2>Mouth, throat and neck</h2>
@@ -73,9 +74,16 @@
   <li>The Lymphatics column in explode mode holds only the few lymphatic structures above.</li>
 </ul>
 
+<h2>Close-ups page</h2>
+<ul>
+  <li>The eye, ear and placenta focuses are procedural meshes in hidden groups. They show only on the Close-ups page, and their 3D shapes have not been checked in a browser yet.</li>
+  <li>The page has no sex setting. Opening it switches the body to female behind the scenes for the menstrual cycle view, and leaving it restores the earlier setting.</li>
+  <li>The three alveolar focuses each carry their own copy of the arteriole and venule they need, so those copies are not the vessels in the main model.</li>
+</ul>
+
 <h2>Other</h2>
 <ul>
-  <li>The cross-section view is flat-coloured and approximate, and is hidden in explode mode.</li>
+  <li>The cross-section panel fills each cut loop with a flat colour and is approximate. Meshes whose cut does not close, such as a vessel cut along its length, keep an outline only. The panel is hidden in explode mode. The option to cut the model with the plane leaves the cut open (no filled face) and does not handle explode mode or the single magnified views.</li>
   <li>This model is for study and illustration. It is not for clinical or surgical planning.</li>
 </ul>
 </main>

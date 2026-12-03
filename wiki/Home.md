@@ -3,11 +3,11 @@
 Interactive three.js model of the human body. Systems can be toggled, parts searched and selected, layers peeled, regions dissected, and any plane cut as a live cross-section. Exports OBJ + MTL and GLB.
 
 > [!NOTE]
-> The model is approximate. See `known-limitations.html` for thin, approximate or missing areas.
+> The model is approximate. See `known-limitations.html` for thin, approximate or missing areas. The Layers view opens at `layers.html`.
 
 ## Contents
 
-- [Interface](Interface): sidebar, preset views, cross-section panel
+- [Interface](Interface): pages, sidebar, preset views, cross-section panel
 - [Body Layers](Body-Layers): 14 layers from skin to bone
 - [Explode Mode](Explode-Mode): assemble and explode views, selection tab
 - [Anatomy Review Additions](Anatomy-Review-Additions)
