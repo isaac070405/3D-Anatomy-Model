@@ -13,7 +13,7 @@ An interactive three.js model of the human body that runs in the browser with no
 
 ## Features
 
-- 971 named parts across 13 systems (skeletal, muscular, circulatory, nervous, digestive, respiratory, urinary, reproductive, eye and ear, endocrine, skin, fat).
+- 985 named parts across 13 systems (skeletal, muscular, circulatory, nervous, digestive, respiratory, urinary, reproductive, eye and ear, endocrine, skin, fat).
 - Fuzzy search with aliases, plus an anatomical tree with breadcrumb.
 - Traditional Chinese (繁體中文) names beside every structure, group, system and layer. Search accepts Chinese (for example 股骨), and a button in the sidebar turns the Chinese labels and interface text off.
 - Layer peeling: a depth slider removes 14 layers from skin to bone.
