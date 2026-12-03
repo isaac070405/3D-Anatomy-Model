@@ -2465,6 +2465,380 @@
     812.0,
     -81.09
    ]
+  },
+  {
+   "id": "CVJ_L",
+   "label": "Deep Veins Junction, Cubital Fossa (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    237.0,
+    1056.0,
+    27.0
+   ]
+  },
+  {
+   "id": "RADV_START_L",
+   "label": "Radial Veins, Wrist End (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    289.0,
+    850.0,
+    27.0
+   ]
+  },
+  {
+   "id": "ULNV_START_L",
+   "label": "Ulnar Veins, Wrist End (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    258.0,
+    848.0,
+    37.0
+   ]
+  },
+  {
+   "id": "CEPH_START_L",
+   "label": "Cephalic Vein Start, Dorsal Hand (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    296.0,
+    800.0,
+    0.0
+   ]
+  },
+  {
+   "id": "BAS_START_L",
+   "label": "Basilic Vein Start, Dorsal Hand (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    250.0,
+    800.0,
+    0.0
+   ]
+  },
+  {
+   "id": "MAV_START_L",
+   "label": "Median Antebrachial Vein Start (left)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    270.0,
+    850.0,
+    35.0
+   ]
+  },
+  {
+   "id": "CEPH_JOIN_L",
+   "label": "Axillary Vein at the Cephalic Vein (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    157.94,
+    1387.79,
+    29.74
+   ]
+  },
+  {
+   "id": "CEPH_MCV_L",
+   "label": "Cephalic Vein at the Median Cubital Vein (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    262.11,
+    1030.13,
+    35.4
+   ]
+  },
+  {
+   "id": "BAS_MCV_L",
+   "label": "Basilic Vein at the Median Cubital Vein (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    217.97,
+    1080.09,
+    18.03
+   ]
+  },
+  {
+   "id": "MCV_JOIN_L",
+   "label": "Median Cubital Vein at the Median Antebrachial Vein (left)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    249.98,
+    1050.0,
+    34.99
+   ]
+  },
+  {
+   "id": "POPV_START_L",
+   "label": "Popliteal Vein Start, Tibial Confluence (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    103.0,
+    390.0,
+    -40.0
+   ]
+  },
+  {
+   "id": "PTV_ANKLE_L",
+   "label": "Posterior Tibial Veins, Ankle End (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    92.0,
+    62.0,
+    -34.0
+   ]
+  },
+  {
+   "id": "ATV_ANKLE_L",
+   "label": "Anterior Tibial Veins, Ankle End (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    110.0,
+    75.0,
+    36.0
+   ]
+  },
+  {
+   "id": "SPJ_L",
+   "label": "Saphenopopliteal Junction (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    101.05,
+    460.05,
+    -55.9
+   ]
+  },
+  {
+   "id": "SSV_START_L",
+   "label": "Small Saphenous Vein Start, Lateral Malleolus (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    116.0,
+    62.0,
+    -34.0
+   ]
+  },
+  {
+   "id": "SFJ_L",
+   "label": "Saphenofemoral Junction (left)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    51.81,
+    843.37,
+    -11.89
+   ]
+  },
+  {
+   "id": "GSV_START_L",
+   "label": "Great Saphenous Vein Start, Medial Malleolus (left)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    78.0,
+    65.0,
+    -6.0
+   ]
+  },
+  {
+   "id": "CVJ_R",
+   "label": "Deep Veins Junction, Cubital Fossa (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -237.0,
+    1056.0,
+    27.0
+   ]
+  },
+  {
+   "id": "RADV_START_R",
+   "label": "Radial Veins, Wrist End (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -289.0,
+    850.0,
+    27.0
+   ]
+  },
+  {
+   "id": "ULNV_START_R",
+   "label": "Ulnar Veins, Wrist End (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -258.0,
+    848.0,
+    37.0
+   ]
+  },
+  {
+   "id": "CEPH_START_R",
+   "label": "Cephalic Vein Start, Dorsal Hand (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -296.0,
+    800.0,
+    0.0
+   ]
+  },
+  {
+   "id": "BAS_START_R",
+   "label": "Basilic Vein Start, Dorsal Hand (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -250.0,
+    800.0,
+    0.0
+   ]
+  },
+  {
+   "id": "MAV_START_R",
+   "label": "Median Antebrachial Vein Start (right)",
+   "type": "junction",
+   "region": "upper_limb",
+   "pos": [
+    -270.0,
+    850.0,
+    35.0
+   ]
+  },
+  {
+   "id": "CEPH_JOIN_R",
+   "label": "Axillary Vein at the Cephalic Vein (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -157.94,
+    1387.79,
+    29.74
+   ]
+  },
+  {
+   "id": "CEPH_MCV_R",
+   "label": "Cephalic Vein at the Median Cubital Vein (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -262.11,
+    1030.13,
+    35.4
+   ]
+  },
+  {
+   "id": "BAS_MCV_R",
+   "label": "Basilic Vein at the Median Cubital Vein (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -217.97,
+    1080.09,
+    18.03
+   ]
+  },
+  {
+   "id": "MCV_JOIN_R",
+   "label": "Median Cubital Vein at the Median Antebrachial Vein (right)",
+   "type": "bifurcation",
+   "region": "upper_limb",
+   "pos": [
+    -249.98,
+    1050.0,
+    34.99
+   ]
+  },
+  {
+   "id": "POPV_START_R",
+   "label": "Popliteal Vein Start, Tibial Confluence (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -103.0,
+    390.0,
+    -40.0
+   ]
+  },
+  {
+   "id": "PTV_ANKLE_R",
+   "label": "Posterior Tibial Veins, Ankle End (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -92.0,
+    62.0,
+    -34.0
+   ]
+  },
+  {
+   "id": "ATV_ANKLE_R",
+   "label": "Anterior Tibial Veins, Ankle End (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -110.0,
+    75.0,
+    36.0
+   ]
+  },
+  {
+   "id": "SPJ_R",
+   "label": "Saphenopopliteal Junction (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -101.05,
+    460.05,
+    -55.9
+   ]
+  },
+  {
+   "id": "SSV_START_R",
+   "label": "Small Saphenous Vein Start, Lateral Malleolus (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -116.0,
+    62.0,
+    -34.0
+   ]
+  },
+  {
+   "id": "SFJ_R",
+   "label": "Saphenofemoral Junction (right)",
+   "type": "bifurcation",
+   "region": "lower_limb",
+   "pos": [
+    -51.81,
+    843.37,
+    -11.89
+   ]
+  },
+  {
+   "id": "GSV_START_R",
+   "label": "Great Saphenous Vein Start, Medial Malleolus (right)",
+   "type": "junction",
+   "region": "lower_limb",
+   "pos": [
+    -78.0,
+    65.0,
+    -6.0
+   ]
   }
  ],
  "edges": [
@@ -17197,14 +17571,14 @@
    ]
   },
   {
-   "id": "VAXL1",
+   "id": "VAXL1A",
    "source": "AXV_DIST_L",
-   "target": "SCV_START_L",
+   "target": "CEPH_JOIN_L",
    "vessel_name": "Axillary Vein (left)",
    "circuit": "systemic",
    "vessel_type": "vein",
    "depth_layer": "deep_visceral",
-   "length_mm": 102.82,
+   "length_mm": 88.58,
    "radius_mm": 4.2,
    "oxygenated": false,
    "centerline": [
@@ -17215,51 +17589,89 @@
      4.2
     ],
     [
-     189.56,
-     1319.7,
-     20.18,
+     188.27,
+     1322.5,
+     21.44,
      4.2
     ],
     [
-     185.13,
-     1329.35,
-     24.5,
+     182.53,
+     1335.02,
+     26.84,
      4.2
     ],
     [
-     180.64,
-     1339.17,
-     28.33,
+     176.65,
+     1348.03,
+     30.62,
      4.2
     ],
     [
-     176.06,
-     1349.35,
-     30.86,
+     170.73,
+     1361.5,
+     32.0,
      4.2
     ],
     [
-     171.49,
-     1359.8,
-     31.92,
+     164.74,
+     1375.02,
+     32.14,
      4.2
     ],
     [
-     166.81,
-     1370.26,
-     32.04,
+     157.94,
+     1387.79,
+     29.74,
+     4.2
+    ]
+   ]
+  },
+  {
+   "id": "VAXL1B",
+   "source": "CEPH_JOIN_L",
+   "target": "SCV_START_L",
+   "vessel_name": "Axillary Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 14.28,
+   "radius_mm": 4.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     157.94,
+     1387.79,
+     29.74,
      4.2
     ],
     [
-     162.08,
-     1380.69,
-     31.82,
+     156.64,
+     1389.48,
+     28.66,
      4.2
     ],
     [
-     156.42,
-     1389.73,
-     28.45,
+     155.3,
+     1390.8,
+     27.22,
+     4.2
+    ],
+    [
+     153.96,
+     1391.76,
+     25.51,
+     4.2
+    ],
+    [
+     152.64,
+     1392.51,
+     23.67,
+     4.2
+    ],
+    [
+     151.32,
+     1393.21,
+     21.81,
      4.2
     ],
     [
@@ -17457,64 +17869,114 @@
    ]
   },
   {
-   "id": "VLGL01",
+   "id": "VLGL01A",
    "source": "FV_ADDUCTOR_L",
-   "target": "FV_INGUINAL_L",
+   "target": "SFJ_L",
    "vessel_name": "Femoral Vein (left)",
    "circuit": "systemic",
    "vessel_type": "vein",
    "depth_layer": "deep_visceral",
-   "length_mm": 287.58,
-   "radius_mm": 4.5,
+   "length_mm": 278.3,
+   "radius_mm": 3.45,
    "oxygenated": false,
    "centerline": [
     [
      74.0,
      580.0,
      -22.0,
-     4.5
+     3.45
     ],
     [
-     70.08,
-     617.2,
-     -4.9,
-     4.5
+     70.0,
+     622.3,
+     -3.24,
+     3.45
     ],
     [
-     71.53,
-     657.18,
-     4.63,
-     4.5
+     72.09,
+     667.73,
+     6.37,
+     3.45
     ],
     [
-     73.94,
-     697.94,
-     9.84,
-     4.5
+     75.02,
+     713.92,
+     11.11,
+     3.45
     ],
     [
-     76.51,
-     738.97,
-     12.15,
-     4.5
+     77.68,
+     760.34,
+     12.31,
+     3.45
     ],
     [
-     77.2,
-     780.06,
-     11.03,
-     4.5
+     71.7,
+     805.64,
+     5.84,
+     3.45
     ],
     [
-     67.04,
-     818.4,
-     1.66,
-     4.5
+     51.81,
+     843.37,
+     -11.89,
+     3.45
+    ]
+   ]
+  },
+  {
+   "id": "VLGL01B",
+   "source": "SFJ_L",
+   "target": "FV_INGUINAL_L",
+   "vessel_name": "Common Femoral Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 8.9,
+   "radius_mm": 5.6,
+   "oxygenated": false,
+   "centerline": [
+    [
+     51.81,
+     843.37,
+     -11.89,
+     5.6
+    ],
+    [
+     51.06,
+     844.47,
+     -12.55,
+     5.6
+    ],
+    [
+     50.32,
+     845.57,
+     -13.21,
+     5.6
+    ],
+    [
+     49.58,
+     846.67,
+     -13.87,
+     5.6
+    ],
+    [
+     48.85,
+     847.79,
+     -14.52,
+     5.6
+    ],
+    [
+     48.13,
+     848.91,
+     -15.16,
+     5.6
     ],
     [
      47.42,
      850.05,
      -15.79,
-     4.5
+     5.6
     ]
    ]
   },
@@ -17939,14 +18401,14 @@
    ]
   },
   {
-   "id": "VAXR1",
+   "id": "VAXR1A",
    "source": "AXV_DIST_R",
-   "target": "SCV_START_R",
+   "target": "CEPH_JOIN_R",
    "vessel_name": "Axillary Vein (right)",
    "circuit": "systemic",
    "vessel_type": "vein",
    "depth_layer": "deep_visceral",
-   "length_mm": 102.82,
+   "length_mm": 88.58,
    "radius_mm": 4.2,
    "oxygenated": false,
    "centerline": [
@@ -17957,51 +18419,89 @@
      4.2
     ],
     [
-     -189.56,
-     1319.7,
-     20.18,
+     -188.27,
+     1322.5,
+     21.44,
      4.2
     ],
     [
-     -185.13,
-     1329.35,
-     24.5,
+     -182.53,
+     1335.02,
+     26.84,
      4.2
     ],
     [
-     -180.64,
-     1339.17,
-     28.33,
+     -176.65,
+     1348.03,
+     30.62,
      4.2
     ],
     [
-     -176.06,
-     1349.35,
-     30.86,
+     -170.73,
+     1361.5,
+     32.0,
      4.2
     ],
     [
-     -171.49,
-     1359.8,
-     31.92,
+     -164.74,
+     1375.02,
+     32.14,
      4.2
     ],
     [
-     -166.81,
-     1370.26,
-     32.04,
+     -157.94,
+     1387.79,
+     29.74,
+     4.2
+    ]
+   ]
+  },
+  {
+   "id": "VAXR1B",
+   "source": "CEPH_JOIN_R",
+   "target": "SCV_START_R",
+   "vessel_name": "Axillary Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 14.28,
+   "radius_mm": 4.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -157.94,
+     1387.79,
+     29.74,
      4.2
     ],
     [
-     -162.08,
-     1380.69,
-     31.82,
+     -156.64,
+     1389.48,
+     28.66,
      4.2
     ],
     [
-     -156.42,
-     1389.73,
-     28.45,
+     -155.3,
+     1390.8,
+     27.22,
+     4.2
+    ],
+    [
+     -153.96,
+     1391.76,
+     25.51,
+     4.2
+    ],
+    [
+     -152.64,
+     1392.51,
+     23.67,
+     4.2
+    ],
+    [
+     -151.32,
+     1393.21,
+     21.81,
      4.2
     ],
     [
@@ -18161,64 +18661,114 @@
    ]
   },
   {
-   "id": "VLGR01",
+   "id": "VLGR01A",
    "source": "FV_ADDUCTOR_R",
-   "target": "FV_INGUINAL_R",
+   "target": "SFJ_R",
    "vessel_name": "Femoral Vein (right)",
    "circuit": "systemic",
    "vessel_type": "vein",
    "depth_layer": "deep_visceral",
-   "length_mm": 287.58,
-   "radius_mm": 4.5,
+   "length_mm": 278.3,
+   "radius_mm": 3.45,
    "oxygenated": false,
    "centerline": [
     [
      -74.0,
      580.0,
      -22.0,
-     4.5
+     3.45
     ],
     [
-     -70.08,
-     617.2,
-     -4.9,
-     4.5
+     -70.0,
+     622.3,
+     -3.24,
+     3.45
     ],
     [
-     -71.53,
-     657.18,
-     4.63,
-     4.5
+     -72.09,
+     667.73,
+     6.37,
+     3.45
     ],
     [
-     -73.94,
-     697.94,
-     9.84,
-     4.5
+     -75.02,
+     713.92,
+     11.11,
+     3.45
     ],
     [
-     -76.51,
-     738.97,
-     12.15,
-     4.5
+     -77.68,
+     760.34,
+     12.31,
+     3.45
     ],
     [
-     -77.2,
-     780.06,
-     11.03,
-     4.5
+     -71.7,
+     805.64,
+     5.84,
+     3.45
     ],
     [
-     -67.04,
-     818.4,
-     1.66,
-     4.5
+     -51.81,
+     843.37,
+     -11.89,
+     3.45
+    ]
+   ]
+  },
+  {
+   "id": "VLGR01B",
+   "source": "SFJ_R",
+   "target": "FV_INGUINAL_R",
+   "vessel_name": "Common Femoral Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 8.9,
+   "radius_mm": 5.6,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -51.81,
+     843.37,
+     -11.89,
+     5.6
+    ],
+    [
+     -51.06,
+     844.47,
+     -12.55,
+     5.6
+    ],
+    [
+     -50.32,
+     845.57,
+     -13.21,
+     5.6
+    ],
+    [
+     -49.58,
+     846.67,
+     -13.87,
+     5.6
+    ],
+    [
+     -48.85,
+     847.79,
+     -14.52,
+     5.6
+    ],
+    [
+     -48.13,
+     848.91,
+     -15.16,
+     5.6
     ],
     [
      -47.42,
      850.05,
      -15.79,
-     4.5
+     5.6
     ]
    ]
   },
@@ -18417,6 +18967,2382 @@
      880.0,
      -27.09,
      3.5
+    ]
+   ]
+  },
+  {
+   "id": "VRVL1",
+   "source": "RADV_START_L",
+   "target": "CVJ_L",
+   "vessel_name": "Radial Veins (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 214.16,
+   "radius_mm": 1.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     289.0,
+     850.0,
+     27.0,
+     1.2
+    ],
+    [
+     281.05,
+     872.13,
+     27.15,
+     1.2
+    ],
+    [
+     276.15,
+     895.24,
+     24.52,
+     1.2
+    ],
+    [
+     266.01,
+     916.75,
+     22.77,
+     1.2
+    ],
+    [
+     258.88,
+     939.41,
+     21.61,
+     1.2
+    ],
+    [
+     255.92,
+     963.07,
+     21.0,
+     1.2
+    ],
+    [
+     253.08,
+     986.75,
+     21.14,
+     1.2
+    ],
+    [
+     249.87,
+     1010.36,
+     22.29,
+     1.2
+    ],
+    [
+     244.32,
+     1033.45,
+     24.32,
+     1.2
+    ],
+    [
+     237.0,
+     1056.0,
+     27.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "VUVL1",
+   "source": "ULNV_START_L",
+   "target": "CVJ_L",
+   "vessel_name": "Ulnar Veins (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 218.92,
+   "radius_mm": 1.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     258.0,
+     848.0,
+     37.0,
+     1.2
+    ],
+    [
+     251.83,
+     866.61,
+     22.74,
+     1.2
+    ],
+    [
+     246.14,
+     889.74,
+     18.03,
+     1.2
+    ],
+    [
+     241.53,
+     913.57,
+     15.96,
+     1.2
+    ],
+    [
+     237.76,
+     937.63,
+     15.22,
+     1.2
+    ],
+    [
+     234.34,
+     961.75,
+     14.76,
+     1.2
+    ],
+    [
+     231.23,
+     985.91,
+     14.56,
+     1.2
+    ],
+    [
+     229.42,
+     1010.18,
+     15.65,
+     1.2
+    ],
+    [
+     229.89,
+     1034.27,
+     18.83,
+     1.2
+    ],
+    [
+     237.0,
+     1056.0,
+     27.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "VBRL1",
+   "source": "CVJ_L",
+   "target": "AXV_DIST_L",
+   "vessel_name": "Brachial Vein, Medial (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 258.73,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     237.0,
+     1056.0,
+     27.0,
+     2.0
+    ],
+    [
+     227.81,
+     1083.19,
+     25.31,
+     2.0
+    ],
+    [
+     222.11,
+     1111.34,
+     24.4,
+     2.0
+    ],
+    [
+     218.03,
+     1139.8,
+     24.0,
+     2.0
+    ],
+    [
+     212.98,
+     1168.1,
+     24.1,
+     2.0
+    ],
+    [
+     208.43,
+     1196.49,
+     24.08,
+     2.0
+    ],
+    [
+     206.28,
+     1225.14,
+     23.1,
+     2.0
+    ],
+    [
+     204.7,
+     1253.8,
+     21.45,
+     2.0
+    ],
+    [
+     200.08,
+     1282.05,
+     18.98,
+     2.0
+    ],
+    [
+     194.0,
+     1310.0,
+     16.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "VBRL2",
+   "source": "CVJ_L",
+   "target": "AXV_DIST_L",
+   "vessel_name": "Brachial Vein, Lateral (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 268.51,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     237.0,
+     1056.0,
+     27.0,
+     2.0
+    ],
+    [
+     238.19,
+     1085.83,
+     22.4,
+     2.0
+    ],
+    [
+     234.4,
+     1115.74,
+     21.08,
+     2.0
+    ],
+    [
+     229.06,
+     1145.49,
+     20.96,
+     2.0
+    ],
+    [
+     223.5,
+     1175.19,
+     20.94,
+     2.0
+    ],
+    [
+     219.64,
+     1205.14,
+     20.94,
+     2.0
+    ],
+    [
+     219.69,
+     1235.33,
+     19.77,
+     2.0
+    ],
+    [
+     218.13,
+     1265.11,
+     22.62,
+     2.0
+    ],
+    [
+     206.04,
+     1290.48,
+     31.69,
+     2.0
+    ],
+    [
+     194.0,
+     1310.0,
+     16.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "VCEL1A",
+   "source": "CEPH_START_L",
+   "target": "CEPH_MCV_L",
+   "vessel_name": "Cephalic Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 237.01,
+   "radius_mm": 1.93,
+   "oxygenated": false,
+   "centerline": [
+    [
+     296.0,
+     800.0,
+     0.0,
+     1.8
+    ],
+    [
+     292.34,
+     837.19,
+     12.84,
+     1.84
+    ],
+    [
+     288.03,
+     874.98,
+     23.41,
+     1.89
+    ],
+    [
+     282.56,
+     913.63,
+     29.46,
+     1.93
+    ],
+    [
+     276.01,
+     952.4,
+     33.18,
+     1.97
+    ],
+    [
+     268.25,
+     991.11,
+     34.86,
+     2.01
+    ],
+    [
+     262.11,
+     1030.13,
+     35.4,
+     2.05
+    ]
+   ]
+  },
+  {
+   "id": "VCEL1B",
+   "source": "CEPH_MCV_L",
+   "target": "CEPH_JOIN_L",
+   "vessel_name": "Cephalic Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 388.87,
+   "radius_mm": 2.27,
+   "oxygenated": false,
+   "centerline": [
+    [
+     262.11,
+     1030.13,
+     35.4,
+     2.05
+    ],
+    [
+     254.07,
+     1094.7,
+     34.96,
+     2.13
+    ],
+    [
+     245.49,
+     1159.17,
+     36.06,
+     2.2
+    ],
+    [
+     236.51,
+     1223.36,
+     41.76,
+     2.27
+    ],
+    [
+     223.3,
+     1286.87,
+     46.56,
+     2.34
+    ],
+    [
+     203.63,
+     1348.6,
+     50.65,
+     2.41
+    ],
+    [
+     157.94,
+     1387.79,
+     29.74,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "VBAL1A",
+   "source": "BAS_START_L",
+   "target": "BAS_MCV_L",
+   "vessel_name": "Basilic Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 283.36,
+   "radius_mm": 2.27,
+   "oxygenated": false,
+   "centerline": [
+    [
+     250.0,
+     800.0,
+     0.0,
+     2.0
+    ],
+    [
+     245.46,
+     846.93,
+     2.97,
+     2.09
+    ],
+    [
+     239.19,
+     893.1,
+     10.52,
+     2.18
+    ],
+    [
+     233.83,
+     939.47,
+     17.71,
+     2.27
+    ],
+    [
+     229.43,
+     986.36,
+     20.85,
+     2.36
+    ],
+    [
+     224.4,
+     1033.32,
+     19.68,
+     2.46
+    ],
+    [
+     217.97,
+     1080.09,
+     18.03,
+     2.55
+    ]
+   ]
+  },
+  {
+   "id": "VBAL1B",
+   "source": "BAS_MCV_L",
+   "target": "AXV_DIST_L",
+   "vessel_name": "Basilic Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 231.56,
+   "radius_mm": 2.78,
+   "oxygenated": false,
+   "centerline": [
+    [
+     217.97,
+     1080.09,
+     18.03,
+     2.55
+    ],
+    [
+     211.94,
+     1118.21,
+     17.75,
+     2.63
+    ],
+    [
+     206.58,
+     1156.41,
+     16.43,
+     2.7
+    ],
+    [
+     202.24,
+     1194.69,
+     14.08,
+     2.78
+    ],
+    [
+     197.41,
+     1232.94,
+     15.71,
+     2.85
+    ],
+    [
+     194.6,
+     1271.41,
+     16.65,
+     2.93
+    ],
+    [
+     194.0,
+     1310.0,
+     16.0,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "VMCL1A",
+   "source": "CEPH_MCV_L",
+   "target": "MCV_JOIN_L",
+   "vessel_name": "Median Cubital Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 23.3,
+   "radius_mm": 1.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     262.11,
+     1030.13,
+     35.4,
+     1.5
+    ],
+    [
+     260.06,
+     1033.43,
+     35.28,
+     1.5
+    ],
+    [
+     258.03,
+     1036.74,
+     35.19,
+     1.5
+    ],
+    [
+     256.05,
+     1040.08,
+     35.27,
+     1.5
+    ],
+    [
+     254.08,
+     1043.42,
+     35.36,
+     1.5
+    ],
+    [
+     252.04,
+     1046.72,
+     35.24,
+     1.5
+    ],
+    [
+     249.98,
+     1050.0,
+     34.99,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "VMCL1B",
+   "source": "MCV_JOIN_L",
+   "target": "BAS_MCV_L",
+   "vessel_name": "Median Cubital Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 48.98,
+   "radius_mm": 1.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     249.98,
+     1050.0,
+     34.99,
+     1.5
+    ],
+    [
+     245.73,
+     1056.91,
+     34.02,
+     1.5
+    ],
+    [
+     241.38,
+     1063.66,
+     32.53,
+     1.5
+    ],
+    [
+     236.37,
+     1069.66,
+     30.19,
+     1.5
+    ],
+    [
+     230.44,
+     1073.95,
+     26.61,
+     1.5
+    ],
+    [
+     224.21,
+     1077.0,
+     22.3,
+     1.5
+    ],
+    [
+     217.97,
+     1080.09,
+     18.03,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "VMAL1",
+   "source": "MAV_START_L",
+   "target": "MCV_JOIN_L",
+   "vessel_name": "Median Antebrachial Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 202.48,
+   "radius_mm": 1.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     270.0,
+     850.0,
+     35.0,
+     1.2
+    ],
+    [
+     267.04,
+     872.22,
+     37.07,
+     1.2
+    ],
+    [
+     264.07,
+     894.44,
+     39.06,
+     1.2
+    ],
+    [
+     261.1,
+     916.73,
+     40.23,
+     1.2
+    ],
+    [
+     258.13,
+     939.04,
+     40.44,
+     1.2
+    ],
+    [
+     255.15,
+     961.35,
+     40.15,
+     1.2
+    ],
+    [
+     251.92,
+     983.62,
+     39.77,
+     1.2
+    ],
+    [
+     248.23,
+     1005.82,
+     39.26,
+     1.2
+    ],
+    [
+     245.97,
+     1028.17,
+     38.16,
+     1.2
+    ],
+    [
+     249.98,
+     1050.0,
+     34.99,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "VDNL1",
+   "source": "BAS_START_L",
+   "target": "CEPH_START_L",
+   "vessel_name": "Dorsal Venous Network of the Hand (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 62.55,
+   "radius_mm": 1.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     250.0,
+     800.0,
+     0.0,
+     1.2
+    ],
+    [
+     253.58,
+     794.26,
+     -1.7,
+     1.2
+    ],
+    [
+     257.32,
+     788.62,
+     -3.35,
+     1.2
+    ],
+    [
+     262.68,
+     784.35,
+     -4.22,
+     1.2
+    ],
+    [
+     269.29,
+     782.22,
+     -4.06,
+     1.2
+    ],
+    [
+     276.23,
+     782.4,
+     -4.11,
+     1.2
+    ],
+    [
+     282.79,
+     784.69,
+     -4.2,
+     1.2
+    ],
+    [
+     288.18,
+     788.93,
+     -3.26,
+     1.2
+    ],
+    [
+     292.15,
+     794.43,
+     -1.65,
+     1.2
+    ],
+    [
+     296.0,
+     800.0,
+     0.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "VPOL1A",
+   "source": "POPV_START_L",
+   "target": "SPJ_L",
+   "vessel_name": "Popliteal Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 72.26,
+   "radius_mm": 3.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     103.0,
+     390.0,
+     -40.0,
+     3.5
+    ],
+    [
+     103.11,
+     401.31,
+     -44.16,
+     3.5
+    ],
+    [
+     103.1,
+     412.73,
+     -47.95,
+     3.5
+    ],
+    [
+     102.84,
+     424.37,
+     -51.04,
+     3.5
+    ],
+    [
+     102.38,
+     436.16,
+     -53.48,
+     3.5
+    ],
+    [
+     101.71,
+     448.04,
+     -55.33,
+     3.5
+    ],
+    [
+     101.05,
+     460.05,
+     -55.9,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "VPOL1B",
+   "source": "SPJ_L",
+   "target": "FV_ADDUCTOR_L",
+   "vessel_name": "Popliteal Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 129.08,
+   "radius_mm": 3.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     101.05,
+     460.05,
+     -55.9,
+     3.5
+    ],
+    [
+     99.85,
+     481.42,
+     -53.83,
+     3.5
+    ],
+    [
+     97.6,
+     502.37,
+     -49.52,
+     3.5
+    ],
+    [
+     92.95,
+     522.89,
+     -45.0,
+     3.5
+    ],
+    [
+     87.15,
+     542.72,
+     -39.01,
+     3.5
+    ],
+    [
+     80.72,
+     561.55,
+     -30.81,
+     3.5
+    ],
+    [
+     74.0,
+     580.0,
+     -22.0,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "VPTL1",
+   "source": "PTV_ANKLE_L",
+   "target": "POPV_START_L",
+   "vessel_name": "Posterior Tibial Veins (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 328.98,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     92.0,
+     62.0,
+     -34.0,
+     1.5
+    ],
+    [
+     91.1,
+     98.44,
+     -35.61,
+     1.61
+    ],
+    [
+     92.12,
+     134.67,
+     -40.35,
+     1.72
+    ],
+    [
+     93.05,
+     171.2,
+     -41.76,
+     1.83
+    ],
+    [
+     94.32,
+     207.75,
+     -41.99,
+     1.94
+    ],
+    [
+     96.04,
+     244.27,
+     -41.34,
+     2.06
+    ],
+    [
+     98.04,
+     280.76,
+     -39.96,
+     2.17
+    ],
+    [
+     100.62,
+     317.12,
+     -37.04,
+     2.28
+    ],
+    [
+     102.45,
+     353.6,
+     -36.54,
+     2.39
+    ],
+    [
+     103.0,
+     390.0,
+     -40.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "VATL1",
+   "source": "ATV_ANKLE_L",
+   "target": "POPV_START_L",
+   "vessel_name": "Anterior Tibial Veins (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 356.69,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     110.0,
+     75.0,
+     36.0,
+     1.5
+    ],
+    [
+     114.95,
+     112.52,
+     24.04,
+     1.61
+    ],
+    [
+     116.58,
+     152.43,
+     21.83,
+     1.72
+    ],
+    [
+     117.75,
+     192.4,
+     20.46,
+     1.83
+    ],
+    [
+     119.13,
+     232.29,
+     17.62,
+     1.94
+    ],
+    [
+     120.39,
+     272.16,
+     14.42,
+     2.06
+    ],
+    [
+     121.23,
+     312.02,
+     11.09,
+     2.17
+    ],
+    [
+     121.48,
+     351.87,
+     7.72,
+     2.28
+    ],
+    [
+     116.38,
+     389.06,
+     -5.27,
+     2.39
+    ],
+    [
+     103.0,
+     390.0,
+     -40.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "VSSL1",
+   "source": "SSV_START_L",
+   "target": "SPJ_L",
+   "vessel_name": "Small Saphenous Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 400.53,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     116.0,
+     62.0,
+     -34.0,
+     1.5
+    ],
+    [
+     114.22,
+     104.49,
+     -42.56,
+     1.61
+    ],
+    [
+     112.49,
+     147.14,
+     -50.31,
+     1.72
+    ],
+    [
+     110.89,
+     190.27,
+     -54.61,
+     1.83
+    ],
+    [
+     109.4,
+     233.59,
+     -56.46,
+     1.94
+    ],
+    [
+     108.08,
+     276.93,
+     -57.87,
+     2.06
+    ],
+    [
+     107.19,
+     320.24,
+     -60.21,
+     2.17
+    ],
+    [
+     106.43,
+     363.58,
+     -62.04,
+     2.28
+    ],
+    [
+     104.98,
+     406.88,
+     -60.4,
+     2.39
+    ],
+    [
+     101.05,
+     460.05,
+     -55.9,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "VGSL1",
+   "source": "GSV_START_L",
+   "target": "SFJ_L",
+   "vessel_name": "Great Saphenous Vein (left)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 786.31,
+   "radius_mm": 1.85,
+   "oxygenated": false,
+   "centerline": [
+    [
+     78.0,
+     65.0,
+     -6.0,
+     1.6
+    ],
+    [
+     78.02,
+     152.5,
+     -10.07,
+     1.66
+    ],
+    [
+     78.92,
+     240.09,
+     -10.69,
+     1.71
+    ],
+    [
+     81.02,
+     327.59,
+     -13.62,
+     1.77
+    ],
+    [
+     84.14,
+     414.76,
+     -21.46,
+     1.82
+    ],
+    [
+     75.88,
+     501.13,
+     -31.95,
+     1.88
+    ],
+    [
+     66.43,
+     586.35,
+     -14.63,
+     1.93
+    ],
+    [
+     55.04,
+     672.37,
+     -2.67,
+     1.99
+    ],
+    [
+     47.06,
+     759.25,
+     4.97,
+     2.04
+    ],
+    [
+     51.81,
+     843.37,
+     -11.89,
+     2.1
+    ]
+   ]
+  },
+  {
+   "id": "VRVR1",
+   "source": "RADV_START_R",
+   "target": "CVJ_R",
+   "vessel_name": "Radial Veins (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 214.16,
+   "radius_mm": 1.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -289.0,
+     850.0,
+     27.0,
+     1.2
+    ],
+    [
+     -281.05,
+     872.13,
+     27.15,
+     1.2
+    ],
+    [
+     -276.15,
+     895.24,
+     24.52,
+     1.2
+    ],
+    [
+     -266.01,
+     916.75,
+     22.77,
+     1.2
+    ],
+    [
+     -258.88,
+     939.41,
+     21.61,
+     1.2
+    ],
+    [
+     -255.92,
+     963.07,
+     21.0,
+     1.2
+    ],
+    [
+     -253.08,
+     986.75,
+     21.14,
+     1.2
+    ],
+    [
+     -249.87,
+     1010.36,
+     22.29,
+     1.2
+    ],
+    [
+     -244.32,
+     1033.45,
+     24.32,
+     1.2
+    ],
+    [
+     -237.0,
+     1056.0,
+     27.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "VUVR1",
+   "source": "ULNV_START_R",
+   "target": "CVJ_R",
+   "vessel_name": "Ulnar Veins (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 218.92,
+   "radius_mm": 1.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -258.0,
+     848.0,
+     37.0,
+     1.2
+    ],
+    [
+     -251.83,
+     866.61,
+     22.74,
+     1.2
+    ],
+    [
+     -246.14,
+     889.74,
+     18.03,
+     1.2
+    ],
+    [
+     -241.53,
+     913.57,
+     15.96,
+     1.2
+    ],
+    [
+     -237.76,
+     937.63,
+     15.22,
+     1.2
+    ],
+    [
+     -234.34,
+     961.75,
+     14.76,
+     1.2
+    ],
+    [
+     -231.23,
+     985.91,
+     14.56,
+     1.2
+    ],
+    [
+     -229.42,
+     1010.18,
+     15.65,
+     1.2
+    ],
+    [
+     -229.89,
+     1034.27,
+     18.83,
+     1.2
+    ],
+    [
+     -237.0,
+     1056.0,
+     27.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "VBRR1",
+   "source": "CVJ_R",
+   "target": "AXV_DIST_R",
+   "vessel_name": "Brachial Vein, Medial (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 258.73,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -237.0,
+     1056.0,
+     27.0,
+     2.0
+    ],
+    [
+     -227.81,
+     1083.19,
+     25.31,
+     2.0
+    ],
+    [
+     -222.11,
+     1111.34,
+     24.4,
+     2.0
+    ],
+    [
+     -218.03,
+     1139.8,
+     24.0,
+     2.0
+    ],
+    [
+     -212.98,
+     1168.1,
+     24.1,
+     2.0
+    ],
+    [
+     -208.43,
+     1196.49,
+     24.08,
+     2.0
+    ],
+    [
+     -206.28,
+     1225.14,
+     23.1,
+     2.0
+    ],
+    [
+     -204.7,
+     1253.8,
+     21.45,
+     2.0
+    ],
+    [
+     -200.08,
+     1282.05,
+     18.98,
+     2.0
+    ],
+    [
+     -194.0,
+     1310.0,
+     16.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "VBRR2",
+   "source": "CVJ_R",
+   "target": "AXV_DIST_R",
+   "vessel_name": "Brachial Vein, Lateral (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 268.51,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -237.0,
+     1056.0,
+     27.0,
+     2.0
+    ],
+    [
+     -238.19,
+     1085.83,
+     22.4,
+     2.0
+    ],
+    [
+     -234.4,
+     1115.74,
+     21.08,
+     2.0
+    ],
+    [
+     -229.06,
+     1145.49,
+     20.96,
+     2.0
+    ],
+    [
+     -223.5,
+     1175.19,
+     20.94,
+     2.0
+    ],
+    [
+     -219.64,
+     1205.14,
+     20.94,
+     2.0
+    ],
+    [
+     -219.69,
+     1235.33,
+     19.77,
+     2.0
+    ],
+    [
+     -218.13,
+     1265.11,
+     22.62,
+     2.0
+    ],
+    [
+     -206.04,
+     1290.48,
+     31.69,
+     2.0
+    ],
+    [
+     -194.0,
+     1310.0,
+     16.0,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "VCER1A",
+   "source": "CEPH_START_R",
+   "target": "CEPH_MCV_R",
+   "vessel_name": "Cephalic Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 237.01,
+   "radius_mm": 1.93,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -296.0,
+     800.0,
+     0.0,
+     1.8
+    ],
+    [
+     -292.34,
+     837.19,
+     12.84,
+     1.84
+    ],
+    [
+     -288.03,
+     874.98,
+     23.41,
+     1.89
+    ],
+    [
+     -282.56,
+     913.63,
+     29.46,
+     1.93
+    ],
+    [
+     -276.01,
+     952.4,
+     33.18,
+     1.97
+    ],
+    [
+     -268.25,
+     991.11,
+     34.86,
+     2.01
+    ],
+    [
+     -262.11,
+     1030.13,
+     35.4,
+     2.05
+    ]
+   ]
+  },
+  {
+   "id": "VCER1B",
+   "source": "CEPH_MCV_R",
+   "target": "CEPH_JOIN_R",
+   "vessel_name": "Cephalic Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 388.87,
+   "radius_mm": 2.27,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -262.11,
+     1030.13,
+     35.4,
+     2.05
+    ],
+    [
+     -254.07,
+     1094.7,
+     34.96,
+     2.13
+    ],
+    [
+     -245.49,
+     1159.17,
+     36.06,
+     2.2
+    ],
+    [
+     -236.51,
+     1223.36,
+     41.76,
+     2.27
+    ],
+    [
+     -223.3,
+     1286.87,
+     46.56,
+     2.34
+    ],
+    [
+     -203.63,
+     1348.6,
+     50.65,
+     2.41
+    ],
+    [
+     -157.94,
+     1387.79,
+     29.74,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "VBAR1A",
+   "source": "BAS_START_R",
+   "target": "BAS_MCV_R",
+   "vessel_name": "Basilic Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 283.36,
+   "radius_mm": 2.27,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -250.0,
+     800.0,
+     0.0,
+     2.0
+    ],
+    [
+     -245.46,
+     846.93,
+     2.97,
+     2.09
+    ],
+    [
+     -239.19,
+     893.1,
+     10.52,
+     2.18
+    ],
+    [
+     -233.83,
+     939.47,
+     17.71,
+     2.27
+    ],
+    [
+     -229.43,
+     986.36,
+     20.85,
+     2.36
+    ],
+    [
+     -224.4,
+     1033.32,
+     19.68,
+     2.46
+    ],
+    [
+     -217.97,
+     1080.09,
+     18.03,
+     2.55
+    ]
+   ]
+  },
+  {
+   "id": "VBAR1B",
+   "source": "BAS_MCV_R",
+   "target": "AXV_DIST_R",
+   "vessel_name": "Basilic Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 231.56,
+   "radius_mm": 2.78,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -217.97,
+     1080.09,
+     18.03,
+     2.55
+    ],
+    [
+     -211.94,
+     1118.21,
+     17.75,
+     2.63
+    ],
+    [
+     -206.58,
+     1156.41,
+     16.43,
+     2.7
+    ],
+    [
+     -202.24,
+     1194.69,
+     14.08,
+     2.78
+    ],
+    [
+     -197.41,
+     1232.94,
+     15.71,
+     2.85
+    ],
+    [
+     -194.6,
+     1271.41,
+     16.65,
+     2.93
+    ],
+    [
+     -194.0,
+     1310.0,
+     16.0,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "VMCR1A",
+   "source": "CEPH_MCV_R",
+   "target": "MCV_JOIN_R",
+   "vessel_name": "Median Cubital Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 23.3,
+   "radius_mm": 1.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -262.11,
+     1030.13,
+     35.4,
+     1.5
+    ],
+    [
+     -260.06,
+     1033.43,
+     35.28,
+     1.5
+    ],
+    [
+     -258.03,
+     1036.74,
+     35.19,
+     1.5
+    ],
+    [
+     -256.05,
+     1040.08,
+     35.27,
+     1.5
+    ],
+    [
+     -254.08,
+     1043.42,
+     35.36,
+     1.5
+    ],
+    [
+     -252.04,
+     1046.72,
+     35.24,
+     1.5
+    ],
+    [
+     -249.98,
+     1050.0,
+     34.99,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "VMCR1B",
+   "source": "MCV_JOIN_R",
+   "target": "BAS_MCV_R",
+   "vessel_name": "Median Cubital Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 48.98,
+   "radius_mm": 1.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -249.98,
+     1050.0,
+     34.99,
+     1.5
+    ],
+    [
+     -245.73,
+     1056.91,
+     34.02,
+     1.5
+    ],
+    [
+     -241.38,
+     1063.66,
+     32.53,
+     1.5
+    ],
+    [
+     -236.37,
+     1069.66,
+     30.19,
+     1.5
+    ],
+    [
+     -230.44,
+     1073.95,
+     26.61,
+     1.5
+    ],
+    [
+     -224.21,
+     1077.0,
+     22.3,
+     1.5
+    ],
+    [
+     -217.97,
+     1080.09,
+     18.03,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "VMAR1",
+   "source": "MAV_START_R",
+   "target": "MCV_JOIN_R",
+   "vessel_name": "Median Antebrachial Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 202.48,
+   "radius_mm": 1.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -270.0,
+     850.0,
+     35.0,
+     1.2
+    ],
+    [
+     -267.04,
+     872.22,
+     37.07,
+     1.2
+    ],
+    [
+     -264.07,
+     894.44,
+     39.06,
+     1.2
+    ],
+    [
+     -261.1,
+     916.73,
+     40.23,
+     1.2
+    ],
+    [
+     -258.13,
+     939.04,
+     40.44,
+     1.2
+    ],
+    [
+     -255.15,
+     961.35,
+     40.15,
+     1.2
+    ],
+    [
+     -251.92,
+     983.62,
+     39.77,
+     1.2
+    ],
+    [
+     -248.23,
+     1005.82,
+     39.26,
+     1.2
+    ],
+    [
+     -245.97,
+     1028.17,
+     38.16,
+     1.2
+    ],
+    [
+     -249.98,
+     1050.0,
+     34.99,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "VDNR1",
+   "source": "BAS_START_R",
+   "target": "CEPH_START_R",
+   "vessel_name": "Dorsal Venous Network of the Hand (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 62.55,
+   "radius_mm": 1.2,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -250.0,
+     800.0,
+     0.0,
+     1.2
+    ],
+    [
+     -253.58,
+     794.26,
+     -1.7,
+     1.2
+    ],
+    [
+     -257.32,
+     788.62,
+     -3.35,
+     1.2
+    ],
+    [
+     -262.68,
+     784.35,
+     -4.22,
+     1.2
+    ],
+    [
+     -269.29,
+     782.22,
+     -4.06,
+     1.2
+    ],
+    [
+     -276.23,
+     782.4,
+     -4.11,
+     1.2
+    ],
+    [
+     -282.79,
+     784.69,
+     -4.2,
+     1.2
+    ],
+    [
+     -288.18,
+     788.93,
+     -3.26,
+     1.2
+    ],
+    [
+     -292.15,
+     794.43,
+     -1.65,
+     1.2
+    ],
+    [
+     -296.0,
+     800.0,
+     0.0,
+     1.2
+    ]
+   ]
+  },
+  {
+   "id": "VPOR1A",
+   "source": "POPV_START_R",
+   "target": "SPJ_R",
+   "vessel_name": "Popliteal Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 72.26,
+   "radius_mm": 3.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -103.0,
+     390.0,
+     -40.0,
+     3.5
+    ],
+    [
+     -103.11,
+     401.31,
+     -44.16,
+     3.5
+    ],
+    [
+     -103.1,
+     412.73,
+     -47.95,
+     3.5
+    ],
+    [
+     -102.84,
+     424.37,
+     -51.04,
+     3.5
+    ],
+    [
+     -102.38,
+     436.16,
+     -53.48,
+     3.5
+    ],
+    [
+     -101.71,
+     448.04,
+     -55.33,
+     3.5
+    ],
+    [
+     -101.05,
+     460.05,
+     -55.9,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "VPOR1B",
+   "source": "SPJ_R",
+   "target": "FV_ADDUCTOR_R",
+   "vessel_name": "Popliteal Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 129.08,
+   "radius_mm": 3.5,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -101.05,
+     460.05,
+     -55.9,
+     3.5
+    ],
+    [
+     -99.85,
+     481.42,
+     -53.83,
+     3.5
+    ],
+    [
+     -97.6,
+     502.37,
+     -49.52,
+     3.5
+    ],
+    [
+     -92.95,
+     522.89,
+     -45.0,
+     3.5
+    ],
+    [
+     -87.15,
+     542.72,
+     -39.01,
+     3.5
+    ],
+    [
+     -80.72,
+     561.55,
+     -30.81,
+     3.5
+    ],
+    [
+     -74.0,
+     580.0,
+     -22.0,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "VPTR1",
+   "source": "PTV_ANKLE_R",
+   "target": "POPV_START_R",
+   "vessel_name": "Posterior Tibial Veins (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 328.98,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -92.0,
+     62.0,
+     -34.0,
+     1.5
+    ],
+    [
+     -91.1,
+     98.44,
+     -35.61,
+     1.61
+    ],
+    [
+     -92.12,
+     134.67,
+     -40.35,
+     1.72
+    ],
+    [
+     -93.05,
+     171.2,
+     -41.76,
+     1.83
+    ],
+    [
+     -94.32,
+     207.75,
+     -41.99,
+     1.94
+    ],
+    [
+     -96.04,
+     244.27,
+     -41.34,
+     2.06
+    ],
+    [
+     -98.04,
+     280.76,
+     -39.96,
+     2.17
+    ],
+    [
+     -100.62,
+     317.12,
+     -37.04,
+     2.28
+    ],
+    [
+     -102.45,
+     353.6,
+     -36.54,
+     2.39
+    ],
+    [
+     -103.0,
+     390.0,
+     -40.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "VATR1",
+   "source": "ATV_ANKLE_R",
+   "target": "POPV_START_R",
+   "vessel_name": "Anterior Tibial Veins (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 356.69,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -110.0,
+     75.0,
+     36.0,
+     1.5
+    ],
+    [
+     -114.95,
+     112.52,
+     24.04,
+     1.61
+    ],
+    [
+     -116.58,
+     152.43,
+     21.83,
+     1.72
+    ],
+    [
+     -117.75,
+     192.4,
+     20.46,
+     1.83
+    ],
+    [
+     -119.13,
+     232.29,
+     17.62,
+     1.94
+    ],
+    [
+     -120.39,
+     272.16,
+     14.42,
+     2.06
+    ],
+    [
+     -121.23,
+     312.02,
+     11.09,
+     2.17
+    ],
+    [
+     -121.48,
+     351.87,
+     7.72,
+     2.28
+    ],
+    [
+     -116.38,
+     389.06,
+     -5.27,
+     2.39
+    ],
+    [
+     -103.0,
+     390.0,
+     -40.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "VSSR1",
+   "source": "SSV_START_R",
+   "target": "SPJ_R",
+   "vessel_name": "Small Saphenous Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 400.53,
+   "radius_mm": 2.0,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -116.0,
+     62.0,
+     -34.0,
+     1.5
+    ],
+    [
+     -114.22,
+     104.49,
+     -42.56,
+     1.61
+    ],
+    [
+     -112.49,
+     147.14,
+     -50.31,
+     1.72
+    ],
+    [
+     -110.89,
+     190.27,
+     -54.61,
+     1.83
+    ],
+    [
+     -109.4,
+     233.59,
+     -56.46,
+     1.94
+    ],
+    [
+     -108.08,
+     276.93,
+     -57.87,
+     2.06
+    ],
+    [
+     -107.19,
+     320.24,
+     -60.21,
+     2.17
+    ],
+    [
+     -106.43,
+     363.58,
+     -62.04,
+     2.28
+    ],
+    [
+     -104.98,
+     406.88,
+     -60.4,
+     2.39
+    ],
+    [
+     -101.05,
+     460.05,
+     -55.9,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "VGSR1",
+   "source": "GSV_START_R",
+   "target": "SFJ_R",
+   "vessel_name": "Great Saphenous Vein (right)",
+   "circuit": "systemic",
+   "vessel_type": "vein",
+   "depth_layer": "superficial",
+   "length_mm": 786.31,
+   "radius_mm": 1.85,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -78.0,
+     65.0,
+     -6.0,
+     1.6
+    ],
+    [
+     -78.02,
+     152.5,
+     -10.07,
+     1.66
+    ],
+    [
+     -78.92,
+     240.09,
+     -10.69,
+     1.71
+    ],
+    [
+     -81.02,
+     327.59,
+     -13.62,
+     1.77
+    ],
+    [
+     -84.14,
+     414.76,
+     -21.46,
+     1.82
+    ],
+    [
+     -75.88,
+     501.13,
+     -31.95,
+     1.88
+    ],
+    [
+     -66.43,
+     586.35,
+     -14.63,
+     1.93
+    ],
+    [
+     -55.04,
+     672.37,
+     -2.67,
+     1.99
+    ],
+    [
+     -47.06,
+     759.25,
+     4.97,
+     2.04
+    ],
+    [
+     -51.81,
+     843.37,
+     -11.89,
+     2.1
     ]
    ]
   }

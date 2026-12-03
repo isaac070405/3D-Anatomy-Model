@@ -168,3 +168,14 @@ Veins run in the direction of flow toward the heart (`vessel_type` "vein", `oxyg
 | Plutecki 2025, Folia Morphol, [10.5603/fm.101166](https://doi.org/10.5603/fm.101166), abstract only | Meta-analysis, 40 studies. Azygos vein D 3.86 mm at its origin. | Azygos r 1.93 mm at the origin. |
 
 Estimates (no source found): brachiocephalic vein (7.0), subclavian vein (5.0), renal veins (4.0), gonadal veins (1.5 to 2.0), femoral vein (4.5), external iliac vein (5.5), internal iliac vein (3.5), azygos taper to the arch (3.0). The right iliac and the renal vein papers found gave no usable diameter in the abstract. Lengths follow the viewer paths, so the common and external iliac veins are about half the adult length, as for the iliac arteries. The azygos arch is re-routed to enter the SVC at about T4, because the viewer arch ends 25 mm above the SVC origin. Not yet modelled: hepatic, lumbar, hemiazygos, inferior mesenteric, arm and leg deep and superficial veins, head and neck veins and sinuses, portal system, cardiac veins.
+
+### Vein sources, stage 2 (arm and leg veins)
+
+Paths are the viewer's vein splines (anatomy-part1.js, anatomy-extras.js), reversed where needed so flow runs toward the heart. Superficial veins carry `depth_layer` "superficial". The viewer computes the saphenous veins from thigh and calf surface profiles at runtime, so both saphenous paths here are drawn by hand along the medial thigh and calf (estimate).
+
+| Source | Finding | Use |
+|---|---|---|
+| Jeanneret 2007, Eur J Vasc Endovasc Surg, [10.1016/j.ejvs.2007.03.018](https://doi.org/10.1016/j.ejvs.2007.03.018), abstract only | Duplex, 48 healthy volunteers, maximum diameter during Valsalva. Median common femoral vein 11.2 mm, femoral vein 6.9 mm, great saphenous vein 4.2 mm. | Common femoral r 5.6, femoral r 3.45, great saphenous r 2.1 at the saphenofemoral junction. These are upper bounds (Valsalva). |
+| van Loon 2021, Minerva Anestesiol, [10.23736/S0375-9393.21.15291-5](https://doi.org/10.23736/S0375-9393.21.15291-5), abstract only | 54 volunteers. Cephalic vein has the largest cross-section and diameter of the upper arm veins, basilic next. No diameters in the abstract. | Ranking only, so cephalic and basilic radii are estimates (basilic set larger because the viewer draws it larger). |
+
+Estimates: radial and ulnar veins (1.2), brachial veins (2.0), cephalic (1.8 to 2.5), basilic (2.0 to 3.0), median cubital (1.5), median antebrachial (1.2), dorsal network (1.2), popliteal (3.5), tibial veins (1.5 to 2.5), small saphenous (1.5 to 2.5), great saphenous taper below the junction (1.6). Not modelled: perforating veins, profunda femoris vein, and the digital and metacarpal veins.

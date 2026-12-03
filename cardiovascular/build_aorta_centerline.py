@@ -624,6 +624,77 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     vein_edge(f"VII{sx}1", f"Internal Iliac Vein ({sdn})", list(reversed([b] + internal)), sfx("IIV_END"), ids[2], "pelvis", 3.5, 3.5)
 
 
+
+# ---- veins, stage 2: arm and leg veins (viewer paths, anatomy-part1.js and anatomy-extras.js, left side in mm, right side mirrored in x) ----
+# Sourced radii (healthy veins, duplex, maximum diameter during a Valsalva manoeuvre, so upper bounds): common femoral vein 11.2 mm, femoral vein 6.9 mm,
+# great saphenous vein 4.2 mm (Jeanneret 2007, 10.1016/j.ejvs.2007.03.018). All other arm and leg vein radii are estimates.
+# The viewer draws no great or small saphenous path (its surface profile is computed at runtime), so both are drawn here along the medial thigh and calf.
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    M = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    sfx = lambda t: f"{t}_{sx}"
+    # deep arm veins: radial and ulnar comitantes join at the cubital fossa, then two brachial veins reach the distal axillary vein
+    vein_node(sfx("CVJ"), f"Deep Veins Junction, Cubital Fossa ({sdn})", "bifurcation", "upper_limb", [237 * sg, 1056, 27])
+    vein_node(sfx("RADV_START"), f"Radial Veins, Wrist End ({sdn})", "junction", "upper_limb", [289 * sg, 850, 27])
+    vein_node(sfx("ULNV_START"), f"Ulnar Veins, Wrist End ({sdn})", "junction", "upper_limb", [258 * sg, 848, 37])
+    vein_edge(f"VRV{sx}1", f"Radial Veins ({sdn})", M([[289, 850, 27], [283, 862, 28], [278, 890, 25], [261, 930, 22], [254, 980, 21], [248, 1020, 23], [237, 1056, 27]]),
+              sfx("RADV_START"), sfx("CVJ"), "upper_limb", 1.2, 1.2)
+    vein_edge(f"VUV{sx}1", f"Ulnar Veins ({sdn})", M([[258, 848, 37], [252, 866, 23], [244, 900, 17], [236, 950, 15], [230, 1000, 15], [230, 1035, 19], [237, 1056, 27]]),
+              sfx("ULNV_START"), sfx("CVJ"), "upper_limb", 1.2, 1.2)
+    vein_edge(f"VBR{sx}1", f"Brachial Vein, Medial ({sdn})", M([[237, 1056, 27], [226, 1090, 25], [218, 1140, 24], [208, 1200, 24], [204, 1260, 21], [194, 1310, 16]]),
+              sfx("CVJ"), sfx("AXV_DIST"), "upper_limb", 2.0, 2.0)
+    vein_edge(f"VBR{sx}2", f"Brachial Vein, Lateral ({sdn})", M([[237, 1056, 27], [238, 1090, 22], [230, 1140, 21], [220, 1200, 21], [219, 1260, 21], [213, 1280, 30], [199, 1300, 30], [194, 1310, 16]]),
+              sfx("CVJ"), sfx("AXV_DIST"), "upper_limb", 2.0, 2.0)
+    # superficial arm veins
+    vein_node(sfx("CEPH_START"), f"Cephalic Vein Start, Dorsal Hand ({sdn})", "junction", "upper_limb", [296 * sg, 800, 0])
+    vein_node(sfx("BAS_START"), f"Basilic Vein Start, Dorsal Hand ({sdn})", "junction", "upper_limb", [250 * sg, 800, 0])
+    vein_node(sfx("MAV_START"), f"Median Antebrachial Vein Start ({sdn})", "junction", "upper_limb", [270 * sg, 850, 35])
+    split_edge(f"VAX{sx}1", [158 * sg, 1388, 30], sfx("CEPH_JOIN"), f"Axillary Vein at the Cephalic Vein ({sdn})", "upper_limb")
+    vein_edge(f"VCE{sx}1", f"Cephalic Vein ({sdn})", M([[296, 800, 0], [296, 820, 6], [290, 860, 20], [282, 920, 30], [270, 980, 35], [262, 1030, 35], [256, 1080, 35],
+                                                          [248, 1140, 35], [240, 1200, 40], [228, 1270, 45], [205, 1340, 50], [185, 1385, 45], [170, 1398, 32], [158, 1388, 30]]),
+              sfx("CEPH_START"), sfx("CEPH_JOIN"), "upper_limb", 1.8, 2.5, layer="superficial")
+    vein_edge(f"VBA{sx}1", f"Basilic Vein ({sdn})", M([[250, 800, 0], [248, 830, 0], [238, 900, 12], [232, 960, 20], [226, 1020, 20], [218, 1080, 18], [210, 1130, 18],
+                                                         [204, 1180, 14], [197, 1240, 16], [192, 1290, 18], [194, 1310, 16]]),
+              sfx("BAS_START"), sfx("AXV_DIST"), "upper_limb", 2.0, 3.0, layer="superficial")
+    split_edge(f"VCE{sx}1", [262 * sg, 1030, 35], sfx("CEPH_MCV"), f"Cephalic Vein at the Median Cubital Vein ({sdn})", "upper_limb")
+    split_edge(f"VBA{sx}1", [218 * sg, 1080, 18], sfx("BAS_MCV"), f"Basilic Vein at the Median Cubital Vein ({sdn})", "upper_limb")
+    vein_edge(f"VMC{sx}1", f"Median Cubital Vein ({sdn})", M([[262, 1030, 35], [250, 1050, 35], [236, 1070, 30], [218, 1080, 18]]),
+              sfx("CEPH_MCV"), sfx("BAS_MCV"), "upper_limb", 1.5, 1.5, layer="superficial")
+    split_edge(f"VMC{sx}1", [250 * sg, 1050, 35], sfx("MCV_JOIN"), f"Median Cubital Vein at the Median Antebrachial Vein ({sdn})", "upper_limb")
+    vein_edge(f"VMA{sx}1", f"Median Antebrachial Vein ({sdn})", M([[270, 850, 35], [262, 910, 40], [254, 970, 40], [246, 1030, 38], [250, 1050, 35]]),
+              sfx("MAV_START"), sfx("MCV_JOIN"), "upper_limb", 1.2, 1.2, layer="superficial")
+    vein_edge(f"VDN{sx}1", f"Dorsal Venous Network of the Hand ({sdn})", M([[250, 800, 0], [260, 786, -4], [272, 782, -4], [285, 786, -4], [296, 800, 0]]),
+              sfx("BAS_START"), sfx("CEPH_START"), "upper_limb", 1.2, 1.2, layer="superficial")
+
+    # leg: popliteal and tibial veins (anatomy-extras.js), flow reversed toward the adductor hiatus
+    vein_node(sfx("POPV_START"), f"Popliteal Vein Start, Tibial Confluence ({sdn})", "bifurcation", "lower_limb", [103 * sg, 390, -40])
+    vein_node(sfx("PTV_ANKLE"), f"Posterior Tibial Veins, Ankle End ({sdn})", "junction", "lower_limb", [92 * sg, 62, -34])
+    vein_node(sfx("ATV_ANKLE"), f"Anterior Tibial Veins, Ankle End ({sdn})", "junction", "lower_limb", [110 * sg, 75, 36])
+    vein_edge(f"VPO{sx}1", f"Popliteal Vein ({sdn})", M([[103, 390, -40], [103, 420, -50], [101, 460, -56], [98, 500, -50], [88, 540, -40], [74, 580, -22]]),
+              sfx("POPV_START"), sfx("FV_ADDUCTOR"), "lower_limb", 3.5, 3.5)
+    vein_edge(f"VPT{sx}1", f"Posterior Tibial Veins ({sdn})", M([[92, 62, -34], [91, 85, -34], [92, 130, -40], [94, 200, -42], [98, 280, -40], [102, 340, -36], [103, 390, -40]]),
+              sfx("PTV_ANKLE"), sfx("POPV_START"), "lower_limb", 1.5, 2.5)
+    vein_edge(f"VAT{sx}1", f"Anterior Tibial Veins ({sdn})", M([[110, 75, 36], [114, 100, 26], [118, 200, 20], [121, 300, 12], [121, 360, 6], [115.5, 392, -8], [112, 395, -22], [103, 390, -40]]),
+              sfx("ATV_ANKLE"), sfx("POPV_START"), "lower_limb", 1.5, 2.5)
+    # small saphenous vein: lateral malleolus, back of the calf, joins the popliteal vein
+    split_edge(f"VPO{sx}1", [101 * sg, 460, -56], sfx("SPJ"), f"Saphenopopliteal Junction ({sdn})", "lower_limb")
+    vein_node(sfx("SSV_START"), f"Small Saphenous Vein Start, Lateral Malleolus ({sdn})", "junction", "lower_limb", [116 * sg, 62, -34])
+    vein_edge(f"VSS{sx}1", f"Small Saphenous Vein ({sdn})", M([[116, 62, -34], [112, 160, -52], [108, 280, -58], [106, 380, -62], [103, 450, -56]]),
+              sfx("SSV_START"), sfx("SPJ"), "lower_limb", 1.5, 2.5, layer="superficial")
+    # great saphenous vein: medial malleolus, medial calf and thigh, joins the femoral vein just below the inguinal ligament
+    fi = pos_of[sfx("FV_INGUINAL")]
+    split_edge(f"VLG{sx}01", [fi[0], fi[1] - 12, fi[2]], sfx("SFJ"), f"Saphenofemoral Junction ({sdn})", "lower_limb")
+    vein_node(sfx("GSV_START"), f"Great Saphenous Vein Start, Medial Malleolus ({sdn})", "junction", "lower_limb", [78 * sg, 65, -6])
+    vein_edge(f"VGS{sx}1", f"Great Saphenous Vein ({sdn})",
+              M([[78, 65, -6], [78, 150, -10], [80, 300, -12], [84, 420, -22], [76, 500, -32], [66, 590, -14], [52, 700, 0], [46, 800, 4]]) + [pos_of[sfx("SFJ")]],
+              sfx("GSV_START"), sfx("SFJ"), "lower_limb", 1.6, 2.1, layer="superficial")
+    # femoral vein radii: femoral vein below the junction, common femoral vein above it
+    for eid, rr, nm in ((f"VLG{sx}01A", 3.45, f"Femoral Vein ({sdn})"), (f"VLG{sx}01B", 5.6, f"Common Femoral Vein ({sdn})")):
+        e = next(q for q in edges if q["id"] == eid)
+        for q in e["centerline"]:
+            q[3] = rr
+        e["radius_mm"], e["vessel_name"] = rr, nm
+
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
