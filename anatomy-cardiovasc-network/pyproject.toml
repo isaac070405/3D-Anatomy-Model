@@ -31,6 +31,7 @@ dependencies = ["numpy", "matplotlib", "networkx", "scipy", "plotly", "trimesh"]
 Repository = "https://github.com/isaac070405/3D-Anatomy-Model"
 Issues = "https://github.com/isaac070405/3D-Anatomy-Model/issues"
 Homepage = "https://isaac070405.github.io/3D-Anatomy-Model/"
+Documentation = "https://github.com/isaac070405/3D-Anatomy-Model/tree/main/anatomy-cardiovasc-network"
 
 [project.optional-dependencies]
 png = ["kaleido"]          # PNG copies of the Plotly figures; needs a Chrome or Chromium binary
