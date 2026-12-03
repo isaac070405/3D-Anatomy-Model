@@ -695,6 +695,69 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
         e["radius_mm"], e["vessel_name"] = rr, nm
 
 
+
+# ---- veins, stage 3: head and neck veins and dural sinuses (viewer paths, anatomy-part1.js lines 899 to 921 and anatomy-part2.js lines 832 to 847; left side in mm, right mirrored) ----
+# Sourced radii: superior ophthalmic vein 2.6 +/- 0.4 mm in healthy controls (colour Doppler, 10.1016/S0140-6736(99)80013-0);
+# common facial vein mean 5 mm after distension (17 harvested veins, 10.1111/j.1445-2197.2007.04399.x, an upper bound).
+# Every other head and neck vein radius is an estimate. The ten small pterygoid plexus loops are one node. The cavernous sinus is one node.
+# The viewer draws no petrosal sinus, so the inferior petrosal sinus is drawn from the cavernous sinus to the jugular bulb (estimate).
+# The external jugular vein ends on the subclavian vein 14 mm from the viewer's end point so that it joins the vein.
+vein_node("SSS_START", "Superior Sagittal Sinus Start", "junction", "head_neck", [0, 1712, 74])
+vein_node("SINUS_CONFLUENCE", "Confluence of the Sinuses", "bifurcation", "head_neck", [0, 1676, -86])
+vein_node("STRAIGHT_START", "Straight Sinus Start, Great Cerebral Vein", "junction", "head_neck", [0, 1655, -30])
+vein_edge("VHSSS1", "Superior Sagittal Sinus", [[0, 1712, 74], [0, 1716, 40], [0, 1716, 0], [0, 1712, -40], [0, 1700, -70], [0, 1676, -86]],
+          "SSS_START", "SINUS_CONFLUENCE", "head_neck", 3.0, 3.0)
+vein_edge("VHSTR1", "Straight Sinus", [[0, 1655, -30], [0, 1664, -60], [0, 1676, -86]], "STRAIGHT_START", "SINUS_CONFLUENCE", "head_neck", 2.0, 2.0)
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    M = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    sfx = lambda t: f"{t}_{sx}"
+    bulb = sfx("IJV_BULB")
+    # dural sinuses to the jugular bulb
+    vein_node(sfx("TS_SIG"), f"Transverse and Sigmoid Sinus Junction ({sdn})", "junction", "head_neck", [40 * sg, 1625, -78])
+    vein_edge(f"VHTS{sx}1", f"Transverse Sinus ({sdn})", M([[0, 1676, -86], [20, 1646, -88], [40, 1625, -78]]), "SINUS_CONFLUENCE", sfx("TS_SIG"), "head_neck", 3.0, 3.0)
+    vein_edge(f"VHSG{sx}1", f"Sigmoid Sinus ({sdn})", M([[40, 1625, -78], [46, 1595, -50], [36, 1570, -30], [26, 1565, -22]]), sfx("TS_SIG"), bulb, "head_neck", 3.0, 3.0)
+    # orbit and cavernous sinus
+    vein_node(sfx("CAV"), f"Cavernous Sinus ({sdn})", "bifurcation", "head_neck", [10.5 * sg, 1603, 20])
+    vein_node(sfx("NASOFRONTAL"), f"Nasofrontal Vein Junction ({sdn})", "bifurcation", "head_neck", [13 * sg, 1641, 85])
+    vein_node(sfx("SOV_START"), f"Supraorbital Vein Start ({sdn})", "junction", "head_neck", [30 * sg, 1665, 87])
+    vein_node(sfx("STV_START"), f"Supratrochlear Vein Start ({sdn})", "junction", "head_neck", [11 * sg, 1678, 89])
+    vein_node(sfx("IOV_START"), f"Inferior Ophthalmic Vein Start ({sdn})", "junction", "head_neck", [30 * sg, 1627, 76])
+    vein_edge(f"VHOS{sx}1", f"Superior Ophthalmic Vein ({sdn})", M([[13, 1641, 85], [22, 1649, 72], [28, 1646, 56], [20, 1625, 40], [12, 1607, 22]]), sfx("NASOFRONTAL"), sfx("CAV"), "head_neck", 1.3, 1.3)
+    vein_edge(f"VHOI{sx}1", f"Inferior Ophthalmic Vein ({sdn})", M([[30, 1627, 76], [28, 1626, 58], [22, 1614, 40], [12, 1605, 22]]), sfx("IOV_START"), sfx("CAV"), "head_neck", 0.9, 0.9)
+    vein_edge(f"VHIP{sx}1", f"Inferior Petrosal Sinus ({sdn})", M([[10.5, 1603, 20], [16, 1588, 2], [22, 1572, -12], [26, 1565, -22]]), sfx("CAV"), bulb, "head_neck", 1.5, 1.5)
+    # face: supraorbital, supratrochlear, angular, facial, common facial veins to the internal jugular vein
+    vein_node(sfx("ANG_END"), f"Angular Vein End, Facial Vein Start ({sdn})", "junction", "head_neck", [20 * sg, 1600, 84])
+    vein_node(sfx("FACIAL_END"), f"Facial Vein End, Common Facial Vein Start ({sdn})", "bifurcation", "head_neck", [42 * sg, 1525, 16])
+    vein_edge(f"VHSO{sx}1", f"Supraorbital Vein ({sdn})", M([[30, 1665, 87], [20, 1652, 87], [13, 1641, 85]]), sfx("SOV_START"), sfx("NASOFRONTAL"), "head_neck", 0.8, 0.8, layer="superficial")
+    vein_edge(f"VHSR{sx}1", f"Supratrochlear Vein ({sdn})", M([[11, 1678, 89], [12, 1660, 88], [13, 1641, 85]]), sfx("STV_START"), sfx("NASOFRONTAL"), "head_neck", 0.8, 0.8, layer="superficial")
+    vein_edge(f"VHAN{sx}1", f"Angular Vein ({sdn})", M([[13, 1641, 85], [16, 1620, 85], [20, 1600, 84]]), sfx("NASOFRONTAL"), sfx("ANG_END"), "head_neck", 1.1, 1.1, layer="superficial")
+    vein_edge(f"VHFA{sx}1", f"Facial Vein ({sdn})", M([[20, 1600, 84], [30, 1575, 76], [50, 1550, 54], [55, 1538, 46], [47, 1528, 30], [42, 1525, 16]]), sfx("ANG_END"), sfx("FACIAL_END"), "head_neck", 1.3, 1.5, layer="superficial")
+    split_edge(f"VIJ{sx}1", [37 * sg, 1508, 6], sfx("CFV_JOIN"), f"Internal Jugular Vein at the Common Facial Vein ({sdn})", "head_neck")
+    vein_edge(f"VHCF{sx}1", f"Common Facial Vein ({sdn})", M([[42, 1525, 16], [39, 1515, 10], [37, 1508, 6]]), sfx("FACIAL_END"), sfx("CFV_JOIN"), "head_neck", 2.5, 2.5, layer="superficial")
+    # lingual vein joins the common facial vein
+    split_edge(f"VHCF{sx}1", [38 * sg, 1518, 12], sfx("LING_JOIN"), f"Common Facial Vein at the Lingual Vein ({sdn})", "head_neck")
+    vein_node(sfx("LING_START"), f"Lingual Vein Start ({sdn})", "junction", "head_neck", [12 * sg, 1550, 50])
+    vein_edge(f"VHLI{sx}1", f"Lingual Vein ({sdn})", M([[12, 1550, 50], [22, 1534, 31], [36, 1522, 12]]), sfx("LING_START"), sfx("LING_JOIN"), "head_neck", 0.9, 0.9)
+    # superficial temporal, retromandibular and external jugular veins
+    vein_node(sfx("STEMP_START"), f"Superficial Temporal Vein Start ({sdn})", "junction", "head_neck", [81 * sg, 1680, -8])
+    vein_node(sfx("RMV_START"), f"Retromandibular Vein Start ({sdn})", "junction", "head_neck", [74 * sg, 1618, -13])
+    vein_node(sfx("RMV_BIF"), f"Retromandibular Vein Division ({sdn})", "bifurcation", "head_neck", [52 * sg, 1555, -4])
+    vein_edge(f"VHTV{sx}1", f"Superficial Temporal Vein ({sdn})", M([[81, 1680, -8], [80, 1645, -9], [74, 1618, -13]]), sfx("STEMP_START"), sfx("RMV_START"), "head_neck", 1.0, 1.0, layer="superficial")
+    vein_edge(f"VHRM{sx}1", f"Retromandibular Vein ({sdn})", M([[74, 1618, -13], [62, 1598, -14], [56, 1575, -10], [52, 1555, -4]]), sfx("RMV_START"), sfx("RMV_BIF"), "head_neck", 2.0, 2.0)
+    vein_edge(f"VHRA{sx}1", f"Retromandibular Vein, Anterior Division ({sdn})", M([[52, 1555, -4], [46, 1535, 10], [42, 1525, 16]]), sfx("RMV_BIF"), sfx("FACIAL_END"), "head_neck", 1.5, 1.5, layer="superficial")
+    split_edge(f"VSC{sx}1", [64 * sg, 1416, 24], sfx("EJV_JOIN"), f"Subclavian Vein at the External Jugular Vein ({sdn})", "head_neck")
+    vein_edge(f"VHEJ{sx}1", f"External Jugular Vein ({sdn})", M([[52, 1555, -4], [60, 1530, -12], [62, 1480, -10], [60, 1450, 10], [64, 1416, 24]]), sfx("RMV_BIF"), sfx("EJV_JOIN"), "head_neck", 2.0, 2.0, layer="superficial")
+    # deep face: pterygoid plexus, deep facial, maxillary, inferior alveolar veins
+    vein_node(sfx("PTERY"), f"Pterygoid Venous Plexus ({sdn})", "bifurcation", "head_neck", [47 * sg, 1598, 8])
+    split_edge(f"VHFA{sx}1", [40 * sg, 1563, 66], sfx("DFV_JOIN"), f"Facial Vein at the Deep Facial Vein ({sdn})", "head_neck")
+    vein_edge(f"VHDF{sx}1", f"Deep Facial Vein ({sdn})", M([[40, 1563, 66], [45, 1585, 36], [46, 1597, 16], [47, 1598, 8]]), sfx("DFV_JOIN"), sfx("PTERY"), "head_neck", 0.8, 0.8)
+    split_edge(f"VHRM{sx}1", [62 * sg, 1598, -14], sfx("RMV_MAX"), f"Retromandibular Vein at the Maxillary Vein ({sdn})", "head_neck")
+    vein_edge(f"VHMX{sx}1", f"Maxillary Vein ({sdn})", M([[47, 1598, 8], [55, 1598, -6], [62, 1598, -14]]), sfx("PTERY"), sfx("RMV_MAX"), "head_neck", 1.1, 1.1)
+    split_edge(f"VHMX{sx}1", [55 * sg, 1598, -5], sfx("IAV_JOIN"), f"Maxillary Vein at the Inferior Alveolar Vein ({sdn})", "head_neck")
+    vein_node(sfx("IAV_START"), f"Inferior Alveolar Vein Start ({sdn})", "junction", "head_neck", [20 * sg, 1539, 64])
+    vein_edge(f"VHIA{sx}1", f"Inferior Alveolar Vein ({sdn})", M([[20, 1539, 64], [35, 1543.5, 55], [50, 1551.5, 30], [58, 1566.5, 10], [55, 1598, -4]]), sfx("IAV_START"), sfx("IAV_JOIN"), "head_neck", 0.5, 0.5)
+
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
