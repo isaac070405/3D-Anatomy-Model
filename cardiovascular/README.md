@@ -227,9 +227,9 @@ Path lengths come from the viewer splines and are not rescaled. The review in `r
 
 One 1975 angiographic series (Shendrik, PMID 1217982, Russian-language, no DOI) gives a mean abdominal aorta length of 177.1 mm against 236.3 mm here (ratio 1.33). No adult length was found for the common and external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta, so the shortened iliac paths stay undocumented.
 
-## Pulmonary circuit, chambers and valve annuli (data for the next build stage)
+## Pulmonary circuit, chambers and valve annuli
 
-None of these structures is in `data/aorta_centerline.json` yet. Values come from `research_findings.csv` (Section D), all from PubMed abstracts. Radius is half the printed diameter.
+The pulmonary trunk, both pulmonary arteries and the four pulmonary veins are in `data/aorta_centerline.json` as edges `PUL01` to `PUL07` (circuit "pulmonary"), with paths from the viewer (`anatomy-part1.js` lines 753 to 795) and radii from the table below. Each vessel keeps one radius along its path (trunk 12.95, right and left artery 10.15 and 9.85, veins 8.8, 8.3, 8.55 and 7.4 mm). The trunk starts at a pulmonary valve node, the arteries end at the lung hila, the veins start at the hila and end at four left atrium orifice nodes. The right ventricle, lung capillary bed, left atrium, chamber volumes and wall thicknesses are not graph elements and stay as reference data. The ostium to first bifurcation distances (14.5, 17.6, 7.0 and 13.5 mm) are not drawn. Values come from `research_findings.csv` (Section D), all from PubMed abstracts. Radius is half the printed diameter.
 
 ### Recommended value per vessel
 
