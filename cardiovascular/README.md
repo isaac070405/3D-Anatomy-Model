@@ -215,6 +215,18 @@ Paths are the viewer's cardiac vein splines (anatomy-part1.js). The great cardia
 
 Estimate: middle cardiac vein r 1.2 mm. The radius steps from 1.38 to 4.35 mm at the coronary sinus start because the two sources use different methods (fixed hearts against CT). The viewer's great cardiac vein is 229 mm long against the cadaver mean of 68 mm, the same mismatch as the viewer's left anterior descending and circumflex arteries. Not modelled: anterior, posterior and left marginal cardiac veins, the small cardiac vein, Thebesian veins and the oblique vein of the left atrium, because the viewer draws no path for them.
 
+## Length comparison with the literature
+
+Path lengths come from the viewer splines and are not rescaled. The review in `research_findings.md` found adult length data only for the coronary arteries, and those are CT visualised segments, so they are lower bounds.
+
+| Artery | Model path (mm) | Literature (mm) | Source | Ratio |
+|---|---|---|---|---|
+| Left anterior descending | 150.0 | 65 ± 26 (n=11); 112 ± 34 | PMID 9207507; PMID 11104739 | 2.3; 1.34 |
+| Left circumflex | 141.6 | 45 ± 20 (n=11); 80 ± 29 | PMID 9207507; PMID 11104739 | 3.1; 1.77 |
+| Right coronary | 178.6 | 58 ± 24 (n=11); 116 ± 33 | PMID 9207507; PMID 11104739 | 3.1; 1.54 |
+
+No adult length was found for the common and external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta, so the shortened iliac paths stay undocumented. The summary in `research_findings.md` quotes an abdominal aorta length of 177.1 mm, but no row in `research_findings.csv` carries it, so it is not used here.
+
 ## Venous summary
 
 The vein graph holds 125 edges (about 15,700 mm) from five stages, all ending at right atrium orifice nodes (`RA_SVC_ORIFICE`, `RA_IVC_ORIFICE`, `RA_CS_ORIFICE`) or on a larger vein. Sourced radii: SVC, IVC, common iliac, axillary, internal jugular, azygos origin, common femoral, femoral, great saphenous, superior ophthalmic, common facial, portal system and coronary sinus. All other vein radii are labelled estimates. Not modelled: hepatic, lumbar, hemiazygos and inferior mesenteric veins, the cerebral veins, the right and left portal branches, and the minor cardiac veins.

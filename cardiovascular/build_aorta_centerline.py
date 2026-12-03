@@ -804,6 +804,7 @@ out = {"directed": True,
        "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal and cardiac veins), edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
                     "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); vein radii are sourced where noted in the README and otherwise estimates; descending thoracic and abdominal aorta from Hager 2002 and Ezenwugo 2020, arch branch origins from Chassin-Trubert 2020, other findings from cardiovascular/research_findings.md; remaining radii are estimates",
+                    "length_notes": "Path lengths follow the viewer splines and are not rescaled. Literature lengths are visualised CT segments (lower bounds): left anterior descending 65 and 112 mm against 150.0 mm here, circumflex 45 and 80 against 141.6, right coronary 58 and 116 against 178.6 (PMIDs 9207507, 11104739; research_findings.csv). No adult length was found for the common or external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta.",
                     "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120", "10.1067/mtc.2002.122310", "10.4103/njcp.njcp_33_19", "10.1177/1526602820931787", "10.1080/00015458.2022.2092962"]},
        "nodes": nodes, "edges": edges}
 dest = Path(__file__).parent / "data" / "aorta_centerline.json"
