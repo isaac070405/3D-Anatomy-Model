@@ -3312,6 +3312,39 @@
     1539.0,
     64.0
    ]
+  },
+  {
+   "id": "SMV_START",
+   "label": "Superior Mesenteric Vein Start, Ileocolic Tributaries",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -8.0,
+    940.0,
+    32.0
+   ]
+  },
+  {
+   "id": "PORTAL_CONFLUENCE",
+   "label": "Splenomesenteric Confluence",
+   "type": "bifurcation",
+   "region": "abdomen",
+   "pos": [
+    -8.0,
+    1000.0,
+    -12.0
+   ]
+  },
+  {
+   "id": "PORTA_HEPATIS",
+   "label": "Porta Hepatis, Portal Vein End",
+   "type": "junction",
+   "region": "abdomen",
+   "pos": [
+    -40.0,
+    1065.0,
+    32.0
+   ]
   }
  ],
  "edges": [
@@ -25084,6 +25117,228 @@
      1598.0,
      -5.32,
      0.5
+    ]
+   ]
+  },
+  {
+   "id": "VPV01",
+   "source": "SMV_START",
+   "target": "PORTAL_CONFLUENCE",
+   "vessel_name": "Superior Mesenteric Vein",
+   "circuit": "hepatic_portal",
+   "vessel_type": "portal_vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 77.48,
+   "radius_mm": 6.85,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -8.0,
+     940.0,
+     32.0,
+     6.85
+    ],
+    [
+     -8.33,
+     948.3,
+     29.72,
+     6.85
+    ],
+    [
+     -8.66,
+     956.6,
+     27.45,
+     6.85
+    ],
+    [
+     -8.98,
+     964.57,
+     24.23,
+     6.85
+    ],
+    [
+     -9.36,
+     971.91,
+     19.74,
+     6.85
+    ],
+    [
+     -9.78,
+     978.78,
+     14.57,
+     6.85
+    ],
+    [
+     -10.05,
+     985.25,
+     8.89,
+     6.85
+    ],
+    [
+     -9.91,
+     991.16,
+     2.63,
+     6.85
+    ],
+    [
+     -9.07,
+     995.82,
+     -4.54,
+     6.85
+    ],
+    [
+     -8.0,
+     1000.0,
+     -12.0,
+     6.85
+    ]
+   ]
+  },
+  {
+   "id": "VPV02",
+   "source": "SPLENIC_HILUM",
+   "target": "PORTAL_CONFLUENCE",
+   "vessel_name": "Splenic Vein",
+   "circuit": "hepatic_portal",
+   "vessel_type": "portal_vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 204.48,
+   "radius_mm": 5.93,
+   "oxygenated": false,
+   "centerline": [
+    [
+     125.0,
+     1124.0,
+     -40.0,
+     5.95
+    ],
+    [
+     102.28,
+     1067.76,
+     -49.43,
+     5.94
+    ],
+    [
+     85.03,
+     1063.16,
+     -50.05,
+     5.94
+    ],
+    [
+     68.96,
+     1055.26,
+     -49.86,
+     5.93
+    ],
+    [
+     53.29,
+     1046.69,
+     -48.52,
+     5.93
+    ],
+    [
+     37.27,
+     1039.21,
+     -45.6,
+     5.92
+    ],
+    [
+     21.42,
+     1032.05,
+     -41.35,
+     5.92
+    ],
+    [
+     7.75,
+     1023.02,
+     -34.33,
+     5.91
+    ],
+    [
+     -0.86,
+     1011.67,
+     -23.56,
+     5.91
+    ],
+    [
+     -8.0,
+     1000.0,
+     -12.0,
+     5.9
+    ]
+   ]
+  },
+  {
+   "id": "VPV03",
+   "source": "PORTAL_CONFLUENCE",
+   "target": "PORTA_HEPATIS",
+   "vessel_name": "Portal Vein",
+   "circuit": "hepatic_portal",
+   "vessel_type": "portal_vein",
+   "depth_layer": "deep_visceral",
+   "length_mm": 86.55,
+   "radius_mm": 8.05,
+   "oxygenated": false,
+   "centerline": [
+    [
+     -8.0,
+     1000.0,
+     -12.0,
+     7.9
+    ],
+    [
+     -11.35,
+     1008.5,
+     -8.99,
+     7.93
+    ],
+    [
+     -14.7,
+     1017.06,
+     -6.14,
+     7.97
+    ],
+    [
+     -18.04,
+     1025.38,
+     -2.66,
+     8.0
+    ],
+    [
+     -21.3,
+     1032.99,
+     2.21,
+     8.03
+    ],
+    [
+     -24.2,
+     1039.67,
+     8.49,
+     8.07
+    ],
+    [
+     -27.03,
+     1045.84,
+     15.32,
+     8.1
+    ],
+    [
+     -30.16,
+     1051.93,
+     22.07,
+     8.13
+    ],
+    [
+     -34.46,
+     1058.43,
+     27.67,
+     8.17
+    ],
+    [
+     -40.0,
+     1065.0,
+     32.0,
+     8.2
     ]
    ]
   }

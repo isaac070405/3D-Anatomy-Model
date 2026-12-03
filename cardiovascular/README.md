@@ -191,3 +191,14 @@ Paths are the viewer's vein splines (anatomy-part1.js, anatomy-part2.js), revers
 | Abeysekara 2008, ANZ J Surg, [10.1111/j.1445-2197.2007.04399.x](https://doi.org/10.1111/j.1445-2197.2007.04399.x), abstract only | 18 harvested common facial veins. Mean diameter 5 mm after distension with heparinised saline, length 4 to 6 cm. | Common facial vein r 2.5 mm. This is an upper bound because of the distension. |
 
 Estimates: all sinuses (superior sagittal 3.0, straight 2.0, transverse and sigmoid 3.0, inferior petrosal 1.5), inferior ophthalmic vein (0.9), supraorbital, supratrochlear and angular veins (0.8 to 1.1), facial vein (1.3 to 1.5), lingual vein (0.9), superficial temporal vein (1.0), retromandibular vein and its anterior division (2.0, 1.5), external jugular vein (2.0), deep facial vein (0.8), maxillary vein (1.1), inferior alveolar vein (0.5). No paper with a usable human diameter was found for these. The external jugular vein ends on the subclavian vein 14 mm from the viewer's end point so that it joins the vein. The inferior petrosal sinus has no viewer path and is drawn from the cavernous sinus to the jugular bulb. The ten pterygoid plexus loops are one node and the cavernous sinus is one node. Not modelled: cerebral, cerebellar and emissary veins, vertebral and occipital veins, thyroid veins, the internal jugular's lower tributaries, the superior and inferior sagittal tributaries, and the sphenoparietal, petrosal and occipital sinuses other than the inferior petrosal.
+
+### Vein sources, stage 4 (portal system)
+
+Paths are the viewer's portal vein splines (anatomy-part1.js). Edges use `vessel_type` "portal_vein" and `circuit` "hepatic_portal", and all three drain to the porta hepatis node. The viewer draws no inferior mesenteric vein, left or right portal branches, or hepatic veins, so none is modelled.
+
+| Source | Finding | Use |
+|---|---|---|
+| Huang 2023, Abdom Radiol, [10.1007/s00261-023-03892-3](https://doi.org/10.1007/s00261-023-03892-3), PMC full text | 4D flow MRI, 44 healthy fasting adults, effective diameter. Splenic vein 11.9 mm (hilum) and 11.8 mm (confluence), superior mesenteric vein 13.7 mm, portal vein 15.8 mm (confluence) and 16.4 mm (near the bifurcation). Right portal vein 15.7 mm, left 13.4 mm. | Splenic vein r 5.95 to 5.9, SMV r 6.85, portal vein r 7.9 to 8.2. |
+| Stamm 2016, Abdom Radiol, [10.1007/s00261-016-0785-9](https://doi.org/10.1007/s00261-016-0785-9), abstract only | CT, 191 healthy adults. Main portal vein 15.5 +/- 1.9 mm, above the old 13 mm limit. | Consistent with the MRI value. |
+
+All three radii are sourced, so this system has no estimates. The splenic vein is 204 mm in the model, which is about the adult length range, and the portal vein is 87 mm.

@@ -758,6 +758,23 @@ for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
     vein_edge(f"VHIA{sx}1", f"Inferior Alveolar Vein ({sdn})", M([[20, 1539, 64], [35, 1543.5, 55], [50, 1551.5, 30], [58, 1566.5, 10], [55, 1598, -4]]), sfx("IAV_START"), sfx("IAV_JOIN"), "head_neck", 0.5, 0.5)
 
 
+
+# ---- veins, stage 4: portal system (viewer paths, anatomy-part1.js lines 1263 to 1265, mm) ----
+# Radii are half the effective diameters measured on 4D flow MRI in 44 healthy fasting adults (Huang 2023, 10.1007/s00261-023-03892-3, Table 4):
+# splenic vein 11.9 mm at the hilum and 11.8 mm at the confluence, superior mesenteric vein 13.7 mm, portal vein 15.8 mm at the confluence and 16.4 mm near the bifurcation.
+# Main portal vein on CT: 15.5 +/- 1.9 mm in 191 healthy adults (10.1007/s00261-016-0785-9), consistent.
+vein_node("SMV_START", "Superior Mesenteric Vein Start, Ileocolic Tributaries", "junction", "abdomen", [-8, 940, 32])
+vein_node("SPLENIC_HILUM", "Splenic Vein Start, Splenic Hilum", "junction", "abdomen", [120, 1070, -48])
+vein_node("PORTAL_CONFLUENCE", "Splenomesenteric Confluence", "bifurcation", "abdomen", [-8, 1000, -12])
+vein_node("PORTA_HEPATIS", "Porta Hepatis, Portal Vein End", "junction", "abdomen", [-40, 1065, 32])
+vein_edge("VPV01", "Superior Mesenteric Vein", [[-8, 940, 32], [-9, 965, 24], [-10, 990, 4], [-8, 1000, -12]],
+          "SMV_START", "PORTAL_CONFLUENCE", "abdomen", 6.85, 6.85, vtype="portal_vein", circuit="hepatic_portal")
+vein_edge("VPV02", "Splenic Vein", [[120, 1070, -48], [90, 1065, -50], [50, 1045, -48], [10, 1025, -36], [-8, 1000, -12]],
+          "SPLENIC_HILUM", "PORTAL_CONFLUENCE", "abdomen", 5.95, 5.9, vtype="portal_vein", circuit="hepatic_portal")
+vein_edge("VPV03", "Portal Vein", [[-8, 1000, -12], [-20, 1030, 0], [-32, 1055, 25], [-40, 1065, 32]],
+          "PORTAL_CONFLUENCE", "PORTA_HEPATIS", "abdomen", 7.9, 8.2, vtype="portal_vein", circuit="hepatic_portal")
+
+
 out = {"directed": True,
        "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",
