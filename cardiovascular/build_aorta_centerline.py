@@ -1,0 +1,508 @@
+#!/usr/bin/env python3
+"""Builds data/aorta_centerline.json: the thoracic and abdominal aorta as graph edges with 4D centerlines.
+
+Path: the aorta spline of the viewer (AP in "Anatomical 3D Model/anatomy-part1.js", metres) so the centerline
+sits inside the existing heart and spine. Coordinates are converted to mm, the schema unit of this project.
+Radii: literature adult values, set at anatomical landmarks and interpolated by arc length.
+Run: python3 build_aorta_centerline.py   (needs numpy)
+"""
+import json
+import numpy as np
+from pathlib import Path
+
+# aorta control points from anatomy-part1.js (x right-to-left, y up, z front), metres
+AP = np.array([[0.006, 1.288, 0.042], [0.004, 1.33, 0.044], [0.01, 1.37, 0.036], [0.026, 1.388, 0.012],
+               [0.038, 1.375, -0.018], [0.036, 1.34, -0.03], [0.03, 1.28, -0.032], [0.026, 1.2, -0.03],
+               [0.02, 1.12, -0.03], [0.014, 1.05, -0.03], [0.005, 0.96, -0.025], [0, 0.9, -0.02]]) * 1000.0
+
+# arch branch origins taken from the viewer's brachiocephalic trunk, left common carotid and left subclavian paths (mm)
+BRANCH_PTS = {"AO_BRACHIO": [12, 1386, 30], "AO_LCCA": [22, 1390, 22], "AO_LSA": [34, 1384, 2]}
+
+
+def centripetal_catmull_rom(p, per_seg=200, alpha=0.5):
+    """Dense polyline through p (Barry-Goldman), end points duplicated by reflection."""
+    pts = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    out = []
+    for i in range(1, len(pts) - 2):
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[i + 1], pts[i + 2]
+        t0 = 0.0
+        t1 = t0 + np.linalg.norm(p1 - p0) ** alpha
+        t2 = t1 + np.linalg.norm(p2 - p1) ** alpha
+        t3 = t2 + np.linalg.norm(p3 - p2) ** alpha
+        for t in np.linspace(t1, t2, per_seg, endpoint=False):
+            a1 = (t1 - t) / (t1 - t0) * p0 + (t - t0) / (t1 - t0) * p1
+            a2 = (t2 - t) / (t2 - t1) * p1 + (t - t1) / (t2 - t1) * p2
+            a3 = (t3 - t) / (t3 - t2) * p2 + (t - t2) / (t3 - t2) * p3
+            b1 = (t2 - t) / (t2 - t0) * a1 + (t - t0) / (t2 - t0) * a2
+            b2 = (t3 - t) / (t3 - t1) * a2 + (t - t1) / (t3 - t1) * a3
+            out.append((t2 - t) / (t2 - t1) * b1 + (t - t1) / (t2 - t1) * b2)
+    out.append(p[-1])
+    return np.array(out)
+
+
+dense = centripetal_catmull_rom(AP)
+seg = np.linalg.norm(np.diff(dense, axis=0), axis=1)
+arc = np.concatenate([[0.0], np.cumsum(seg)])           # arc length (mm) of every dense point
+
+
+def at(s):
+    """Point on the centerline at arc length s (mm)."""
+    return np.array([np.interp(s, arc, dense[:, k]) for k in range(3)])
+
+
+def s_nearest(xyz):
+    return float(arc[np.argmin(np.linalg.norm(dense - np.array(xyz, float), axis=1))])
+
+
+def s_at_y(y):
+    """Arc length where the descending centerline crosses height y (last crossing, going downward)."""
+    i = np.where((dense[:-1, 1] >= y) & (dense[1:, 1] < y))[0][-1]
+    f = (dense[i, 1] - y) / (dense[i, 1] - dense[i + 1, 1])
+    return float(arc[i] + f * seg[i])
+
+
+# Literature anchors (Xu et al. 2023, J Biorheol 37(2):162-169, doi 10.17106/jbr.37.162, Fig. 1, model built from published aortic dimensions):
+# annulus D 22.0 mm, ascending aorta D 25.4 mm, distal arch D 21.3 mm, coronary orifices 15 mm above the annulus,
+# left coronary D 4.5 mm, right coronary D 4.0 mm, annulus to brachiocephalic centerline 49.6 mm, arch centerline 102.3 mm.
+CORONARY = [("AO_RCA_OSTIUM", "Right Coronary Ostium", 15.0, 2.0), ("AO_LCA_OSTIUM", "Left Coronary Ostium", 15.0, 2.25)]
+# landmarks: id, label, type, region, arc position (mm), lumen radius (mm)
+s_stj = 25.0                                              # sinotubular junction, 25 mm above the valve plane
+s_br, s_lc, s_ls = (s_nearest(BRANCH_PTS[k]) for k in ("AO_BRACHIO", "AO_LCCA", "AO_LSA"))
+s_isth = s_ls + 20.0                                      # isthmus, just beyond the ligamentum arteriosum
+L = [
+    ("AO_VALVE", "Aortic Valve Annulus", "junction", "thorax", 0.0, 11.0),
+    ("AO_STJ", "Sinotubular Junction", "junction", "thorax", s_stj, 12.7),
+    ("AO_BRACHIO", "Brachiocephalic Trunk Origin", "bifurcation", "thorax", s_br, 12.7),
+    ("AO_LCCA", "Left Common Carotid Origin", "bifurcation", "thorax", s_lc, 12.0),
+    ("AO_LSA", "Left Subclavian Origin", "bifurcation", "thorax", s_ls, 11.3),
+    ("AO_ISTHMUS", "Aortic Isthmus", "junction", "thorax", s_isth, 10.65),
+    ("AO_HIATUS", "Aortic Hiatus (T12)", "junction", "abdomen", s_at_y(1135), 10.5),
+    ("AO_CELIAC", "Celiac Trunk Origin", "bifurcation", "abdomen", s_at_y(1120), 10.2),
+    ("AO_SMA", "Superior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(1085), 10.0),
+    ("AO_RENAL", "Renal Arteries Origin", "bifurcation", "abdomen", s_at_y(1058), 9.5),
+    ("AO_IMA", "Inferior Mesenteric Origin", "bifurcation", "abdomen", s_at_y(945), 8.8),
+    ("AO_BIF", "Aortic Bifurcation (L4)", "bifurcation", "abdomen", float(arc[-1]), 8.0),
+]
+assert all(L[i][4] < L[i + 1][4] for i in range(len(L) - 1)), "landmarks out of order"
+
+# (edge name, from id, to id, extra radius knots as (mm from edge start, radius mm))
+EDGES = [
+    ("Aortic Root (Sinuses of Valsalva)", "AO_VALVE", "AO_STJ", [(10.0, 15.0)]),   # sinus bulge, estimate (about 1.36 x annulus radius), not from a source
+    ("Ascending Aorta", "AO_STJ", "AO_BRACHIO", []),
+    ("Aortic Arch, Proximal", "AO_BRACHIO", "AO_LCCA", []),
+    ("Aortic Arch, Middle", "AO_LCCA", "AO_LSA", []),
+    ("Aortic Arch, Distal", "AO_LSA", "AO_ISTHMUS", []),
+    ("Descending Thoracic Aorta", "AO_ISTHMUS", "AO_HIATUS", []),
+    ("Abdominal Aorta, Celiac Segment", "AO_HIATUS", "AO_CELIAC", []),
+    ("Abdominal Aorta, Celiac to SMA", "AO_CELIAC", "AO_SMA", []),
+    ("Abdominal Aorta, SMA to Renal", "AO_SMA", "AO_RENAL", []),
+    ("Abdominal Aorta, Infrarenal", "AO_RENAL", "AO_IMA", []),
+    ("Abdominal Aorta, Distal", "AO_IMA", "AO_BIF", []),
+]
+byid = {n[0]: n for n in L}
+SAMPLES = 12
+
+
+def r2(v):
+    return round(float(v), 2)
+
+
+nodes = [{"id": n[0], "label": n[1], "type": n[2], "region": n[3], "pos": [r2(c) for c in at(n[4])]} for n in L]
+for cid, clabel, cs, cr in CORONARY:
+    nodes.append({"id": cid, "label": clabel, "type": "bifurcation", "region": "thorax",
+                  "pos": [r2(c) for c in at(cs)], "branch_radius_mm": cr})
+edges = []
+for k, (name, a, b, knots) in enumerate(EDGES, start=1):
+    sa, sb = byid[a][4], byid[b][4]
+    ra, rb = byid[a][5], byid[b][5]
+    kx = [0.0] + [kn[0] for kn in knots] + [sb - sa]
+    ky = [ra] + [kn[1] for kn in knots] + [rb]
+    n = SAMPLES if sb - sa > 15 else 6
+    ss = np.linspace(sa, sb, n)
+    cl = [[*(r2(c) for c in at(s)), r2(np.interp(s - sa, kx, ky))] for s in ss]
+    length = sum(np.linalg.norm(np.array(cl[i][:3]) - np.array(cl[i - 1][:3])) for i in range(1, len(cl)))
+    edges.append({"id": f"AOE{k:02d}", "source": a, "target": b, "vessel_name": name, "circuit": "systemic",
+                  "vessel_type": "artery", "depth_layer": "deep_visceral", "length_mm": r2(length),
+                  "radius_mm": r2(np.mean([p[3] for p in cl])), "oxygenated": True, "centerline": cl})
+
+# ---- arch branches: paths follow the viewer's brachiocephalic trunk, common carotid and subclavian tubes (anatomy-part1.js), mm ----
+# (id, name, source node, target node id, target label, target type, control points after the source (mm), radius at start, radius at end)
+# Radii are estimates (viewer values and adult norms), no source yet. The first point of each path is the source node itself.
+ARCH = [
+    ("Brachiocephalic Trunk", "AO_BRACHIO", "BCT_BIF", "Brachiocephalic Bifurcation", "bifurcation",
+     [[2, 1405, 26], [-8, 1420, 22]], 6.5, 6.0),
+    ("Right Common Carotid Artery", "BCT_BIF", "CCA_BIF_R", "Right Carotid Bifurcation", "bifurcation",
+     [[-16, 1460, 20], [-22, 1500, 22], [-26, 1527, 26]], 3.05, 2.95),
+    ("Right Subclavian Artery", "BCT_BIF", "SCA_END_R", "Right Subclavian Artery, Lateral Border of First Rib", "junction",
+     [[-40, 1430, 12], [-90, 1425, 12], [-150, 1402, 0]], 5.0, 4.0),
+    ("Left Common Carotid Artery", "AO_LCCA", "CCA_BIF_L", "Left Carotid Bifurcation", "bifurcation",
+     [[24, 1430, 22], [26, 1480, 24], [26, 1527, 26]], 3.05, 2.95),
+    ("Left Subclavian Artery", "AO_LSA", "SCA_END_L", "Left Subclavian Artery, Lateral Border of First Rib", "junction",
+     [[50, 1410, 0], [100, 1426, 10], [150, 1402, 0]], 5.0, 4.0),
+]
+ABD = [
+    # ostial radii (start of celiac, SMA, renals) = half the median ostial diameters of 50 non-dilated aortas, Mazzaccaro 2015 (10.1016/j.ejvs.2014.10.005) Table 2: CT 7.2, SMA 7.3, RRA 5.4, LRA 5.4 mm
+    # renal end radii = half the divisional artery diameters (right 4.4, left 4.8 mm), Thatipelli 2007 (10.1016/j.jvir.2007.04.030) Table 2
+    # celiac trunk (Adachi Type I: common hepatic, splenic and left gastric arteries arise together), paths from the viewer
+    ("Celiac Trunk", "AO_CELIAC", "CELIAC_BIF", "Celiac Trifurcation", "bifurcation",
+     [[26, 1113, -20], [30, 1108, -8]], 3.6, 3.2),
+    ("Common Hepatic Artery", "CELIAC_BIF", "HEPATIC_BIF", "Gastroduodenal and Proper Hepatic Bifurcation", "bifurcation",
+     [[12, 1104, 0], [-14, 1102, 6], [-30, 1104, 10]], 2.5, 2.2),
+    ("Splenic Artery", "CELIAC_BIF", "SPLENIC_HILUM", "Splenic Hilum", "junction",
+     [[55, 1110, -10], [90, 1118, -20], [125, 1124, -40]], 2.5, 2.0),
+    ("Left Gastric Artery", "CELIAC_BIF", "LGA_END", "Left Gastric Artery, Lesser Curvature", "junction",
+     [[32, 1122, -5], [34, 1138, -2]], 1.6, 1.2),
+    ("Superior Mesenteric Artery", "AO_SMA", "SMA_END", "Superior Mesenteric Artery, Ileocolic End", "junction",
+     [[8, 1030, -18], [5, 990, 0], [4, 965, 24], [2, 940, 32]], 3.65, 2.5),
+    # renal arteries end at the hilum of the viewer's kidney model (anatomy-part2.js)
+    ("Right Renal Artery", "AO_RENAL", "RENAL_HILUM_R", "Right Renal Hilum", "junction",
+     [[-8, 1058, -45], [-30, 1054, -47], [-53.6, 1051.5, -50.7]], 2.7, 2.2),
+    ("Left Renal Artery", "AO_RENAL", "RENAL_HILUM_L", "Left Renal Hilum", "junction",
+     [[34, 1061, -36], [53.6, 1065.5, -50.7]], 2.7, 2.4),
+    ("Inferior Mesenteric Artery", "AO_IMA", "IMA_END", "Inferior Mesenteric Artery, Sigmoid End", "junction",
+     [[20, 930, -12], [30, 915, -10]], 1.8, 1.5),
+]
+pos_of = {n["id"]: n["pos"] for n in nodes}
+
+
+def add_branches(specs, prefix, region):
+    for k, (name, src, tgt, tlabel, ttype, ctrl, r0, r1) in enumerate(specs, start=1):
+        path = np.array([pos_of[src]] + ctrl, float)
+        d = centripetal_catmull_rom(path)
+        a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+        ss = np.linspace(0.0, a[-1], 10)
+        pts = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * t / a[-1])] for t in ss]
+        if tgt not in pos_of:
+            pos_of[tgt] = pts[-1][:3]
+            nodes.append({"id": tgt, "label": tlabel, "type": ttype, "region": region, "pos": pts[-1][:3]})
+        pts[-1][:3] = pos_of[tgt]
+        length = sum(np.linalg.norm(np.array(pts[i][:3]) - np.array(pts[i - 1][:3])) for i in range(1, len(pts)))
+        edges.append({"id": f"{prefix}{k:02d}", "source": src, "target": tgt, "vessel_name": name,
+                      "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral",
+                      "length_mm": r2(length), "radius_mm": r2((r0 + r1) / 2), "oxygenated": True, "centerline": pts})
+
+
+add_branches(ARCH, "ABE", "thorax")
+add_branches(ABD, "ABD", "abdomen")
+
+
+def split_edge(eid, target, mid_id, mid_label, region):
+    """Split edge eid at the point nearest to target (mm); the node is placed on the edge's own smooth curve."""
+    k = next(i for i, e in enumerate(edges) if e["id"] == eid)
+    e = edges[k]
+    cl = np.array(e["centerline"], float)
+    d = centripetal_catmull_rom(cl[:, :3])
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    a0 = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(cl[:, :3], axis=0), axis=1))])
+    i = int(np.argmin(np.linalg.norm(d - np.array(target, float), axis=1)))
+    mid = [r2(c) for c in d[i]]
+    pos_of[mid_id] = mid
+    nodes.append({"id": mid_id, "label": mid_label, "type": "bifurcation", "region": region, "pos": mid})
+
+    def piece(s0, s1, src, tgt, suffix):
+        ss = np.linspace(s0, s1, 7)
+        pts = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(np.interp(t * a0[-1] / a[-1], a0, cl[:, 3]))] for t in ss]
+        pts[0][:3], pts[-1][:3] = pos_of[src], pos_of[tgt]
+        ln = sum(np.linalg.norm(np.array(pts[j][:3]) - np.array(pts[j - 1][:3])) for j in range(1, len(pts)))
+        return {**e, "id": e["id"] + suffix, "source": src, "target": tgt, "length_mm": r2(ln),
+                "radius_mm": r2(np.mean([q[3] for q in pts])), "centerline": pts}
+
+    edges[k:k + 1] = [piece(0.0, a[i], e["source"], mid_id, "A"), piece(a[i], a[-1], mid_id, e["target"], "B")]
+
+
+# vertebral origins sit on the subclavians: split the subclavian edges there (viewer origin (+-50, 1420, 5))
+split_edge("ABE03", [-50, 1420, 5], "VA_ORIGIN_R", "Right Vertebral Artery Origin", "thorax")
+split_edge("ABE05", [50, 1420, 5], "VA_ORIGIN_L", "Left Vertebral Artery Origin", "thorax")
+
+# ---- head and neck: paths from anatomy-part1.js and anatomy-part2.js (left side in mm, right side mirrored in x) ----
+# per side: (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
+# sourced radii here: common carotid 3.05 mm (lumen D 5.8 to 6.1 mm, PMID 17203830 and 34184750), internal carotid start 3.0 and external carotid start 2.45
+# (lumen D 6.0 and 4.9 mm, Nigerian adults, 10.5603/FM.a2021.0062), superficial temporal 0.85 and maxillary 1.3 (outer D 1.7 and 2.6 mm, 10.1097/SCS.0000000000001521),
+# basilar 1.5 (outer D 3.05 mm, 10.4103/ajns.AJNS_321_16). Every other head and neck radius is an estimate.
+HN_SIDE = [
+    ("Internal Carotid Artery", "CCA_BIF", "ICA_END", "Internal Carotid Terminus", "bifurcation",
+     [[26, 1550, 18], [26, 1568, 10], [22, 1585, 22], [16, 1605, 32], [12, 1615, 30]], 3.0, 2.0),
+    ("External Carotid Artery, Proximal", "CCA_BIF", "ECA_BR", "External Carotid, Lingual Facial Occipital Origin", "bifurcation",
+     [[30, 1538, 25]], 2.45, 2.2),
+    ("External Carotid Artery, Distal", "ECA_BR", "ECA_END", "External Carotid Terminus", "bifurcation",
+     [[34, 1550, 24], [48, 1575, 2], [58, 1600, -8]], 2.2, 1.6),
+    ("Superior Thyroid Artery", "CCA_BIF", "STH_END", "Superior Thyroid Artery, Thyroid Apex", "junction",
+     [[25, 1516, 24], [21, 1500, 16], [17, 1489, 11]], 0.9, 0.7),
+    ("Lingual Artery", "ECA_BR", "LING_END", "Lingual Artery, Tongue", "junction",
+     [[22, 1534, 30], [14, 1540, 40], [8, 1550, 55]], 1.1, 0.8),
+    ("Facial Artery", "ECA_BR", "FAC_END", "Facial Artery, Angular End", "junction",
+     [[40, 1534, 34], [50, 1537, 44], [54, 1548, 50], [42, 1560, 68], [26, 1568, 80], [20, 1595, 85], [14, 1625, 86]], 1.1, 0.6),
+    ("Occipital Artery", "ECA_BR", "OCC_END", "Occipital Artery, Scalp", "junction",
+     [[40, 1560, -10], [50, 1580, -45], [40, 1610, -80]], 1.0, 0.7),
+    ("Superficial Temporal Artery", "ECA_END", "STA_END", "Superficial Temporal Artery, Frontal End", "junction",
+     [[72, 1615, -6], [79, 1640, -4], [80, 1670, 0], [76, 1690, 30]], 0.85, 0.8),
+    ("Maxillary Artery", "ECA_END", "MAX_END", "Maxillary Artery, Pterygopalatine End", "junction",
+     [[50, 1602, 4], [42, 1606, 18], [34, 1610, 30]], 1.3, 1.1),
+    ("Vertebral Artery", "VA_ORIGIN", "VB_JUNC", "Vertebrobasilar Junction", "bifurcation",
+     [[30, 1430, -20], [22, 1500, -40], [20, 1545, -45], [12, 1565, -40], [6, 1585, -12], [0, 1592, -4]], 1.9, 1.7),
+    ("Middle Cerebral Artery", "ICA_END", "MCA_END", "Middle Cerebral Artery, Lateral Fissure", "junction",
+     [[26, 1620, 34], [42, 1628, 30]], 1.4, 1.2),
+    ("Anterior Cerebral Artery, A1", "ICA_END", "ACOM_JUNC", "Anterior Communicating Junction", "bifurcation",
+     [[6, 1622, 40]], 1.2, 1.1),
+    ("Anterior Cerebral Artery, A2", "ACOM_JUNC", "ACA_END", "Anterior Cerebral Artery, Callosal End", "junction",
+     [[4, 1640, 50], [4, 1665, 45]], 1.1, 0.9),
+    ("Posterior Communicating Artery", "ICA_END", "PCOM_JUNC", "Posterior Communicating Junction", "bifurcation",
+     [[12, 1622, 26], [12, 1622, 16], [8, 1621, 6]], 0.8, 0.8),
+    ("Posterior Cerebral Artery, P1", "BASILAR_TIP", "PCOM_JUNC", "Posterior Communicating Junction", "bifurcation",
+     [[4, 1620, 8]], 1.1, 1.0),
+    ("Posterior Cerebral Artery, P2", "PCOM_JUNC", "PCA_END", "Posterior Cerebral Artery, Occipital End", "junction",
+     [[16, 1624, -4], [22, 1630, -16]], 1.0, 0.8),
+]
+CENTRAL = {"VB_JUNC", "BASILAR_TIP"}
+for sd, sg, pre in (("L", 1, "HNL"), ("R", -1, "HNR")):
+    side = []
+    for nm, sa, ta, tl, tt, ct, r0, r1 in HN_SIDE:
+        side_nm = f"{nm} ({'left' if sd == 'L' else 'right'})"
+        sid = lambda n: n if n in CENTRAL else f"{n}_{sd}"
+        if sa == "BASILAR_TIP":
+            continue
+        side.append((side_nm, sid(sa), sid(ta), f"{tl} ({'left' if sd == 'L' else 'right'})" if ta not in CENTRAL else tl, tt,
+                     [[c[0] * sg, c[1], c[2]] for c in ct], r0, r1))
+    add_branches(side, pre, "head_neck")
+    if sd == "L":
+        # basilar artery once, between the two vertebrals and the posterior cerebral arteries
+        add_branches([("Basilar Artery", "VB_JUNC", "BASILAR_TIP", "Basilar Tip", "bifurcation", [[0, 1605, 4], [0, 1618, 10]], 1.5, 1.5)], "HNC", "head_neck")
+        # anterior communicating artery: right A1 junction to left A1 junction (direction arbitrary, flow runs either way)
+# the P1 segments depend on BASILAR_TIP, so they are added after it exists
+for sd, sg in (("L", 1), ("R", -1)):
+    nm, sa, ta, tl, tt, ct, r0, r1 = HN_SIDE[14]
+    add_branches([(f"{nm} ({'left' if sd == 'L' else 'right'})", "BASILAR_TIP", f"PCOM_JUNC_{sd}", f"{tl} ({'left' if sd == 'L' else 'right'})", tt,
+                   [[c[0] * sg, c[1], c[2]] for c in ct], r0, r1)], "HNP" + sd, "head_neck")
+add_branches([("Anterior Communicating Artery", "ACOM_JUNC_R", "ACOM_JUNC_L", "Anterior Communicating Junction", "junction", [[0, 1622, 40]], 0.7, 0.7)], "HNA", "head_neck")
+
+# ---- upper-limb arteries beyond the subclavians: left-arm paths from anatomy-part1.js (viewer metres x1000), right arm mirrored in x ----
+# (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
+ARM = [
+    # wrist radii = half the mean internal diameters of 24 cadaver casts, Riekkinen 2003 (10.1016/S0003-4975(02)04557-5) Table 2: radial 3.2 right, 3.0 left (3.1 used); ulnar 2.5 and 2.4 (2.45 used)
+    ("Axillary Artery", "SCA_END", "AXA_END", "Axillary Artery, Teres Major Border", "junction",
+     [[146, 1386, 12], [172, 1368, 22], [190, 1340, 16], [204, 1310, 20]], 4.0, 3.6),
+    ("Brachial Artery", "AXA_END", "BRACH_BIF", "Brachial Bifurcation, Cubital Fossa", "bifurcation",
+     [[210, 1260, 22], [214, 1200, 25], [224, 1140, 25], [232, 1090, 26], [237, 1058, 27]], 3.0, 2.6),
+    ("Ulnar Artery, Proximal", "BRACH_BIF", "ULN_CIA", "Common Interosseous Origin", "bifurcation",
+     [[234, 1035, 22]], 1.7, 1.6),
+    ("Ulnar Artery, Distal", "ULN_CIA", "ULN_END", "Ulnar Artery, Wrist", "bifurcation",
+     [[234, 1000, 18], [240, 950, 18], [248, 900, 20], [256, 866, 26], [262, 848, 40], [264, 832, 36]], 1.6, 1.22),
+    ("Radial Artery", "BRACH_BIF", "RAD_END", "Radial Artery, Deep Palmar Arch Origin", "bifurcation",
+     [[244, 1020, 26], [250, 980, 24], [257, 930, 25], [274, 890, 28], [279, 862, 31], [285, 850, 30], [294, 840, 22],
+      [296, 828, 10], [290, 814, 2], [290, 804, 6], [290, 798, 14]], 1.6, 1.55),
+    ("Common Interosseous Artery", "ULN_CIA", "CIA_BIF", "Common Interosseous Bifurcation", "bifurcation",
+     [[238, 1025, 16], [242, 1020, 12]], 1.0, 0.9),
+    ("Anterior Interosseous Artery", "CIA_BIF", "AIA_END", "Anterior Interosseous Artery, Pronator Quadratus", "junction",
+     [[237, 995, 10], [239.4, 950, 10.4], [247.5, 880, 13.7], [252, 866, 12]], 0.9, 0.7),
+    ("Posterior Interosseous Artery", "CIA_BIF", "PIA_END", "Posterior Interosseous Artery, Wrist", "junction",
+     [[246, 1012, 0], [252, 1000, -9], [257.6, 950, -5.4], [268.4, 880, 0.5], [270, 845, 0], [270, 832, 1]], 0.8, 0.6),
+    ("Superficial Palmar Arch", "ULN_END", "SPA_END", "Superficial Palmar Arch, Radial End", "junction",
+     [[263, 815, 36], [266, 800, 35], [274, 793, 34], [283, 797, 34], [290, 808, 32]], 1.2, 1.0),
+    ("Deep Palmar Arch", "RAD_END", "DPA_END", "Deep Palmar Arch, Ulnar End", "junction",
+     [[285, 796, 25], [274, 797, 27], [264, 799, 26], [256, 802, 24]], 1.1, 1.0),
+]
+for sd, sg, pre in (("L", 1, "ARL"), ("R", -1, "ARR")):
+    side = [(f"{nm} ({'left' if sd == 'L' else 'right'})",
+             sa if sa == "SCA_END" else f"{sa}_{sd}", f"{ta}_{sd}", f"{tl} ({'left' if sd == 'L' else 'right'})", tt,
+             [[c[0] * sg, c[1], c[2]] for c in ct], r0, r1) for nm, sa, ta, tl, tt, ct, r0, r1 in ARM]
+    side = [(a, f"SCA_END_{sd}" if b == "SCA_END" else b, *rest) for a, b, *rest in side]
+    add_branches(side, pre, "upper_limb")
+
+# ---- pelvis and leg arteries: left-leg paths from anatomy-part1.js (femoral artery spline) and anatomy-extras.js (iliac, popliteal, leg arteries), right leg mirrored in x ----
+# The viewer draws one femoral spline from the aortic end to the knee and labels its first part common iliac (to y 880 mm) and external iliac (below).
+# Radii = half the median inner diameters (mean of left and right) of 636 men on contrast-enhanced MRA, Reference values study, PLoS One 2018 (10.1371/journal.pone.0197559) Table 2:
+# common iliac 9.7 mm, internal iliac 5.1, external iliac 8.1, proximal femoral 8.1, distal femoral 5.9, popliteal 5.2, anterior tibial 3.5, posterior tibial 3.1, fibular 3.0 mm.
+# Ultrasound check, 228 healthy adults, 10.1016/j.advms.2019.10.001: common femoral 8.1 mm (agrees), dorsalis pedis 2.0 mm, posterior tibial 2.1 mm, popliteal 6.1 mm (larger than MRA 5.2 mm, so the MRA value is used throughout for one method).
+# Profunda origin 4.7 to 5.2 cm below the mid-inguinal point, cadavers n=41, 10.47717/turkjsurg.2025.6571. Every radius not named above (taper ends, profunda, epigastric, tibioperoneal trunk) is an estimate.
+FEM = [[0, 900, -20], [40, 870, 0], [85, 800, 22], [86, 700, 24], [80, 620, 6], [84, 580, -10]]
+LEG_TAIL = [  # (name, source, target, target label, target type, control points after the source, r0, r1)
+    ("Popliteal Artery", "ADDUCTOR_HIATUS", "POP_BIF", "Popliteal Bifurcation, Anterior Tibial Origin", "bifurcation",
+     [[90, 540, -24], [95, 500, -34], [98, 460, -40], [100, 420, -32], [100, 390, -24]], 2.6, 2.4),
+    ("Tibioperoneal Trunk", "POP_BIF", "TPT_END", "Tibioperoneal Trunk End", "bifurcation",
+     [[99.5, 380, -25], [99, 370, -26]], 1.9, 1.7),
+    ("Anterior Tibial Artery", "POP_BIF", "ATA_END", "Anterior Tibial Artery, Dorsalis Pedis Origin", "bifurcation",
+     [[112, 386, -14], [115.2, 380, -4], [117, 340, 6], [116, 260, 12], [112, 180, 16], [108, 100, 20]], 1.75, 1.25),
+    ("Posterior Tibial Artery", "TPT_END", "PTA_END", "Posterior Tibial Artery, Ankle", "junction",
+     [[98, 340, -26], [94, 280, -28], [90, 200, -30], [88, 130, -28], [87, 85, -22], [88, 62, -24]], 1.55, 1.05),
+    ("Fibular Artery", "TPT_END", "FIB_END", "Fibular Artery, Ankle", "junction",
+     [[108, 340, -26], [116, 280, -24], [120, 200, -24], [121, 120, -24], [120, 90, -24]], 1.5, 1.1),
+    ("Dorsalis Pedis Artery", "ATA_END", "DPA_FOOT_END", "Dorsalis Pedis Artery, First Metatarsal Space", "junction",
+     [[104, 75, 32], [100, 58, 42], [97, 50, 58], [95, 46, 75]], 1.0, 0.9),
+]
+
+
+def spline_chain(ctrl, cuts, ids, labels, types, radii, prefix, sd, region):
+    """Cut one smooth spline into consecutive edges. cuts are arc positions (mm) of the interior nodes, ids has one more entry than cuts at both ends."""
+    d = centripetal_catmull_rom(np.array(ctrl, float))
+    a = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    marks = [0.0] + list(cuts) + [a[-1]]
+    for k, nid in enumerate(ids):
+        if nid not in pos_of:
+            pos_of[nid] = [r2(np.interp(marks[k], a, d[:, c])) for c in range(3)]
+            nodes.append({"id": nid, "label": labels[nid], "type": types[nid], "region": region, "pos": pos_of[nid]})
+    for k, (name, r0, r1) in enumerate(radii, start=1):
+        ss = np.linspace(marks[k - 1], marks[k], 8)
+        pts = [[*(r2(np.interp(t, a, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * (t - ss[0]) / (ss[-1] - ss[0]))] for t in ss]
+        pts[0][:3], pts[-1][:3] = pos_of[ids[k - 1]], pos_of[ids[k]]
+        ln = sum(np.linalg.norm(np.array(pts[j][:3]) - np.array(pts[j - 1][:3])) for j in range(1, len(pts)))
+        edges.append({"id": f"{prefix}{k:02d}", "source": ids[k - 1], "target": ids[k], "vessel_name": f"{name} ({sd})",
+                      "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral",
+                      "length_mm": r2(ln), "radius_mm": r2((r0 + r1) / 2), "oxygenated": True, "centerline": pts})
+
+
+for sdn, sg, pre in (("left", 1, "L"), ("right", -1, "R")):
+    sx = "L" if sg == 1 else "R"
+    ctrl = [[c[0] * sg, c[1], c[2]] for c in FEM]
+    dd = centripetal_catmull_rom(np.array(ctrl, float))
+    aa = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(dd, axis=0), axis=1))])
+    s_y = lambda y: float(aa[int(np.argmax(dd[:, 1] <= y))])
+    s_ing = s_y(850)
+    ids = ["AO_BIF", f"ILIAC_BIF_{sx}", f"INGUINAL_{sx}", f"PFA_ORIGIN_{sx}", f"ADDUCTOR_HIATUS_{sx}"]
+    labels = {ids[1]: f"Common Iliac Bifurcation ({sdn})", ids[2]: f"Inguinal Ligament, Femoral Artery Entry ({sdn})",
+              ids[3]: f"Profunda Femoris Origin ({sdn})", ids[4]: f"Adductor Hiatus, Popliteal Start ({sdn})"}
+    types = {ids[1]: "bifurcation", ids[2]: "junction", ids[3]: "bifurcation", ids[4]: "junction"}
+    spline_chain(ctrl, [s_y(880), s_ing, s_ing + 50.0], ids, labels, types,
+                 [("Common Iliac Artery", 4.85, 4.85), ("External Iliac Artery", 4.05, 4.05),
+                  ("Common Femoral Artery", 4.05, 4.05), ("Superficial Femoral Artery", 3.4, 2.95)], f"LG{pre}", sdn, "lower_limb")
+    sfx = lambda x: f"{x}_{sx}"
+    specs = [
+        ("Internal Iliac Artery", ids[1], sfx("IIA_END"), f"Internal Iliac Artery, Pelvic End ({sdn})", "junction",
+         [[12 * sg, -20, -20], [20 * sg, -45, -36], [24 * sg, -70, -50]], 2.55, 2.0),
+        ("Inferior Epigastric Artery", ids[2], sfx("IEA_END"), f"Inferior Epigastric Artery, Rectus Sheath ({sdn})", "junction",
+         [[50 * sg, 868, 74], [45 * sg, 920, 90], [40 * sg, 980, 96]], 1.5, 1.2),
+        ("Profunda Femoris Artery", ids[3], sfx("PFA_END"), f"Profunda Femoris Artery, Perforator End ({sdn})", "junction",
+         [[88 * sg, 770, 2], [86 * sg, 730, -12], [84 * sg, 690, -18], [82 * sg, 650, -18]], 2.5, 1.8),
+    ]
+    # the internal iliac points are offsets from the bifurcation in the viewer: make them absolute
+    b = pos_of[ids[1]]
+    specs[0] = (*specs[0][:5], [[b[0] + c[0], b[1] + c[1], b[2] + c[2]] for c in specs[0][5]], *specs[0][6:])
+    add_branches(specs, f"LB{pre}", "lower_limb")
+    tail = [(nm, ids[4] if sa == "ADDUCTOR_HIATUS" else sfx(sa), sfx(ta), f"{tl} ({sdn})", tt,
+             [[c[0] * sg, c[1], c[2]] for c in ct], r0, r1) for nm, sa, ta, tl, tt, ct, r0, r1 in LEG_TAIL]
+    tail = [(f"{nm} ({sdn})", *rest) for nm, *rest in tail]
+    add_branches(tail, f"LT{pre}", "lower_limb")
+
+
+# ---- shoulder and arm branches: left paths from anatomy-part1.js (viewer metres x1000), right side mirrored in x ----
+# Sourced radii: subscapular origin D 3.86 mm, circumflex scapular origin 2.41, thoracodorsal origin 2.29 (MDCT angiography, 92 patients, 10.1002/micr.22499);
+# posterior circumflex humeral D 3.38 mm (CT angiography, 54 shoulders, 10.1055/s-0044-1787774); radial recurrent D 1.84 mm at 20 mm from its origin (18 cadavers, 10.1055/s-0031-1301071).
+# Every other radius here is an estimate (the viewer draws these vessels thicker than adult anatomy, so its radii are not used).
+Wv = lambda x, y, z: [1000 * (0.055 + 0.93937 * x - 0.3429 * z), 1000 * (1.292 + y), 1000 * (-0.106 + 0.3429 * x + 0.93937 * z)]  # scapula-local (m) to world (mm), left
+
+
+def split_nearest(vname, target, mid_id, mid_label, region):
+    """Split whichever piece of the vessel called vname passes closest to target (mm)."""
+    best = min((e for e in edges if e["vessel_name"] == vname),
+               key=lambda e: min(np.linalg.norm(np.array(q[:3]) - np.array(target)) for q in e["centerline"]))
+    split_edge(best["id"], target, mid_id, mid_label, region)
+
+
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    N_ = lambda nid: f"{nid}_{sx}"
+    M_ = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    lab = lambda t: f"{t} ({sdn})"
+    ax, br = f"Axillary Artery ({sdn})", f"Brachial Artery ({sdn})"
+    for nid, tgt, nm in (("AX_STA", [148, 1394, 6], "Superior Thoracic Artery Origin"), ("AX_TAA", [146, 1386, 12], "Thoracoacromial Artery Origin"),
+                         ("AX_LTA", [172, 1368, 22], "Lateral Thoracic Artery Origin"), ("AX_SSA", [190, 1340, 16], "Subscapular Artery Origin"),
+                         ("AX_PCHA", [200, 1322, 16], "Posterior Circumflex Humeral Artery Origin")):
+        split_nearest(ax, [tgt[0] * sg, tgt[1], tgt[2]], N_(nid), lab(nm), "upper_limb")
+    for nid, tgt, nm in (("BR_PBA", [208, 1285, 22], "Profunda Brachii Origin"), ("BR_SUC", [212, 1250, 22], "Superior Ulnar Collateral Origin"),
+                         ("BR_IUC", [230, 1100, 26], "Inferior Ulnar Collateral Origin")):
+        split_nearest(br, [tgt[0] * sg, tgt[1], tgt[2]], N_(nid), lab(nm), "upper_limb")
+    split_nearest(f"Radial Artery ({sdn})", [242 * sg, 1040, 26], N_("RAD_RR"), lab("Radial Recurrent Artery Origin"), "upper_limb")
+    split_nearest(f"Posterior Interosseous Artery ({sdn})", [252 * sg, 1000, -9], N_("PIA_IRA"), lab("Interosseous Recurrent Artery Origin"), "upper_limb")
+    wp = lambda *a: Wv(*a)
+    AXB = [  # (name, source, target, target label, target type, control points after the source, r0, r1)
+        ("Superior Thoracic Artery", "AX_STA", "SUPTHOR_END", "Superior Thoracic Artery, Chest Wall", "junction", [[140, 1392, 30], [130, 1380, 50]], 1.2, 1.0),
+        ("Thoracoacromial Artery", "AX_TAA", "TAA_BIF", "Thoracoacromial Artery, Branching", "bifurcation", [[155, 1388, 20], [166, 1402, 30]], 2.0, 1.7),
+        ("Acromial Branch", "TAA_BIF", "ACR_END", "Acromial Branch, Acromion", "junction", [[178, 1406, 28], [190, 1406, 20], [200, 1410, 8]], 1.2, 0.9),
+        ("Deltoid Branch", "TAA_BIF", "DELT_END", "Deltoid Branch, Deltoid", "junction", [[174, 1392, 33], [186, 1372, 33], [200, 1345, 30]], 1.2, 0.9),
+        ("Pectoral Branch", "TAA_BIF", "PECT_END", "Pectoral Branch, Pectoralis", "junction", [[155, 1395, 42], [140, 1380, 58], [125, 1360, 68]], 1.3, 0.9),
+        ("Lateral Thoracic Artery", "AX_LTA", "LTA_END", "Lateral Thoracic Artery, Chest Wall", "junction", [[170, 1350, 22], [162, 1300, 30], [156, 1240, 36]], 1.4, 1.0),
+        ("Subscapular Artery", "AX_SSA", "SSA_BIF", "Subscapular Artery, Branching", "bifurcation", [[186, 1325, 0], [178, 1310, -20], [165, 1300, -40]], 1.93, 1.6),
+        ("Circumflex Scapular Artery", "SSA_BIF", "CSA_END", "Circumflex Scapular Artery, Infraspinous Fossa", "junction",
+         [[157, 1305, -58], wp(0.092, 0.012, -0.006), wp(0.075, 0.004, -0.008), wp(0.055, -0.006, -0.008), wp(0.03, -0.016, -0.008)], 1.2, 0.9),
+        ("Thoracodorsal Artery", "SSA_BIF", "TDA_END", "Thoracodorsal Artery, Latissimus Dorsi", "junction", [[168, 1270, -56], [164, 1230, -68], [158, 1180, -76]], 1.15, 0.9),
+        ("Anterior Circumflex Humeral Artery", "AXA_END", "ACHA_END", "Anterior Circumflex Humeral Artery, Humeral Neck", "junction", [[212, 1322, 16], [219, 1330, 10], [222, 1336, 0]], 0.9, 0.7),
+        ("Posterior Circumflex Humeral Artery", "AX_PCHA", "PCHA_END", "Posterior Circumflex Humeral Artery, Deltoid", "junction",
+         [[191, 1320, 13], [189, 1318, -6], [198, 1326, -20], [214, 1335, -20], [226, 1342, -6]], 1.69, 1.3),
+    ]
+    add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in AXB], f"AX{sx}", "upper_limb")
+    # second pectoral branch and the circumflex scapular side branch leave their parents' own curves
+    split_nearest(f"Pectoral Branch ({sdn})", [155 * sg, 1395, 42], N_("PECT_BIF"), lab("Pectoral Branch, Second Branch Origin"), "upper_limb")
+    split_nearest(f"Circumflex Scapular Artery ({sdn})", M_([wp(0.075, 0.004, -0.008)])[0], N_("CSA_BIF"), lab("Circumflex Scapular Artery, Side Branch Origin"), "upper_limb")
+    add_branches([(f"Pectoral Branch, Second ({sdn})", N_("PECT_BIF"), N_("PECT2_END"), lab("Pectoral Branch, Second Branch End"), "junction", M_([[148, 1370, 50], [140, 1340, 60]]), 1.0, 0.8),
+                  (f"Circumflex Scapular Artery, Side Branch ({sdn})", N_("CSA_BIF"), N_("CSA2_END"), lab("Circumflex Scapular Side Branch, Scapula"), "junction",
+                   M_([wp(0.06, -0.025, -0.008), wp(0.045, -0.045, -0.008)]), 0.8, 0.6)], f"AY{sx}", "upper_limb")
+    # brachial branches and the elbow arterial anastomosis (shared end nodes where the viewer paths meet)
+    BRB = [
+        ("Profunda Brachii Artery", "BR_PBA", "PBA_BIF", "Profunda Brachii, Branching", "bifurcation", [[194, 1279, 14], [194, 1266, -4], [204, 1250, -16], [222, 1220, -22], [230, 1190, -26]], 2.0, 1.6),
+        ("Middle Collateral Artery", "PBA_BIF", "ANAST_MID", "Elbow Anastomosis, Posterior Medial Point", "junction", [[234, 1160, -26], [238, 1120, -24], [242, 1095, -20]], 1.0, 0.7),
+        ("Radial Collateral Artery", "PBA_BIF", "ANAST_LAT", "Elbow Anastomosis, Lateral Point", "junction", [[242, 1168, -8], [251, 1140, 0], [256, 1115, 10]], 1.1, 0.8),
+        ("Superior Ulnar Collateral Artery", "BR_SUC", "ANAST_POST", "Elbow Anastomosis, Posterior Point", "junction", [[202, 1220, 10], [206, 1180, -2], [213, 1140, -6], [216, 1095, -12]], 1.2, 0.9),
+        ("Inferior Ulnar Collateral Artery, Anterior", "BR_IUC", "ANAST_ANT", "Elbow Anastomosis, Anterior Point", "junction", [[222, 1100, 20], [214, 1095, 12]], 1.0, 0.9),
+        ("Inferior Ulnar Collateral Artery, Posterior", "ANAST_ANT", "IUC_END", "Inferior Ulnar Collateral Artery, Medial Epicondyle", "junction", [[208, 1088, 4], [206, 1090, -6]], 0.9, 0.8),
+    ]
+    add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in BRB], f"BR{sx}", "upper_limb")
+    RCB = [
+        ("Radial Recurrent Artery", "RAD_RR", "ANAST_LAT", "Elbow Anastomosis, Lateral Point", "junction", [[252, 1050, 26], [258, 1075, 20], [258, 1100, 14], [256, 1115, 10]], 0.92, 0.8),
+        ("Ulnar Recurrent Artery, Anterior", "ULN_CIA", "ANAST_ANT", "Elbow Anastomosis, Anterior Point", "junction", [[226, 1045, 20], [216, 1070, 20], [214, 1095, 12]], 0.9, 0.8),
+        ("Ulnar Recurrent Artery, Posterior", "ULN_CIA", "ANAST_POST", "Elbow Anastomosis, Posterior Point", "junction", [[224, 1048, 6], [214, 1068, -22], [216, 1095, -12]], 0.9, 0.8),
+        ("Interosseous Recurrent Artery", "PIA_IRA", "ANAST_MID", "Elbow Anastomosis, Posterior Medial Point", "junction", [[252, 1030, -16], [250, 1060, -20], [246, 1085, -18]], 0.7, 0.6),
+    ]
+    add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in RCB], f"RC{sx}", "upper_limb")
+
+
+# ---- coronary arteries: viewer paths (anatomy-part1.js), joined to the ostium nodes on the aortic axis (15 mm above the annulus, Xu 2023) ----
+# Sourced radii (half the lumen diameter): left main 4.5 mm, proximal LAD 3.7, distal LAD 1.9, circumflex 3.4 (right dominant), right coronary 3.9 (right dominant),
+# angiograms of 83 normal studies, Circulation 1992 (10.1161/01.cir.86.1.232). Left main length 9.1 mm (angiography, 10.7759/cureus.45023) and 10.5 mm (CT, 10.4244/EIJV12I7A139).
+# The viewer starts its coronary tubes at valve level, 15 mm below the ostia, so the left main here is longer than in adults. Taper ends are estimates.
+COR = [
+    ("Left Main Coronary Artery", "AO_LCA_OSTIUM", "LM_BIF", "Left Main Bifurcation", "bifurcation", [[12, 1288, 46], [16, 1292, 60]], 2.25, 2.25),
+    ("Left Anterior Descending Artery", "LM_BIF", "LAD_END", "Left Anterior Descending Artery, Apical End", "junction",
+     [[20, 1292, 70], [22, 1265, 88], [30, 1230, 92], [42, 1195, 86], [56, 1168, 72]], 1.85, 0.95),
+    ("Left Circumflex Artery", "LM_BIF", "LCX_END", "Left Circumflex Artery, Posterolateral End", "junction",
+     [[45, 1290, 45], [62, 1270, 30], [68, 1240, 12], [64, 1200, -2]], 1.7, 1.0),
+    ("Right Coronary Artery", "AO_RCA_OSTIUM", "RCA_END", "Right Coronary Artery, Posterior Interventricular End", "junction",
+     [[2, 1290, 55], [-12, 1285, 70], [-30, 1262, 68], [-42, 1235, 60], [-35, 1200, 45], [-12, 1170, 30]], 1.95, 1.2),
+]
+add_branches(COR, "COR", "thorax")
+
+# ---- thyrocervical trunk and branches: left paths from anatomy-part1.js, right side mirrored ----
+# Sourced: transverse cervical artery D 2.65 mm (72 cadaver necks, 10.1097/PRS.0000000000003085) and 2.5 mm (22 necks, 10.1177/01945998211000432), length 4 to 7 cm.
+# Trunk, inferior thyroid, suprascapular and dorsal scapular radii are estimates (the viewer radii are thicker than adult anatomy).
+for sdn, sg, sx in (("left", 1, "L"), ("right", -1, "R")):
+    N_ = lambda nid: f"{nid}_{sx}"
+    M_ = lambda pts: [[c[0] * sg, c[1], c[2]] for c in pts]
+    lab = lambda t: f"{t} ({sdn})"
+    split_nearest(f"{'Left' if sg == 1 else 'Right'} Subclavian Artery", [64 * sg, 1418, 3], N_("TC_ORIGIN"), lab("Thyrocervical Trunk Origin"), "head_neck")
+    TCB = [
+        ("Thyrocervical Trunk", "TC_ORIGIN", "TCT_BIF", "Thyrocervical Trunk, Branching", "bifurcation", [[65, 1438, 5], [66, 1452, 4]], 1.9, 1.7),
+        ("Inferior Thyroid Artery", "TCT_BIF", "ITA_END", "Inferior Thyroid Artery, Thyroid Gland", "junction", [[50, 1460, 2], [35, 1470, 6], [24, 1476, 12]], 1.0, 0.8),
+        ("Suprascapular Artery", "TCT_BIF", "SSCA_END", "Suprascapular Artery, Infraspinous Fossa", "junction",
+         [[85, 1450, 4], [105, 1440, -2], [118, 1410, -30], [122, 1378, -58], Wv(0.073, 0.06, 0.003), Wv(0.074, 0.056, -0.005), Wv(0.083, 0.054, -0.013),
+          Wv(0.103, 0.044, -0.012), Wv(0.09, 0.026, -0.011), Wv(0.07, 0.01, -0.01), Wv(0.05, -0.004, -0.01)], 1.4, 1.0),
+        ("Transverse Cervical Artery", "TCT_BIF", "TCA_BIF", "Transverse Cervical Artery, Dorsal Scapular Origin", "bifurcation", [[80, 1462, -8], [95, 1462, -30]], 1.33, 1.25),
+        ("Superficial Branch of Transverse Cervical Artery", "TCA_BIF", "TCA_END", "Transverse Cervical Artery, Trapezius", "junction",
+         [[100, 1452, -55], [98, 1430, -80], [92, 1400, -100]], 1.25, 1.0),
+        ("Dorsal Scapular Artery", "TCA_BIF", "DSA_END", "Dorsal Scapular Artery, Medial Scapular Border", "junction",
+         [[78, 1450, -60], [62, 1420, -88], Wv(-0.004, 0.065, -0.008), Wv(-0.008, 0.03, -0.008), Wv(-0.004, -0.01, -0.008), Wv(0.008, -0.05, -0.008), Wv(0.026, -0.078, -0.008)], 1.0, 0.7),
+    ]
+    add_branches([(f"{nm} ({sdn})", N_(a), N_(b), lab(tl), tt, M_(c), r0, r1) for nm, a, b, tl, tt, c, r0, r1 in TCB], f"TC{sx}", "head_neck")
+    for nid, tgt, nm in (("DSA_B1", Wv(-0.006, 0, -0.008), "Dorsal Scapular Branch 1 Origin"), ("DSA_B2", Wv(0.004, -0.04, -0.008), "Dorsal Scapular Branch 2 Origin")):
+        split_nearest(f"Dorsal Scapular Artery ({sdn})", [tgt[0] * sg, tgt[1], tgt[2]], N_(nid), lab(nm), "head_neck")
+    add_branches([(f"Dorsal Scapular Branch 1 ({sdn})", N_("DSA_B1"), N_("DSA_B1_END"), lab("Dorsal Scapular Branch 1 End"), "junction", M_([Wv(0.015, -0.02, -0.008), Wv(0.035, -0.03, -0.008)]), 0.6, 0.5),
+                  (f"Dorsal Scapular Branch 2 ({sdn})", N_("DSA_B2"), N_("DSA_B2_END"), lab("Dorsal Scapular Branch 2 End"), "junction", M_([Wv(0.025, -0.05, -0.008), Wv(0.04, -0.06, -0.008)]), 0.6, 0.5)], f"TD{sx}", "head_neck")
+
+
+out = {"directed": True,
+       "metadata": {"system": "Aorta (thoracic and abdominal) with arch and visceral branches, systemic circulation", "units": "mm, mL/s",
+                    "coordinate_space": "world_mm",
+                    "source": "path from anatomy-part1.js AP spline; root, ascending, arch and coronary radii from Xu 2023 (doi 10.17106/jbr.37.162); descending, abdominal, branch and arm radii are estimates",
+                    "references": ["10.17106/jbr.37.162", "10.1002/jhbp.70120"]},
+       "nodes": nodes, "edges": edges}
+dest = Path(__file__).parent / "data" / "aorta_centerline.json"
+dest.write_text(json.dumps(out, indent=1))
+print(f"{len(nodes)} nodes, {len(edges)} edges, total length {sum(e['length_mm'] for e in edges):.0f} mm -> {dest}")
+for e in edges:
+    print(f"{e['id']} {e['vessel_name']:<36} {e['length_mm']:>6.1f} mm  r {e['centerline'][0][3]}->{e['centerline'][-1][3]}")

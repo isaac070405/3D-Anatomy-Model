@@ -1,0 +1,153 @@
+# Cardiovascular System: Procedural 3D Vascular Network
+
+A graph-driven cardiovascular module for **3D Anatomy Model** (`isaac070405.github.io/3D-Anatomy-Model`). Vessels are stored as a directed graph (`nodes` + `edges`) with 4D centerlines (`[x, y, z, radius_mm]`). The viewer builds tapered tubes, layer peeling, flow-path tracing and solid lumen cross-sections on transverse, coronal and sagittal planes.
+
+## Files
+
+| File | Role |
+| :--- | :--- |
+| `export_vascular_graph.py` | Blender (bpy) exporter, curves to JSON |
+| `data/vascular_network.json` | Sample graph (aorta to left kidney to IVC) |
+| `VascularNetworkLoader.js` | Three.js module (`VascularNetworkManager`) |
+| `viewer-integration-snippet.js` | Wiring example for the viewer |
+
+## Architecture
+
+```text
+Blender Curves (Bezier / NURBS + Alt+S radii)
+       |
+       v  export_vascular_graph.py (bpy)
+vascular_network.json  (Directed Graph + 4D Centerlines)
+       |
+       v  VascularNetworkLoader.js (Three.js)
+  1. Tapered tube BufferGeometry
+  2. Layer peeling (artery / vein / portal)
+  3. Anatomical plane slicing + lumen caps
+  4. Raycast inspection and graph pathfinding
+```
+
+## Data schema (`vascular_network.json`)
+
+`source` to `target` follows the direction of blood flow. Coordinates are world millimetres.
+
+| Field | Scope | Description |
+| :--- | :--- | :--- |
+| `nodes[].type` | Node | `"chamber"`, `"junction"`, `"bifurcation"` or `"capillary_bed"`. |
+| `nodes[].pos` | Node | `[x, y, z]` in mm, aligned to the skeletal/organ origin. |
+| `edges[].circuit` | Edge | `"systemic"`, `"pulmonary"` or `"hepatic_portal"`. |
+| `edges[].vessel_type` | Edge | `"artery"`, `"vein"` or `"portal_vein"`. |
+| `edges[].depth_layer` | Edge | `"superficial"` or `"deep_visceral"`, used for peeling. |
+| `edges[].oxygenated` | Edge | Drives colour. True for systemic arteries and pulmonary veins, false for systemic veins and pulmonary arteries. |
+| `edges[].centerline` | Edge | `[x, y, z, radius_mm]` control points for spline interpolation and slice intersection. |
+
+## Authoring in Blender
+
+1. Model Bezier or NURBS curves in the same coordinate space and origin as the skeletal and visceral meshes.
+2. Draw curves in flow direction (heart to organs for arteries, organs to heart for veins). Use Edit Mode, Segments, Switch Direction to reverse.
+3. Set taper with `Alt + S` (Set Curve Radius) on control points in Edit Mode.
+4. Optional: place Empty objects named `NODE_<Name>` (e.g. `NODE_Left_Ventricle`, `NODE_CAP_Left_Kidney`) within 1.5 mm of curve endpoints to name junctions as chambers or capillary beds.
+5. Optional: add custom properties (`vessel_name`, `circuit`, `vessel_type`, `depth_layer`, `oxygenated`) on a curve to override name-based inference.
+
+Run: open the Scripting workspace, load `export_vascular_graph.py`, check `SCALE_TO_MM` (1000.0 for metre scenes, 1.0 for mm scenes) and `SNAP_TOLERANCE_MM` (1.5), select the curves (none selected exports all visible curves), then Run Script.
+
+## Three.js integration
+
+```javascript
+import { VascularNetworkManager } from './VascularNetworkLoader.js';
+
+renderer.localClippingEnabled = true; // required for plane clipping
+
+const vascular = new VascularNetworkManager({ scale: 0.001, tubularSegments: 48, radialSegments: 16 });
+scene.add(await vascular.load('./data/vascular_network.json'));
+```
+
+Layer peeling:
+
+```javascript
+vascular.setLayerVisibility({ showArteries: true, showVeins: true, showPortal: true, showSuperficial: false, showDeep: true });
+```
+
+Slicing clips the tubes and adds elliptic lumen caps (semi-axes `r / cos(theta)` and `r`) so oblique cuts look sealed:
+
+```javascript
+vascular.setAnatomicalSlice('transverse', 0.965, false); // 'transverse' (Y), 'coronal' (Z), 'sagittal' (X)
+vascular.setAnatomicalSlice(null);                       // clear
+```
+
+Raycast inspection (`mesh.userData` holds the vessel attributes):
+
+```javascript
+const hits = raycaster.intersectObjects(vascular.vesselsGroup.children);
+if (hits.length) {
+  const v = hits[0].object.userData;
+  vascular.highlightVessel(v.id);
+  console.log(v.vessel_name, v.circuit, `${v.radius_mm} mm`);
+}
+```
+
+## Sources
+
+| Source | Used for |
+| :--- | :--- |
+| Xu et al. 2023, J Biorheol 37(2):162-169, [10.17106/jbr.37.162](https://doi.org/10.17106/jbr.37.162) | Aortic root, ascending and arch radii (annulus D 22.0, ascending D 25.4, distal arch D 21.3 mm), coronary ostia (15 mm above annulus, D 4.5 left, 4.0 right), reference lengths (annulus to brachiocephalic 49.6 mm, arch 102.3 mm). |
+| Muro, Nimura and Akita 2026, J Hepatobiliary Pancreat Sci 33(8):596-604, [10.1002/jhbp.70120](https://doi.org/10.1002/jhbp.70120) | Celiac trunk and SMA branching. Adachi Type I (Form 1, 55.6% of 252 cadavers): celiac trunk gives the common hepatic, splenic and left gastric arteries, and the SMA arises separately. Build this as the default topology. |
+
+Descending and abdominal aortic radii, all branch radii (arch and visceral), and the sinus bulge (15.0 mm) are estimates with no source yet. Visceral branches (celiac Adachi Type I, SMA, renals, IMA) are in `data/aorta_centerline.json` as edges `ABD01` to `ABD08`; paths follow the viewer and end at the viewer kidney hilum. Upper-limb arteries are edges `ARL01` to `ARL10` (left) and `ARR01` to `ARR10` (right, x-mirrored): axillary, brachial, radial, ulnar, interosseous and both palmar arches. Their radii are estimates. Recurrent, collateral and digital branches are not modelled.
+
+### Literature checked for radii (PubMed, abstracts only)
+
+| Paper | Finding | Status in this model |
+|---|---|---|
+| Framingham CT, Am J Cardiol 2013, [10.1016/j.amjcard.2013.01.306](https://doi.org/10.1016/j.amjcard.2013.01.306), full text read | Outer wall to outer wall, non-contrast CT, 3,431 adults (mean age 51). Descending thoracic aorta D 25.8 mm (men), 23.1 (women), measured at the right pulmonary artery level. Infrarenal (5 cm above the bifurcation) 19.3 and 16.7. | Consistent. Outer diameters exceed lumen diameters by the wall thickness, so the model descending lumen D 21.3 mm is plausible. Not used to set radii. |
+| Infrarenal aorta, ultrasound, Ann Vasc Surg 2023, [10.1016/j.avsg.2022.12.087](https://doi.org/10.1016/j.avsg.2022.12.087) | Inner diameter 17.9 mm (men), 15.3 (women), age 65. | Consistent with the model (D 17.6 to 16.0 mm, infrarenal and distal). |
+| Infrarenal aorta, CT, Chinese adults, Ann Vasc Surg 2019, [10.1016/j.avsg.2019.05.030](https://doi.org/10.1016/j.avsg.2019.05.030) | Inner diameter 16.5 mm (men), 14.5 (women); common iliac 9.8 and 8.6. | Consistent. Iliacs not modelled yet. |
+| Thatipelli et al., J Vasc Interv Radiol 2007, [10.1016/j.jvir.2007.04.030](https://doi.org/10.1016/j.jvir.2007.04.030), full text read | CTA of 97 patients (mean age 71, 45% with renal artery stenosis). Main renal artery length to the branch point: right 49.7 mm, left 39.9 (the abstract says 44.9 for the right, the table and text say 49.7). Main artery D 5.6 mm (right), 6.0 (left) 5 mm before the branch point. Anterior divisional artery D 4.4 and 4.8, posterior 4.3 and 4.5. | End radii set from the divisional arteries (2.2 right, 2.4 left). Left length (45.3 mm) fits. Right (73.8 mm) is 24 mm too long. Patients are older and partly diseased. |
+| Riekkinen et al., Ann Thorac Surg 2003, [10.1016/S0003-4975(02)04557-5](https://doi.org/10.1016/S0003-4975(02)04557-5), full text read | Silicone casts of 24 cadavers (mean age 60.6), internal diameter at the wrist: radial 3.2 mm (right), 3.0 (left); ulnar 2.5 and 2.4. Radial larger in 83% (right) and 71% (left). | Applied: wrist radii radial 1.55, ulnar 1.22 mm, same on both sides. |
+| Takahashi et al., Surg Radiol Anat 2013, [10.1007/s00276-012-1054-4](https://doi.org/10.1007/s00276-012-1054-4), full text read | 20 Japanese cadavers (mean age 81.7). Aorta at left renal level D 20.1 mm (inner). Left renal to celiac 32.9 mm, left renal to SMA 19.7, celiac to SMA 15.9 (linear, inferior borders). Celiac D 7.4 x 8.1, SMA 7.6 x 7.4. Celiac origin at T12 or T12/L1 in 80%. | Spacing disagrees with the model (see Takahashi 2014 row). Diameters agree with Mazzaccaro. |
+| Takahashi et al., Surg Radiol Anat 2014, [10.1007/s00276-013-1249-3](https://doi.org/10.1007/s00276-013-1249-3), full text read | 63 Japanese cadavers (mean age 82.5), intravascular measurements. Aorta at left renal level D 20.6 mm. Aortic bifurcation to left renal 99.8 mm. Left renal to celiac 35.7, left renal to SMA 20.8, celiac to SMA 17.3 mm (linear). Celiac D 9.0, SMA D 9.8 mm. Celiac origin T12/L1 disc 25.4%, bifurcation L4 lower 22.2%. | Model spacing is about 1.6 times too long: celiac to SMA 35 mm (paper 17), SMA to renal 27 (paper 21), renal to bifurcation about 159 (paper 100). Model aorta at the renal level D 19 mm (paper 20.6, elderly cadavers). Not changed. |
+| Mazzaccaro et al., Eur J Vasc Endovasc Surg 2015, [10.1016/j.ejvs.2014.10.005](https://doi.org/10.1016/j.ejvs.2014.10.005), full text read | 50 non-dilated thoracoabdominal aortas on CTA (median age under 74, 40% women). Median ostial diameter: celiac 7.2, SMA 7.3, right renal 5.4, left renal 5.4 mm. Median spacing: celiac to SMA 15.0, SMA to right renal 12.2, SMA to left renal 15.0 mm; right and left renal to bifurcation 91.2 and 90.0 mm. | Ostial radii applied (3.6, 3.65, 2.7, 2.7 mm). Spacing does not match the model: celiac to SMA is 35 mm, SMA to renals 27 mm, renals to bifurcation about 159 mm along the path. |
+
+No paper was found for brachiocephalic, carotid, subclavian, axillary, brachial or interosseous radii.
+
+### Head and neck sources (PubMed abstracts only)
+
+| Paper | Finding | Status in this model |
+|---|---|---|
+| Reference carotid diameters, Nigerian adults, Folia Morphol 2021, [10.5603/FM.a2021.0062](https://doi.org/10.5603/FM.a2021.0062) | 104 healthy adults (mean age 28). Lumen D: common carotid 6.1 mm, internal 6.0, external 4.9. | Applied: common carotid r 3.05, internal carotid start 3.0, external carotid start 2.45 mm. Replaces the earlier arch estimate of 4.2 mm. |
+| Carotid ultrasound in non-smoking healthy adults (PubMed 17203830, no DOI listed, journal not checked) | 123 adults (mean age 35.7). Common carotid lumen D 5.78 (left), 5.86 mm (right). | Consistent with the value above. |
+| Maxillary to MCA bypass cadaver study, J Craniofac Surg 2015, [10.1097/SCS.0000000000001521](https://doi.org/10.1097/SCS.0000000000001521) | 20 sides. Outer D: maxillary artery 2.60 mm, superficial temporal trunk 1.70. | Applied as outer radii (1.3 and 0.85 mm). Lumen radii are smaller. |
+| Basilar artery morphometry, Asian J Neurosurg 2018, [10.4103/ajns.AJNS_321_16](https://doi.org/10.4103/ajns.AJNS_321_16) | 38 fixed brains. Basilar length 25.58 mm, external D 3.05 mm. | Applied as outer radius 1.5 mm. Model basilar length 29.6 mm. |
+
+No source found yet for vertebral, middle, anterior and posterior cerebral, communicating, facial, lingual, occipital and superior thyroid radii. Circle of Willis paths are the viewer's, joined into a graph: PCA P1 and P2 split at the posterior communicating junction (viewer PCA path bent to meet it), anterior communicating artery directed right to left (flow runs either way).
+
+### Pelvis and leg sources
+
+| Paper | Finding | Status in this model |
+| :--- | :--- | :--- |
+| Reference values of pelvic and leg arteries, PLoS One 2018, [10.1371/journal.pone.0197559](https://doi.org/10.1371/journal.pone.0197559), full text read | Contrast MRA, 756 men (reference group 636, median age 52), inner diameter, mean of left and right. Median: common iliac 9.7 mm, internal iliac 5.1, external iliac 8.1, proximal femoral 8.1, distal femoral 5.9, popliteal 5.2, anterior tibial 3.5, posterior tibial 3.1, fibular 3.0. Popliteal branching type I-A in 88 to 90%. | Applied as half-diameter radii on every leg edge. Men only, so women run smaller. MRA may overestimate (stated by the authors). Branching follows type I-A (anterior tibial first, then tibioperoneal trunk). |
+| Lower limb artery tolerance limits, Adv Med Sci 2020, [10.1016/j.advms.2019.10.001](https://doi.org/10.1016/j.advms.2019.10.001), abstract only | Echo-tracking ultrasound, 228 healthy adults (mean age 43). Common femoral 8.1 mm, superficial femoral 6.2, popliteal 6.1, dorsalis pedis 2.0, posterior tibial 2.1. | Common femoral agrees with MRA. Dorsalis pedis 2.0 mm applied (r 1.0). Popliteal and posterior tibial are larger or smaller than MRA, so MRA is kept for one method. |
+| Profunda femoris cadaver study, Turk J Surg 2025, [10.47717/turkjsurg.2025.6571](https://doi.org/10.47717/turkjsurg.2025.6571), abstract only | 41 cadaver limbs. Origin 3.2 to 6.2 cm below the mid-inguinal point (mean 5.19 left, 4.74 right). The abstract prints the diameters (5.04, 2.9, 2.8) with unit cm, which is implausible. | Origin placed 50 mm along the path below the inguinal node. Profunda radius (2.5 to 1.8 mm) stays an estimate because the unit is unclear. |
+
+Not sourced: taper ends of the superficial femoral (3.4 start), popliteal (2.4 end), tibioperoneal trunk, anterior tibial end, fibular end, internal iliac end, inferior epigastric and profunda radii. The viewer draws the common iliac as 38.5 mm and the external iliac as 43.6 mm, against roughly 50 to 60 mm and 80 to 100 mm in adults, so both are short, and the registration is kept. The inferior epigastric starts at the inguinal node and skips the viewer's first control point, which sits 58 mm in front of the artery. Not modelled (no viewer path): median sacral, iliolumbar, circumflex iliac, circumflex femoral, genicular, perforating and plantar arteries, and the branches of the internal iliac.
+
+### Shoulder and arm branch sources
+
+| Paper | Finding | Status in this model |
+| :--- | :--- | :--- |
+| Subscapular arterial tree, MDCT angiography, Microsurgery 2015, [10.1002/micr.22499](https://doi.org/10.1002/micr.22499), abstract only | 92 patients. Origin D: subscapular 3.86 (left) and 3.93 mm (right), circumflex scapular 2.41 and 2.44, thoracodorsal 2.29 and 2.31. Circumflex scapular length 46 mm. | Applied at the origins (r 1.93, 1.2, 1.15). The model circumflex scapular is 115 mm (viewer path), 2.5 times the paper length. |
+| Posterior circumflex humeral artery, CT angiography, J Reconstr Microsurg 2025, [10.1055/s-0044-1787774](https://doi.org/10.1055/s-0044-1787774), abstract only | 54 shoulders. D 3.38 mm, length 43 mm. | Applied (r 1.69). Model length 86 mm. |
+| Radial recurrent artery, J Reconstr Microsurg 2012, [10.1055/s-0031-1301071](https://doi.org/10.1055/s-0031-1301071), abstract only | 18 cadavers. D 1.84 mm at 20 mm from its origin. Arises from the radial artery in 61%. | Applied (r 0.92). |
+
+Estimates: axillary, brachial and forearm trunk radii from the arm section, plus the superior thoracic, thoracoacromial and its acromial, deltoid and pectoral branches, lateral thoracic, thoracodorsal, anterior circumflex humeral, profunda brachii, the collaterals, the ulnar and interosseous recurrents, and all taper ends. A search for normal axillary and brachial diameters found only patient series (axillary median 10.7 to 14.6 mm in aortic disease candidates), so those stay estimates. The viewer draws these branches thicker than adult anatomy, so its radii were not used. The elbow anastomosis closes at four shared nodes (anterior, posterior, posterior medial, lateral), merged where the viewer paths end within 12 mm of each other. The thyrocervical trunk and its branches, the hand branches (palmar carpal, digital, dorsal carpal) and the vertebral to subclavian side branches are not modelled yet.
+
+### Coronary and thyrocervical sources
+
+| Paper | Finding | Status in this model |
+| :--- | :--- | :--- |
+| Dodge et al., Circulation 1992, [10.1161/01.cir.86.1.232](https://doi.org/10.1161/01.cir.86.1.232), abstract only | 83 normal angiograms, lumen D: left main 4.5 mm, proximal LAD 3.7, distal LAD 1.9, circumflex 3.4 (right dominant) or 4.2 (left dominant), right coronary 3.9 (right dominant) or 2.8 (left dominant). Women 9% smaller. | Applied as radii (right dominant, the common pattern). Ostia radii (2.25, 2.0 mm from Xu 2023) agree. Men mostly, so women run smaller. |
+| Left coronary morphometry, Cureus 2023, [10.7759/cureus.45023](https://doi.org/10.7759/cureus.45023), abstract only | 100 angiograms, North-East India. Left main length 9.13 mm, D 4.38. LAD length 109 mm, circumflex 66 mm. Ramus intermedius in 32%. | Length check. Model left main 32 mm, LAD 150 mm, circumflex 142 mm are 3.5, 1.4 and 2.1 times longer (viewer paths, registration kept). Trifurcation not modelled. |
+| Computational atlas of normal coronary anatomy, EuroIntervention 2016, [10.4244/EIJV12I7A139](https://doi.org/10.4244/EIJV12I7A139), abstract only | 300 CT angiograms. Left main D 3.5 mm, length 10.5 mm. | Length check, and a lower left main diameter than angiography. Dodge value kept. |
+| Transverse cervical artery, Plast Reconstr Surg 2017, [10.1097/PRS.0000000000003085](https://doi.org/10.1097/PRS.0000000000003085), abstract only | 72 cadaver necks. D 2.65 mm, length 4 to 7 cm. Arises from the thyrocervical trunk 17 mm above the clavicle. | Applied (r 1.33). Model length to the dorsal scapular origin 48 mm fits. |
+| Transverse cervical artery, Otolaryngol Head Neck Surg 2022, [10.1177/01945998211000432](https://doi.org/10.1177/01945998211000432), abstract only | 22 cadaver necks. D 2.5 mm (range 1.8 to 3.4), length 3.6 cm. | Consistent. |
+
+Estimates: taper ends of all four coronary arteries, thyrocervical trunk (1.9 to 1.7), inferior thyroid, suprascapular, dorsal scapular and its two small branches. The viewer's coronary tubes start at valve level, 15 mm below the ostia (15 mm above the annulus, Xu 2023), so each coronary edge begins at the ostium node and passes through the viewer's first point. Both ostium nodes sit on the aortic axis at the same point. Not modelled (no viewer path): diagonal, marginal, septal, sinoatrial, conus and posterior descending branches, and the coronary veins.

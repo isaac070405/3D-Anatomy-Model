@@ -1,0 +1,31 @@
+{
+  "directed": true,
+  "metadata": {
+    "system": "Human Systemic, Pulmonary & Hepatic Portal Circulation",
+    "units": "mm, mL/s",
+    "coordinate_space": "world_mm"
+  },
+  "nodes": [
+    {"id": "LV", "label": "Left Ventricle", "type": "chamber", "region": "thorax", "pos": [18.5, 1120.0, 42.0], "pressure_mmHg": 120},
+    {"id": "AO_ASC", "label": "Ascending Aorta Root", "type": "junction", "region": "thorax", "pos": [12.0, 1185.0, 30.0]},
+    {"id": "AO_ARCH_DIST", "label": "Distal Aortic Arch", "type": "junction", "region": "thorax", "pos": [-8.0, 1195.0, -18.0]},
+    {"id": "AO_ABD_RENAL", "label": "Abdominal Aorta (Renal Bifurcation)", "type": "junction", "region": "abdomen", "pos": [-4.0, 965.0, -24.0]},
+    {"id": "CAP_RENAL_L", "label": "Left Renal Capillary Bed", "type": "capillary_bed", "region": "abdomen", "organ_id": "kidney_left", "pos": [48.0, 960.0, -28.0]},
+    {"id": "IVC_RENAL", "label": "Inferior Vena Cava (Renal Confluence)", "type": "junction", "region": "abdomen", "pos": [-16.0, 965.0, -20.0]},
+    {"id": "RA", "label": "Right Atrium", "type": "chamber", "region": "thorax", "pos": [-22.0, 1135.0, 35.0], "pressure_mmHg": 4}
+  ],
+  "edges": [
+    {"id": "E01", "source": "LV", "target": "AO_ASC", "vessel_name": "Aortic Valve / Root", "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral", "length_mm": 50.0, "radius_mm": 14.5, "oxygenated": true,
+     "centerline": [[18.5, 1120.0, 42.0, 14.5], [15.0, 1152.0, 36.0, 14.5], [12.0, 1185.0, 30.0, 14.2]]},
+    {"id": "E02", "source": "AO_ASC", "target": "AO_ARCH_DIST", "vessel_name": "Aortic Arch", "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral", "length_mm": 65.0, "radius_mm": 13.0, "oxygenated": true,
+     "centerline": [[12.0, 1185.0, 30.0, 14.2], [4.0, 1215.0, 12.0, 13.0], [-8.0, 1195.0, -18.0, 12.0]]},
+    {"id": "E03", "source": "AO_ARCH_DIST", "target": "AO_ABD_RENAL", "vessel_name": "Descending Thoracic & Abdominal Aorta", "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral", "length_mm": 230.0, "radius_mm": 10.5, "oxygenated": true,
+     "centerline": [[-8.0, 1195.0, -18.0, 12.0], [-6.0, 1080.0, -22.0, 11.0], [-4.0, 965.0, -24.0, 9.8]]},
+    {"id": "E04", "source": "AO_ABD_RENAL", "target": "CAP_RENAL_L", "vessel_name": "Left Renal Artery", "circuit": "systemic", "vessel_type": "artery", "depth_layer": "deep_visceral", "length_mm": 55.0, "radius_mm": 3.2, "oxygenated": true,
+     "centerline": [[-4.0, 965.0, -24.0, 3.5], [22.0, 962.0, -26.0, 3.2], [48.0, 960.0, -28.0, 2.8]]},
+    {"id": "E05", "source": "CAP_RENAL_L", "target": "IVC_RENAL", "vessel_name": "Left Renal Vein", "circuit": "systemic", "vessel_type": "vein", "depth_layer": "deep_visceral", "length_mm": 68.0, "radius_mm": 4.5, "oxygenated": false,
+     "centerline": [[48.0, 960.0, -28.0, 4.0], [15.0, 963.0, -16.0, 4.5], [-16.0, 965.0, -20.0, 4.8]]},
+    {"id": "E06", "source": "IVC_RENAL", "target": "RA", "vessel_name": "Inferior Vena Cava", "circuit": "systemic", "vessel_type": "vein", "depth_layer": "deep_visceral", "length_mm": 185.0, "radius_mm": 11.5, "oxygenated": false,
+     "centerline": [[-16.0, 965.0, -20.0, 10.5], [-18.0, 1050.0, -5.0, 11.5], [-22.0, 1135.0, 35.0, 12.5]]}
+  ]
+}
