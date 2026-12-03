@@ -2,29 +2,35 @@ name: publish anatomy-cardiovasc-network
 # Trusted publishing: no token is stored. Register this workflow on pypi.org first
 # (Account settings > Publishing > pending publisher: owner isaac070405, repo 3D-Anatomy-Model,
 # workflow publish-anatomy-cardiovasc.yml, environment pypi).
+# The publish job builds its own copy of the package. A first run hung while downloading the
+# build artifact from GitHub blob storage (HTTP 503), so no artifact is passed between jobs.
 on:
   push:
     tags: ["anatomy-cardiovasc-v*"]
 jobs:
-  test-and-build:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install build twine pytest ./anatomy-cardiovasc-network
+      - run: pip install pytest ./anatomy-cardiovasc-network
       - run: pytest anatomy-cardiovasc-network/tests
-      - run: python -m build anatomy-cardiovasc-network
-      - run: twine check anatomy-cardiovasc-network/dist/*
-      - uses: actions/upload-artifact@v4
-        with: { name: dist, path: anatomy-cardiovasc-network/dist/ }
   publish:
-    needs: test-and-build
+    needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: pypi
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v4
-        with: { name: dist, path: dist/ }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install build twine
+      - run: python -m build anatomy-cardiovasc-network
+      - run: twine check anatomy-cardiovasc-network/dist/*
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: anatomy-cardiovasc-network/dist/
