@@ -225,7 +225,7 @@ Path lengths come from the viewer splines and are not rescaled. The review in `r
 | Left circumflex | 141.6 | 45 ± 20 (n=11); 80 ± 29 | PMID 9207507; PMID 11104739 | 3.1; 1.77 |
 | Right coronary | 178.6 | 58 ± 24 (n=11); 116 ± 33 | PMID 9207507; PMID 11104739 | 3.1; 1.54 |
 
-No adult length was found for the common and external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta, so the shortened iliac paths stay undocumented. The summary in `research_findings.md` quotes an abdominal aorta length of 177.1 mm, but no row in `research_findings.csv` carries it, so it is not used here.
+No adult length was found for the common and external iliac arteries or veins, the great cardiac vein (second source) or the ascending aorta, so the shortened iliac paths stay undocumented.
 
 ## Pulmonary circuit, chambers and valve annuli (data for the next build stage)
 

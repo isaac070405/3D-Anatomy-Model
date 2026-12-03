@@ -45,10 +45,11 @@ coronary numbers are **visualised segment lengths** from CT angiography, not ana
 they are lower bounds. Two independent series give left anterior descending lengths of 65 ± 26 mm and
 112 ± 34 mm, circumflex 45 ± 20 mm and 80 ± 29 mm, and right coronary 58 ± 24 mm and 116 ± 33 mm. Against
 these the model's paths of 150.0, 141.6 and 178.6 mm are long by factors of roughly 1.3 to 2.3, consistent
-with the mismatch the repository already documents for the great cardiac vein. One angiographic series gives
-the abdominal aorta a mean length of 177.1 mm against the model's 236.3 mm, a ratio of 1.33. No adult length
-was found for the common or external iliac arteries or veins despite targeted searching, so the model's
-iliac shortening remains undocumented rather than resolved.
+with the mismatch the repository already documents for the great cardiac vein. No adult length
+was found for the abdominal aorta (model 236.3 mm), the common or external iliac arteries or veins, or the
+ascending aorta despite targeted searching. An earlier draft quoted an angiographic abdominal aorta length of
+177.1 mm. That figure has no row, DOI or PMID in `research_findings.csv`, so it is withdrawn. The model's iliac
+shortening and its abdominal aorta length remain undocumented rather than resolved.
 
 ## Section C — veins not yet modelled
 
@@ -170,6 +171,7 @@ These 44 items returned no adult human measurement. The exact queries tried are 
 - **common and external iliac vein length** (VLGL02-03) — Section B
 - **great cardiac vein length (second source)** (VCV01) — Section B
 - **ascending aorta length (independent source)** (AOE02) — Section B
+- **abdominal aorta length** (AOE07 to AOE11) — Section B. The 177.1 mm figure in an earlier draft had no source and is withdrawn.
 - **inferior mesenteric vein** ((not modelled)) — Section C
 - **superficial middle cerebral vein** ((not modelled)) — Section C
 - **basal vein of Rosenthal** ((not modelled)) — Section C
