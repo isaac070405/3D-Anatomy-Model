@@ -1,0 +1,86 @@
+# Cardiovascular System: Procedural 3D Vascular Network
+
+A graph-driven cardiovascular module for **3D Anatomy Model** (`isaac070405.github.io/3D-Anatomy-Model`). Vessels are stored as a directed graph (`nodes` + `edges`) with 4D centerlines (`[x, y, z, radius_mm]`). The viewer builds tapered tubes, layer peeling, flow-path tracing and solid lumen cross-sections on transverse, coronal and sagittal planes.
+
+## Files
+
+| File | Role |
+| :--- | :--- |
+| `export_vascular_graph.py` | Blender (bpy) exporter, curves to JSON |
+| `data/vascular_network.json` | Sample graph (aorta to left kidney to IVC) |
+| `VascularNetworkLoader.js` | Three.js module (`VascularNetworkManager`) |
+| `viewer-integration-snippet.js` | Wiring example for the viewer |
+
+## Architecture
+
+```text
+Blender Curves (Bezier / NURBS + Alt+S radii)
+       |
+       v  export_vascular_graph.py (bpy)
+vascular_network.json  (Directed Graph + 4D Centerlines)
+       |
+       v  VascularNetworkLoader.js (Three.js)
+  1. Tapered tube BufferGeometry
+  2. Layer peeling (artery / vein / portal)
+  3. Anatomical plane slicing + lumen caps
+  4. Raycast inspection and graph pathfinding
+```
+
+## Data schema (`vascular_network.json`)
+
+`source` to `target` follows the direction of blood flow. Coordinates are world millimetres.
+
+| Field | Scope | Description |
+| :--- | :--- | :--- |
+| `nodes[].type` | Node | `"chamber"`, `"junction"`, `"bifurcation"` or `"capillary_bed"`. |
+| `nodes[].pos` | Node | `[x, y, z]` in mm, aligned to the skeletal/organ origin. |
+| `edges[].circuit` | Edge | `"systemic"`, `"pulmonary"` or `"hepatic_portal"`. |
+| `edges[].vessel_type` | Edge | `"artery"`, `"vein"` or `"portal_vein"`. |
+| `edges[].depth_layer` | Edge | `"superficial"` or `"deep_visceral"`, used for peeling. |
+| `edges[].oxygenated` | Edge | Drives colour. True for systemic arteries and pulmonary veins, false for systemic veins and pulmonary arteries. |
+| `edges[].centerline` | Edge | `[x, y, z, radius_mm]` control points for spline interpolation and slice intersection. |
+
+## Authoring in Blender
+
+1. Model Bezier or NURBS curves in the same coordinate space and origin as the skeletal and visceral meshes.
+2. Draw curves in flow direction (heart to organs for arteries, organs to heart for veins). Use Edit Mode, Segments, Switch Direction to reverse.
+3. Set taper with `Alt + S` (Set Curve Radius) on control points in Edit Mode.
+4. Optional: place Empty objects named `NODE_<Name>` (e.g. `NODE_Left_Ventricle`, `NODE_CAP_Left_Kidney`) within 1.5 mm of curve endpoints to name junctions as chambers or capillary beds.
+5. Optional: add custom properties (`vessel_name`, `circuit`, `vessel_type`, `depth_layer`, `oxygenated`) on a curve to override name-based inference.
+
+Run: open the Scripting workspace, load `export_vascular_graph.py`, check `SCALE_TO_MM` (1000.0 for metre scenes, 1.0 for mm scenes) and `SNAP_TOLERANCE_MM` (1.5), select the curves (none selected exports all visible curves), then Run Script.
+
+## Three.js integration
+
+```javascript
+import { VascularNetworkManager } from './VascularNetworkLoader.js';
+
+renderer.localClippingEnabled = true; // required for plane clipping
+
+const vascular = new VascularNetworkManager({ scale: 0.001, tubularSegments: 48, radialSegments: 16 });
+scene.add(await vascular.load('./data/vascular_network.json'));
+```
+
+Layer peeling:
+
+```javascript
+vascular.setLayerVisibility({ showArteries: true, showVeins: true, showPortal: true, showSuperficial: false, showDeep: true });
+```
+
+Slicing clips the tubes and adds elliptic lumen caps (semi-axes `r / cos(theta)` and `r`) so oblique cuts look sealed:
+
+```javascript
+vascular.setAnatomicalSlice('transverse', 0.965, false); // 'transverse' (Y), 'coronal' (Z), 'sagittal' (X)
+vascular.setAnatomicalSlice(null);                       // clear
+```
+
+Raycast inspection (`mesh.userData` holds the vessel attributes):
+
+```javascript
+const hits = raycaster.intersectObjects(vascular.vesselsGroup.children);
+if (hits.length) {
+  const v = hits[0].object.userData;
+  vascular.highlightVessel(v.id);
+  console.log(v.vessel_name, v.circuit, `${v.radius_mm} mm`);
+}
+```
