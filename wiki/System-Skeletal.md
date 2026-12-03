@@ -13,5 +13,30 @@
 
 _100 listed parts plus 15 more._
 
+## Bone count
+
+This project follows the textbook count of 206 bones in an adult human (Gray 1858). Neumann and Gest (2020, Clinical Anatomy 33:187-191, Table 1) tabulate it as follows.
+
+| Region | Bones |
+|---|--:|
+| Skull (8 neurocranium, 13 midface, 1 mandible) | 22 |
+| Auditory ossicles (malleus, incus, stapes, both sides) | 6 |
+| Hyoid | 1 |
+| Vertebrae (7 cervical, 12 thoracic, 5 lumbar) | 24 |
+| Sacrum | 1 |
+| Coccyx | 1 |
+| Ribs | 24 |
+| Sternum | 1 |
+| Upper limb (2 scapulae, 2 clavicles, 6 arm bones, 16 carpals, 10 metacarpals, 28 phalanges) | 64 |
+| Lower limb (2 hip bones, 6 leg bones, 2 patellae, 14 tarsals, 10 metatarsals, 28 phalanges) | 62 |
+| **Total** | **206** |
+
+- Counted: the pisiform (a displaced carpal bone) and the patellae (the one sesamoid bone that is counted).
+- Not counted: teeth, the other sesamoid bones, sutural (Wormian) bones, and variant or accessory bones. The model draws the teeth and lists Sesamoid bones, so they appear in the sidebar without adding to the 206.
+- Not bones: the sidebar list also holds ligaments, menisci, discs, sutures, foramina and landmarks. The skeletal part count on [Home](Home#systems) counts sidebar entries, not bones.
+- The ossicles belong to the Eye and ear system in the model, so the Skeletal system alone holds 200 of the 206.
+- Not named as separate structures in the sidebar: the ethmoid, lacrimal and palatine bones. Whether the geometry builds them inside other skull meshes has not been checked.
+- 206 is a convention. The same paper puts the median adult at about 215 bones at 25 years, 190 at 45 to 64 years and 187 beyond 65, because the cranium, sternum, sacrum, coccyx and hyoid fuse with age.
+
 ---
 [← Subcutaneous fat](System-Subcutaneous-fat) · [Muscular →](System-Muscular)
