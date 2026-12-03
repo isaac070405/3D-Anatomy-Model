@@ -186,7 +186,7 @@ add_branches(ABD, "ABD", "abdomen")
 # ---- upper-limb arteries beyond the subclavians: left-arm paths from anatomy-part1.js (viewer metres x1000), right arm mirrored in x ----
 # (name, source, target, target label, target type, control points after the source, radius at start, radius at end); radii are estimates
 ARM = [
-    # wrist radii keep radial 27% larger than ulnar (Jelicic-type cadaver angiograms, PMID 12645711: 28% right, 26% left)
+    # wrist radii keep radial 27% larger than ulnar (cadaver angiograms, PMID 12645711: 28% right, 26% left)
     ("Axillary Artery", "SCA_END", "AXA_END", "Axillary Artery, Teres Major Border", "junction",
      [[146, 1386, 12], [172, 1368, 22], [190, 1340, 16], [204, 1310, 20]], 4.0, 3.6),
     ("Brachial Artery", "AXA_END", "BRACH_BIF", "Brachial Bifurcation, Cubital Fossa", "bifurcation",
