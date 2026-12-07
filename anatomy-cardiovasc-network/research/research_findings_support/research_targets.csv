@@ -85,18 +85,18 @@ B,Length mismatch,Abdominal aorta total length,AOE07|AOE08|AOE09|AOE10|AOE11,8.8
 B,Length mismatch,Left anterior descending length,COR02,1.85-0.95,150.0,True
 B,Length mismatch,Left circumflex length,COR03,1.7-1,141.6,True
 B,Length mismatch,Right coronary artery length,COR04,1.95-1.2,178.6,True
-C,Hepatic veins,"Hepatic vein, right",,,,False
-C,Hepatic veins,"Hepatic vein, middle",,,,False
-C,Hepatic veins,"Hepatic vein, left",,,,False
-C,Portal branches,Right portal vein branch,,,,False
-C,Portal branches,Left portal vein branch,,,,False
+C,Hepatic veins,"Hepatic vein, right",VLV01,3.2-4.32,88.74,True
+C,Hepatic veins,"Hepatic vein, middle",VLV03,2.5-3.4,71.24,True
+C,Hepatic veins,"Hepatic vein, left",VLV04,2.2-3.2,91.76,True
+C,Portal branches,Right portal vein branch,VPV04,7.85-7.85,21.03,True
+C,Portal branches,Left portal vein branch,VPV05,6.7-6.7,33.66,True
 C,Posterior abdominal,Lumbar veins,,,,False
 C,Posterior abdominal,Hemiazygos vein,,,,False
 C,Posterior abdominal,Accessory hemiazygos vein,,,,False
-C,Portal tributaries,Inferior mesenteric vein,,,,False
+C,Portal tributaries,Inferior mesenteric vein,VPV06,2.7-2.7,153.52,True
 C,Cerebral veins,Superficial middle cerebral vein,,,,False
-C,Cerebral veins,Internal cerebral vein,,,,False
-C,Cerebral veins,Great cerebral vein of Galen,,,,False
+C,Cerebral veins,Internal cerebral vein,VCB01|VCB02,0.75-1.03|0.75-1.03,76.3,True
+C,Cerebral veins,Great cerebral vein of Galen,VCB03,1.03-2,9.43,True
 C,Cerebral veins,Basal vein of Rosenthal,,,,False
 C,Cerebral veins,Emissary veins,,,,False
 C,Minor cardiac veins,Anterior cardiac veins,,,,False
@@ -109,15 +109,15 @@ C,Leg veins,Perforating veins,,,,False
 C,Neck veins,Vertebral vein,,,,False
 C,Neck veins,Occipital vein,,,,False
 C,Neck veins,Thyroid veins,,,,False
-D,Pulmonary arteries,Pulmonary trunk,,,,False
-D,Pulmonary arteries,Right pulmonary artery,,,,False
-D,Pulmonary arteries,Left pulmonary artery,,,,False
+D,Pulmonary arteries,Pulmonary trunk,PUL01,12.95-12.95,83.05,True
+D,Pulmonary arteries,Right pulmonary artery,PUL02,10.15-10.15,92.78,True
+D,Pulmonary arteries,Left pulmonary artery,PUL03,9.85-9.85,72.95,True
 D,Pulmonary arteries,Lobar pulmonary arteries,,,,False
 D,Pulmonary arteries,Pulmonary bifurcation angle,,,,False
-D,Pulmonary veins,Right superior pulmonary vein,,,,False
-D,Pulmonary veins,Right inferior pulmonary vein,,,,False
-D,Pulmonary veins,Left superior pulmonary vein,,,,False
-D,Pulmonary veins,Left inferior pulmonary vein,,,,False
+D,Pulmonary veins,Right superior pulmonary vein,PUL04,8.8-8.8,43.16,True
+D,Pulmonary veins,Right inferior pulmonary vein,PUL05,8.55-8.55,43.6,True
+D,Pulmonary veins,Left superior pulmonary vein,PUL06,8.3-8.3,26.63,True
+D,Pulmonary veins,Left inferior pulmonary vein,PUL07,7.4-7.4,28.03,True
 D,Pulmonary veins,Common pulmonary venous ostium frequency,,,,False
 D,Chambers,Right atrium dimensions and volume,,,,False
 D,Chambers,Right ventricle EDV and wall thickness,,,,False
@@ -128,3 +128,53 @@ D,Valve annuli,Tricuspid annulus diameter,,,,False
 D,Valve annuli,Pulmonary annulus diameter,,,,False
 D,Valve annuli,Mitral annulus diameter,,,,False
 D,Valve annuli,Aortic annulus diameter,,,,False
+E,Thoracic aorta branches,Bronchial artery,(not modelled),,,False
+E,Thoracic aorta branches,Pericardial artery,(not modelled),,,False
+E,Thoracic aorta branches,Mediastinal artery,(not modelled),,,False
+E,Thoracic aorta branches,Esophageal artery,(not modelled),,,False
+E,Thoracic aorta branches,Superior phrenic artery,(not modelled),,,False
+E,Abdominal aorta branches,Inferior phrenic artery,(not modelled),,,False
+E,Abdominal aorta branches,Middle suprarenal (adrenal) artery,(not modelled),,,False
+E,Abdominal aorta branches,Cystic artery,(not modelled),,,False
+E,Abdominal aorta branches,Lumbar artery,(not modelled),,,False
+E,Abdominal aorta branches,Median sacral artery,(not modelled),,,False
+E,Abdominal aorta branches,Ovarian artery,(not modelled),,,False
+E,Abdominal aorta branches,Pancreaticoduodenal arteries,(not modelled),,,False
+E,Abdominal aorta branches,Pancreatic arteries,(not modelled),,,False
+E,Head and neck arteries,Ophthalmic artery,(not modelled),,,False
+E,Head and neck arteries,Internal thoracic artery,(not modelled),,,False
+E,Head and neck arteries,Arterial circle (circle of Willis) as one ring,(not modelled),,,False
+E,Leg arteries,Lateral circumflex femoral artery,(not modelled),,,False
+E,Leg arteries,Genicular arteries,(not modelled),,,False
+E,Leg arteries,Medial plantar artery,(not modelled),,,False
+E,Leg arteries,Lateral plantar artery,(not modelled),,,False
+E,Leg arteries,Dorsal (arcuate) arch of foot,(not modelled),,,False
+E,Leg arteries,Plantar arch,(not modelled),,,False
+E,Leg arteries,Digital arteries of foot,(not modelled),,,False
+E,Trunk veins,Esophageal veins,(not modelled),,,False
+E,Trunk veins,Mediastinal veins,(not modelled),,,False
+E,Trunk veins,Internal thoracic vein,(not modelled),,,False
+E,Trunk veins,Intercostal veins,(not modelled),,,False
+E,Trunk veins,Phrenic veins,(not modelled),,,False
+E,Trunk veins,Adrenal veins,(not modelled),,,False
+E,Head veins and sinuses,Inferior sagittal sinus,(not modelled),,,False
+E,Head veins and sinuses,Occipital sinus,(not modelled),,,False
+E,Arm veins,Subscapular vein,(not modelled),,,False
+E,Arm veins,Palmar venous arches,(not modelled),,,False
+E,Arm veins,Digital veins of hand,(not modelled),,,False
+E,Leg and pelvic veins,Femoral circumflex vein,(not modelled),,,False
+E,Leg and pelvic veins,Fibular vein,(not modelled),,,False
+E,Leg and pelvic veins,Gluteal veins,(not modelled),,,False
+E,Leg and pelvic veins,Lateral sacral veins,(not modelled),,,False
+E,Leg and pelvic veins,Internal pudendal vein,(not modelled),,,False
+E,Leg and pelvic veins,Obturator vein,(not modelled),,,False
+E,Leg and pelvic veins,Medial plantar vein,(not modelled),,,False
+E,Leg and pelvic veins,Lateral plantar vein,(not modelled),,,False
+E,Leg and pelvic veins,Plantar venous arch,(not modelled),,,False
+E,Leg and pelvic veins,Dorsal venous arch,(not modelled),,,False
+E,Leg and pelvic veins,Digital veins of foot,(not modelled),,,False
+E,Fetal circulation,Ductus arteriosus,(not modelled),,,False
+E,Fetal circulation,Ductus venosus,(not modelled),,,False
+E,Fetal circulation,Foramen ovale,(not modelled),,,False
+E,Fetal circulation,Umbilical arteries,(not modelled),,,False
+E,Fetal circulation,Umbilical vein,(not modelled),,,False
