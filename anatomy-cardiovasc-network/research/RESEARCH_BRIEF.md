@@ -80,6 +80,20 @@ Collect for the next build stage:
 - Chambers: end-diastolic volume, wall thickness (septum, free wall), long axis and short axis dimensions for right atrium, right ventricle, left atrium, left ventricle. Give sex-specific reference ranges (cardiac MRI or echocardiography guidelines).
 - Valve annulus diameters (tricuspid, pulmonary, mitral, aortic).
 
+## Section E: vessels missing from the reference diagrams
+
+Found by comparing the 3D page against textbook vessel diagrams (2026-12-07). Rows are in `research_findings_support/research_targets.csv` with section E and `in_model` False. For each, give typical radius, length and the parent it joins, plus a source:
+
+- Thoracic aorta branches: bronchial, pericardial, mediastinal, esophageal, superior phrenic arteries.
+- Abdominal aorta branches: inferior phrenic, middle suprarenal, cystic, lumbar, median sacral, ovarian, pancreaticoduodenal and pancreatic arteries.
+- Head and neck: ophthalmic artery, internal thoracic artery, the arterial circle as one ring.
+- Leg arteries: lateral circumflex femoral, genicular, medial and lateral plantar, dorsal (arcuate) arch, plantar arch, foot digital arteries.
+- Trunk veins: esophageal, mediastinal, internal thoracic, intercostal, phrenic, adrenal.
+- Head veins: inferior sagittal and occipital sinuses.
+- Arm veins: subscapular, palmar venous arches, hand digital veins.
+- Leg and pelvic veins: femoral circumflex, fibular, gluteal, lateral sacral, internal pudendal, obturator, medial and lateral plantar, plantar and dorsal venous arches, foot digital veins.
+- Fetal circulation: ductus arteriosus, ductus venosus, foramen ovale, umbilical arteries and vein.
+
 ## Search tools to use
 
 PubMed (`search_articles`, `get_article_metadata`, `get_full_text_article`), Scite (`search_literature`, `read_fulltext`, `verify_papers`, `bibliography`), SciSpace (`search`, `fetch`, `extract_data`). Journal sites are blocked by the proxy, so open access full text comes through PubMed Central.
@@ -88,6 +102,6 @@ Work section by section and write the CSV rows as you go. Report progress after 
 
 ## Done when
 
-- `research_findings.csv` has a row or a "none found" entry for every item in sections A to D.
+- `research_findings.csv` has a row or a "none found" entry for every item in sections A to E.
 - `research_findings.md` lists the recommended value per vessel and the unresolved gaps.
 - Every DOI passed `verify_papers`.

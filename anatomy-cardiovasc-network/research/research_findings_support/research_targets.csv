@@ -128,3 +128,53 @@ D,Valve annuli,Tricuspid annulus diameter,,,,False
 D,Valve annuli,Pulmonary annulus diameter,,,,False
 D,Valve annuli,Mitral annulus diameter,,,,False
 D,Valve annuli,Aortic annulus diameter,,,,False
+E,Thoracic aorta branches,Bronchial artery,(not modelled),,,False
+E,Thoracic aorta branches,Pericardial artery,(not modelled),,,False
+E,Thoracic aorta branches,Mediastinal artery,(not modelled),,,False
+E,Thoracic aorta branches,Esophageal artery,(not modelled),,,False
+E,Thoracic aorta branches,Superior phrenic artery,(not modelled),,,False
+E,Abdominal aorta branches,Inferior phrenic artery,(not modelled),,,False
+E,Abdominal aorta branches,Middle suprarenal (adrenal) artery,(not modelled),,,False
+E,Abdominal aorta branches,Cystic artery,(not modelled),,,False
+E,Abdominal aorta branches,Lumbar artery,(not modelled),,,False
+E,Abdominal aorta branches,Median sacral artery,(not modelled),,,False
+E,Abdominal aorta branches,Ovarian artery,(not modelled),,,False
+E,Abdominal aorta branches,Pancreaticoduodenal arteries,(not modelled),,,False
+E,Abdominal aorta branches,Pancreatic arteries,(not modelled),,,False
+E,Head and neck arteries,Ophthalmic artery,(not modelled),,,False
+E,Head and neck arteries,Internal thoracic artery,(not modelled),,,False
+E,Head and neck arteries,Arterial circle (circle of Willis) as one ring,(not modelled),,,False
+E,Leg arteries,Lateral circumflex femoral artery,(not modelled),,,False
+E,Leg arteries,Genicular arteries,(not modelled),,,False
+E,Leg arteries,Medial plantar artery,(not modelled),,,False
+E,Leg arteries,Lateral plantar artery,(not modelled),,,False
+E,Leg arteries,Dorsal (arcuate) arch of foot,(not modelled),,,False
+E,Leg arteries,Plantar arch,(not modelled),,,False
+E,Leg arteries,Digital arteries of foot,(not modelled),,,False
+E,Trunk veins,Esophageal veins,(not modelled),,,False
+E,Trunk veins,Mediastinal veins,(not modelled),,,False
+E,Trunk veins,Internal thoracic vein,(not modelled),,,False
+E,Trunk veins,Intercostal veins,(not modelled),,,False
+E,Trunk veins,Phrenic veins,(not modelled),,,False
+E,Trunk veins,Adrenal veins,(not modelled),,,False
+E,Head veins and sinuses,Inferior sagittal sinus,(not modelled),,,False
+E,Head veins and sinuses,Occipital sinus,(not modelled),,,False
+E,Arm veins,Subscapular vein,(not modelled),,,False
+E,Arm veins,Palmar venous arches,(not modelled),,,False
+E,Arm veins,Digital veins of hand,(not modelled),,,False
+E,Leg and pelvic veins,Femoral circumflex vein,(not modelled),,,False
+E,Leg and pelvic veins,Fibular vein,(not modelled),,,False
+E,Leg and pelvic veins,Gluteal veins,(not modelled),,,False
+E,Leg and pelvic veins,Lateral sacral veins,(not modelled),,,False
+E,Leg and pelvic veins,Internal pudendal vein,(not modelled),,,False
+E,Leg and pelvic veins,Obturator vein,(not modelled),,,False
+E,Leg and pelvic veins,Medial plantar vein,(not modelled),,,False
+E,Leg and pelvic veins,Lateral plantar vein,(not modelled),,,False
+E,Leg and pelvic veins,Plantar venous arch,(not modelled),,,False
+E,Leg and pelvic veins,Dorsal venous arch,(not modelled),,,False
+E,Leg and pelvic veins,Digital veins of foot,(not modelled),,,False
+E,Fetal circulation,Ductus arteriosus,(not modelled),,,False
+E,Fetal circulation,Ductus venosus,(not modelled),,,False
+E,Fetal circulation,Foramen ovale,(not modelled),,,False
+E,Fetal circulation,Umbilical arteries,(not modelled),,,False
+E,Fetal circulation,Umbilical vein,(not modelled),,,False
