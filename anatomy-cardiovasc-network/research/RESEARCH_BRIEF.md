@@ -60,22 +60,27 @@ The graph keeps the viewer's path lengths. Report adult mean length (mm) with ra
 - Great cardiac vein (model 229 mm, cadaver mean 68 mm).
 - Ascending aorta, abdominal aorta, left anterior descending, circumflex and right coronary arteries.
 
-## Section C: veins and branches not yet modelled
+## Section C: veins and branches
 
-For each, give typical radius, length and the point where it joins its parent, plus a source:
+Modelled since the first brief (edge IDs in `research_targets.csv`). Each still needs a sourced radius and length, because the network values are estimates:
 
-- Hepatic veins (right, middle, left), where they enter the IVC.
-- Right and left portal branches (Huang 2023 gives right 15.7 mm and left 13.4 mm, confirm and add length).
-- Lumbar veins, hemiazygos and accessory hemiazygos veins, inferior mesenteric vein.
-- Cerebral veins (superficial middle cerebral, internal cerebral, great cerebral vein of Galen), basal vein, emissary veins.
+- Hepatic veins, right, middle and left (VLV01, VLV03, VLV04), where they enter the IVC.
+- Right and left portal branches (VPV04, VPV05). Huang 2023 gives right 15.7 mm and left 13.4 mm, confirm and add length.
+- Inferior mesenteric vein (VPV06).
+- Internal cerebral veins (VCB01, VCB02) and the great cerebral vein of Galen (VCB03).
+
+Not yet modelled. For each, give typical radius, length and the point where it joins its parent, plus a source:
+
+- Lumbar veins, hemiazygos and accessory hemiazygos veins.
+- Superficial middle cerebral vein, basal vein of Rosenthal, emissary veins.
 - Anterior, posterior and left marginal cardiac veins, small cardiac vein, oblique vein of the left atrium.
 - Profunda femoris vein, perforating veins, vertebral and occipital veins, thyroid veins.
 
 ## Section D: pulmonary circuit and heart chambers
 
-Collect for the next build stage:
+Modelled as edges PUL01 to PUL07 with radii from the README table: pulmonary trunk, right and left pulmonary arteries, and the four pulmonary veins. Still to collect for the next build stage:
 
-- Pulmonary trunk, right and left pulmonary arteries, lobar arteries: diameter, length, bifurcation angle.
+- Lobar pulmonary arteries: diameter and length. Trunk, right and left arteries: length and bifurcation angle.
 - Four pulmonary veins: ostial diameter, length to the left atrium, common ostium frequency.
 - Chambers: end-diastolic volume, wall thickness (septum, free wall), long axis and short axis dimensions for right atrium, right ventricle, left atrium, left ventricle. Give sex-specific reference ranges (cardiac MRI or echocardiography guidelines).
 - Valve annulus diameters (tricuspid, pulmonary, mitral, aortic).
