@@ -186,13 +186,13 @@ for (const s of SIDES) {
   // knee: collaterals sit outside the joint, cruciates inside the intercondylar notch
   lig('Medial collateral ligament', 'mcl_' + sd(s), s, [[0.063, 0.472, -0.008], [0.072, 0.445, -0.004], [0.081, 0.41, 0.0]], 0.0058, { w: 1.8, d: 0.35, up: [1, 0, 0] });
   lig('Lateral collateral ligament', 'lcl_' + sd(s), s, [[0.134, 0.47, -0.008], [0.133, 0.455, -0.009], [0.132, 0.441, -0.01]], 0.0022);
-  lig('Anterior cruciate ligament', 'acl_' + sd(s), s, [[0.104, 0.466, -0.012], [0.099, 0.456, -0.002], [0.095, 0.448, 0.01]], 0.0034, { k: 0.4 });
-  lig('Posterior cruciate ligament', 'pcl_' + sd(s), s, [[0.089, 0.466, 0.0], [0.094, 0.456, -0.01], [0.098, 0.448, -0.02]], 0.0042, { k: 0.4 });
+  lig('Anterior cruciate ligament', 'acl_' + sd(s), s, [[0.1015, 0.47, -0.012], [0.1, 0.46, 0.0], [0.099, 0.4505, 0.012]], 0.0034, { k: 0.4 });
+  lig('Posterior cruciate ligament', 'pcl_' + sd(s), s, [[0.0945, 0.468, 0.008], [0.096, 0.459, -0.006], [0.097, 0.4505, -0.02]], 0.0042, { k: 0.4 });
   // menisci: C-shaped fibrocartilage on the tibial plateau
-  for (const [nm, cx, R, arc] of [['Medial meniscus', 0.083, 0.0165, 1.65], ['Lateral meniscus', 0.113, 0.0145, 1.85]]) {
-    const g = new THREE.TorusGeometry(R, 0.0033, 8, 28, arc * Math.PI); g.scale(1, 1.15, 0.4); g.rotateX(Math.PI / 2);
+  for (const [nm, cx, R, arc] of [['Medial meniscus', 0.08, 0.0125, 1.65], ['Lateral meniscus', 0.116, 0.0115, 1.85]]) {
+    const g = new THREE.TorusGeometry(R, 0.0033, 8, 28, arc * Math.PI); g.scale(1.3, 1, 0.7); g.rotateX(Math.PI / 2);
     const m = new THREE.Mesh(g, FIB), towardNegX = (nm[0] === 'M') === (s > 0); // the C opens away from the joint centre line: medial menisci face the midline
-    m.position.set(s * cx, 0.4515, -0.004); m.rotation.y = arc * Math.PI / 2 - (towardNegX ? Math.PI : 0);
+    m.position.set(s * cx, 0.4505, -0.004); m.rotation.y = arc * Math.PI / 2 - (towardNegX ? Math.PI : 0);
     reg('skeletal', nm.toLowerCase().replace(' ', '_') + '_' + sd(s), m, { label: nm + tag(s) });
   }
   // spine: anterior and posterior longitudinal ligaments and the ligamentum flavum run the length of the column
