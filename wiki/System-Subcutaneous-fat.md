@@ -7,4 +7,4 @@
 _1 listed parts._
 
 ---
-[← Skin](System-Skin) · [Skeletal →](System-Skeletal)
+[← Skin](System-Skin.md) · [Skeletal →](System-Skeletal.md)

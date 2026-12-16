@@ -8,4 +8,4 @@
 _5 listed parts plus 3 more._
 
 ---
-[← Home](Home) · [Subcutaneous fat →](System-Subcutaneous-fat)
+[← Home](Home.md) · [Subcutaneous fat →](System-Subcutaneous-fat.md)

@@ -12,7 +12,7 @@
 - The `anatomy-cardiovasc-network/` folder holds a graph-based arterial network (nodes, edges and 4D centerlines with radii in mm) with a Blender exporter and a three.js loader. Radii cite PubMed sources where one was found and are estimates elsewhere (see `cardiovascular/README.md`). The viewer does not load it yet.
 
 ---
-[← Anatomy review additions](Anatomy-Review-Additions) · [Home](Home)
+[← Anatomy review additions](Anatomy-Review-Additions.md) · [Home](Home.md)
 
 ## Eye geometry
 

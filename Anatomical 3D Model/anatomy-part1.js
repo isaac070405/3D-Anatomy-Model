@@ -420,11 +420,12 @@ for (const s of [-1, 1]) {
   sph(SK, n('femoral_head'), 0.022, P(0.083, 0.862, 0), mat.bone, { label: lb('Femur') });
   seg(SK, n('femoral_neck'), P(0.083, 0.862, 0), P(0.108, 0.832, 0), 0.011, 0.013, mat.bone, { label: lb('Femur') });
   sph(SK, n('greater_trochanter'), 0.017, P(0.118, 0.826, -0.004), mat.bone, { scale: [0.8, 1.2, 1], label: lb('Femur') });
-  tube(SK, n('femur'), [P(0.108, 0.82, 0), P(0.104, 0.7, 0.01), P(0.1, 0.6, 0.012), P(0.097, 0.5, 0.008)], 0.015, mat.bone, { label: lb('Femur') });
-  sph(SK, n('medial_condyle'), 0.02, P(0.083, 0.468, -0.008), mat.bone, { label: lb('Femur') });
-  sph(SK, n('lateral_condyle'), 0.02, P(0.113, 0.468, -0.008), mat.bone, { label: lb('Femur') });
+  tube(SK, n('femur'), [P(0.108, 0.82, 0), P(0.104, 0.7, 0.01), P(0.1, 0.6, 0.012), P(0.097, 0.482, 0.006)], 0.015, mat.bone, { label: lb('Femur') });
+  // condyles: long in the anteroposterior direction and narrow side to side, 0.011 apart so the intercondylar notch shows the cruciates
+  sph(SK, n('medial_condyle'), 0.02, P(0.08, 0.4725, -0.008), mat.bone, { scale: [0.62, 1, 1.25], label: lb('Femur') });
+  sph(SK, n('lateral_condyle'), 0.02, P(0.116, 0.4725, -0.008), mat.bone, { scale: [0.62, 1, 1.25], label: lb('Femur') });
   sph(SK, n('patella'), 0.02, P(0.098, 0.468, 0.04), mat.bone, { scale: [1, 1.1, 0.5], label: lb('Patella') });
-  reg(SK, n('knee_cartilage'), xf(new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.004, 28), mat.cartilage), P(0.098, 0.452, 0), { scale: [1.05, 1, 0.8] }), { label: lb('Knee cartilage') });
+  reg(SK, n('knee_cartilage'), xf(new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.0012, 28), mat.cartilage), P(0.098, 0.4494, 0), { scale: [1.05, 1, 0.8] }), { label: lb('Knee cartilage') });
   // tibia & fibula
   reg(SK, n('tibial_plateau'), xf(new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.03, 0.01, 28), mat.bone), P(0.098, 0.444, 0), { scale: [1.05, 1, 0.8] }), { label: lb('Tibia') });
   sph(SK, n('tibial_tuberosity'), 0.008, P(0.098, 0.425, 0.024), mat.bone, { label: lb('Tibia') });
@@ -459,7 +460,7 @@ for (const s of [-1, 1]) {
 const MS = 'muscular';
 const mm = { sup: M('muscle_superficial', 0xc4705c, 0.6, { side: THREE.DoubleSide }), mid: M('muscle', 0xb25a48, 0.64, { side: THREE.DoubleSide }), deep: M('muscle_deep', 0x9a4a3c, 0.68, { side: THREE.DoubleSide }), ten: M('tendon', 0xece7dc, 0.5, { side: THREE.DoubleSide }) };
 let mcount = 0;
-function belly(label, pts, rmax, o = {}) {
+function bellyGeo(pts, rmax, o = {}) {
   const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'centripetal'), S = Math.max(16, pts.length * 8), R = 22, pos = [], idx = [], upH = V(...(o.up || [0, 0, 1]));
   for (let i = 0; i <= S; i++) {
     const u = i / S, p = c.getPointAt(u), T = c.getTangentAt(u); let up = upH.clone(); if (Math.abs(up.dot(T)) > 0.9) up = V(1, 0, 0);
@@ -470,8 +471,9 @@ function belly(label, pts, rmax, o = {}) {
   }
   for (let i = 0; i < S; i++) for (let j = 0; j < R; j++) { const q = i * (R + 1) + j, w = q + R + 1; idx.push(q, w, q + 1, w, w + 1, q + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-  return reg(MS, 'muscle_' + (++mcount), new THREE.Mesh(g, o.mt || mm.mid), { label });
+  return g;
 }
+function belly(label, pts, rmax, o = {}) { return reg(MS, 'muscle_' + (++mcount), new THREE.Mesh(bellyGeo(pts, rmax, o), o.mt || mm.mid), { label }); }
 function sheet(label, A, B2) {
   const ca = new THREE.CatmullRomCurve3(A.map(p => V(...p))), cb = new THREE.CatmullRomCurve3(B2.map(p => V(...p))), n = 14, pos = [], idx = [];
   for (let i = 0; i <= n; i++) pos.push(...ca.getPoint(i / n).toArray(), ...cb.getPoint(i / n).toArray());
@@ -1358,4 +1360,4 @@ tube('circulatory', 'superior_rectal_artery', [[0.03, 0.915, -0.01], [0.012, 0.9
 }
 }
 const __nextMcount = () => ++mcount;
-export { stage, THREE, V, model, SYS, G, M, mat, reg, xf, sph, box, Y, seg, tube, SK, zc, skPt, MS, mm, belly, SU, DP, __nextMcount };
+export { stage, THREE, V, model, SYS, G, M, mat, reg, xf, sph, box, Y, seg, tube, SK, zc, skPt, MS, mm, belly, bellyGeo, VD, SU, DP, __nextMcount };

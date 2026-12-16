@@ -5,4 +5,4 @@
 - **Selection tab:** clicking a structure opens a tab with a Surrounding anatomy slider (100% filled to 0% only the selection), Center selected structure, Show selected structure only (30% visible), and Hide selected structure. Hidden structures can be restored with Undo in the Dissect section.
 
 ---
-[← Body layers](Body-Layers) · [Anatomy review additions →](Anatomy-Review-Additions)
+[← Body layers](Body-Layers.md) · [Anatomy review additions →](Anatomy-Review-Additions.md)

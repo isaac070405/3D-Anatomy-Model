@@ -1240,7 +1240,7 @@ let femaleOK = false;
       return best; };
     const seen = new Set(), inv = new THREE.Matrix4(), MG = 0.003; let moved = 0;
     G.muscular.updateMatrixWorld(true);
-    G.muscular.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return;
+    G.muscular.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.userData.noCover) return; // noCover: perineal muscles sit in the gap between the thighs, where the nearest skin is the inner thigh
       if (!o.userData.ownGeo) { if (seen.has(o.geometry)) o.geometry = o.geometry.clone(); o.userData.ownGeo = 1; } seen.add(o.geometry);
       o.geometry.computeBoundingBox(); const ctr = o.geometry.boundingBox.getCenter(V(0, 0, 0)).applyMatrix4(o.matrixWorld), mr = regOf(ctr.x, ctr.y);
       const p = o.geometry.attributes.position; inv.copy(o.matrixWorld).invert(); let ch = false;

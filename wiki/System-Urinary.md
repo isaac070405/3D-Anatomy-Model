@@ -12,4 +12,4 @@
 _29 listed parts._
 
 ---
-[← Digestive](System-Digestive) · [Reproductive (male) →](System-Reproductive-male)
+[← Digestive](System-Digestive.md) · [Reproductive (male) →](System-Reproductive-male.md)

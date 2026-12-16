@@ -2,7 +2,7 @@
 // deep fasciae, posterior abdominal wall and pelvic floor muscles, iliac, popliteal and saphenous vessels,
 // knee, spine, shoulder and hip ligaments, menisci, thymus and thoracic duct.
 // Fascial sleeves and vessel overlays are fitted to the meshes already in the model, so they follow its proportions.
-import { THREE, V, model, SYS, G, M, mat, reg, tube, zc, belly, mm, DP } from './anatomy-part1.js';
+import { THREE, V, model, SYS, G, M, mat, reg, tube, zc, belly, bellyGeo, VD, mm, DP } from './anatomy-part1.js';
 
 model.updateMatrixWorld(true);
 const SIDES = [-1, 1], sd = s => s < 0 ? 'right' : 'left', tag = s => ' (' + sd(s) + ')';
@@ -117,17 +117,56 @@ for (const s of SIDES) {
   bellyM('Psoas major', s, [[0.033, 1.09, -0.072], [0.042, 1.02, -0.068], [0.058, 0.95, -0.05], [0.074, 0.9, 0.0], [0.086, 0.865, 0.042], [0.09, 0.835, 0.03], [0.094, 0.805, -0.004]], 0.0125, { peak: 0.4, mt: DP });
   bellyM('Iliacus', s, [[0.108, 0.975, -0.042], [0.101, 0.93, -0.012], [0.094, 0.895, 0.03], [0.09, 0.868, 0.042]], 0.013, { w: 1.7, d: 0.5, mt: DP, up: [1, 0, 0] });
   bellyM('Quadratus lumborum', s, [[0.082, 0.985, -0.068], [0.07, 1.05, -0.078], [0.06, 1.115, -0.082]], 0.011, { w: 1.5, d: 0.5, mt: DP });
-  const mf = []; for (let y = 0.99; y <= 1.381; y += 0.065) mf.push([0.013, y, zc(y) - rBody(y) * 0.85 - rCan(y) * 2 - 0.008]);
-  bellyM('Multifidus', s, mf, 0.0055, { w: 1.3, d: 0.8, k: 0.3, peak: 0.5, mt: DP });
   for (let k = 0; k < 4; k++) bellyM('Transversus thoracis', s, [[0.012, 1.222, 0.076], [0.04 + 0.014 * k, 1.335 - 0.032 * k, 0.074]], 0.0026, { w: 1.4, d: 0.5, k: 0.3, mt: DP });
 }
-const loft = (label, name, A, B) => { const ca = new THREE.CatmullRomCurve3(A.map(p => V(...p))), cb = new THREE.CatmullRomCurve3(B.map(p => V(...p)));
-  const g = plateGeo(12, 10, (u, v) => { const a = ca.getPoint(u), b = cb.getPoint(u), p = a.clone().lerp(b, v); p.y -= 0.012 * Math.sin(v * Math.PI); return p.toArray(); });
-  const m = reg('muscular', name, new THREE.Mesh(g, mm.deep), { label }); return m; };
-for (const s of SIDES) { // levator ani: pubococcygeus and iliococcygeus form the pelvic floor funnel
+
+// ───────── deep back muscles: multifidus by level, rotatores and intertransversarii ─────────
+const LEVELS = ['L5', 'L4', 'L3', 'L2', 'L1', 'T12', 'T11', 'T10', 'T9', 'T8', 'T7', 'T6', 'T5', 'T4', 'T3', 'T2', 'T1'];
+const vz = (lb, dz) => VD[lb].zcan - VD[lb].cR - dz; // depth in the laminar groove behind the arch, dz larger = more posterior
+const spinePt = (lb, x, dz, dy = 0) => [x, VD[lb].y + dy, vz(lb, dz)];
+const tpPt = (lb, dz, dy = 0) => [VD[lb].cR + 0.011, VD[lb].y + dy, vz(lb, dz)]; // transverse process root, where the groove starts
+const mergeGeo = gs => {
+  const pos = [], idx = []; let off = 0;
+  for (const g of gs) { const a = g.attributes.position.array, ix = g.index.array; for (let i = 0; i < a.length; i++) pos.push(a[i]); for (let i = 0; i < ix.length; i++) idx.push(ix[i] + off); off += a.length / 3; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+};
+const flipX = (s, a) => a.map(p => [s * p[0], p[1], p[2]]);
+for (const s of SIDES) {
+  // multifidus: one band per spinous process, from the transverse process three levels below (sacrum for L5, L4, L3) to the spinous process
+  LEVELS.slice(0, 10).forEach((lb, i) => {
+    const o = i >= 3 ? tpPt(LEVELS[i - 3], 0.0105) : [0.02, Math.max(0.925, VD[lb].y - 0.075), vz('L5', 0.014)];
+    const e = spinePt(lb, 0.0085, 0.0105, -0.004), m = o.map((v, k) => (v + e[k]) / 2);
+    bellyM('Multifidus, ' + lb + ' level', s, [o, m, e], 0.0036, { w: 1.3, d: 0.8, k: 0.3, peak: 0.55, mt: DP });
+  });
+  // rotatores: breves join a transverse process to the spinous root one level up, longi two levels up
+  const thor = LEVELS.slice(5), br = [], lo = [];
+  thor.forEach((lb, i) => {
+    if (i + 1 < thor.length) { const a = tpPt(lb, 0.0045, 0.002), b = spinePt(thor[i + 1], 0.0075, 0.0045, -0.003); br.push(bellyGeo(flipX(s, [a, a.map((v, k) => (v + b[k]) / 2), b]), 0.0019, { w: 1.3, d: 0.8, k: 0.3, peak: 0.5 })); }
+    if (i + 2 < thor.length) { const a = tpPt(lb, 0.0075, 0.002), b = spinePt(thor[i + 2], 0.0075, 0.0075, -0.003); lo.push(bellyGeo(flipX(s, [a, a.map((v, k) => (v + b[k]) / 2), b]), 0.0021, { w: 1.3, d: 0.8, k: 0.3, peak: 0.5 })); }
+  });
+  reg('muscular', 'rotatores_breves_' + sd(s), new THREE.Mesh(mergeGeo(br), DP), { label: 'Rotatores breves' + tag(s) });
+  reg('muscular', 'rotatores_longi_' + sd(s), new THREE.Mesh(mergeGeo(lo), DP), { label: 'Rotatores longi' + tag(s) });
+  // lumbar intertransversarii: between adjacent transverse processes
+  const it = []; for (let i = 0; i < 4; i++) {
+    const a = VD[LEVELS[i]], b = VD[LEVELS[i + 1]], f = d => [d.cR + d.tpLen * 0.8, 0, d.zcan - d.tpBack * 0.8];
+    const pa = f(a), pb = f(b); it.push(bellyGeo(flipX(s, [[pa[0], a.y + 0.0045, pa[2]], [(pa[0] + pb[0]) / 2, (a.y + b.y) / 2, (pa[2] + pb[2]) / 2], [pb[0], b.y - 0.0045, pb[2]]]), 0.0034, { w: 1.4, d: 0.7, k: 0.25, peak: 0.5, up: [0, 0, 1] }));
+  }
+  reg('muscular', 'intertransversarii_lumbar_' + sd(s), new THREE.Mesh(mergeGeo(it), DP), { label: 'Intertransversarii (lumbar)' + tag(s) });
+}
+// funnel sheet: a runs along the pelvic wall (origin), b along the hiatus (insertion); the surface falls steeply near the wall and flattens toward the hiatus
+const loft = (label, name, A, B, pw = 0.55) => { const ca = new THREE.CatmullRomCurve3(A.map(p => V(...p))), cb = new THREE.CatmullRomCurve3(B.map(p => V(...p)));
+  const g = plateGeo(16, 10, (u, v) => { const a = ca.getPoint(u), b = cb.getPoint(u), p = a.clone().lerp(b, v); p.y = a.y + (b.y - a.y) * Math.pow(v, pw); return p.toArray(); });
+  return reg('muscular', name, new THREE.Mesh(g, mm.deep), { label }); };
+for (const s of SIDES) { // levator ani: iliococcygeus and pubococcygeus form a funnel around the anorectal hiatus, with puborectalis as the sling
   const X = a => a.map(p => [s * p[0], p[1], p[2]]);
-  loft('Pubococcygeus' + tag(s), 'pubococcygeus_' + sd(s), X([[0.014, 0.822, 0.066], [0.03, 0.83, 0.05], [0.048, 0.836, 0.03]]), X([[0.02, 0.784, 0.01], [0.02, 0.788, -0.03], [0.006, 0.8, -0.062]]));
-  loft('Iliococcygeus' + tag(s), 'iliococcygeus_' + sd(s), X([[0.07, 0.838, 0.03], [0.082, 0.84, 0.0], [0.082, 0.835, -0.03]]), X([[0.03, 0.79, 0.012], [0.028, 0.792, -0.03], [0.02, 0.804, -0.06]]));
+  loft('Pubococcygeus' + tag(s), 'pubococcygeus_' + sd(s), X([[0.014, 0.822, 0.066], [0.034, 0.834, 0.054], [0.058, 0.842, 0.036], [0.078, 0.844, 0.014]]), X([[0.016, 0.792, 0.02], [0.018, 0.794, 0.006], [0.02, 0.798, -0.012], [0.022, 0.8, -0.03]]));
+  loft('Iliococcygeus' + tag(s), 'iliococcygeus_' + sd(s), X([[0.08, 0.846, 0.014], [0.088, 0.846, -0.008], [0.086, 0.842, -0.03], [0.07, 0.844, -0.046]]), X([[0.022, 0.8, -0.03], [0.022, 0.802, -0.042], [0.016, 0.808, -0.054], [0.01, 0.816, -0.062]]));
+  // coccygeus: triangle from the ischial spine to the side of the coccyx, behind the levator ani
+  loft('Coccygeus' + tag(s), 'coccygeus_' + sd(s), X([[0.07, 0.844, -0.046], [0.076, 0.846, -0.04], [0.082, 0.846, -0.034], [0.082, 0.846, -0.034]]), X([[0.012, 0.826, -0.062], [0.012, 0.836, -0.062], [0.008, 0.846, -0.064], [0.006, 0.852, -0.066]]), 1);
+  // perineal muscles: transverse perineals run from the ischiopubic ramus to the perineal body
+  const noCover = m => { m.userData.noCover = 1; return m; };
+  noCover(bellyM('Superficial transverse perineal', s, [[0.082, 0.786, -0.018], [0.045, 0.786, -0.004], [0.006, 0.787, 0.012]], 0.0022, { w: 1.5, d: 0.7, k: 0.3, mt: DP, up: [0, 1, 0] }));
+  noCover(bellyM('Deep transverse perineal', s, [[0.056, 0.7875, 0.028], [0.03, 0.789, 0.03], [0.004, 0.789, 0.033]], 0.0026, { w: 1.8, d: 0.5, k: 0.3, mt: DP, up: [0, 1, 0] }));
 }
 
 // ───────── vessels: iliac, popliteal and saphenous ─────────
@@ -186,13 +225,13 @@ for (const s of SIDES) {
   // knee: collaterals sit outside the joint, cruciates inside the intercondylar notch
   lig('Medial collateral ligament', 'mcl_' + sd(s), s, [[0.063, 0.472, -0.008], [0.072, 0.445, -0.004], [0.081, 0.41, 0.0]], 0.0058, { w: 1.8, d: 0.35, up: [1, 0, 0] });
   lig('Lateral collateral ligament', 'lcl_' + sd(s), s, [[0.134, 0.47, -0.008], [0.133, 0.455, -0.009], [0.132, 0.441, -0.01]], 0.0022);
-  lig('Anterior cruciate ligament', 'acl_' + sd(s), s, [[0.104, 0.466, -0.012], [0.099, 0.456, -0.002], [0.095, 0.448, 0.01]], 0.0034, { k: 0.4 });
-  lig('Posterior cruciate ligament', 'pcl_' + sd(s), s, [[0.089, 0.466, 0.0], [0.094, 0.456, -0.01], [0.098, 0.448, -0.02]], 0.0042, { k: 0.4 });
+  lig('Anterior cruciate ligament', 'acl_' + sd(s), s, [[0.1015, 0.47, -0.012], [0.1, 0.46, 0.0], [0.099, 0.4505, 0.012]], 0.0034, { k: 0.4 });
+  lig('Posterior cruciate ligament', 'pcl_' + sd(s), s, [[0.0945, 0.468, 0.008], [0.096, 0.459, -0.006], [0.097, 0.4505, -0.02]], 0.0042, { k: 0.4 });
   // menisci: C-shaped fibrocartilage on the tibial plateau
-  for (const [nm, cx, R, arc] of [['Medial meniscus', 0.083, 0.0165, 1.65], ['Lateral meniscus', 0.113, 0.0145, 1.85]]) {
-    const g = new THREE.TorusGeometry(R, 0.0033, 8, 28, arc * Math.PI); g.scale(1, 1.15, 0.4); g.rotateX(Math.PI / 2);
+  for (const [nm, cx, R, arc] of [['Medial meniscus', 0.08, 0.0125, 1.65], ['Lateral meniscus', 0.116, 0.0115, 1.85]]) {
+    const g = new THREE.TorusGeometry(R, 0.0033, 8, 28, arc * Math.PI); g.scale(1.3, 1, 0.7); g.rotateX(Math.PI / 2);
     const m = new THREE.Mesh(g, FIB), towardNegX = (nm[0] === 'M') === (s > 0); // the C opens away from the joint centre line: medial menisci face the midline
-    m.position.set(s * cx, 0.4515, -0.004); m.rotation.y = arc * Math.PI / 2 - (towardNegX ? Math.PI : 0);
+    m.position.set(s * cx, 0.4505, -0.004); m.rotation.y = arc * Math.PI / 2 - (towardNegX ? Math.PI : 0);
     reg('skeletal', nm.toLowerCase().replace(' ', '_') + '_' + sd(s), m, { label: nm + tag(s) });
   }
   // spine: anterior and posterior longitudinal ligaments and the ligamentum flavum run the length of the column
@@ -219,7 +258,7 @@ for (const s of SIDES) {
 // ───────── parts lists in the sidebar ─────────
 const more = (k, items) => { const sy = SYS.find(x => x.k === k); if (sy && sy.parts) sy.parts.push(...items); };
 more('muscular', ['#Deep fasciae', 'Fascia lata (thigh)', 'Crural fascia (leg)', 'Brachial fascia (arm)', 'Antebrachial fascia (forearm)', 'Deep cervical fascia (investing layer)', 'Pretracheal fascia', 'Prevertebral fascia', 'Carotid sheath', 'Transversalis fascia', 'Rectus sheath, anterior lamina', 'Rectus sheath, posterior lamina',
-  '#Posterior abdominal wall, back and pelvic floor', 'Psoas major', 'Iliacus', 'Quadratus lumborum', 'Multifidus', 'Transversus thoracis', 'Pubococcygeus', 'Iliococcygeus']);
+  '#Posterior abdominal wall, back and pelvic floor', 'Psoas major', 'Iliacus', 'Quadratus lumborum', 'Multifidus, L5 level', 'Multifidus, L4 level', 'Multifidus, L3 level', 'Multifidus, L2 level', 'Multifidus, L1 level', 'Multifidus, T12 level', 'Multifidus, T11 level', 'Multifidus, T10 level', 'Multifidus, T9 level', 'Multifidus, T8 level', 'Rotatores breves', 'Rotatores longi', 'Intertransversarii (lumbar)', 'Transversus thoracis', 'Pubococcygeus', 'Iliococcygeus', 'Coccygeus', 'Superficial transverse perineal', 'Deep transverse perineal']);
 more('circulatory', ['#Iliac, popliteal and saphenous vessels', 'Common iliac artery', 'External iliac artery', 'Internal iliac artery', 'Common iliac vein', 'External iliac vein', 'Internal iliac vein', 'Popliteal artery', 'Popliteal vein', 'Anterior tibial artery', 'Posterior tibial artery', 'Fibular artery', 'Dorsalis pedis artery', 'Anterior tibial veins', 'Posterior tibial veins', 'Great saphenous vein', 'Small saphenous vein', '#Lymphatic', 'Thoracic duct', 'Cisterna chyli']);
 more('skeletal', ['#Joint ligaments and menisci', 'Medial collateral ligament', 'Lateral collateral ligament', 'Anterior cruciate ligament', 'Posterior cruciate ligament', 'Medial meniscus', 'Lateral meniscus', 'Anterior longitudinal ligament', 'Posterior longitudinal ligament', 'Ligamentum flavum', 'Glenoid labrum', 'Superior glenohumeral ligament', 'Middle glenohumeral ligament', 'Inferior glenohumeral ligament', 'Iliofemoral ligament, lateral band', 'Iliofemoral ligament, medial band']);
 more('endocrine', ['Thymus']);

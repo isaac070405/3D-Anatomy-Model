@@ -19,4 +19,4 @@
 _150 listed parts plus 5 more._
 
 ---
-[← Respiratory](System-Respiratory) · [Urinary →](System-Urinary)
+[← Respiratory](System-Respiratory.md) · [Urinary →](System-Urinary.md)

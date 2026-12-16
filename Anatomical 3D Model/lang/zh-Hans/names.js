@@ -300,6 +300,22 @@ Psoas major|腰大肌
 Iliacus|髂肌
 Quadratus lumborum|腰方肌
 Multifidus|多裂肌
+Multifidus, L5 level|多裂肌，L5水平
+Multifidus, L4 level|多裂肌，L4水平
+Multifidus, L3 level|多裂肌，L3水平
+Multifidus, L2 level|多裂肌，L2水平
+Multifidus, L1 level|多裂肌，L1水平
+Multifidus, T12 level|多裂肌，T12水平
+Multifidus, T11 level|多裂肌，T11水平
+Multifidus, T10 level|多裂肌，T10水平
+Multifidus, T9 level|多裂肌，T9水平
+Multifidus, T8 level|多裂肌，T8水平
+Rotatores breves|短旋肌
+Rotatores longi|长旋肌
+Intertransversarii (lumbar)|横突间肌（腰段）
+Coccygeus|尾骨肌
+Superficial transverse perineal|会阴浅横肌
+Deep transverse perineal|会阴深横肌
 Transversus thoracis|胸横肌
 Pubococcygeus|耻骨尾骨肌
 Iliococcygeus|髂骨尾骨肌

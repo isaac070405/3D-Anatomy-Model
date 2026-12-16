@@ -63,4 +63,4 @@ The pack is the folder `lang/zh-Hant/`. `names.js` holds one `English name|中�
 - colour key per system
 
 ---
-[← Endocrine](System-Endocrine-thyroid-parathyroid-thymus) · [Body layers →](Body-Layers)
+[← Endocrine](System-Endocrine-thyroid-parathyroid-thymus.md) · [Body layers →](Body-Layers.md)

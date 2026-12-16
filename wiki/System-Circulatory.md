@@ -17,7 +17,7 @@
 
 _166 listed parts plus 23 more._
 
-See [Vessel coverage](Vessel-Coverage) for the vessels the model has and lacks.
+See [Vessel coverage](Vessel-Coverage.md) for the vessels the model has and lacks.
 
 ---
-[← Muscular](System-Muscular) · [Respiratory →](System-Respiratory)
+[← Muscular](System-Muscular.md) · [Respiratory →](System-Respiratory.md)
