@@ -300,6 +300,22 @@ Psoas major|Psoas mayor
 Iliacus|Ilíaco
 Quadratus lumborum|Cuadrado lumbar
 Multifidus|Multífido
+Multifidus, L5 level|Multífido, nivel L5
+Multifidus, L4 level|Multífido, nivel L4
+Multifidus, L3 level|Multífido, nivel L3
+Multifidus, L2 level|Multífido, nivel L2
+Multifidus, L1 level|Multífido, nivel L1
+Multifidus, T12 level|Multífido, nivel T12
+Multifidus, T11 level|Multífido, nivel T11
+Multifidus, T10 level|Multífido, nivel T10
+Multifidus, T9 level|Multífido, nivel T9
+Multifidus, T8 level|Multífido, nivel T8
+Rotatores breves|Rotadores cortos
+Rotatores longi|Rotadores largos
+Intertransversarii (lumbar)|Intertransversos (lumbares)
+Coccygeus|Coccígeo
+Superficial transverse perineal|Transverso superficial del periné
+Deep transverse perineal|Transverso profundo del periné
 Transversus thoracis|Transverso del tórax
 Pubococcygeus|Pubococcígeo
 Iliococcygeus|Iliococcígeo

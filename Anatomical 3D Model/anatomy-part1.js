@@ -460,7 +460,7 @@ for (const s of [-1, 1]) {
 const MS = 'muscular';
 const mm = { sup: M('muscle_superficial', 0xc4705c, 0.6, { side: THREE.DoubleSide }), mid: M('muscle', 0xb25a48, 0.64, { side: THREE.DoubleSide }), deep: M('muscle_deep', 0x9a4a3c, 0.68, { side: THREE.DoubleSide }), ten: M('tendon', 0xece7dc, 0.5, { side: THREE.DoubleSide }) };
 let mcount = 0;
-function belly(label, pts, rmax, o = {}) {
+function bellyGeo(pts, rmax, o = {}) {
   const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'centripetal'), S = Math.max(16, pts.length * 8), R = 22, pos = [], idx = [], upH = V(...(o.up || [0, 0, 1]));
   for (let i = 0; i <= S; i++) {
     const u = i / S, p = c.getPointAt(u), T = c.getTangentAt(u); let up = upH.clone(); if (Math.abs(up.dot(T)) > 0.9) up = V(1, 0, 0);
@@ -471,8 +471,9 @@ function belly(label, pts, rmax, o = {}) {
   }
   for (let i = 0; i < S; i++) for (let j = 0; j < R; j++) { const q = i * (R + 1) + j, w = q + R + 1; idx.push(q, w, q + 1, w, w + 1, q + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-  return reg(MS, 'muscle_' + (++mcount), new THREE.Mesh(g, o.mt || mm.mid), { label });
+  return g;
 }
+function belly(label, pts, rmax, o = {}) { return reg(MS, 'muscle_' + (++mcount), new THREE.Mesh(bellyGeo(pts, rmax, o), o.mt || mm.mid), { label }); }
 function sheet(label, A, B2) {
   const ca = new THREE.CatmullRomCurve3(A.map(p => V(...p))), cb = new THREE.CatmullRomCurve3(B2.map(p => V(...p))), n = 14, pos = [], idx = [];
   for (let i = 0; i <= n; i++) pos.push(...ca.getPoint(i / n).toArray(), ...cb.getPoint(i / n).toArray());
@@ -1359,4 +1360,4 @@ tube('circulatory', 'superior_rectal_artery', [[0.03, 0.915, -0.01], [0.012, 0.9
 }
 }
 const __nextMcount = () => ++mcount;
-export { stage, THREE, V, model, SYS, G, M, mat, reg, xf, sph, box, Y, seg, tube, SK, zc, skPt, MS, mm, belly, SU, DP, __nextMcount };
+export { stage, THREE, V, model, SYS, G, M, mat, reg, xf, sph, box, Y, seg, tube, SK, zc, skPt, MS, mm, belly, bellyGeo, VD, SU, DP, __nextMcount };
