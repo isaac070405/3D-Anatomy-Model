@@ -14,4 +14,4 @@
 _66 listed parts plus 1 more._
 
 ---
-[← Urinary](System-Urinary) · [Reproductive (female) and breast →](System-Reproductive-female-and-breast)
+[← Urinary](System-Urinary.md) · [Reproductive (female) and breast →](System-Reproductive-female-and-breast.md)

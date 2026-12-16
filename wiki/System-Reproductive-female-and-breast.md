@@ -12,4 +12,4 @@
 _35 listed parts._
 
 ---
-[← Reproductive (male)](System-Reproductive-male) · [Eye and ear →](System-Eye-and-ear)
+[← Reproductive (male)](System-Reproductive-male.md) · [Eye and ear →](System-Eye-and-ear.md)

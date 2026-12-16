@@ -40,4 +40,4 @@ This project follows the textbook count of 206 bones in an adult human (Gray 185
 - 206 is a convention. The same paper puts the median adult at about 215 bones at 25 years, 190 at 45 to 64 years and 187 beyond 65, because the cranium, sternum, sacrum, coccyx and hyoid fuse with age.
 
 ---
-[← Subcutaneous fat](System-Subcutaneous-fat) · [Muscular →](System-Muscular)
+[← Subcutaneous fat](System-Subcutaneous-fat.md) · [Muscular →](System-Muscular.md)

@@ -35,7 +35,7 @@ The umbilical vessels and placenta sit in the pregnancy close-up, not in the mai
 
 ## Modelled but not in the reference diagrams
 
-Coronary arteries and veins, Fibular artery, Portal tributaries, Pulmonary veins, and the head and neck branch arteries and veins listed on the [Circulatory](System-Circulatory) page.
+Coronary arteries and veins, Fibular artery, Portal tributaries, Pulmonary veins, and the head and neck branch arteries and veins listed on the [Circulatory](System-Circulatory.md) page.
 
 ---
-[← Anatomy Review Additions](Anatomy-Review-Additions) · [Circulatory](System-Circulatory)
+[← Anatomy Review Additions](Anatomy-Review-Additions.md) · [Circulatory](System-Circulatory.md)

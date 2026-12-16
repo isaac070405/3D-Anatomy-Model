@@ -11,4 +11,4 @@ Structures added from `anatomy-extras.js` after the anatomy review.
 - **Iliac vessels:** the model's femoral vessels already run from the aortic end through the pelvis, so the iliac arteries and veins are drawn over that course and the Femoral artery and vein keep the thigh.
 
 ---
-[← Explode mode](Explode-Mode) · [Modelling notes →](Modelling-Notes)
+[← Explode mode](Explode-Mode.md) · [Modelling notes →](Modelling-Notes.md)

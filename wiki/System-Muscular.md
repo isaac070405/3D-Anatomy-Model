@@ -17,4 +17,4 @@
 _173 listed parts plus 1 more._
 
 ---
-[← Skeletal](System-Skeletal) · [Circulatory →](System-Circulatory)
+[← Skeletal](System-Skeletal.md) · [Circulatory →](System-Circulatory.md)

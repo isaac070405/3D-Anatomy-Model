@@ -22,4 +22,4 @@
 `layers.js` assigns each mesh to a layer by system and label (`layerOf`), following the reference list "Anatomical Structures Reordered by Layers". Structures the list does not name are placed by depth, so new structures land in a layer by name.
 
 ---
-[← Interface](Interface) · [Explode mode →](Explode-Mode)
+[← Interface](Interface.md) · [Explode mode →](Explode-Mode.md)

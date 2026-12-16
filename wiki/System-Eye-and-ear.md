@@ -8,4 +8,4 @@
 _25 listed parts._
 
 ---
-[← Reproductive (female) and breast](System-Reproductive-female-and-breast) · [Endocrine (thyroid, parathyroid, thymus) →](System-Endocrine-thyroid-parathyroid-thymus)
+[← Reproductive (female) and breast](System-Reproductive-female-and-breast.md) · [Endocrine (thyroid, parathyroid, thymus) →](System-Endocrine-thyroid-parathyroid-thymus.md)

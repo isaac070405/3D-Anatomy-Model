@@ -17,4 +17,4 @@
 _132 listed parts plus 3 more._
 
 ---
-[← Endocrine (thyroid, parathyroid, thymus)](System-Endocrine-thyroid-parathyroid-thymus) · [Interface →](Interface)
+[← Endocrine (thyroid, parathyroid, thymus)](System-Endocrine-thyroid-parathyroid-thymus.md) · [Interface →](Interface.md)

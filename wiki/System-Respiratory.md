@@ -13,4 +13,4 @@
 _62 listed parts plus 2 more._
 
 ---
-[← Circulatory](System-Circulatory) · [Digestive →](System-Digestive)
+[← Circulatory](System-Circulatory.md) · [Digestive →](System-Digestive.md)

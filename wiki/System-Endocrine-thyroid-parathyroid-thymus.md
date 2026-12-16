@@ -7,4 +7,4 @@
 _7 listed parts._
 
 ---
-[← Eye and ear](System-Eye-and-ear) · [Nervous →](System-Nervous)
+[← Eye and ear](System-Eye-and-ear.md) · [Nervous →](System-Nervous.md)
