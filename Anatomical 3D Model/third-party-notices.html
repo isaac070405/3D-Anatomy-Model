@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-party notices</title>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.ico" sizes="48x48">
+<link rel="icon" href="icons/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="icons/site.webmanifest">
+<meta name="theme-color" content="#1B3A22">
+<style>
+  body{font:16px/1.55 Georgia,"Times New Roman",serif;color:#2d2a24;background:#f4f1ea;margin:0}
+  main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:28px;margin:0 0 4px}
+  h2{font-size:19px;margin:30px 0 6px;border-top:1px solid #d8d2c4;padding-top:16px}
+  p.lede{color:#5c5547;margin:0 0 8px}
+  ul{margin:6px 0 0;padding-left:20px}
+  li{margin:5px 0}
+  code{font-size:.92em;background:#ebe6da;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+  pre{background:#ebe6da;padding:12px 14px;border-radius:4px;overflow-x:auto;font-size:.88em;line-height:1.45}
+  pre code{background:none;padding:0;overflow-wrap:normal}
+  table{border-collapse:collapse;width:100%;font-size:.93em;margin:10px 0}
+  th,td{border:1px solid #d8d2c4;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#ebe6da}
+  blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid #d8d2c4;color:#5c5547}
+  a{color:#8a5a12}
+  nav.docs{margin-top:40px;border-top:1px solid #d8d2c4;padding-top:14px;font-size:.92em;color:#5c5547}
+</style>
+</head>
+<body>
+<main>
+<h1>Third-party notices</h1>
+<p class="lede">Components and data that keep their own licences. <a href="index.html">Back to the model</a></p>
+<p>The project code is MIT licensed (<code>LICENSE</code>). The items below keep their own licences.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Used for</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>three.js 0.184.0 (https://threejs.org)</td>
+<td>3D rendering, loaders and exporters, loaded from unpkg</td>
+<td>MIT, copyright three.js authors</td>
+</tr>
+<tr>
+<td>Skull-stripped T1 MNI brain template (<code>tpl-mni_T1w.nii.gz</code>, ICBM 152 MNI152NLin2009cAsym), from the track4edu v1.1 package</td>
+<td><code>assets/mni_brain.glb</code>, <code>mni_brain_t1.bin</code>, <code>mni_brain_t1.json</code></td>
+<td>ICBM 152 permissive licence, quoted below</td>
+</tr>
+<tr>
+<td>Blender Studio Human Base Meshes bundle v1.4.1 (https://www.blender.org/download/demo/asset-bundles/human-base-meshes/)</td>
+<td>Male and female body surface meshes (<code>Anatomical 3D Model/assets/Male_Realistic_BaseMesh.glb</code>, <code>Anatomical 3D Model/assets/Female_Realistic_BaseMesh.glb</code>)</td>
+<td>CC0, no rights reserved; attribution included for transparency</td>
+</tr>
+<tr>
+<td>TotalSegmentator dataset (Wasserthal et al., Radiology: AI 2023, doi:10.1148/ryai.230024)</td>
+<td>Optional input for <code>scripts/totalsegmentator_to_glb.py</code></td>
+<td>CC BY 4.0</td>
+</tr>
+<tr>
+<td>Design system styles in <code>Anatomical 3D Model/_ds/</code> (classical and industry)</td>
+<td>Page styling</td>
+<td>Imported from Claude Design on 2026-10-08. The folder has no licence file, so it is treated as MIT with the rest of the repository</td>
+</tr>
+<tr>
+<td>Barlow and Barlow Condensed fonts (https://github.com/jpt/barlow), loaded from Google Fonts by <code>Anatomical 3D Model/_ds/industry-*/styles.css</code> and the wireframes page</td>
+<td>Page typography</td>
+<td>SIL Open Font License 1.1, copyright 2017 The Barlow Project Authors. The repository stores no copy of the fonts</td>
+</tr>
+<tr>
+<td>Cormorant Garamond (https://github.com/CatharsisFonts/Cormorant) and Lora (https://github.com/cyrealtype/Lora-Cyrillic) fonts, loaded from Google Fonts by <code>Anatomical 3D Model/_ds/classical-*/styles.css</code>, which <code>index.html</code> links</td>
+<td>Page typography</td>
+<td>SIL Open Font License 1.1, copyright 2015 The Cormorant Project Authors and 2011 The Lora Project Authors. The repository stores no copy of the fonts</td>
+</tr>
+<tr>
+<td>Caveat font (https://github.com/googlefonts/caveat), loaded from Google Fonts by <code>Anatomical 3D Model/Anatomy Explorer Wireframes.dc.html</code></td>
+<td>Wireframe page handwriting</td>
+<td>SIL Open Font License 1.1, copyright 2014 The Caveat Project Authors. The repository stores no copy of the font</td>
+</tr>
+</tbody>
+</table>
+<h2>MNI brain template</h2>
+<p>The brain meshes and the axial slice volume are derived from <code>tpl-mni_T1w.nii.gz</code>, an ICBM 152 nonlinear asymmetric 2009c (MNI152NLin2009cAsym) T1 template. The file came from the track4edu v1.1 package. It is 193 × 229 × 193 voxels at 1 mm, which matches the 2009c grid (the FSL MNI152NLin6Asym version is 182 × 218 × 182). The brain crop recorded in <code>assets/mni_brain_t1.json</code> is 135 × 184 × 140 voxels. The repository stores no copy or checksum of the original file, so the match rests on that grid and on the file name. The SHA-256 of the file starts <code>7ebe5391</code> and ends <code>d2acc6</code>. Record the full hash here when it is to hand.</p>
+<p>The ICBM 152 templates carry the licence below. Copy it, with its copyright line, wherever the derived files are redistributed.</p>
+<blockquote>
+<p>Copyright (C) 1993–2004 Louis Collins, McConnell Brain Imaging Centre, Montreal Neurological Institute, McGill University.
+Permission to use, copy, modify, and distribute this software and its documentation for any purpose and without fee is hereby granted, provided that the above copyright notice appear in all copies. The authors and McGill University make no representations about the suitability of this software for any purpose. It is provided "as is" without express or implied warranty. The authors are not responsible for any data loss, equipment damage, property loss, or injury to subjects or patients resulting from the use or misuse of this software package.</p>
+</blockquote>
+<p>Licence text source: https://github.com/templateflow/tpl-MNI152NLin2009cAsym (LICENSE file). Cite Fonov et al., NeuroImage 2011 (doi:10.1016/j.neuroimage.2010.07.033) when the template is used.</p>
+<h2>Dependencies of the scripts</h2>
+<p><code>scripts/requirements.txt</code> lists nibabel, numpy, scipy, scikit-image, trimesh, fast-simplification and cadquery-ocp. Each keeps its own licence.</p>
+<nav class="docs" aria-label="Project documents"><a href="accessibility.html">Accessibility</a> · <a href="changelog.html">Changelog</a> · <a href="cite.html">Cite</a> · <a href="code-of-conduct.html">Code of conduct</a> · <a href="contributing.html">Contributing</a> · <a href="licence.html">Licence</a> · <a href="security.html">Security</a> · <a href="support.html">Support</a> · <strong>Third-party notices</strong></nav>
+<p class="lede" style="margin-top:10px">Source: <a href="https://github.com/isaac070405/3D-Anatomy-Model/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a> in the repository. This page is generated by <code>scripts/build_info_pages.py</code>.</p>
+</main>
+</body>
+</html>
