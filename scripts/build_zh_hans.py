@@ -4,7 +4,7 @@
 Usage: python3 scripts/build_zh_hans.py        (needs: pip install opencc-python-reimplemented)
 
 names.js, ui.js and worksheet.txt are converted with OpenCC tw2sp (character and phrase level), then
-the term fixes in FIXES are applied. The language list between LANGS-BEGIN and LANGS-END is kept as is.
+the term fixes in FIXES are applied. The language list and switch live in lang/loader.js and are not touched.
 Edit a term in zh-Hant, or add a line to FIXES, then run this script again. Do not edit zh-Hans by hand.
 """
 import json, pathlib, re, sys
@@ -49,16 +49,10 @@ def convert(text):
         out = out.replace(a, b)
     return out
 
-def convert_keep_langs(text):
-    m = re.search(r'    // LANGS-BEGIN\n.*?    // LANGS-END\n', text, re.S)
-    if not m:
-        return convert(text)
-    return convert(text[:m.start()]) + m.group(0) + convert(text[m.end():])
-
 def main():
     DST.mkdir(exist_ok=True)
-    names = convert_keep_langs((SRC / 'names.js').read_text(encoding='utf-8'))
-    names = names.replace("const PACK = 'zh-Hant'", "const PACK = 'zh-Hans'")
+    names = convert((SRC / 'names.js').read_text(encoding='utf-8'))
+    names = names.replace("id: 'zh-Hant'", "id: 'zh-Hans'")
     names = names.replace('"Noto Sans HK","PingFang HK","Microsoft JhengHei","Noto Sans TC"', '"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans HK"')
     names = names.replace('Traditional Chinese (繁体中文)', 'Simplified Chinese (简体中文)', 1)
     ui = convert((SRC / 'ui.js').read_text(encoding='utf-8'))

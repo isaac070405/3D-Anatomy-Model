@@ -14,5 +14,5 @@ Use GitHub's private vulnerability reporting under the Security tab of the repos
 
 ## Notes
 
-- The page loads three.js from unpkg with subresource integrity hashes in the import map. Update the hashes whenever the version changes.
+- The page loads three.js 0.184.0 from `Anatomical 3D Model/vendor/three/`, so it makes no request to a third-party host. To update it, copy the same files from a newer npm release of `three` (see `vendor/three/LICENSE`) and change the version in `THIRD_PARTY_NOTICES.md`.
 - The model is a teaching aid and is not for clinical use.

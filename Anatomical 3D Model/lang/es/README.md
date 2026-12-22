@@ -6,7 +6,7 @@ Adds Español to the 3D Anatomy Model. The page runs in English without this fol
 
 | File | Role |
 |---|---|
-| `names.js` | `English name\|nombre en español` list for structures, groups, systems and layers, plus rules for left and right (suffix `(izq.)`, `(der.)`), numbers and "Base, qualifier" names. Defines `window.__zh` |
+| `names.js` | `English name\|nombre en español` list for structures, groups, systems and layers, plus rules for left and right (suffix `(izq.)`, `(der.)`), numbers and "Base, qualifier" names. Registers with `lang/loader.js` (`window.__langRegister`), which defines `window.__zh` and the language switch |
 | `ui.js` | `English\|Español` list for interface text, and the code that swaps it in when Spanish is selected |
 | `pack.json`, `package.json` | Pack id, version and file list |
 
@@ -14,7 +14,7 @@ Adds Español to the 3D Anatomy Model. The page runs in English without this fol
 
 - Structure names show in English with the Spanish name beside them.
 - Interface text is replaced by Spanish.
-- The Language list switches packs. Choosing another pack reloads the page.
+- The Language list switches packs. Choosing another pack loads it on demand and relabels the page in place, with no reload.
 
 ## Status
 

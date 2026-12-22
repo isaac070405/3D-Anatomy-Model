@@ -15,7 +15,7 @@ The script converts `names.js`, `ui.js` and `worksheet.txt` with OpenCC `tw2sp`,
 
 ## Behaviour
 
-Same as the Traditional Chinese pack. The loader loads one pack per page, chosen by the `anatomy-lang` value in localStorage. Choosing the other Chinese pack in the Language list reloads the page. Search takes Simplified characters here (for example 股骨).
+Same as the Traditional Chinese pack. The loader loads the pack saved in the `anatomy-lang` value in localStorage and loads any other pack on demand when it is chosen in the Language list, with no page reload. Search takes Simplified characters here (for example 股骨).
 
 ## Get the zip
 
