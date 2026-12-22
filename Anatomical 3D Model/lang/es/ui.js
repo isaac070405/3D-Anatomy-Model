@@ -75,6 +75,22 @@ Eight great vessels|Los ocho grandes vasos
 Enlarge|Ampliar
 Enlarge cross-section|Ampliar el corte transversal
 Epidermis, dermis and the fat layer beneath.|Epidermis, dermis y la capa de grasa subyacente.
+Plate IV · Separated systems|Lámina IV · Sistemas separados
+Exploded anatomy|Anatomía desglosada
+Each column holds one system at its true height, so levels can be compared across systems.|Cada columna muestra un sistema a su altura real para comparar niveles entre sistemas.
+Systems shown|Sistemas visibles
+Support, protection, movement leverage and mineral store.|Sostén, protección, palanca para el movimiento y reserva mineral.
+Contraction moves joints, holds posture and produces heat.|La contracción mueve articulaciones, mantiene la postura y produce calor.
+Receives, integrates and transmits signals.|Recibe, integra y transmite señales.
+Carry blood away from the heart.|Llevan la sangre desde el corazón.
+Return blood to the heart.|Devuelven la sangre al corazón.
+Heart, airway, digestive, urinary, reproductive and other viscera.|Corazón, vía aérea, vísceras digestivas, urinarias, reproductoras y otras.
+Return tissue fluid and support immune defence.|Devuelven líquido tisular y apoyan la defensa inmunitaria.
+Only|Solo
+Show all systems|Mostrar todos los sistemas
+Column spacing|Separación de columnas
+← Assemble anatomy|← Ensamblar anatomía
+Counts are named structures in this model, not totals for the human body.|Los recuentos son estructuras nombradas de este modelo, no totales del cuerpo humano.
 Explode anatomy|Desglosar anatomía
 Exploded view|Vista desglosada
 Exploded view amount|Grado de desglose

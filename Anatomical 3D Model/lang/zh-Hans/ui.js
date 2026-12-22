@@ -18,6 +18,22 @@ Nerve signals|神经信号
 splits top from bottom|将身体分为上下
 splits front from back|将身体分为前后
 splits right from left|将身体分为左右
+Plate IV · Separated systems|图版四 · 分离系统
+Exploded anatomy|分解解剖
+Each column holds one system at its true height, so levels can be compared across systems.|每一栏按原有高度呈现一个系统，便于跨系统比较解剖水平。
+Systems shown|显示的系统
+Support, protection, movement leverage and mineral store.|支撑、保护、提供运动杠杆及储存矿物质。
+Contraction moves joints, holds posture and produces heat.|收缩以带动关节、维持姿势及产生热量。
+Receives, integrates and transmits signals.|接收、整合及传递信号。
+Carry blood away from the heart.|把血液由心脏输送出去。
+Return blood to the heart.|把血液送回心脏。
+Heart, airway, digestive, urinary, reproductive and other viscera.|心脏、气道、消化、泌尿、生殖及其他内脏。
+Return tissue fluid and support immune defence.|回收组织液并支持免疫防御。
+Only|仅此
+Show all systems|显示所有系统
+Column spacing|栏间距
+← Assemble anatomy|← 组合解剖结构
+Counts are named structures in this model, not totals for the human body.|数目为本模型中已命名的结构，并非人体总数。
 Hide private parts|隐藏私密部位
 Before you begin|开始之前
 This atlas shows the whole body, including the external genitalia and the breast. Choose whether to show these regions.|本图谱显示整个身体，包括外生殖器和乳房。请选择是否显示这些部位。

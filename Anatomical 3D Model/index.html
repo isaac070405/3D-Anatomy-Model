@@ -447,7 +447,7 @@ window.__load={set:set,done:done,fail:fail};
 // bytes-to-percent helper: lo..hi is this file's share of the bar
 window.__load.span=function(lo,hi,t){return function(e){if(e&&e.lengthComputable&&e.total)set(lo+(hi-lo)*e.loaded/e.total,t)}};
 // Start after parsing: an earlier import() would evaluate the page modules before three-d-stage.js defines the element.
-function watch(){var mods=['anatomy-part1.js','anatomy-part2.js','layers.js','explode.js','camera-tools.js','explode-slider.js','shortcuts.js','perf.js','search.js','tree.js','regions.js','dock.js','snapshot.js','pins.js','privacy.js','closeups.js'],left=mods.length;
+function watch(){var mods=['anatomy-part1.js','anatomy-part2.js','layers.js','explode.js','expanel.js','camera-tools.js','explode-slider.js','shortcuts.js','perf.js','search.js','tree.js','regions.js','dock.js','snapshot.js','pins.js','privacy.js','closeups.js'],left=mods.length;
 // Re-importing a module already on the page returns its own evaluation promise, so this resolves once each script (top-level await included) has finished.
 mods.forEach(function(u){import('./'+u).catch(function(){}).then(function(){left--;if(window.__anat&&window.__anat.ready)set(95+4*(mods.length-left)/mods.length,left?'Starting tools':'Finishing')})});
 var pl=new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',r)});
@@ -462,6 +462,7 @@ setTimeout(done,60000);})();
 <script type="module" src="anatomy-part2.js"></script>
 <script type="module" src="layers.js"></script>
 <script type="module" src="explode.js"></script>
+<script type="module" src="expanel.js"></script>
 <script type="module" src="camera-tools.js"></script>
 <script type="module" src="explode-slider.js"></script>
 <script type="module" src="shortcuts.js"></script>

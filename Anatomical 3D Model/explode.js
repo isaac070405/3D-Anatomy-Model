@@ -94,18 +94,23 @@ function init() {
   document.body.appendChild(sbar);
 
   // ───────── layout ─────────
-  const st = { mode: 'assemble', region: 'body', solo: null }; let base = null, raf = 0, cols = [], frameBox = null, labelEls = [];
+  const st = { mode: 'assemble', region: 'body', solo: null, off: new Set(), spread: 1, avail: [] }; let base = null, raf = 0, cols = [], frameBox = null, labelEls = [];
   const sysOn = () => Object.keys(G).filter(k => G[k] && G[k].isObject3D && document.querySelector(`#systems [data-k="${k}"]`));
-  const restore = () => { items.forEach(it => { it.o.position.copy(it.p0); it.o.visible = it.v0; }); };
+  // privacy.js adds its swimwear after the measuring pass above, so it is found here; it travels with the Organs column
+  const covers = () => { const a = []; model.traverse(o => { if (o.isMesh && o.userData.cover) a.push(o); }); return a; };
+  const moveCovers = x => { covers().forEach(o => { if (!o.userData.p0) o.userData.p0 = o.position.clone(); o.userData.away = x === null; if (x === null) o.position.copy(o.userData.p0); else shift({ o, p0: o.userData.p0 }, x); }); if (window.__coverRefresh) window.__coverRefresh(); };
+  const restore = () => { items.forEach(it => { it.o.position.copy(it.p0); it.o.visible = it.v0; }); covers().forEach(o => { if (o.userData.p0) o.position.copy(o.userData.p0); o.userData.away = false; }); if (window.__coverRefresh) window.__coverRefresh(); };
 
   function layout() {
     clearSel();
     restore();
     const reg = REGIONS.find(r => r.k === st.region), inReg = items.filter(it => it.col && reg.test(it.c));
-    cols = COLS.filter(c => inReg.some(it => it.col === c.k)).map(c => ({ ...c, label: st.region !== 'body' && st.region !== 'head' && st.region !== 'torso' && c.k === 'nerves' ? c.short : c.name }));
+    st.avail = COLS.filter(c => inReg.some(it => it.col === c.k)).map(c => ({ ...c, label: st.region !== 'body' && st.region !== 'head' && st.region !== 'torso' && c.k === 'nerves' ? c.short : c.name, count: new Set(inReg.filter(it => it.col === c.k && it.v0).map(it => it.o.userData.label || it.o.name)).size }));
+    cols = st.avail.filter(c => !st.off.has(c.k));
+    if (!cols.length) cols = st.avail;
     const shown = st.solo ? cols.filter(c => c.k === st.solo) : cols, n = shown.length;
     let w = 0; inReg.forEach(it => { w = Math.max(w, Math.abs(it.min.x), Math.abs(it.max.x)); }); w *= 2;
-    const gap = Math.max(0.4, w * 0.9 + 0.05), xs = Object.fromEntries(shown.map((c, i) => [c.k, st.solo ? 0 : (i - (n - 1) / 2) * gap]));
+    const gap = Math.max(0.4, w * 0.9 + 0.05) * st.spread, xs = Object.fromEntries(shown.map((c, i) => [c.k, st.solo ? 0 : (i - (n - 1) / 2) * gap]));
     let lo = Infinity, hi = -Infinity, ylo = Infinity, yhi = -Infinity;
     items.forEach(it => {
       const on = it.col && reg.test(it.c) && xs[it.col] !== undefined;
@@ -113,11 +118,14 @@ function init() {
       it.o.visible = it.v0; shift(it, xs[it.col]);
       lo = Math.min(lo, it.min.x + xs[it.col]); hi = Math.max(hi, it.max.x + xs[it.col]); ylo = Math.min(ylo, it.min.y); yhi = Math.max(yhi, it.max.y);
     });
+    // swimwear sits over the pelvis (and female chest), so head and arm views never show it
+    moveCovers(st.region !== 'head' && st.region !== 'arm' && xs.organs !== undefined ? xs.organs : null);
     model.updateMatrixWorld(true);
     frameBox = { lo, hi, ylo, yhi, xs };
     $('exsub').textContent = st.solo ? cols.find(c => c.k === st.solo).label + ' · ' + reg.name : reg.name;
     $('extitle').textContent = st.solo ? 'Anatomy, assembled' : 'Anatomy, exploded';
     buildLabels(shown, xs); frame();
+    document.dispatchEvent(new CustomEvent('explodelayout'));
   }
   function frame() {
     const cam = stage._camera, ctl = stage._controls, { lo, hi, ylo, yhi } = frameBox, cx = (lo + hi) / 2, cy = (ylo + yhi) / 2 - 0.04;
