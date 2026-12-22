@@ -54,9 +54,12 @@
       const l = label(o), isSkinGen = /^(scrotum|penis)/.test(o.name);
       if (isSkinGen || (inRepro && (EXT_M.test(l) || EXT_F.test(l)))) tagged.push(o); });
   };
+  // explode.js marks the swimwear 'away' while the Organs column is not on screen
+  const showCovers = () => ['male', 'female'].forEach(s => (covers[s] || []).forEach(m => { m.visible = hide && sex === s && !m.userData.away; }));
+  window.__coverRefresh = showCovers;
   const apply = () => {
     if (!A) return;
-    ['male', 'female'].forEach(s => (covers[s] || []).forEach(m => { m.visible = hide && sex === s; }));
+    showCovers();
     if (hide) tagged.forEach(o => { o.visible = false; });
     document.body.classList.toggle('privacy-on', hide);
     const cb = $('privhide'); if (cb) cb.checked = hide;
