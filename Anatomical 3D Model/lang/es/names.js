@@ -1426,76 +1426,7 @@ Bones and cartilage|Huesos y cartílago
     return null;
   }
 
-  const cache = new Map();
-  const zh = en => { if (!en) return null; if (!cache.has(en)) cache.set(en, tr(en)); return cache.get(en); };
-  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-  // PACK is this pack's id. KEY holds the chosen language: 'zh-Hant', 'zh-Hans' or 'en'. Chinese labels are on only when the choice is this pack.
-  const PACK = 'es', KEY = 'anatomy-lang';
-  let on = true;
-  try { const s = localStorage.getItem(KEY); on = s ? s === PACK : localStorage.getItem('anatomy-zh-hant') !== 'off'; } catch (e) { }
-
-  const style = document.createElement('style');
-  style.textContent = `
-  .zh{display:none;margin-left:.4em;font-family:inherit;font-size:.94em;font-weight:400;letter-spacing:.02em;color:var(--color-neutral-700,#6b6458)}
-  body.zh-on .zh{display:inline}
-  body.zh-on [data-zh]::after{content:" " attr(data-zh);font-family:inherit;font-weight:400;font-size:.94em;letter-spacing:.02em;opacity:.85}
-  #tip[data-zh]::after{display:block;margin-top:2px}
-  #langsw{position:fixed;right:24px;top:24px;z-index:5;display:flex;flex-direction:column;align-items:flex-end}
-  body.present #langsw{display:none}
-  #langsw .lbtn{display:flex;align-items:center;gap:8px;font:inherit;font-size:13px;color:var(--color-accent-700);background:color-mix(in oklab,var(--color-bg) 94%,transparent);border:1px solid var(--color-accent-500);border-radius:var(--radius-md,4px);padding:6px 10px;cursor:pointer;box-shadow:var(--shadow-sm)}
-  #langsw .lbtn:hover,#langsw .lbtn[aria-expanded=true]{background:var(--color-accent-100)}
-  #langsw .lbtn::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px)}
-  #langsw .lm{margin-top:4px;min-width:100%;background:var(--color-bg);border:1px solid var(--color-divider);border-radius:var(--radius-md,4px);box-shadow:var(--shadow-sm);overflow:hidden}
-  #langsw .lm[hidden]{display:none}
-  #langsw .lo{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;font:inherit;font-size:13px;white-space:nowrap;color:var(--color-accent-700);background:transparent;border:0;padding:7px 12px;cursor:pointer}
-  #langsw .lo+.lo{border-top:1px solid var(--color-accent-200)}
-  #langsw .lo:hover{background:var(--color-accent-100)}
-  #langsw .lo.on{background:var(--color-accent-200);font-weight:600}
-  #langsw .lz{font-family:inherit;font-size:.94em}`;
-  document.head.appendChild(style);
-  document.body.classList.toggle('zh-on', on);
-
-  window.__zh = {
-    pack: PACK,
-    zh,
-    // html to place after a name that is built with innerHTML; empty when there is no Chinese name
-    tag: en => { const z = zh(en); return z ? ' <span class="zh" lang="' + PACK + '">' + esc(z) + '</span>' : ''; },
-    // for an element whose text is set with textContent: the Chinese name is drawn by CSS and never enters textContent
-    set: (el, en) => { const z = zh(en); if (z) { el.dataset.zh = z; el.lang = 'en'; } else delete el.dataset.zh; },
-    get on() { return document.body.classList.contains('zh-on'); },
-  };
-
-  const lede = document.querySelector('.panel .lede');
-  if (lede) {
-    // language switch. Choosing the other Chinese pack saves the choice and reloads, because the loader picks one pack per page.
-    // LANGS-BEGIN
-    const LANGS = [
-      { id: 'zh-Hant', label: 'Traditional Chinese', native: '繁體中文' },
-      { id: 'en', label: 'English' },
-      { id: 'zh-Hans', label: 'Simplified Chinese', native: '简体中文' },
-      { id: 'es', label: 'Spanish', native: 'Español' },
-      { id: 'la', label: 'Latin', native: 'Latina' },
-    ];
-    // LANGS-END
-    const box = document.createElement('div'); box.id = 'langsw';
-    box.innerHTML = '<button type="button" class="lbtn" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="langcur"></span></button><div class="lm" id="langmenu" role="radiogroup" aria-label="Language" hidden>' +
-      LANGS.map(l => '<button type="button" role="radio" class="lo" data-l="' + l.id + '" aria-checked="false"' + (l.planning ? ' disabled' : '') + '>' +
-        '<span class="ln">' + l.label + '</span>' +
-        (l.native ? '<span class="lz" lang="' + l.id + '">' + l.native + '</span>' : '') + '</button>').join('') + '</div>';
-    const btn = box.querySelector('#langbtn'), menu = box.querySelector('#langmenu');
-    const setOpen = v => { menu.hidden = !v; btn.setAttribute('aria-expanded', v); };
-    btn.addEventListener('click', () => setOpen(menu.hidden));
-    document.addEventListener('click', e => { if (!box.contains(e.target)) setOpen(false); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { setOpen(false); btn.focus(); } });
-    const paint = () => { const cur = document.body.classList.contains('zh-on') ? PACK : 'en'; box.querySelectorAll('.lo').forEach(o => { const v = o.dataset.l === cur; o.classList.toggle('on', v); o.setAttribute('aria-checked', v); if (v) box.querySelector('#langcur').textContent = o.querySelector('.ln').textContent; }); };
-    box.addEventListener('click', e => {
-      const o = e.target.closest('.lo'); if (!o || o.disabled) return;
-      const id = o.dataset.l;
-      try { localStorage.setItem(KEY, id); } catch (err) { }
-      if (id !== 'en' && id !== PACK) { location.reload(); return; }
-      document.body.classList.toggle('zh-on', id === PACK); paint(); setOpen(false);
-    });
-    paint(); document.body.appendChild(box);
-  }
+  // The language switch, the styles, window.__zh and switching between packs live in lang/loader.js. This file gives the loader the pack id, the
+  // font for its names and the function tr(), which returns the translated name for an English one or null.
+  window.__langRegister({ id: 'es', tr, font: 'inherit' });
 })();

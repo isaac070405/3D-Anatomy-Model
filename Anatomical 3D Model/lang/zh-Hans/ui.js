@@ -488,9 +488,11 @@ Maternal spiral arteries open into the intervillous space and bathe the chorioni
   }
   const orig = new WeakMap();      // node or element+attribute -> original English
   const ATTRS = ['placeholder', 'title', 'aria-label'];
-  const on = () => document.body.classList.contains('zh-on');
+  const PACK = 'zh-Hans';
+  // on only while this pack is the chosen one: lang/loader.js can hold several packs and switches between them without a reload
+  const on = () => document.body.classList.contains('zh-on') && !!Z() && Z().pack === PACK;
   const nextEl = x => { let y = x.nextSibling; while (y && y.nodeType === 3 && !y.data.trim()) y = y.nextSibling; return y; };
-  const tagged = y => !!(y && y.nodeType === 1 && y.classList && y.classList.contains('zh'));
+  const tagged = y => !!(y && y.nodeType === 1 && y.classList && y.classList.contains('zh') && y.textContent);
   const skip = n => {
     const p = n.parentElement; if (!p) return true;
     if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)) return true;
@@ -536,7 +538,7 @@ Maternal spiral arteries open into the intervillous space and bathe the chorioni
     finally { busy = false; mo.takeRecords(); }
   });
   function apply() {
-    const v = on(); document.documentElement.lang = v ? ((Z() && Z().pack) || 'zh-Hans') : 'en';
+    const v = on(); document.documentElement.lang = v ? ((Z() && Z().pack) || PACK) : 'en';
     busy = true; try { for (const r of roots()) { if (v) walk(r); else restore(r); } } finally { busy = false; mo.takeRecords(); }
   }
   const watched = new Set();
@@ -544,6 +546,7 @@ Maternal spiral arteries open into the intervillous space and bathe the chorioni
   watch();
   let last = null; new MutationObserver(() => { if (on() !== last) { last = on(); apply(); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   window.__zhUi = { tr, apply };
+  (window.__zhUiAll = window.__zhUiAll || {})[PACK] = { tr, apply };
   // the button label itself is already bilingual; run once after the page scripts have built the interface
   const kick = () => apply();
   window.addEventListener('load', () => { watch(); kick(); setTimeout(() => { watch(); kick(); }, 1500); });

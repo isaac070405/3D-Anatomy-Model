@@ -13,7 +13,7 @@ An interactive three.js model of the human body that runs in the browser with no
 
 ## Features
 
-- 1003 named parts across 13 systems (skeletal, muscular, circulatory, nervous, digestive, respiratory, urinary, reproductive, eye and ear, endocrine, skin, fat).
+- 1048 named parts across 14 systems (skeletal, muscular, circulatory, nervous, digestive, respiratory, urinary, reproductive, eye and ear, endocrine, skin, fat).
 - Fuzzy search with aliases, plus an anatomical tree with breadcrumb.
 - Traditional Chinese (繁體中文) names beside every structure, group, system and layer. Search accepts Chinese (for example 股骨), and a button in the sidebar turns the Chinese labels and interface text off.
 - Layer peeling: a depth slider removes 14 layers from skin to bone.
@@ -36,7 +36,7 @@ An interactive three.js model of the human body that runs in the browser with no
 
 ## Run locally
 
-The page loads three.js 0.184.0 from unpkg through an import map, so it needs a network connection and a static server.
+The page loads three.js 0.184.0 from `vendor/three/` through an import map, so it works offline but needs a static server (ES modules do not load from `file://`).
 
 ```bash
 cd "Anatomical 3D Model"
@@ -93,7 +93,7 @@ Enable Pages once under Settings, Pages, Source: GitHub Actions. Each push to `m
 
 The code and documents written for this project are under the MIT licence (`LICENSE`). Third-party items keep their own terms, listed in full in `THIRD_PARTY_NOTICES.md`:
 
-- three.js 0.184.0 (MIT), loaded from unpkg.
+- three.js 0.184.0 (MIT), bundled in `vendor/three/`.
 - `Anatomical 3D Model/assets/mni_brain*`, derived from an ICBM 152 (MNI) T1 template, under the licence quoted in `THIRD_PARTY_NOTICES.md`.
 - `Anatomical 3D Model/assets/Male_Realistic_BaseMesh.glb` and `Female_Realistic_BaseMesh.glb`, from the Blender Studio Human Base Meshes bundle v1.4.1 (CC0).
 - TotalSegmentator dataset (CC BY 4.0), an optional input for `scripts/totalsegmentator_to_glb.py`.

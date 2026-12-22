@@ -9,7 +9,7 @@ Adds 繁體中文 to the 3D Anatomy Model. The page runs in English without this
 | `package.json` | npm name `@isaac070405/anatomy-lang-zh-hant`, published to GitHub Packages |
 | `pack.json` | Pack id, version and file list |
 | `index.js` | Loads `names.js`, then `ui.js` |
-| `names.js` | `English name\|中文名` list for structures, groups, systems and layers, and the rules for left, right, numbers and "Base, qualifier" names. Defines `window.__zh` |
+| `names.js` | `English name\|中文名` list for structures, groups, systems and layers, and the rules for left, right, numbers and "Base, qualifier" names. Registers with `lang/loader.js` (`window.__langRegister`), which defines `window.__zh` and the language switch |
 | `ui.js` | `English\|中文` list for interface text, and the code that swaps it in when Traditional Chinese is selected |
 | `worksheet.txt` | Translation worksheet the interface lines came from |
 

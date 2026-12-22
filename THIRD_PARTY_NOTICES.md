@@ -4,7 +4,7 @@ The project code is MIT licensed (`LICENSE`). The items below keep their own lic
 
 | Component | Used for | Licence |
 |---|---|---|
-| three.js 0.184.0 (https://threejs.org) | 3D rendering, loaders and exporters, loaded from unpkg | MIT, copyright three.js authors |
+| three.js 0.184.0 (https://threejs.org) | 3D rendering, loaders and exporters, copied unchanged from the npm package into `Anatomical 3D Model/vendor/three/` (licence file alongside) | MIT, copyright three.js authors |
 | Skull-stripped T1 MNI brain template (`tpl-mni_T1w.nii.gz`, ICBM 152 MNI152NLin2009cAsym), from the track4edu v1.1 package | `assets/mni_brain.glb`, `mni_brain_t1.bin`, `mni_brain_t1.json` | ICBM 152 permissive licence, quoted below |
 | Blender Studio Human Base Meshes bundle v1.4.1 (https://www.blender.org/download/demo/asset-bundles/human-base-meshes/) | Male and female body surface meshes (`Anatomical 3D Model/assets/Male_Realistic_BaseMesh.glb`, `Anatomical 3D Model/assets/Female_Realistic_BaseMesh.glb`) | CC0, no rights reserved; attribution included for transparency |
 | TotalSegmentator dataset (Wasserthal et al., Radiology: AI 2023, doi:10.1148/ryai.230024) | Optional input for `scripts/totalsegmentator_to_glb.py` | CC BY 4.0 |

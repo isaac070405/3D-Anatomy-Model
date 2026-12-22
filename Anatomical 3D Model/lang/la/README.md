@@ -6,7 +6,7 @@ Adds Latina to the 3D Anatomy Model. The page runs in English without this folde
 
 | File | Role |
 |---|---|
-| `names.js` | Generated file. Embeds the Latin name lists and defines `window.__zh`, the language switch and the styles |
+| `names.js` | Generated file. Embeds the Latin name lists and registers the pack with `lang/loader.js` (`window.__langRegister`) |
 | `index.js` | Loads `../latin/compose.js` (the name builder), then `names.js` |
 | `pack.json`, `package.json` | Pack id, version and file list |
 
