@@ -3,6 +3,12 @@
 // worksheet.txt in this folder is the list these lines came from.
 (function () {
   const TEXT = `
+Loading model|正在加载模型
+Starting tools|正在启动工具
+Finishing|即将完成
+Ready|准备就绪
+Left lateral|左外侧
+Right lateral|右外侧
 1. Brain and spine views|1. 脑与脊柱视图
 2. Head: eye, ear, nose, mouth, skull|2. 头部：眼、耳、鼻、口、颅骨
 3. Neck|3. 颈部
@@ -20,9 +26,9 @@ splits front from back|将身体分为前后
 splits right from left|将身体分为左右
 Plate IV · Separated systems|图版四 · 分离系统
 Exploded anatomy|分解解剖
-Each column holds one system at its true height, so levels can be compared across systems.|每一栏按原有高度呈现一个系统，便于跨系统比较解剖水平。
+Each column holds one system at its true height, so levels can be compared across systems.|每一栏按原有高度呈现一个系统，方便跨系统比较解剖水平。
 Systems shown|显示的系统
-Support, protection, movement leverage and mineral store.|支撑、保护、提供运动杠杆及储存矿物质。
+Support, protection, movement leverage and mineral store.|支撑、保护、提供运动杠杆及保存矿物质。
 Contraction moves joints, holds posture and produces heat.|收缩以带动关节、维持姿势及产生热量。
 Receives, integrates and transmits signals.|接收、整合及传递信号。
 Carry blood away from the heart.|把血液由心脏输送出去。
@@ -32,7 +38,7 @@ Return tissue fluid and support immune defence.|回收组织液并支持免疫�
 Only|仅此
 Show all systems|显示所有系统
 Column spacing|栏间距
-← Assemble anatomy|← 组合解剖结构
+← Assemble anatomy|← 还原解剖结构
 Counts are named structures in this model, not totals for the human body.|数目为本模型中已命名的结构，并非人体总数。
 Hide private parts|隐藏私密部位
 Before you begin|开始之前
@@ -437,14 +443,14 @@ Single alveolar unit, in three parts|单一肺泡单位（分为三部分）
 3. Wall and barrier|3. 肺泡壁与气血屏障
 Menstrual cycle|月经周期
 Ovaries and uterus|卵巢与子宫
-Pregnancy|妊娠
+Pregnancy|怀孕
 Placenta|胎盘
 Close-ups page|特写页面
 Explore Anatomy page|探索解剖页面
 Heart: chambers and valves|心脏：心腔与瓣膜
 Ovaries and uterus: the menstrual cycle|卵巢与子宫：月经周期
 The heart is cut open at the depth set below. The right atrium and ventricle (blue side) send blood to the lungs through the pulmonary valve. The left atrium and ventricle (red side) send it to the body through the aortic valve. The tricuspid and mitral valves sit between atrium and ventricle on each side, held by chordae tendineae and papillary muscles.|心脏按下方设置的深度剖开。右心房和右心室（蓝色一侧）经肺动脉瓣把血液送往肺部；左心房和左心室（红色一侧）经主动脉瓣把血液送往全身。每侧心房与心室之间有瓣膜（右侧为三尖瓣，左侧为二尖瓣），由腱索和乳头肌固定。
-Move the day slider (day 1 to 28). The uterine lining sheds over days 1 to 5, regrows as a follicle matures in the ovary, ovulation releases the oocyte on day 14, and the corpus luteum keeps the lining thick in the luteal phase.|拖动天数滑杆（第 1 至 28 天）。子宫内膜在第 1 至 5 天脱落，随后在卵巢卵泡成熟期间重新增厚；第 14 天排卵，释出卵母细胞；黄体期由黄体维持内膜厚度。
+Move the day slider (day 1 to 28). The uterine lining sheds over days 1 to 5, regrows as a follicle matures in the ovary, ovulation releases the oocyte on day 14, and the corpus luteum keeps the lining thick in the luteal phase.|拖动日数滑块（第 1 至 28 天）。子宫内膜在第 1 至 5 天脱落，随后在卵巢卵泡成熟期间重添加厚；第 14 天排卵，发布卵母细胞；黄体期由黄体维持内膜厚度。
 Alveolar unit 1 of 3: terminal bronchiole to alveolar duct|肺泡单位 1／3：终末细支气管至肺泡管
 Alveolar unit 2 of 3: atrium and alveolar sac|肺泡单位 2／3：肺泡前庭与肺泡囊
 Alveolar unit 3 of 3: wall and blood-air barrier|肺泡单位 3／3：肺泡壁与气血屏障

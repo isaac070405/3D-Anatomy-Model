@@ -2,7 +2,7 @@
   "id": "zh-Hans",
   "name": "Simplified Chinese",
   "nativeName": "简体中文",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "entry": "index.js",
   "files": [
     "index.js",

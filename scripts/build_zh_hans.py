@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Simplified Chinese pack (lang/zh-Hans) from the Traditional Chinese pack (lang/zh-Hant).
 
-Usage: python3 scripts/build_zh_hans.py        (needs: pip install opencc-python-reimplemented)
+Usage: python3 scripts/build_zh_hans.py        (needs: pip install opencc-python-reimplemented==0.1.7)
 
 names.js, ui.js and worksheet.txt are converted with OpenCC tw2sp (character and phrase level), then
 the term fixes in FIXES are applied. The language list and switch live in lang/loader.js and are not touched.

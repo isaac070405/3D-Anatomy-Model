@@ -3,6 +3,12 @@
 // worksheet.txt in this folder is the list these lines came from.
 (function () {
   const TEXT = `
+Loading model|正在載入模型
+Starting tools|正在啟動工具
+Finishing|即將完成
+Ready|準備就緒
+Left lateral|左外側
+Right lateral|右外側
 1. Brain and spine views|1. 腦與脊柱視圖
 2. Head: eye, ear, nose, mouth, skull|2. 頭部：眼、耳、鼻、口、顱骨
 3. Neck|3. 頸部
