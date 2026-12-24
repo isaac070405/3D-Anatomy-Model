@@ -11,6 +11,22 @@ An interactive three.js model of the human body that runs in the browser with no
 > [!NOTE]
 > The model is a simplified teaching model. Shapes, sizes and positions are approximate, and most solid organs are within about 70 to 120% of reference volumes, the bladder and gallbladder are at resting size, and the lungs are about 70% of their resting volume ([research](research/part1-organ-size/README.md)). It is not for clinical use.
 
+## Screenshots
+
+**Assembled body with a transverse cross-section**
+
+![Skeleton and blood vessels in anatomical position, with a cutting plane through the thorax and the matching transverse section](docs/images/assembled-cross-section.webp)
+
+**Exploded view by body system**
+
+![Bones, muscles, nerves, arteries, veins, organs and lymphatics shown in separate columns](docs/images/exploded-systems.webp)
+
+## Blood vessel map
+
+![Network diagram of the vascular graph, with arteries in red, veins in blue and the hepatic portal vein in purple](anatomy-cardiovasc-network/figures/fig1_graph_layout.png)
+
+The map shows which vessels connect to which in the [vascular network module](anatomy-cardiovasc-network/README.md) (484 nodes, 499 edges). Line width represents vessel radius, and paler lines mark estimated radii. Positions are set by a graph layout algorithm (Kamada-Kawai), so distances and directions are not anatomical.
+
 ## Features
 
 - 1048 named parts across 14 systems (skeletal, muscular, circulatory, nervous, digestive, respiratory, urinary, reproductive, eye and ear, endocrine, skin, fat).
