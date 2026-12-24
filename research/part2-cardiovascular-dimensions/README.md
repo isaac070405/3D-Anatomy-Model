@@ -57,6 +57,18 @@ These figures are generated from the vessel graph (`aorta_centerline.json`, 484 
 
 *Segment size represents path length and colour represents radius in mm.*
 
+### Figure 4. Evidence map of vessel radii
+
+![Coronal and sagittal views of the vessel graph coloured by radius evidence, with the sourced share for each vessel group](../../anatomy-cardiovasc-network/figures/fig4_evidence_map.png)
+
+*Green marks radii sourced from literature and red marks estimates. Vessels are classified by name, so tapered ends may still be estimates.*
+
+### Figure 7. Radius taper along vessel routes
+
+![Radius against path length for six arterial, venous, pulmonary and portal routes](../../anatomy-cardiovasc-network/figures/fig7_radius_profiles.png)
+
+*Steps between segments mark changes of measurement method between sources, so they are not anatomical narrowings or widenings.*
+
 ## Where the values were applied
 
 - Radii from Sections A, C and D are in `anatomy-cardiovasc-network/src/anatomy_cardiovasc_network/build_centerline.py`, which regenerates the JSON.

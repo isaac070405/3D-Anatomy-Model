@@ -21,6 +21,26 @@ An interactive three.js model of the human body that runs in the browser with no
 
 ![Bones, muscles, nerves, arteries, veins, organs and lymphatics shown in separate columns](docs/images/exploded-systems.webp)
 
+**Close-up: heart chambers and valves**
+
+![Cutaway heart showing the chambers and valves](docs/images/closeup-heart.webp)
+
+**Close-up: alveolar unit, airway to duct**
+
+![Terminal airway and alveoli with their arteriole and venule](docs/images/closeup-alveolus.webp)
+
+**Close-up: bisected eye**
+
+![Sectioned eyeball with extraocular muscles and optic nerve](docs/images/closeup-eye.webp)
+
+**Layer peeling, skin to bone**
+
+![Body with the four outer layers removed, beside the layer list](docs/images/body-layers.webp)
+
+**Traditional Chinese (繁體中文) interface**
+
+![The explorer with Traditional Chinese interface text](docs/images/interface-zh-hant.webp)
+
 ## Blood vessel map
 
 ![Network diagram of the vascular graph, with arteries in red, veins in blue and the hepatic portal vein in purple](anatomy-cardiovasc-network/figures/fig1_graph_layout.png)
