@@ -902,6 +902,195 @@ for cid, clabel, cpos, cref in CHAMBERS:
     pos_of[cid] = cpos
     nodes.append({"id": cid, "label": clabel, "type": "chamber", "region": "thorax", "pos": cpos, "reference": cref})
 
+# Round 2 measurements (research/research_findings_round2.csv). Radius in mm, then PMID. Each value sets the widest
+# point of the vessel and the taper is scaled with it. "Name|left" or "Name|right" overrides one side.
+MEASURED = {
+    "Splenic Artery": (2.96, "36197345"), "Common Hepatic Artery": (2.6, None), "Left Gastric Artery": (1.8, None),
+    "Inferior Mesenteric Artery": (1.87, "41257504"), "Superior Thyroid Artery": (1.05, None),
+    "Lingual Artery": (1.1, None), "Occipital Artery": (1.13, None), "Vertebral Artery": (1.85, "28394897"),
+    "Middle Cerebral Artery": (1.68, None), "Anterior Cerebral Artery, A1": (1.05, None),
+    "Anterior Cerebral Artery, A2": (1.15, None), "Anterior Communicating Artery": (0.75, None),
+    "Posterior Communicating Artery": (0.61, None), "Posterior Cerebral Artery, P1": (1.0, None),
+    "Posterior Cerebral Artery, P2": (1.1, None), "Brachial Artery": (2.4, "9610508"),
+    "Anterior Interosseous Artery": (1.13, None), "Posterior Interosseous Artery": (0.7, None),
+    "Superficial Palmar Arch": (1.04, None), "Deep Palmar Arch": (0.76, None),
+    "Inferior Epigastric Artery": (1.8, None), "Tibioperoneal Trunk|right": (2.32, "32424241"),
+    "Tibioperoneal Trunk|left": (2.28, "32424241"), "Acromial Branch": (0.55, None), "Deltoid Branch": (0.74, None),
+    "Pectoral Branch": (0.8, None), "Pectoral Branch, Second": (0.8, None), "Lateral Thoracic Artery": (1.1, None),
+    "Anterior Circumflex Humeral Artery": (0.69, None), "Profunda Brachii Artery": (1.43, None),
+    "Middle Collateral Artery": (0.35, "37538523"), "Superior Ulnar Collateral Artery": (1.0, None),
+    "Interosseous Recurrent Artery": (0.55, None), "Suprascapular Artery": (1.24, None),
+    "Dorsal Scapular Artery": (1.33, None), "Pulmonary Artery|right": (10.1, None), "Pulmonary Artery|left": (10.05, None),
+    "Renal Vein|right": (4.82, None), "Renal Vein|left": (4.66, None), "Gonadal Vein|left": (2.25, None),
+    "Gonadal Vein|right": (2.2, None), "Popliteal Vein": (2.66, "34262477"), "Radial Veins": (1.04, None),
+    "Ulnar Veins": (0.85, None), "Anterior Tibial Veins": (1.32, None), "Posterior Tibial Veins": (1.0, None),
+    "Brachial Vein, Medial": (1.4, None), "Brachial Vein, Lateral": (1.4, None), "Median Cubital Vein": (0.9, None),
+    "Small Saphenous Vein": (1.55, None), "Cephalic Vein": (1.55, None), "Basilic Vein": (2.3, None),
+    "Dorsal Venous Network of the Hand": (0.64, None), "Straight Sinus": (2.3, None),
+    "Facial Vein": (0.97, None), "Superficial Temporal Vein": (0.85, None), "Angular Vein": (0.65, "20491800"),
+    "Inferior Alveolar Vein": (0.29, None), "Middle Hepatic Vein": (3.0, None),
+    "Great Cerebral Vein": (2.04, "36216783"),
+}
+
+
+def measured_key(name):
+    side = next((x for x in ("left", "right") if f"({x}" in name or name.startswith(x.title() + " ")), None)
+    base = name.split(" (")[0]
+    for x in ("Left ", "Right "):
+        base = base.removeprefix(x) if base.removeprefix(x) == "Pulmonary Artery" else base
+    return (f"{base}|{side}" if f"{base}|{side}" in MEASURED else base), (base, side)
+
+
+groups = {}
+for e in edges:
+    key, vessel = measured_key(e["vessel_name"])
+    if key in MEASURED:
+        groups.setdefault((key, vessel), []).append(e)
+unused = set(MEASURED) - {key for key, _ in groups}
+assert not unused, f"no edge matches {sorted(unused)}"
+for (key, _), members in groups.items():
+    factor = MEASURED[key][0] / max(pt[3] for e in members for pt in e["centerline"])
+    for e in members:
+        for pt in e["centerline"]:
+            pt[3] = r2(pt[3] * factor)
+        e["radius_mm"] = r2(e["radius_mm"] * factor)
+
+# ---- round 2, Section E and fetal vessels: the viewer has no paths for these, so every path here is hand-drawn (estimate) ----
+# Radii at the junction are from research/research_findings_round2.csv where the name is in network.SOURCED, else estimates.
+# Each path runs from the parent vessel outwards; vein paths are reversed so that edges follow the flow. Taper ends are estimates.
+def _pieces(eid):
+    """The edge called eid, or the pieces it was split into (suffixes A and B), in flow order."""
+    return [q for q in edges if q["id"].startswith(eid) and set(q["id"][len(eid):]) <= {"A", "B"}]
+
+
+def _join(at):
+    """at = node id, "<edge id>_SRC|DST|MID", or (vessel name, point) to split that vessel at the point."""
+    if isinstance(at, str):
+        head, _, side = at.rpartition("_")
+        parts = _pieces(head) if side in ("SRC", "DST", "MID") else []
+        if parts and side == "SRC":
+            return parts[0]["source"]
+        if parts and side == "DST":
+            return parts[-1]["target"]
+        if parts:
+            e, mid = parts[0], f"{head}_MIDPOINT"
+            split_edge(e["id"], e["centerline"][4][:3], mid, f"{e['vessel_name']} Midpoint", "branch")
+            return mid
+        return at
+    vname, target = at
+
+    def gap(e):
+        curve = centripetal_catmull_rom(np.array(e["centerline"], float)[:, :3])
+        dist = np.linalg.norm(curve - np.array(target, float), axis=1)
+        return dist.min(), curve[dist.argmin()]
+
+    best = min((e for e in edges if e["vessel_name"] == vname), key=lambda e: gap(e)[0])
+    point = gap(best)[1]
+    for nid in (best["source"], best["target"]):  # reuse a junction that is already there
+        if np.linalg.norm(np.array(pos_of[nid]) - point) < 4:
+            return nid
+    nid = f"J_{sum(q['id'].startswith('J_') for q in nodes) + 1:03d}"
+    split_edge(best["id"], target, nid, f"{vname} Branch Point", "branch")
+    return nid
+
+
+def extra(eid, name, at, path, r0, r1, vtype="artery", circuit="systemic", end=None, oxy=None):
+    """Add one vessel from junction `at` along `path`. end = existing junction or (vessel, point) at the far end."""
+    a = _join(at)
+    b = _join(end) if end else f"{eid}_END"
+    if not end:
+        pos_of[b] = [r2(c) for c in path[-1]]
+        nodes.append({"id": b, "label": f"{name}, Distal End", "type": "junction", "region": "branch", "pos": pos_of[b]})
+    pts = np.array([pos_of[a]] + list(path[:-1]) + [pos_of[b]], float)
+    d = centripetal_catmull_rom(pts)
+    arc = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(d, axis=0), axis=1))])
+    cl = [[*(r2(np.interp(t, arc, d[:, c])) for c in range(3)), r2(r0 + (r1 - r0) * t / arc[-1])] for t in np.linspace(0, arc[-1], 9)]
+    cl[0][:3], cl[-1][:3] = pos_of[a], pos_of[b]
+    if vtype == "vein" and circuit == "systemic":
+        a, b, cl = b, a, cl[::-1]
+    ln = sum(np.linalg.norm(np.array(cl[j][:3]) - np.array(cl[j - 1][:3])) for j in range(1, len(cl)))
+    edges.append({"id": eid, "source": a, "target": b, "vessel_name": name, "circuit": circuit, "vessel_type": vtype,
+                  "depth_layer": "deep_visceral", "length_mm": r2(ln), "radius_mm": r2((r0 + r1) / 2),
+                  "oxygenated": (vtype == "artery") if oxy is None else oxy, "centerline": cl})
+
+
+AOT, AOA = "Descending Thoracic Aorta", "Abdominal Aorta, Infrarenal"
+# thoracic aorta branches
+extra("EXA01", "Bronchial Artery (right)", (AOT, [32, 1320, -28]), [[10, 1318, -22], [-20, 1310, -20], [-45, 1300, -15]], 0.82, 0.5)
+extra("EXA02", "Bronchial Artery (left)", (AOT, [31, 1305, -29]), [[36, 1304, -18], [48, 1298, -12]], 0.74, 0.5)
+extra("EXA03", "Esophageal Artery", (AOT, [29, 1270, -30]), [[14, 1262, -18], [8, 1240, -14]], 0.71, 0.4)
+extra("EXA04", "Pericardial Artery", (AOT, [28, 1245, -30]), [[30, 1240, 0], [34, 1232, 28]], 0.5, 0.3)
+extra("EXA05", "Mediastinal Artery", (AOT, [30, 1290, -30]), [[15, 1290, -12], [8, 1292, 4]], 0.5, 0.3)
+extra("EXA06", "Superior Phrenic Artery", (AOT, [23, 1160, -30]), [[40, 1158, -20], [60, 1162, -5]], 0.6, 0.4)
+# abdominal aorta branches
+for k, (sd, g) in enumerate((("left", 1), ("right", -1))):
+    extra(f"EXB0{k+1}", f"Inferior Phrenic Artery ({sd})", ("Abdominal Aorta, Celiac Segment", [21, 1130, -30]), [[20 + 20 * g, 1145, -22], [20 + 50 * g, 1158, -10]], 0.9, 0.5)
+    extra(f"EXB0{k+3}", f"Middle Suprarenal Artery ({sd})", ("Abdominal Aorta, Celiac to SMA", [19, 1103, -30]), [[18 + 18 * g, 1102, -42], [18 + 30 * g, 1100, -45]], 0.6, 0.4)
+    extra(f"EXB0{k+5}", f"Gonadal Artery ({sd})", (AOA, [14, 1040, -30]), [[14 + 15 * g, 1000, -10], [48 * g, 930, 25], [55 * g, 862, 60]], 0.75, 0.5)
+    for n, y in enumerate((1045, 1018, 992, 968)):
+        x = 4 + 11 * (y - 945) / 113
+        extra(f"EXL{sd[0].upper()}{n+1}", f"Lumbar Artery, L{n+1} ({sd})", (AOA, [x, y, -28]), [[x + 14 * g, y, -48], [x + 34 * g, y - 4, -60], [x + 60 * g, y - 8, -55]], 1.35, 0.8)
+extra("EXB07", "Cystic Artery", ("Common Hepatic Artery", [-18, 1105, 10]), [[-35, 1092, 25], [-55, 1085, 35]], 0.96, 0.6)
+extra("EXB08", "Median Sacral Artery", ("Abdominal Aorta, Distal", [1, 910, -21]), [[0, 870, -45], [0, 830, -75], [0, 795, -80]], 0.99, 0.6)
+extra("EXB09", "Inferior Pancreaticoduodenal Artery", ("Superior Mesenteric Artery", [13, 1055, -8]), [[-12, 1048, -4], [-35, 1062, 2]], 0.67, 0.5)
+extra("EXB10", "Dorsal Pancreatic Artery", ("Splenic Artery", [55, 1112, -22]), [[52, 1095, -16], [40, 1078, -10]], 1.03, 0.6)
+# head, neck and chest wall
+for sd, g, c in (("left", 1, "L"), ("right", -1, "R")):
+    m = lambda pts: [[q[0] * g, q[1], q[2]] for q in pts]
+    at = lambda v, q: (f"{v} ({sd})", [q[0] * g, q[1], q[2]])
+    extra(f"EXH{c}1", f"Ophthalmic Artery ({sd})", at("Internal Carotid Artery", [13, 1606, 29]), m([[14, 1618, 48], [20, 1628, 70], [24, 1634, 86]]), 0.91 if c == "R" else 0.88, 0.6)
+    extra(f"EXH{c}2", f"Internal Thoracic Artery ({sd})", (f"{sd.title()} Subclavian Artery", [58 * g, 1420, 4]), m([[40, 1390, 48], [25, 1320, 72], [24, 1240, 88], [28, 1175, 92]]), 1.10 if c == "R" else 1.07, 0.8)
+    # legs
+    extra(f"EXG{c}1", f"Lateral Circumflex Femoral Artery ({sd})", ("Profunda Femoris Artery", [82 * g, 780, 8]), m([[105, 775, 22], [120, 740, 25], [125, 680, 22]]), 1.72, 1.0)
+    extra(f"EXG{c}2", f"Descending Genicular Artery ({sd})", at("Superficial Femoral Artery", [84, 620, 0]), m([[66, 590, 0], [62, 540, 4], [66, 500, 8]]), 0.89, 0.6)
+    extra(f"EXG{c}3", f"Superior Lateral Genicular Artery ({sd})", at("Popliteal Artery", [92, 490, -22]), m([[115, 495, -20], [130, 490, 0], [125, 475, 15]]), 1.0, 0.6)
+    extra(f"EXG{c}4", f"Medial Plantar Artery ({sd})", f"PTA_END_{c}", m([[78, 40, -5], [75, 28, 35], [78, 22, 70]]), 0.75, 0.5)
+    extra(f"EXG{c}5", f"Lateral Plantar Artery ({sd})", f"PTA_END_{c}", m([[95, 35, -10], [118, 22, 30], [122, 18, 60]]), 0.85, 0.7)
+    extra(f"EXG{c}6", f"Plantar Arch ({sd})", f"EXG{c}5_END", m([[110, 18, 75], [95, 18, 80], [85, 20, 78]]), 0.8, 0.7)
+    extra(f"EXG{c}7", f"Arcuate Artery of the Foot ({sd})", f"DPA_FOOT_END_{c}", m([[105, 46, 80], [118, 40, 78], [128, 34, 72]]), 0.7, 0.5)
+    extra(f"EXG{c}8", f"Plantar Digital Artery, Great Toe ({sd})", f"EXG{c}6_END", m([[80, 14, 105], [76, 12, 140]]), 0.74, 0.5)
+    extra(f"EXG{c}9", f"Plantar Digital Artery, Second Toe ({sd})", f"EXG{c}6_END", m([[90, 14, 108], [92, 12, 135]]), 0.61, 0.4)
+
+    # trunk, head and limb veins (path drawn from the draining vein outwards)
+    V = "vein"
+    bcv, iiv = f"Brachiocephalic Vein ({sd})", f"Internal Iliac Vein ({sd})"
+    extra(f"EVM{c}1", f"Mediastinal Vein ({sd})", (bcv, [-2, 1412, 35] if c == "L" else [-28, 1416, 28]), m([[6, 1385, 40], [10, 1355, 48]]), 0.95 if c == "L" else 1.02, 0.6, V)
+    extra(f"EVM{c}2", f"Internal Thoracic Vein ({sd})", (bcv, [15, 1418, 30] if c == "L" else [-31, 1424, 24]), m([[28, 1390, 46], [20, 1320, 74], [19, 1240, 90], [23, 1175, 94]]), 1.35, 0.8, V)
+    extra(f"EVA{c}1", f"Subscapular Vein ({sd})", at("Axillary Vein", [184, 1352, 31]), m([[180, 1328, 5], [172, 1310, -22], [160, 1298, -40]]), 2.0, 1.4, V)
+    extra(f"EVA{c}2", f"Palmar Venous Arch ({sd})", f"VUV{c}1_SRC", m([[268, 820, 36], [285, 815, 32]]), 0.8, 0.7, V, end=f"VRV{c}1_SRC")
+    extra(f"EVA{c}3", f"Palmar Digital Vein ({sd})", f"EVA{c}2_MID", m([[280, 780, 32], [284, 735, 30]]), 0.36, 0.3, V)
+    extra(f"EVL{c}1", f"Lateral Circumflex Femoral Vein ({sd})", at("Femoral Vein", [58, 780, -14]), m([[108, 770, 18], [124, 735, 20], [129, 680, 18]]), 1.54, 1.0, V)
+    extra(f"EVL{c}2", f"Fibular Vein ({sd})", at("Posterior Tibial Veins", [103, 340, -40]), m([[112, 280, -36], [122, 180, -32], [124, 92, -30]]), 1.72, 1.1, V)
+    extra(f"EVP{c}1", f"Superior Gluteal Vein ({sd})", (iiv, [34 * g, 860, -48]), m([[55, 885, -75], [85, 895, -90], [105, 890, -85]]), 2.82, 1.8, V)
+    extra(f"EVP{c}2", f"Inferior Gluteal Vein ({sd})", (iiv, [42 * g, 840, -63]), m([[62, 820, -88], [78, 790, -92], [85, 750, -80]]), 2.98, 1.8, V)
+    extra(f"EVP{c}3", f"Lateral Sacral Vein ({sd})", (iiv, [30 * g, 868, -38]), m([[16, 850, -62], [14, 820, -78]]), 1.5, 1.0, V)
+    extra(f"EVP{c}4", f"Internal Pudendal Vein ({sd})", (iiv, [46 * g, 825, -72]), m([[45, 792, -60], [30, 782, -25], [15, 790, 15]]), 1.5, 1.0, V)
+    extra(f"EVP{c}5", f"Obturator Vein ({sd})", (iiv, [38 * g, 850, -55]), m([[52, 830, -25], [48, 805, 5], [52, 775, 15]]), 1.49, 1.0, V)
+    extra(f"EVF{c}1", f"Medial Plantar Vein ({sd})", f"VPT{c}1_SRC", m([[75, 40, -8], [72, 28, 33], [75, 22, 68]]), 1.69, 1.0, V)
+    extra(f"EVF{c}2", f"Lateral Plantar Vein ({sd})", f"VPT{c}1_SRC", m([[98, 35, -13], [121, 22, 28], [125, 18, 58]]), 1.69, 1.0, V)
+    extra(f"EVF{c}3", f"Plantar Venous Arch ({sd})", f"EVF{c}2_SRC", m([[112, 17, 76], [94, 17, 82], [80, 20, 80]]), 1.0, 0.8, V)
+    extra(f"EVF{c}4", f"Plantar Digital Vein ({sd})", f"EVF{c}3_SRC", m([[78, 13, 110], [74, 11, 140]]), 0.4, 0.3, V)
+    extra(f"EVF{c}5", f"Dorsal Venous Arch of the Foot ({sd})", f"VGS{c}1_SRC", m([[85, 52, 45], [105, 48, 60], [122, 40, 62]]), 1.2, 1.0, V)
+
+# unpaired or one-sided veins and sinuses
+extra("EVT01", "Esophageal Vein", ("Azygos Vein", [-24, 1240, -36]), [[-4, 1240, -20], [8, 1215, -14]], 1.0, 0.6, "vein")
+extra("EVT02", "Left Superior Intercostal Vein", ("Brachiocephalic Vein (left)", [20, 1427, 20]), [[36, 1412, -20], [30, 1385, -48], [62, 1378, -55]], 1.5, 0.9, "vein")
+extra("EVT03", "Inferior Phrenic Vein (right)", ("Suprahepatic Inferior Vena Cava", [-24, 1175, 10]), [[-45, 1170, 8], [-70, 1168, 0]], 1.0, 0.6, "vein")
+extra("EVT04", "Inferior Phrenic Vein (left)", ("Suprahepatic Inferior Vena Cava", [-23, 1185, 15]), [[10, 1172, 0], [55, 1165, -8]], 1.0, 0.6, "vein")
+extra("EVT05", "Adrenal Vein (left)", ("Renal Vein (left)", [20, 1061, -28]), [[28, 1080, -34], [38, 1098, -44]], 2.5, 1.5, "vein")
+extra("EVT06", "Adrenal Vein (right)", ("Renal Segment of the Inferior Vena Cava", [-22, 1095, -28]), [[-30, 1100, -40], [-38, 1100, -46]], 1.75, 1.2, "vein")
+extra("EVS01", "Inferior Sagittal Sinus", "VHSTR1_SRC", [[0, 1678, -8], [0, 1680, 25], [0, 1668, 52]], 0.61, 0.5, "vein")
+extra("EVS02", "Occipital Sinus", "VHSTR1_DST", [[0, 1645, -90], [0, 1615, -72], [0, 1592, -40]], 0.54, 0.4, "vein")
+
+# fetal shunts and umbilical vessels: circuit "fetal", left out of the adult flow model; edges follow fetal blood flow
+extra("FET01", "Ductus Arteriosus", ("Pulmonary Artery (left)", [30, 1335, 8]), [[34, 1355, -4]], 1.75, 1.75, "artery", "fetal", end=("Aortic Arch, Distal", [36, 1381, -10]), oxy=False)
+for k, (sd, g, c) in enumerate((("left", 1, "L"), ("right", -1, "R"))):
+    extra(f"FET0{k+2}", f"Umbilical Artery ({sd})", ("Internal Iliac Artery", [42 * g, 838, -32]), [[30 * g, 840, 20], [22 * g, 890, 75], [8 * g, 950, 102], [0, 985, 108]], 1.25, 1.25, "artery", "fetal", oxy=False)
+extra("FET04", "Umbilical Vein", "VPV05_DST", [[-4, 1060, 70], [0, 1020, 100], [2, 985, 112]], 3.8, 3.8, "vein", "fetal", oxy=True)
+e = edges[-1]; e["source"], e["target"], e["centerline"] = e["target"], e["source"], e["centerline"][::-1]
+extra("FET05", "Ductus Venosus", "VPV05_DST", [[-18, 1105, 14]], 1.25, 1.25, "vein", "fetal", end=("Suprahepatic Inferior Vena Cava", [-26, 1145, -6]), oxy=True)
+extra("FET06", "Foramen Ovale", "CH_RA", [[-6, 1280, 20]], 2.53, 2.53, "vein", "fetal", end="CH_LA", oxy=True)
+
 out = {"directed": True,
        "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins) and the pulmonary trunk, arteries and veins, edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",

@@ -6,8 +6,8 @@ from ._util import write_plotly
 
 NAME = "flow_sankey"
 GROUPS = {
-    "arterial": lambda e: (e["vessel_type"] == "artery" and e["circuit"] == "systemic") or e["id"] in ("PUL01", "PUL02", "PUL03"),
-    "venous": lambda e: e["vessel_type"] in ("vein", "portal_vein") or e["id"] in ("PUL04", "PUL05", "PUL06", "PUL07"),
+    "arterial": lambda e: (e["vessel_type"] == "artery" and e["circuit"] == "systemic") or (e["circuit"] == "pulmonary" and e["vessel_type"] == "artery"),
+    "venous": lambda e: e["vessel_type"] in ("vein", "portal_vein") or (e["circuit"] == "pulmonary" and e["vessel_type"] == "vein"),
 }
 PAL = {"sourced": "rgba(27,120,55,0.55)", "estimate": "rgba(214,96,77,0.55)"}
 
