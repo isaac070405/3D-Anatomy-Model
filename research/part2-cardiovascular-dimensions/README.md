@@ -23,6 +23,52 @@ Literature research that supplies adult human measurements for `anatomy-cardiova
 5. Every valve annulus value retrieved came from a surgical or transcatheter cohort, so none is offered as normal.
 6. The right and left pulmonary artery diameters print "cm" in the source abstract. The same abstract prints chest diameters of 172 and 247 "cm", so mm is assumed.
 
+## Figures of the vessel graph
+
+These figures are generated from the vessel graph (`aorta_centerline.json`, 484 nodes, 499 edges) by `anatomy-cardiovasc figures`.
+
+### Figure 1. Vessel graph topology
+
+![Network diagram of arteries, veins and the hepatic portal vein](../../anatomy-cardiovasc-network/figures/fig1_graph_layout.png)
+
+*Line width represents vessel radius, and paler lines mark estimated radii. Positions come from a Kamada-Kawai layout, so distances and directions are not anatomical.*
+
+### Figure 2. Modelled blood flow
+
+**2A. Arterial tree**
+
+![Sankey diagram of modelled flow through the arterial tree](../../anatomy-cardiovasc-network/figures/fig2_flow_sankey_arterial.png)
+
+**2B. Venous tree**
+
+![Sankey diagram of modelled flow through the venous tree](../../anatomy-cardiovasc-network/figures/fig2_flow_sankey_venous.png)
+
+*Link width represents modelled flow, green marks sourced radii and red marks estimated radii. Flow is an assumed Murray's law split of 5 L/min and was not measured. The split sends about 65% of cardiac output to the legs and under 10% to the kidneys, so it is not physiologically valid without organ demand data.*
+
+### Figure 3. Vessel hierarchy
+
+**3A. Systemic arteries from the aortic valve**
+
+![Sunburst chart of the systemic arterial hierarchy](../../anatomy-cardiovasc-network/figures/fig3_hierarchy_arterial.png)
+
+**3B. Systemic veins from the right atrium**
+
+![Sunburst chart of the systemic venous hierarchy](../../anatomy-cardiovasc-network/figures/fig3_hierarchy_venous.png)
+
+*Segment size represents path length and colour represents radius in mm.*
+
+### Figure 4. Evidence map of vessel radii
+
+![Coronal and sagittal views of the vessel graph coloured by radius evidence, with the sourced share for each vessel group](../../anatomy-cardiovasc-network/figures/fig4_evidence_map.png)
+
+*Green marks radii sourced from literature and red marks estimates. Vessels are classified by name, so tapered ends may still be estimates.*
+
+### Figure 7. Radius taper along vessel routes
+
+![Radius against path length for six arterial, venous, pulmonary and portal routes](../../anatomy-cardiovasc-network/figures/fig7_radius_profiles.png)
+
+*Steps between segments mark changes of measurement method between sources, so they are not anatomical narrowings or widenings.*
+
 ## Where the values were applied
 
 - Radii from Sections A, C and D are in `anatomy-cardiovasc-network/src/anatomy_cardiovasc_network/build_centerline.py`, which regenerates the JSON.
