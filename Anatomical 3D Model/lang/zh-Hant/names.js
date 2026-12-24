@@ -3,6 +3,74 @@
 // so "Biceps brachii, long head (left)" becomes 左肱二頭肌，長頭. A name with no match shows in English only.
 (function () {
   const TERMS = `
+Ampulla (swelling of a semicircular canal with its hair-cell crest)|壺腹（半規管的膨大部，內有毛細胞嵴）
+Anterior (superior) semicircular canal (nodding forward and back)|前（上）半規管（感應點頭的前後轉動）
+Auricle (helix and concha, elastic cartilage under skin; it funnels sound into the canal)|耳廓（耳輪及耳甲，皮下為彈性軟骨；將聲音匯入耳道）
+Cochlea (2.5 turns; the organ of hearing, filled with fluid; high pitches near the base, low near the apex)|耳蝸（2.5 圈；充滿液體的聽覺器官；高音在底部附近感應，低音在頂部附近）
+Cochlear nerve (hearing)|耳蝸神經（聽覺）
+External acoustic meatus, bony part (inner two thirds, in the temporal bone)|外耳道骨部（內側三分之二，位於顳骨內）
+External acoustic meatus, cartilaginous part (outer third; hairs and wax glands)|外耳道軟骨部（外側三分之一；有毛及耵聹腺）
+Incus (anvil; links the malleus to the stapes)|砧骨（連接錘骨與鐙骨）
+Lateral (horizontal) semicircular canal (head turning side to side)|外（水平）半規管（感應頭部左右轉動）
+Lobule (earlobe, fat and skin without cartilage)|耳垂（由脂肪和皮膚組成，沒有軟骨）
+Malleus (hammer; its handle is fixed to the eardrum)|錘骨（錘骨柄附着於鼓膜）
+Oval window (the stapes pushes on its membrane; leads to the vestibule)|卵圓窗（鐙骨推動其膜；通往前庭）
+Pharyngotympanic (Eustachian) tube (equalises air pressure; runs to the nasopharynx)|咽鼓管（歐氏管；平衡氣壓；通往鼻咽）
+Posterior semicircular canal (tilting toward a shoulder)|後半規管（感應頭部向肩膊側傾）
+Round window (membrane that bulges out as the fluid moves)|圓窗（液體移動時向外鼓出的膜）
+Stapes (stirrup; the smallest bone in the body; its footplate sits in the oval window)|鐙骨（人體最小的骨；足板嵌於卵圓窗）
+Temporal bone (petrous part) around the middle and inner ear|圍繞中耳及內耳的顳骨（岩部）
+Tragus (flap in front of the canal opening)|耳屏（耳道口前方的小瓣）
+Tympanic cavity (middle ear, an air-filled space)|鼓室（中耳，充滿空氣的腔）
+Tympanic membrane (eardrum; vibrates with sound; its centre, the umbo, is pulled inward by the malleus)|鼓膜（隨聲音振動；中央的鼓膜臍被錘骨向內牽拉）
+Vestibular nerve (balance)|前庭神經（平衡覺）
+Vestibule (utricle and saccule: head position and linear acceleration)|前庭（橢圓囊及球囊：感應頭部位置及直線加速）
+Vestibulocochlear nerve (CN VIII) to the brainstem|通往腦幹的前庭耳蝸神經（第八對腦神經）
+Aqueous humour (fluid between cornea and lens)|房水（角膜與晶狀體之間的液體）
+Central retinal artery (runs inside the optic nerve)|視網膜中央動脈（走行於視神經內）
+Central retinal vein (leaves with the artery)|視網膜中央靜脈（與動脈一同離開）
+Choroid (blood vessels and pigment)|脈絡膜（血管及色素）
+Ciliary body (muscle that changes the lens shape, and makes the aqueous humour)|睫狀體（改變晶狀體形狀的肌肉，並製造房水）
+Cornea (clear window at the front)|角膜（前方的透明窗）
+Fovea (pit at the centre of the macula)|中央凹（黃斑中心的小凹）
+Iris (coloured ring; the opening is the pupil)|虹膜（有顏色的環；中央開口為瞳孔）
+Lateral rectus (turns the eye away from the nose)|外直肌（使眼球轉離鼻側）
+Lens (focuses light; held by the suspensory ligaments)|晶狀體（聚焦光線；由懸韌帶固定）
+Macula (central retina; sharpest vision)|黃斑（視網膜中央；視力最敏銳）
+Medial rectus (turns the eye toward the nose)|內直肌（使眼球轉向鼻側）
+Meninges around the optic nerve (dura, arachnoid, pia)|視神經周圍的腦膜（硬膜、蛛網膜、軟膜）
+Optic disc (where the optic nerve leaves; no photoreceptors, the blind spot)|視神經盤（視神經離開處；沒有感光細胞，即盲點）
+Optic nerve (CN II, about a million retinal axons)|視神經（第二對腦神經，約一百萬條視網膜軸突）
+Retina (light-sensitive layer)|視網膜（感光層）
+Retinal vessels (branches of the central retinal artery and vein)|視網膜血管（視網膜中央動脈及靜脈的分支）
+Sclera (white of the eye)|鞏膜（眼白）
+Suspensory ligaments of the lens (zonular fibres)|晶狀體懸韌帶（睫狀小帶纖維）
+Vitreous body (clear gel behind the lens)|玻璃體（晶狀體後方的透明膠狀物）
+Amnion (membrane lining the amniotic cavity; fuses with the chorion)|羊膜（襯於羊膜腔的膜；與絨毛膜融合）
+Amniotic cavity (amniotic fluid around the fetus)|羊膜腔（胎兒周圍的羊水）
+Carbon dioxide and wastes cross from fetal to maternal blood|二氧化碳及廢物由胎兒血液進入母體血液
+Chorionic plate (roof of the placenta; the cord attaches here)|絨毛膜板（胎盤的頂部；臍帶附着處）
+Chorionic vessels (branches of the umbilical arteries and vein across the chorionic plate)|絨毛膜血管（臍動脈及臍靜脈橫過絨毛膜板的分支）
+Chorionic villi (fetal tissue; each carries fetal capillaries; the exchange surface, about 12 square metres at term)|絨毛膜絨毛（胎兒組織；內有胎兒毛細血管；交換面積足月時約 12 平方米）
+Cytotrophoblast (progenitor cells under it; the layer thins out and is patchy by late pregnancy)|細胞滋養層（合體滋養層下的前體細胞；妊娠後期變薄且不連續）
+Decidua basalis (maternal uterine lining under the placenta; the maternal part of the placenta)|底蛻膜（胎盤下的母體子宮內膜；胎盤的母體部分）
+Fetal capillary (fetal blood; the two bloods never mix)|胎兒毛細血管（胎兒血液；兩種血液不會混合）
+Fetal capillary endothelium|胎兒毛細血管內皮
+Fetal red blood cell (fetal haemoglobin binds oxygen more tightly than adult haemoglobin)|胎兒紅血球（胎兒血紅蛋白與氧的結合力高於成人血紅蛋白）
+Intervillous space (maternal blood bathes the villi here)|絨毛間隙（母體血液在此浸浴絨毛）
+Maternal blood in the intervillous space|絨毛間隙內的母體血液
+Myometrium (uterine muscle wall)|子宮肌層（子宮的肌肉壁）
+Oxygen and nutrients cross from maternal to fetal blood|氧氣及營養物質由母體血液進入胎兒血液
+Placental septum (decidual wall between cotyledons)|胎盤隔（胎盤小葉之間的蛻膜壁）
+Spiral artery (maternal, oxygenated blood; remodelled in pregnancy into a wide, low-resistance vessel)|螺旋動脈（母體含氧血；妊娠時重塑為寬闊的低阻力血管）
+Syncytiotrophoblast (outer layer of the villus; transports nutrients, makes hCG and progesterone)|合體滋養層（絨毛外層；運送營養，製造 hCG 及孕酮）
+Umbilical artery (carries deoxygenated fetal blood to the placenta)|臍動脈（將胎兒缺氧血送往胎盤）
+Umbilical cord (Wharton's jelly protects the vessels; about 50 cm at term)|臍帶（沃頓膠保護血管；足月時約 50 厘米）
+Umbilical vein (carries oxygenated blood from the placenta to the fetus)|臍靜脈（將含氧血由胎盤送往胎兒）
+Uterine vein (maternal, deoxygenated blood drains from the intervillous space)|子宮靜脈（引流絨毛間隙的母體缺氧血）
+Villous stroma and basement membrane|絨毛基質及基底膜
+Nostril (naris)|鼻孔
+Oral fissure and vestibule (opening)|口裂及口腔前庭（開口）
 Head|頭部
 Torso|軀幹
 Arms and hands|上肢及手
@@ -1404,6 +1472,8 @@ Bones and cartilage|骨骼及軟骨
     s = s.trim(); if (!s) return null;
     let z = get(s); if (z) return z;
     let m;
+    // close-up labels "Magnified eye: X", "Magnified ear: X", "Magnified placenta: X"
+    m = s.match(/^Magnified (eye|ear|placenta):\s+(.+)$/); if (m) { const b = tr(m[2]); if (b) return { eye: '放大眼', ear: '放大耳', placenta: '放大胎盤' }[m[1]] + '：' + b; }
     // "Magnified: X" and "Magnified tooth: X"
     m = s.match(/^Magnified(?: tooth)?:\s+(.+)$/); if (m) { const b = tr(m[1]); if (b) return '放大：' + b; }
     // nerve roots such as "C6 root"

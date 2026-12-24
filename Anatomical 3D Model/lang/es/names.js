@@ -3,6 +3,74 @@
 // so "Biceps brachii, long head (left)" becomes Bíceps braquial, cabeza larga (izq.). A name with no match shows in English only.
 (function () {
   const TERMS = `
+Ampulla (swelling of a semicircular canal with its hair-cell crest)|Ampolla (dilatación de un conducto semicircular, con su cresta de células ciliadas)
+Anterior (superior) semicircular canal (nodding forward and back)|Conducto semicircular anterior (superior) (cabeceo hacia delante y atrás)
+Auricle (helix and concha, elastic cartilage under skin; it funnels sound into the canal)|Pabellón auricular (hélix y concha, cartílago elástico bajo la piel; dirige el sonido al conducto)
+Cochlea (2.5 turns; the organ of hearing, filled with fluid; high pitches near the base, low near the apex)|Cóclea (2,5 vueltas; órgano de la audición, lleno de líquido; los agudos cerca de la base y los graves cerca del vértice)
+Cochlear nerve (hearing)|Nervio coclear (audición)
+External acoustic meatus, bony part (inner two thirds, in the temporal bone)|Conducto auditivo externo, porción ósea (dos tercios internos, en el hueso temporal)
+External acoustic meatus, cartilaginous part (outer third; hairs and wax glands)|Conducto auditivo externo, porción cartilaginosa (tercio externo; pelos y glándulas de cerumen)
+Incus (anvil; links the malleus to the stapes)|Yunque (une el martillo con el estribo)
+Lateral (horizontal) semicircular canal (head turning side to side)|Conducto semicircular lateral (horizontal) (giro de la cabeza de un lado a otro)
+Lobule (earlobe, fat and skin without cartilage)|Lóbulo de la oreja (grasa y piel, sin cartílago)
+Malleus (hammer; its handle is fixed to the eardrum)|Martillo (su mango está fijado al tímpano)
+Oval window (the stapes pushes on its membrane; leads to the vestibule)|Ventana oval (el estribo empuja su membrana; conduce al vestíbulo)
+Pharyngotympanic (Eustachian) tube (equalises air pressure; runs to the nasopharynx)|Trompa faringotimpánica (de Eustaquio) (equilibra la presión del aire; llega a la nasofaringe)
+Posterior semicircular canal (tilting toward a shoulder)|Conducto semicircular posterior (inclinación hacia un hombro)
+Round window (membrane that bulges out as the fluid moves)|Ventana redonda (membrana que se abomba al moverse el líquido)
+Stapes (stirrup; the smallest bone in the body; its footplate sits in the oval window)|Estribo (el hueso más pequeño del cuerpo; su base encaja en la ventana oval)
+Temporal bone (petrous part) around the middle and inner ear|Hueso temporal (porción petrosa) alrededor del oído medio e interno
+Tragus (flap in front of the canal opening)|Trago (saliente delante de la entrada del conducto)
+Tympanic cavity (middle ear, an air-filled space)|Cavidad timpánica (oído medio, un espacio lleno de aire)
+Tympanic membrane (eardrum; vibrates with sound; its centre, the umbo, is pulled inward by the malleus)|Membrana timpánica (tímpano; vibra con el sonido; el martillo tira hacia dentro de su centro, el ombligo)
+Vestibular nerve (balance)|Nervio vestibular (equilibrio)
+Vestibule (utricle and saccule: head position and linear acceleration)|Vestíbulo (utrículo y sáculo: posición de la cabeza y aceleración lineal)
+Vestibulocochlear nerve (CN VIII) to the brainstem|Nervio vestibulococlear (VIII par craneal) hacia el tronco encefálico
+Aqueous humour (fluid between cornea and lens)|Humor acuoso (líquido entre la córnea y el cristalino)
+Central retinal artery (runs inside the optic nerve)|Arteria central de la retina (discurre dentro del nervio óptico)
+Central retinal vein (leaves with the artery)|Vena central de la retina (sale junto a la arteria)
+Choroid (blood vessels and pigment)|Coroides (vasos sanguíneos y pigmento)
+Ciliary body (muscle that changes the lens shape, and makes the aqueous humour)|Cuerpo ciliar (músculo que cambia la forma del cristalino y produce el humor acuoso)
+Cornea (clear window at the front)|Córnea (ventana transparente anterior)
+Fovea (pit at the centre of the macula)|Fóvea (depresión en el centro de la mácula)
+Iris (coloured ring; the opening is the pupil)|Iris (anillo coloreado; su abertura es la pupila)
+Lateral rectus (turns the eye away from the nose)|Recto lateral (gira el ojo alejándolo de la nariz)
+Lens (focuses light; held by the suspensory ligaments)|Cristalino (enfoca la luz; sujeto por los ligamentos suspensorios)
+Macula (central retina; sharpest vision)|Mácula (retina central; visión más nítida)
+Medial rectus (turns the eye toward the nose)|Recto medial (gira el ojo hacia la nariz)
+Meninges around the optic nerve (dura, arachnoid, pia)|Meninges del nervio óptico (duramadre, aracnoides, piamadre)
+Optic disc (where the optic nerve leaves; no photoreceptors, the blind spot)|Disco óptico (salida del nervio óptico; sin fotorreceptores, el punto ciego)
+Optic nerve (CN II, about a million retinal axons)|Nervio óptico (II par craneal, cerca de un millón de axones de la retina)
+Retina (light-sensitive layer)|Retina (capa sensible a la luz)
+Retinal vessels (branches of the central retinal artery and vein)|Vasos retinianos (ramas de la arteria y la vena centrales de la retina)
+Sclera (white of the eye)|Esclerótica (blanco del ojo)
+Suspensory ligaments of the lens (zonular fibres)|Ligamentos suspensorios del cristalino (fibras zonulares)
+Vitreous body (clear gel behind the lens)|Cuerpo vítreo (gel transparente detrás del cristalino)
+Amnion (membrane lining the amniotic cavity; fuses with the chorion)|Amnios (membrana que reviste la cavidad amniótica; se fusiona con el corion)
+Amniotic cavity (amniotic fluid around the fetus)|Cavidad amniótica (líquido amniótico alrededor del feto)
+Carbon dioxide and wastes cross from fetal to maternal blood|El dióxido de carbono y los desechos pasan de la sangre fetal a la materna
+Chorionic plate (roof of the placenta; the cord attaches here)|Placa coriónica (techo de la placenta; aquí se inserta el cordón)
+Chorionic vessels (branches of the umbilical arteries and vein across the chorionic plate)|Vasos coriónicos (ramas de las arterias y la vena umbilicales sobre la placa coriónica)
+Chorionic villi (fetal tissue; each carries fetal capillaries; the exchange surface, about 12 square metres at term)|Vellosidades coriónicas (tejido fetal con capilares fetales; superficie de intercambio de unos 12 metros cuadrados a término)
+Cytotrophoblast (progenitor cells under it; the layer thins out and is patchy by late pregnancy)|Citotrofoblasto (células progenitoras subyacentes; la capa se adelgaza y es discontinua al final del embarazo)
+Decidua basalis (maternal uterine lining under the placenta; the maternal part of the placenta)|Decidua basal (revestimiento uterino materno bajo la placenta; la parte materna de la placenta)
+Fetal capillary (fetal blood; the two bloods never mix)|Capilar fetal (sangre fetal; las dos sangres nunca se mezclan)
+Fetal capillary endothelium|Endotelio del capilar fetal
+Fetal red blood cell (fetal haemoglobin binds oxygen more tightly than adult haemoglobin)|Eritrocito fetal (la hemoglobina fetal fija el oxígeno con más fuerza que la adulta)
+Intervillous space (maternal blood bathes the villi here)|Espacio intervelloso (la sangre materna baña aquí las vellosidades)
+Maternal blood in the intervillous space|Sangre materna en el espacio intervelloso
+Myometrium (uterine muscle wall)|Miometrio (pared muscular del útero)
+Oxygen and nutrients cross from maternal to fetal blood|El oxígeno y los nutrientes pasan de la sangre materna a la fetal
+Placental septum (decidual wall between cotyledons)|Tabique placentario (pared decidual entre cotiledones)
+Spiral artery (maternal, oxygenated blood; remodelled in pregnancy into a wide, low-resistance vessel)|Arteria espiral (sangre materna oxigenada; se remodela en el embarazo en un vaso ancho de baja resistencia)
+Syncytiotrophoblast (outer layer of the villus; transports nutrients, makes hCG and progesterone)|Sincitiotrofoblasto (capa externa de la vellosidad; transporta nutrientes y produce hCG y progesterona)
+Umbilical artery (carries deoxygenated fetal blood to the placenta)|Arteria umbilical (lleva sangre fetal desoxigenada a la placenta)
+Umbilical cord (Wharton's jelly protects the vessels; about 50 cm at term)|Cordón umbilical (la gelatina de Wharton protege los vasos; unos 50 cm a término)
+Umbilical vein (carries oxygenated blood from the placenta to the fetus)|Vena umbilical (lleva sangre oxigenada de la placenta al feto)
+Uterine vein (maternal, deoxygenated blood drains from the intervillous space)|Vena uterina (drena la sangre materna desoxigenada del espacio intervelloso)
+Villous stroma and basement membrane|Estroma velloso y membrana basal
+Nostril (naris)|Orificio nasal (narina)
+Oral fissure and vestibule (opening)|Hendidura bucal y vestíbulo (abertura)
 Head|Cabeza
 Torso|Tronco
 Arms and hands|Brazos y manos
@@ -1405,6 +1473,8 @@ Bones and cartilage|Huesos y cartílago
     s = s.trim(); if (!s) return null;
     let z = get(s); if (z) return z;
     let m;
+    // close-up labels "Magnified eye: X", "Magnified ear: X", "Magnified placenta: X"
+    m = s.match(/^Magnified (eye|ear|placenta):\s+(.+)$/); if (m) { const b = tr(m[2]); if (b) return { eye: 'Ojo ampliado', ear: 'Oído ampliado', placenta: 'Placenta ampliada' }[m[1]] + ': ' + b; }
     // "Magnified: X" and "Magnified tooth: X"
     m = s.match(/^Magnified(?: tooth)?:\s+(.+)$/); if (m) { const b = tr(m[1]); if (b) return 'Ampliado: ' + b; }
     // nerve roots such as "C6 root"
