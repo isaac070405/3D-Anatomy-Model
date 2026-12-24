@@ -4,6 +4,7 @@ Rule: Murray's law. Flow splits at a branch in proportion to child radius cubed.
 Arteries: 5 L/min (83.3 mL/s) leaves the aortic valve, 5% of it enters the two coronary ostia.
 Veins: flow is traced backwards from the right atrium orifices (SVC 30%, IVC 65%, coronary sinus 5%).
 Pulmonary arteries: all cardiac output leaves the pulmonary valve. Pulmonary veins: traced back from the left atrium.
+Fetal vessels carry no flow in this adult model.
 The portal system gets 20% of cardiac output, traced back from the two portal branch ends.
 """
 import networkx as nx
@@ -51,7 +52,7 @@ def compute(path=None):
     # arterial: systemic arteries + pulmonary trunk and arteries
     GA = nx.DiGraph()
     for e in E:
-        if e["vessel_type"] == "artery":
+        if e["vessel_type"] == "artery" and e["circuit"] != "fetal":
             GA.add_edge(e["source"], e["target"], r=e["radius_mm"], id=e["id"])
     GA.add_edge(ART_ROOT, "AO_RCA_OSTIUM", r=1.0, id=None)
     GA.add_edge(ART_ROOT, "AO_LCA_OSTIUM", r=1.0, id=None)
@@ -60,10 +61,10 @@ def compute(path=None):
     f = _propagate(G2, {ART_ROOT: CO * 0.95, "AO_RCA_OSTIUM": CO * 0.05 * 0.5, "AO_LCA_OSTIUM": CO * 0.05 * 0.5})
     for (u, v), val in f.items():
         flow[G2[u][v]["id"]] = val
-    # pulmonary arteries (circuit pulmonary, edges PUL01 to PUL03 flow forward from PV_VALVE)
+    # pulmonary arteries (circuit pulmonary, flow forward from PV_VALVE)
     GP = nx.DiGraph()
     for e in E:
-        if e["circuit"] == "pulmonary" and e["id"] in ("PUL01", "PUL02", "PUL03"):
+        if e["circuit"] == "pulmonary" and e["vessel_type"] == "artery":
             GP.add_edge(e["source"], e["target"], r=e["radius_mm"], id=e["id"])
     for (u, v), val in _propagate(GP, {"PV_VALVE": CO}).items():
         flow[GP[u][v]["id"]] = val
@@ -79,7 +80,7 @@ def compute(path=None):
     reverse_flow({"vein"}, {"systemic"}, {"RA_SVC_ORIFICE": CO * .30, "RA_IVC_ORIFICE": CO * .65, "RA_CS_ORIFICE": CO * .05})
     reverse_flow({"portal_vein"}, {"hepatic_portal"}, {"RPV_END": CO * .20 * .6, "LPV_END": CO * .20 * .4})
     GV = nx.DiGraph()
-    pv = {e["id"] for e in E if e["circuit"] == "pulmonary" and e["id"] in ("PUL04", "PUL05", "PUL06", "PUL07")}
+    pv = {e["id"] for e in E if e["circuit"] == "pulmonary" and e["vessel_type"] == "vein"}
     for e in E:
         if e["id"] in pv:
             flow[e["id"]] = CO * e["radius_mm"] ** 3  # placeholder, normalised below
@@ -96,7 +97,7 @@ def compute(path=None):
             for i in ids:
                 flow[i] = have[0] / len(ids)
     for e in E:
-        e["flow_mL_s"] = flow.get(e["id"])
+        e["flow_mL_s"] = 0.0 if e["circuit"] == "fetal" else flow.get(e["id"])
     return d
 
 

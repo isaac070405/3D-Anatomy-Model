@@ -26,7 +26,7 @@ Core dependencies are numpy, matplotlib, networkx, scipy, plotly and trimesh. Th
 
 | Path | Role |
 | :--- | :--- |
-| `src/anatomy_cardiovasc_network/data/aorta_centerline.json` | Full graph (335 nodes, 345 edges) with sourced radii |
+| `src/anatomy_cardiovasc_network/data/aorta_centerline.json` | Full graph (484 nodes, 499 edges) with sourced radii |
 | `src/anatomy_cardiovasc_network/data/vascular_network.json` | Sample graph (aorta to left kidney to IVC) for the JS loader |
 | `src/anatomy_cardiovasc_network/build_centerline.py` | Generator for `aorta_centerline.json`. Each unsourced radius is labelled "estimate" in a comment |
 | `src/anatomy_cardiovasc_network/network.py` | Loader and the hand-written list of vessels with sourced radii |
@@ -62,7 +62,7 @@ vascular_network.json  (Directed Graph + 4D Centerlines)
 | :--- | :--- | :--- |
 | `nodes[].type` | Node | `"chamber"`, `"junction"`, `"bifurcation"` or `"capillary_bed"`. |
 | `nodes[].pos` | Node | `[x, y, z]` in mm, aligned to the skeletal/organ origin. |
-| `edges[].circuit` | Edge | `"systemic"`, `"pulmonary"` or `"hepatic_portal"`. |
+| `edges[].circuit` | Edge | `"systemic"`, `"pulmonary"`, `"hepatic_portal"` or `"fetal"`. |
 | `edges[].vessel_type` | Edge | `"artery"`, `"vein"` or `"portal_vein"`. |
 | `edges[].depth_layer` | Edge | `"superficial"` or `"deep_visceral"`, used for peeling. |
 | `edges[].oxygenated` | Edge | Drives colour. True for systemic arteries and pulmonary veins, false for systemic veins and pulmonary arteries. |
@@ -115,11 +115,20 @@ if (hits.length) {
 
 ## Round 2 radii
 
-Round 2 ([`research/research_findings_round2.md`](research/research_findings_round2.md)) supersedes the "Estimates" paragraphs below for every vessel listed in `MEASURED` in `build_centerline.py`. It changed 127 edge radii. 276 of 345 edges are now tagged "sourced" and 69 "estimate". Each value sets the widest point of the vessel, and the taper is scaled with it, which is a modelling assumption. "Sourced" includes patient series, cadaver series and small samples; check the CSV before citing a value.
+Round 2 ([`research/research_findings_round2.md`](research/research_findings_round2.md)) supersedes the "Estimates" paragraphs below for every vessel listed in `MEASURED` in `build_centerline.py`. It changed 127 edge radii. After this step, 276 of 345 edges were tagged "sourced" and 69 "estimate". Each value sets the widest point of the vessel, and the taper is scaled with it, which is a modelling assumption. "Sourced" includes patient series, cadaver series and small samples; check the CSV before citing a value.
 
-Not applied: the thyrocervical trunk and inferior thyroid artery (one cadaver), the posterior radial collateral artery (clinical flap report), the left hepatic vein (cadaver ostium, twice the middle vein), the arch branch and pulmonary vein replacements (measurement site and fixation differ), the axillary artery (no healthy series), and the 50 vessels not yet modelled.
+Not applied: the thyrocervical trunk and inferior thyroid artery (one cadaver), the posterior radial collateral artery (clinical flap report), the left hepatic vein (cadaver ostium, twice the middle vein), the arch branch and pulmonary vein replacements (measurement site and fixation differ), and the axillary artery (no healthy series).
 
 Known mismatches, where a child vessel is over 1.2 times wider than its parent because the two come from different studies: posterior cerebral P2 against P1, anterior cerebral A2 against the anterior communicating artery, anterior against common interosseous artery, cephalic and median antebrachial against median cubital vein, and supraorbital and supratrochlear against angular vein.
+
+## Section E and fetal vessels
+
+The 49 missing Section E items are now in the graph. The fiftieth, the arterial circle, already existed as a ring. The graph has 499 edges: 393 tagged "sourced" and 106 "estimate". The viewer has no paths for these vessels, so **every new path and length is hand-drawn (estimate)**, and so is every taper end. Branch points on existing vessels split those edges, so some edge ids now end in `A` or `B`.
+
+- Estimated radius (no usable measurement): pericardial, mediastinal, superior phrenic and middle suprarenal arteries, arcuate artery, plantar arch, subscapular, esophageal, inferior phrenic and internal pudendal veins, and the palmar, plantar and dorsal foot venous arches and foot digital veins.
+- Some sourced radii come from patient, variant or deep-branch measurements. See the `flag` and `population` columns of `research/research_findings_round2.csv`.
+- Fetal structures (ductus arteriosus, ductus venosus, foramen ovale, umbilical arteries and vein) have `circuit` "fetal". They carry zero modelled flow. Filter them out to show adult anatomy.
+- Multiple vessels are shown once as a representative: esophageal, bronchial, lumbar (L1 to L4), digital and genicular vessels.
 
 ## Sources
 

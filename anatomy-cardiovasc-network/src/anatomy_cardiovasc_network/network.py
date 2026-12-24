@@ -40,6 +40,17 @@ SOURCED = {
     "Small Saphenous Vein", "Splenic Artery", "Straight Sinus", "Superficial Palmar Arch", "Superficial Temporal Vein",
     "Superior Thyroid Artery", "Superior Ulnar Collateral Artery", "Suprascapular Artery", "Tibioperoneal Trunk", "Ulnar Veins",
     "Vertebral Artery",
+    # round 2 Section E and fetal vessels
+    "Bronchial Artery", "Esophageal Artery", "Inferior Phrenic Artery", "Cystic Artery",
+    "Lumbar Artery", "Median Sacral Artery", "Gonadal Artery", "Inferior Pancreaticoduodenal Artery",
+    "Dorsal Pancreatic Artery", "Ophthalmic Artery", "Internal Thoracic Artery", "Lateral Circumflex Femoral Artery",
+    "Descending Genicular Artery", "Superior Lateral Genicular Artery", "Medial Plantar Artery", "Lateral Plantar Artery",
+    "Plantar Digital Artery", "Mediastinal Vein", "Internal Thoracic Vein", "Left Superior Intercostal Vein",
+    "Adrenal Vein", "Inferior Sagittal Sinus", "Occipital Sinus", "Palmar Digital Vein",
+    "Lateral Circumflex Femoral Vein", "Fibular Vein", "Superior Gluteal Vein", "Inferior Gluteal Vein",
+    "Lateral Sacral Vein", "Obturator Vein", "Medial Plantar Vein", "Lateral Plantar Vein",
+    "Ductus Arteriosus", "Ductus Venosus", "Foramen Ovale", "Umbilical Artery",
+    "Umbilical Vein",
     # pulmonary circuit
     "Pulmonary Trunk", "Pulmonary Artery", "Superior Pulmonary Vein", "Inferior Pulmonary Vein",
 }
