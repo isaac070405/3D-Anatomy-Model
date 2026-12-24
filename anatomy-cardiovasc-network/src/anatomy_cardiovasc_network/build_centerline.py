@@ -902,6 +902,59 @@ for cid, clabel, cpos, cref in CHAMBERS:
     pos_of[cid] = cpos
     nodes.append({"id": cid, "label": clabel, "type": "chamber", "region": "thorax", "pos": cpos, "reference": cref})
 
+# Round 2 measurements (research/research_findings_round2.csv). Radius in mm, then PMID. Each value sets the widest
+# point of the vessel and the taper is scaled with it. "Name|left" or "Name|right" overrides one side.
+MEASURED = {
+    "Splenic Artery": (2.96, "36197345"), "Common Hepatic Artery": (2.6, None), "Left Gastric Artery": (1.8, None),
+    "Inferior Mesenteric Artery": (1.87, "41257504"), "Superior Thyroid Artery": (1.05, None),
+    "Lingual Artery": (1.1, None), "Occipital Artery": (1.13, None), "Vertebral Artery": (1.85, "28394897"),
+    "Middle Cerebral Artery": (1.68, None), "Anterior Cerebral Artery, A1": (1.05, None),
+    "Anterior Cerebral Artery, A2": (1.15, None), "Anterior Communicating Artery": (0.75, None),
+    "Posterior Communicating Artery": (0.61, None), "Posterior Cerebral Artery, P1": (1.0, None),
+    "Posterior Cerebral Artery, P2": (1.1, None), "Brachial Artery": (2.4, "9610508"),
+    "Anterior Interosseous Artery": (1.13, None), "Posterior Interosseous Artery": (0.7, None),
+    "Superficial Palmar Arch": (1.04, None), "Deep Palmar Arch": (0.76, None),
+    "Inferior Epigastric Artery": (1.8, None), "Tibioperoneal Trunk|right": (2.32, "32424241"),
+    "Tibioperoneal Trunk|left": (2.28, "32424241"), "Acromial Branch": (0.55, None), "Deltoid Branch": (0.74, None),
+    "Pectoral Branch": (0.8, None), "Pectoral Branch, Second": (0.8, None), "Lateral Thoracic Artery": (1.1, None),
+    "Anterior Circumflex Humeral Artery": (0.69, None), "Profunda Brachii Artery": (1.43, None),
+    "Middle Collateral Artery": (0.35, "37538523"), "Superior Ulnar Collateral Artery": (1.0, None),
+    "Interosseous Recurrent Artery": (0.55, None), "Suprascapular Artery": (1.24, None),
+    "Dorsal Scapular Artery": (1.33, None), "Pulmonary Artery|right": (10.1, None), "Pulmonary Artery|left": (10.05, None),
+    "Renal Vein|right": (4.82, None), "Renal Vein|left": (4.66, None), "Gonadal Vein|left": (2.25, None),
+    "Gonadal Vein|right": (2.2, None), "Popliteal Vein": (2.66, "34262477"), "Radial Veins": (1.04, None),
+    "Ulnar Veins": (0.85, None), "Anterior Tibial Veins": (1.32, None), "Posterior Tibial Veins": (1.0, None),
+    "Brachial Vein, Medial": (1.4, None), "Brachial Vein, Lateral": (1.4, None), "Median Cubital Vein": (0.9, None),
+    "Small Saphenous Vein": (1.55, None), "Cephalic Vein": (1.55, None), "Basilic Vein": (2.3, None),
+    "Dorsal Venous Network of the Hand": (0.64, None), "Straight Sinus": (2.3, None),
+    "Facial Vein": (0.97, None), "Superficial Temporal Vein": (0.85, None), "Angular Vein": (0.65, "20491800"),
+    "Inferior Alveolar Vein": (0.29, None), "Middle Hepatic Vein": (3.0, None),
+    "Great Cerebral Vein": (2.04, "36216783"),
+}
+
+
+def measured_key(name):
+    side = next((x for x in ("left", "right") if f"({x}" in name or name.startswith(x.title() + " ")), None)
+    base = name.split(" (")[0]
+    for x in ("Left ", "Right "):
+        base = base.removeprefix(x) if base.removeprefix(x) == "Pulmonary Artery" else base
+    return (f"{base}|{side}" if f"{base}|{side}" in MEASURED else base), (base, side)
+
+
+groups = {}
+for e in edges:
+    key, vessel = measured_key(e["vessel_name"])
+    if key in MEASURED:
+        groups.setdefault((key, vessel), []).append(e)
+unused = set(MEASURED) - {key for key, _ in groups}
+assert not unused, f"no edge matches {sorted(unused)}"
+for (key, _), members in groups.items():
+    factor = MEASURED[key][0] / max(pt[3] for e in members for pt in e["centerline"])
+    for e in members:
+        for pt in e["centerline"]:
+            pt[3] = r2(pt[3] * factor)
+        e["radius_mm"] = r2(e["radius_mm"] * factor)
+
 out = {"directed": True,
        "metadata": {"system": "Systemic arteries and veins (aorta and branches, caval, portal, hepatic, deep cerebral and cardiac veins) and the pulmonary trunk, arteries and veins, edges directed with blood flow", "units": "mm, mL/s",
                     "coordinate_space": "world_mm",

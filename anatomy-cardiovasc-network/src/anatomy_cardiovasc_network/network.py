@@ -28,6 +28,18 @@ SOURCED = {
     "Splenic Vein", "Right Portal Vein", "Left Portal Vein", "Inferior Mesenteric Vein", "Coronary Sinus", "Great Cardiac Vein",
     "Middle Cardiac Vein", "Right Hepatic Vein", "Internal Cerebral Vein", "Subclavian Vein", "Brachiocephalic Vein",
     "Superior Sagittal Sinus", "Transverse Sinus", "Sigmoid Sinus", "Inferior Petrosal Sinus",
+    # added from research/research_findings_round2.csv
+    "Acromial Branch", "Angular Vein", "Anterior Cerebral Artery", "Anterior Circumflex Humeral Artery", "Anterior Communicating Artery",
+    "Anterior Interosseous Artery", "Anterior Tibial Veins", "Basilic Vein", "Brachial Artery", "Brachial Vein",
+    "Cephalic Vein", "Common Hepatic Artery", "Deep Palmar Arch", "Deltoid Branch", "Dorsal Scapular Artery",
+    "Dorsal Venous Network of the Hand", "Facial Vein", "Gonadal Vein", "Great Cerebral Vein", "Inferior Alveolar Vein",
+    "Inferior Epigastric Artery", "Inferior Mesenteric Artery", "Interosseous Recurrent Artery", "Lateral Thoracic Artery", "Left Gastric Artery",
+    "Lingual Artery", "Median Cubital Vein", "Middle Cerebral Artery", "Middle Collateral Artery", "Middle Hepatic Vein",
+    "Occipital Artery", "Pectoral Branch", "Popliteal Vein", "Posterior Cerebral Artery", "Posterior Communicating Artery",
+    "Posterior Interosseous Artery", "Posterior Tibial Veins", "Profunda Brachii Artery", "Radial Veins", "Renal Vein",
+    "Small Saphenous Vein", "Splenic Artery", "Straight Sinus", "Superficial Palmar Arch", "Superficial Temporal Vein",
+    "Superior Thyroid Artery", "Superior Ulnar Collateral Artery", "Suprascapular Artery", "Tibioperoneal Trunk", "Ulnar Veins",
+    "Vertebral Artery",
     # pulmonary circuit
     "Pulmonary Trunk", "Pulmonary Artery", "Superior Pulmonary Vein", "Inferior Pulmonary Vein",
 }

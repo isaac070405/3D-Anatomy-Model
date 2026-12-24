@@ -113,6 +113,14 @@ if (hits.length) {
 }
 ```
 
+## Round 2 radii
+
+Round 2 ([`research/research_findings_round2.md`](research/research_findings_round2.md)) supersedes the "Estimates" paragraphs below for every vessel listed in `MEASURED` in `build_centerline.py`. It changed 127 edge radii. 276 of 345 edges are now tagged "sourced" and 69 "estimate". Each value sets the widest point of the vessel, and the taper is scaled with it, which is a modelling assumption. "Sourced" includes patient series, cadaver series and small samples; check the CSV before citing a value.
+
+Not applied: the thyrocervical trunk and inferior thyroid artery (one cadaver), the posterior radial collateral artery (clinical flap report), the left hepatic vein (cadaver ostium, twice the middle vein), the arch branch and pulmonary vein replacements (measurement site and fixation differ), the axillary artery (no healthy series), and the 50 vessels not yet modelled.
+
+Known mismatches, where a child vessel is over 1.2 times wider than its parent because the two come from different studies: posterior cerebral P2 against P1, anterior cerebral A2 against the anterior communicating artery, anterior against common interosseous artery, cephalic and median antebrachial against median cubital vein, and supraorbital and supratrochlear against angular vein.
+
 ## Sources
 
 | Source | Used for |
