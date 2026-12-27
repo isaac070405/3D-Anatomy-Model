@@ -425,6 +425,41 @@ A cutaway alveolus shows surfactant over type I pneumocytes (about 95% of the wa
 A horizontal section through the right eye. Light passes the cornea, aqueous humour, pupil, lens and vitreous body to the retina. The wall has three layers: retina inside, choroid in the middle, sclera outside. The retina has a macula with a central fovea, and an optic disc where the optic nerve leaves. Two of the six extraocular muscles lie in the cut.|Corte horizontal del ojo derecho. La luz atraviesa la córnea, el humor acuoso, la pupila, el cristalino y el cuerpo vítreo hasta la retina. La pared tiene tres capas: retina por dentro, coroides en medio y esclerótica por fuera. La retina tiene una mácula con fóvea central y un disco óptico por donde sale el nervio óptico. Dos de los seis músculos extraoculares quedan en el corte.
 Outer ear: the auricle and the external acoustic meatus, ending at the tympanic membrane. Middle ear: an air-filled cavity with the malleus, incus and stapes, joined to the nasopharynx by the pharyngotympanic tube. Inner ear: the vestibule and semicircular canals (balance) and the cochlea (hearing), served by CN VIII.|Oído externo: el pabellón auricular y el conducto auditivo externo, que termina en la membrana timpánica. Oído medio: una cavidad con aire que contiene martillo, yunque y estribo, unida a la nasofaringe por la trompa auditiva. Oído interno: el vestíbulo y los conductos semicirculares (equilibrio) y la cóclea (audición), servidos por el nervio craneal VIII.
 Maternal spiral arteries open into the intervillous space and bathe the chorionic villi, which carry fetal blood in capillaries. The two bloods never mix: oxygen, nutrients and antibodies cross the villous barrier to the fetus, and carbon dioxide and wastes cross back. The umbilical cord carries two arteries (deoxygenated) and one vein (oxygenated).|Las arterias espirales maternas se abren al espacio intervelloso y bañan las vellosidades coriónicas, que llevan sangre fetal en capilares. Las dos sangres nunca se mezclan: oxígeno, nutrientes y anticuerpos cruzan la barrera velloso hacia el feto, y el dióxido de carbono y los desechos cruzan en sentido contrario. El cordón umbilical lleva dos arterias (desoxigenadas) y una vena (oxigenada).
+Afferent (toward CNS)|Aferente (hacia el SNC)
+Efferent (away from CNS)|Eferente (lejos del SNC)
+Before you begin|Antes de comenzar
+Blue|Azul
+Red|Rojo
+Purple|Morado
+Coronal plane|Plano coronal (frontal)
+Sagittal plane|Plano sagital
+Transverse plane|Plano transversal (horizontal)
+Median (sagittal) plane|Plano mediano (sagital)
+Depth|Profundidad
+Limbs|Extremidades
+Nerve signals|Señales nerviosas
+Left lateral|Lateral izquierdo
+Right lateral|Lateral derecho
+Loading model|Cargando el modelo
+Starting tools|Iniciando herramientas
+Finishing|Finalizando
+Ready|Listo
+Hide private parts|Ocultar partes íntimas
+Treated as private parts:|Se consideran partes íntimas:
+The external genitalia (penis and scrotum, or vulva) and the buttocks.|Los genitales externos (pene y escroto, o vulva) y los glúteos.
+The female breast, including nipple and areola. The male chest is not treated as private.|La mama femenina, con el pezón y la areola. El tórax masculino no se considera íntimo.
+This atlas shows the whole body, including the external genitalia and the breast. Choose whether to show these regions.|Este atlas muestra todo el cuerpo, incluidos los genitales externos y la mama. Elija si desea mostrar estas regiones.
+Hidden regions are covered by a neutral swimwear shape. The internal organs, such as the uterus, ovaries and prostate, stay available.|Las regiones ocultas se cubren con una forma neutra de traje de baño. Los órganos internos, como el útero, los ovarios y la próstata, siguen disponibles.
+You can change this later under Body.|Puede cambiarlo más tarde en la sección Cuerpo.
+Vessel colour key|Clave de colores de los vasos
+artery, carries oxygenated blood.|arteria, lleva sangre oxigenada.
+vein, carries deoxygenated blood.|vena, lleva sangre desoxigenada.
+special case: pulmonary artery and vein, and the umbilical vessels. Their oxygen content is the reverse of the usual rule.|caso especial: arteria y vena pulmonares y vasos umbilicales. Su contenido de oxígeno es el contrario de la regla habitual.
+toward a centre, such as sensory nerves to the CNS.|hacia un centro, como los nervios sensitivos hacia el SNC.
+away from it, such as motor nerves.|lejos de él, como los nervios motores.
+splits top from bottom|separa la parte superior de la inferior
+splits front from back|separa la parte anterior de la posterior
+splits right from left|separa la derecha de la izquierda
 `;
   const map = new Map();
   TEXT.split('\n').forEach(l => { const i = l.indexOf('|'); if (i > 0) map.set(l.slice(0, i).trim(), l.slice(i + 1).trim()); });
