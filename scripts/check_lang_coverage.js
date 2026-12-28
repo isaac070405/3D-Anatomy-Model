@@ -10,7 +10,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 
 const SITE = path.join(__dirname, '..', 'Anatomical 3D Model');
-const UI_REQUIRED = ['zh-Hant', 'zh-Hans'];
+const UI_REQUIRED = ['zh-Hant', 'zh-Hans', 'es'];
 const BASELINE = path.join(__dirname, 'lang_coverage_baseline.json');
 // strings that stay as they are in every language (codes, colour values, units, key names)
 const SAME = [/^#[0-9A-F]{6}$/i, /^[\W\d_]*$/, /^(C|T|L|S|CN)?\s?[IVX\d\/–-]+$/, /^(mm|cm|m|Esc|Enter|Tab|Ctrl|Shift)$/i];
