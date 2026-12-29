@@ -877,7 +877,7 @@ window.__brain = { cortexMats, classify, lobeCol, C0, B, CL };
     mus('Lateral pterygoid', [[0.035, 1.602, 0.026], [0.05, 1.608, 0.012], [0.066, 1.614, -0.002]], 0.004, { mt: DP });
     mus('Medial pterygoid', [[0.034, 1.598, 0.024], [0.048, 1.585, 0.012], [0.062, 1.567, 0.0]], 0.004, { w: 1.4, mt: DP });
     mus('Digastric, anterior belly', [[0.007, 1.534, 0.062], [0.015, 1.531, 0.038], [0.021, 1.531, 0.014]], 0.0025, { mt: mm.mid });
-    tube(MS, n('digastric_tendon'), [[0.021, 1.531, 0.014], [0.024, 1.531, 0.008], [0.027, 1.533, 0.003]].map(P), 0.0009, mm.ten, { label: lb('Digastric, intermediate tendon') });
+    tube(MS, n('digastric_tendon'), [[0.021, 1.531, 0.014], [0.024, 1.531, 0.008], [0.027, 1.533, 0.003]].map(P), 0.0018, mm.ten, { label: lb('Digastric, intermediate tendon') });
     mus('Digastric, posterior belly', [[0.027, 1.533, 0.003], [0.04, 1.55, -0.01], [0.055, 1.578, -0.026]], 0.003, { mt: mm.mid });
     seg(SK, n('styloid_process'), P([0.052, 1.606, -0.02]), P([0.044, 1.58, -0.01]), 0.0012, 0.0004, mat.bone, { label: lb('Styloid process') });
     mus('Stylohyoid', [[0.05, 1.598, -0.018], [0.04, 1.565, -0.006], [0.028, 1.535, 0.0]], 0.0014, { mt: mm.mid });

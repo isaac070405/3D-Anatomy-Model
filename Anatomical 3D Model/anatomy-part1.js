@@ -1,4 +1,5 @@
 import { RESCALE } from './anatomy-rescale.js';
+import { TENDONS, PEC, tendonGeo, sheetGeo } from './anatomy-tendons.js';
 
 const stage = document.querySelector('three-d-stage');
 window.__load && window.__load.set(3, 'Loading 3D engine');
@@ -21,8 +22,8 @@ const SYS = [
     blurb: 'Skeletal muscle produces movement and holds posture, attaching to bone through tendons (white) and aponeuroses. Superficial muscles are the lighter red, deeper layers darker. The arm, forearm, hand, hip, thigh and leg follow anatomical atlas plates.',
     parts: ['#Head and face', 'Orbicularis oculi', 'Orbicularis oris', 'Zygomaticus major', 'Depressor anguli oris', 'Buccinator', 'Procerus', 'Masseter', 'Temporalis', 'Lateral pterygoid', 'Medial pterygoid', 'Superior rectus', 'Inferior rectus', 'Medial rectus', 'Lateral rectus', 'Superior oblique', 'Inferior oblique', 'Levator palpebrae superioris', '#Floor of mouth, tongue and pharynx', 'Digastric', 'Stylohyoid', 'Mylohyoid', 'Geniohyoid', 'Genioglossus', 'Hyoglossus', 'Styloglossus', 'Levator veli palatini', 'Tensor veli palatini', 'Palatoglossus', 'Palatopharyngeus', 'Salpingopharyngeus', 'Musculus uvulae', 'Pterygomandibular raphe', 'Superior longitudinal muscle of the tongue', 'Transverse muscle of the tongue', 'Vertical muscle of the tongue', 'Inferior longitudinal muscle of the tongue', 'Superior pharyngeal constrictor', 'Middle pharyngeal constrictor', 'Inferior pharyngeal constrictor', '#Larynx', 'Cricothyroid', 'Posterior cricoarytenoid', 'Lateral cricoarytenoid', 'Thyroarytenoid', 'Vocalis', 'Transverse arytenoid', 'Oblique arytenoid', '#Neck, trunk and shoulder', 'Platysma', 'Thyrohyoid', 'Sternothyroid', 'Splenius capitis', 'Splenius cervicis', 'Nuchal ligament', 'Semispinalis capitis', 'Rectus capitis posterior major', 'Obliquus capitis inferior', 'Rectus capitis anterior', 'Rectus capitis lateralis', 'Longus capitis', 'Longus colli', 'Scalenus anterior', 'Scalenus medius', 'Scalenus posterior', 'Sternocleidomastoid', 'Sternohyoid', 'Omohyoid', 'Levator scapulae', 'Trapezius', 'Rhomboid minor', 'Rhomboid major', 'Pectoralis major', 'Pectoralis minor', 'Subclavius', 'Serratus anterior', 'External intercostal', 'Internal intercostal', 'Latissimus dorsi', 'Teres major', 'Teres minor', 'Supraspinatus', 'Infraspinatus', 'Subscapularis', 'Erector spinae', 'Rectus abdominis', 'External oblique', 'External oblique, aponeurosis', 'Internal oblique', 'Transversus abdominis', 'Inguinal ligament', 'Thoracolumbar fascia',
       '#Arm', 'Deltoid', 'Coracobrachialis', 'Biceps brachii', 'Biceps brachii, tendon', 'Bicipital aponeurosis', 'Brachialis', 'Triceps brachii', 'Triceps brachii, tendon',
-      '#Forearm and hand', 'Brachioradialis', 'Pronator teres', 'Flexor carpi radialis', 'Palmaris longus', 'Flexor carpi ulnaris', 'Flexor digitorum superficialis', 'Flexor digitorum profundus', 'Flexor pollicis longus', 'Abductor pollicis longus', 'Extensor carpi radialis longus', 'Extensor carpi radialis brevis', 'Extensor digitorum (forearm)', 'Flexor retinaculum', 'Extensor retinaculum', 'Palmar aponeurosis', 'Thenar muscles', 'Supinator', 'Pronator quadratus',
-      '#Hip and thigh', 'Gluteus maximus', 'Gluteus medius', 'Gluteus minimus', 'Piriformis', 'Obturator internus', 'Gemellus superior', 'Gemellus inferior', 'Quadratus femoris', 'Tensor fasciae latae', 'Iliotibial tract', 'Rectus femoris', 'Vastus lateralis', 'Vastus medialis', 'Vastus intermedius', 'Quadriceps tendon', 'Patellar ligament', 'Sartorius', 'Gracilis', 'Pectineus', 'Adductor longus', 'Adductor brevis', 'Adductor magnus', 'Biceps femoris, long head', 'Biceps femoris, short head', 'Semitendinosus', 'Semimembranosus', 'Pes anserinus',
+      '#Forearm and hand', 'Brachioradialis', 'Pronator teres', 'Flexor carpi radialis', 'Palmaris longus', 'Flexor carpi ulnaris', 'Flexor digitorum superficialis', 'Flexor digitorum profundus', 'Flexor pollicis longus', 'Abductor pollicis longus', 'Extensor carpi radialis longus', 'Extensor carpi radialis brevis', 'Extensor digitorum (forearm)', 'Extensor carpi ulnaris', 'Extensor digiti minimi', 'Extensor indicis', 'Extensor pollicis longus', 'Extensor pollicis brevis', 'Flexor retinaculum', 'Extensor retinaculum', 'Palmar aponeurosis', 'Thenar muscles', 'Supinator', 'Pronator quadratus',
+      '#Hip and thigh', 'Iliopsoas, tendon', 'Gluteus maximus', 'Gluteus medius', 'Gluteus minimus', 'Piriformis', 'Obturator internus', 'Gemellus superior', 'Gemellus inferior', 'Quadratus femoris', 'Tensor fasciae latae', 'Iliotibial tract', 'Rectus femoris', 'Vastus lateralis', 'Vastus medialis', 'Vastus intermedius', 'Quadriceps tendon', 'Patellar ligament', 'Sartorius', 'Gracilis', 'Pectineus', 'Adductor longus', 'Adductor brevis', 'Adductor magnus', 'Biceps femoris, long head', 'Biceps femoris, short head', 'Semitendinosus', 'Semimembranosus', 'Pes anserinus',
       '#Leg and foot', 'Gastrocnemius', 'Soleus', 'Plantaris', 'Calcaneal (Achilles) tendon', 'Tibialis anterior', 'Extensor digitorum longus', 'Extensor hallucis longus', 'Fibularis longus', 'Fibularis brevis', 'Fibularis tertius', 'Extensor digitorum brevis', 'Popliteus', 'Tibialis posterior', 'Flexor digitorum longus', 'Flexor hallucis longus'] },
   { k: 'circulatory', name: 'Circulatory', color: '#b3322b', on: true,
     blurb: 'The heart pumps blood through a closed circuit. Deoxygenated blood (blue) returns through the venae cavae to the right heart and goes to the lungs through the pulmonary trunk (purple). Oxygenated blood (red) returns through the pulmonary veins to the left heart and leaves through the aorta. Use Heart cutaway to open the four chambers and see the valves, chordae and papillary muscles.',
@@ -485,9 +486,9 @@ const SU = mm.sup, DP = mm.deep, F = { w: 2, d: 0.4 };
 const BL = [ // [label, pts, rmax, opts]  right-side coordinates, x mirrored for the left
   ['Sternocleidomastoid', [[0.018, 1.4, 0.085], [0.03, 1.46, 0.05], [0.055, 1.53, 0.0], [0.075, 1.575, -0.03]], 0.008, { mt: SU }],
   ['Teres major', [[0.09, 1.255, -0.118], [0.15, 1.29, -0.09], [0.19, 1.33, -0.03], [0.2, 1.34, 0.012]], 0.011, { peak: 0.4, mt: mm.mid }],
-  ['Infraspinatus', [[0.07, 1.3, -0.122], [0.13, 1.34, -0.104], [0.19, 1.37, -0.04]], 0.013, { w: 1.6, d: 0.4, mt: mm.mid }],
-  ['Supraspinatus', [[0.08, 1.37, -0.112], [0.14, 1.395, -0.075], [0.19, 1.4, -0.01]], 0.01, { mt: DP }],
-  ['Subscapularis', [[0.08, 1.31, -0.095], [0.14, 1.34, -0.052], [0.19, 1.36, 0.01]], 0.012, { w: 1.8, d: 0.4, mt: DP }],
+  ['Infraspinatus', [[0.07, 1.3, -0.122], [0.13, 1.34, -0.104], [0.1714, 1.3825, -0.0539]], 0.013, { w: 1.6, d: 0.4, mt: mm.mid }],
+  ['Supraspinatus', [[0.08, 1.37, -0.112], [0.14, 1.395, -0.075], [0.1645, 1.415, -0.0222]], 0.01, { mt: DP }],
+  ['Subscapularis', [[0.08, 1.31, -0.095], [0.14, 1.34, -0.052], [0.162, 1.362, 0.01]], 0.012, { w: 1.8, d: 0.4, mt: DP }],
   ['Deltoid, clavicular part', [[0.1, 1.4, 0.05], [0.19, 1.39, 0.035], [0.226, 1.3, 0.02], [0.224, 1.272, 0.008]], 0.02, { w: 1.2, d: 0.6, mt: SU }],
   ['Deltoid, acromial part', [[0.176, 1.418, 0.0], [0.222, 1.375, 0.0], [0.23, 1.31, 0.0], [0.226, 1.272, 0.004]], 0.026, { w: 1, d: 0.7, mt: SU }],
   ['Deltoid, spinal part', [[0.12, 1.37, -0.095], [0.19, 1.39, -0.04], [0.226, 1.32, -0.02], [0.224, 1.272, -0.002]], 0.02, { w: 1.2, d: 0.6, mt: SU }],
@@ -495,9 +496,9 @@ const BL = [ // [label, pts, rmax, opts]  right-side coordinates, x mirrored for
   ['Biceps brachii, long head', [[0.2, 1.37, 0.026], [0.218, 1.28, 0.03], [0.225, 1.18, 0.028], [0.242, 1.12, 0.018]], 0.014, { peak: 0.5, mt: SU }],
   ['Biceps brachii, short head', [[0.162, 1.388, 0.022], [0.19, 1.33, 0.034], [0.215, 1.25, 0.038], [0.226, 1.17, 0.03], [0.242, 1.12, 0.018]], 0.0135, { peak: 0.55, mt: SU }],
   ['Brachialis', [[0.215, 1.22, 0.012], [0.226, 1.15, 0.02], [0.232, 1.1, 0.02], [0.238, 1.08, 0.02]], 0.013, { w: 1.4, d: 0.7, mt: DP }],
-  ['Triceps brachii, long head', [[0.172, 1.36, -0.03], [0.205, 1.3, -0.032], [0.225, 1.2, -0.03], [0.232, 1.12, -0.02]], 0.016, { peak: 0.5, mt: SU, up: [0, 0, -1] }],
-  ['Triceps brachii, lateral head', [[0.208, 1.35, -0.012], [0.228, 1.25, -0.03], [0.236, 1.15, -0.028], [0.234, 1.11, -0.02]], 0.013, { peak: 0.5, mt: SU, up: [0, 0, -1] }],
-  ['Triceps brachii, medial head', [[0.215, 1.26, -0.01], [0.226, 1.18, -0.016], [0.232, 1.12, -0.012]], 0.011, { mt: DP, up: [0, 0, -1] }],
+  ['Triceps brachii, long head', [[0.172, 1.36, -0.03], [0.205, 1.3, -0.032], [0.225, 1.2, -0.03], [0.231, 1.14, -0.028]], 0.016, { peak: 0.5, mt: SU, up: [0, 0, -1] }],
+  ['Triceps brachii, lateral head', [[0.208, 1.35, -0.012], [0.228, 1.25, -0.03], [0.236, 1.15, -0.028], [0.231, 1.14, -0.028]], 0.013, { peak: 0.5, mt: SU, up: [0, 0, -1] }],
+  ['Triceps brachii, medial head', [[0.215, 1.26, -0.01], [0.226, 1.18, -0.016], [0.231, 1.14, -0.026]], 0.011, { mt: DP, up: [0, 0, -1] }],
   ['Brachioradialis', [[0.246, 1.14, 0.012], [0.254, 1.07, 0.026], [0.262, 1.0, 0.026], [0.268, 0.93, 0.024]], 0.013, { peak: 0.25, mt: SU }],
   ['Pronator teres', [[0.214, 1.08, 0.006], [0.232, 1.05, 0.022], [0.25, 1.0, 0.022], [0.258, 0.97, 0.016]], 0.011, { mt: mm.mid }],
   ['Flexor carpi radialis', [[0.214, 1.078, 0.008], [0.236, 1.03, 0.024], [0.252, 0.96, 0.025], [0.262, 0.9, 0.025]], 0.009, { peak: 0.3, mt: SU }],
@@ -510,10 +511,15 @@ const BL = [ // [label, pts, rmax, opts]  right-side coordinates, x mirrored for
   ['Extensor carpi radialis longus', [[0.25, 1.12, 0.0], [0.26, 1.05, 0.0], [0.268, 0.95, 0.004], [0.272, 0.88, 0.01]], 0.009, { peak: 0.3, mt: SU }],
   ['Extensor carpi radialis brevis', [[0.25, 1.08, -0.004], [0.26, 1.0, -0.006], [0.268, 0.92, 0.0]], 0.008, { peak: 0.3, mt: mm.mid }],
   ['Extensor digitorum (forearm)', [[0.248, 1.06, -0.018], [0.256, 0.98, -0.02], [0.262, 0.9, -0.018]], 0.01, { peak: 0.35, mt: mm.mid, up: [0, 0, -1] }],
+  ['Extensor carpi ulnaris', [[0.248, 1.065, -0.016], [0.25, 1.0, -0.024], [0.252, 0.93, -0.0225]], 0.008, { peak: 0.35, mt: SU, up: [0, 0, -1] }],
+  ['Extensor digiti minimi', [[0.248, 1.062, -0.018], [0.254, 0.98, -0.024], [0.257, 0.905, -0.0205]], 0.0048, { peak: 0.4, mt: mm.mid, up: [0, 0, -1] }],
+  ['Extensor indicis', [[0.252, 0.96, -0.012], [0.263, 0.885, -0.01]], 0.005, { mt: DP, up: [0, 0, -1] }],
+  ['Extensor pollicis longus', [[0.25, 0.99, -0.008], [0.262, 0.91, -0.008]], 0.0058, { mt: DP, up: [0, 0, -1] }],
+  ['Extensor pollicis brevis', [[0.258, 0.96, -0.002], [0.272, 0.9, 0.008]], 0.005, { mt: DP }],
   ['Thenar muscles', [[0.272, 0.838, 0.036], [0.284, 0.808, 0.04], [0.296, 0.776, 0.042]], 0.012, { peak: 0.5, mt: mm.mid }],
   ['Gluteus maximus', [[0.03, 0.96, -0.07], [0.07, 0.9, -0.092], [0.1, 0.84, -0.074], [0.112, 0.78, -0.044]], 0.04, { w: 1.4, d: 0.5, k: 0.4, peak: 0.45, mt: SU, up: [0, 0, -1] }],
-  ['Gluteus medius', [[0.13, 1.0, -0.025], [0.145, 0.93, -0.034], [0.128, 0.85, -0.02]], 0.024, { w: 1.6, d: 0.5, k: 0.4, mt: mm.mid }],
-  ['Gluteus minimus', [[0.12, 0.97, -0.012], [0.132, 0.9, -0.016], [0.122, 0.84, -0.008]], 0.018, { w: 1.5, d: 0.5, k: 0.4, mt: DP }],
+  ['Gluteus medius', [[0.13, 1.0, -0.025], [0.145, 0.93, -0.034], [0.14, 0.885, -0.022]], 0.024, { w: 1.6, d: 0.5, k: 0.4, mt: mm.mid }],
+  ['Gluteus minimus', [[0.12, 0.97, -0.012], [0.132, 0.9, -0.016], [0.127, 0.875, -0.003]], 0.018, { w: 1.5, d: 0.5, k: 0.4, mt: DP }],
   ['Piriformis', [[0.03, 0.93, -0.058], [0.07, 0.88, -0.052], [0.115, 0.83, -0.016]], 0.008, { mt: DP }],
   ['Obturator internus', [[0.075, 0.82, -0.02], [0.1, 0.815, -0.018], [0.114, 0.822, -0.012]], 0.006, { mt: DP }],
   ['Gemellus superior', [[0.095, 0.84, -0.03], [0.114, 0.826, -0.016]], 0.004, { mt: DP }],
@@ -525,15 +531,15 @@ const BL = [ // [label, pts, rmax, opts]  right-side coordinates, x mirrored for
   ['Vastus medialis', [[0.095, 0.77, 0.022], [0.082, 0.65, 0.038], [0.075, 0.55, 0.038], [0.083, 0.49, 0.036]], 0.019, { peak: 0.65, mt: SU }],
   ['Vastus intermedius', [[0.104, 0.78, 0.022], [0.1, 0.65, 0.032], [0.099, 0.52, 0.038]], 0.013, { mt: DP }],
   ['Sartorius', [[0.128, 0.985, 0.056], [0.115, 0.85, 0.062], [0.095, 0.7, 0.058], [0.082, 0.55, 0.036], [0.08, 0.46, 0.02]], 0.008, { w: 1.1, d: 0.6, k: 0.3, peak: 0.5, mt: SU }],
-  ['Gracilis', [[0.035, 0.835, 0.06], [0.065, 0.72, 0.038], [0.07, 0.6, 0.014], [0.078, 0.47, 0.002]], 0.008, { w: 1.4, d: 0.4, k: 0.3, mt: mm.mid }],
+  ['Gracilis', [[0.035, 0.835, 0.06], [0.065, 0.72, 0.038], [0.07, 0.6, 0.014], [0.0727, 0.5001, -0.0221]], 0.008, { w: 1.4, d: 0.4, k: 0.3, mt: mm.mid }],
   ['Pectineus', [[0.05, 0.85, 0.056], [0.09, 0.8, 0.028]], 0.007, { w: 1.5, mt: DP }],
   ['Adductor longus', [[0.04, 0.832, 0.066], [0.07, 0.76, 0.036], [0.09, 0.66, 0.014]], 0.013, { w: 1.2, d: 0.6, mt: mm.mid }],
   ['Adductor brevis', [[0.05, 0.836, 0.05], [0.08, 0.78, 0.022], [0.1, 0.72, 0.01]], 0.011, { mt: DP }],
-  ['Adductor magnus', [[0.06, 0.8, -0.01], [0.08, 0.7, -0.012], [0.088, 0.58, -0.016], [0.088, 0.48, -0.01]], 0.02, { w: 1.5, d: 0.5, mt: mm.mid }],
-  ['Biceps femoris, long head', [[0.09, 0.79, -0.034], [0.108, 0.7, -0.036], [0.115, 0.58, -0.036], [0.12, 0.5, -0.024], [0.123, 0.456, -0.012]], 0.016, { peak: 0.4, mt: SU, up: [0, 0, -1] }],
-  ['Biceps femoris, short head', [[0.108, 0.62, -0.014], [0.116, 0.54, -0.022], [0.121, 0.47, -0.014]], 0.008, { mt: DP, up: [0, 0, -1] }],
-  ['Semitendinosus', [[0.088, 0.79, -0.036], [0.088, 0.7, -0.034], [0.09, 0.56, -0.03], [0.088, 0.47, -0.02], [0.082, 0.43, 0.01]], 0.011, { peak: 0.3, mt: SU, up: [0, 0, -1] }],
-  ['Semimembranosus', [[0.088, 0.79, -0.026], [0.086, 0.7, -0.03], [0.088, 0.56, -0.026], [0.09, 0.47, -0.016], [0.088, 0.44, -0.006]], 0.015, { peak: 0.3, mt: DP, up: [0, 0, -1] }],
+  ['Adductor magnus', [[0.06, 0.8, -0.01], [0.08, 0.7, -0.012], [0.086, 0.56, -0.019]], 0.02, { w: 1.5, d: 0.5, mt: mm.mid }],
+  ['Biceps femoris, long head', [[0.09, 0.79, -0.034], [0.108, 0.7, -0.036], [0.115, 0.58, -0.036], [0.121, 0.52, -0.034]], 0.016, { peak: 0.4, mt: SU, up: [0, 0, -1] }],
+  ['Biceps femoris, short head', [[0.108, 0.62, -0.014], [0.117, 0.565, -0.026], [0.121, 0.52, -0.033]], 0.008, { mt: DP, up: [0, 0, -1] }],
+  ['Semitendinosus', [[0.088, 0.79, -0.036], [0.088, 0.7, -0.034], [0.089, 0.58, -0.034], [0.083, 0.5, -0.037]], 0.011, { peak: 0.3, mt: SU, up: [0, 0, -1] }],
+  ['Semimembranosus', [[0.088, 0.79, -0.026], [0.086, 0.7, -0.03], [0.088, 0.56, -0.026], [0.0865, 0.51, -0.038]], 0.015, { peak: 0.3, mt: DP, up: [0, 0, -1] }],
   ['Gastrocnemius, medial head', [[0.088, 0.47, -0.026], [0.085, 0.4, -0.04], [0.09, 0.3, -0.034], [0.098, 0.22, -0.022]], 0.02, { peak: 0.3, mt: SU, up: [0, 0, -1] }],
   ['Gastrocnemius, lateral head', [[0.116, 0.47, -0.026], [0.118, 0.4, -0.04], [0.114, 0.3, -0.034], [0.106, 0.22, -0.022]], 0.018, { peak: 0.3, mt: SU, up: [0, 0, -1] }],
   ['Soleus', [[0.116, 0.44, -0.012], [0.108, 0.36, -0.026], [0.104, 0.26, -0.026], [0.103, 0.18, -0.024]], 0.018, { w: 1.2, peak: 0.35, mt: DP, up: [0, 0, -1] }],
@@ -545,61 +551,13 @@ const BL = [ // [label, pts, rmax, opts]  right-side coordinates, x mirrored for
   ['Fibularis brevis', [[0.121, 0.32, -0.008], [0.119, 0.22, -0.01], [0.118, 0.14, -0.014]], 0.008, { mt: DP }],
   ['Extensor digitorum brevis', [[0.112, 0.03, 0.022], [0.108, 0.026, 0.05]], 0.007, { mt: mm.mid }],
   ['Fibularis tertius', [[0.118, 0.22, 0.018], [0.116, 0.16, 0.022], [0.114, 0.12, 0.022]], 0.0055, { mt: mm.mid }],
-  ['Popliteus', [[0.121, 0.462, -0.018], [0.108, 0.445, -0.024], [0.088, 0.418, -0.02]], 0.008, { w: 1.6, d: 0.4, mt: DP, up: [0, 0, -1] }],
+  ['Popliteus', [[0.112, 0.447, -0.0305], [0.108, 0.445, -0.024], [0.088, 0.418, -0.02]], 0.008, { w: 1.6, d: 0.4, mt: DP, up: [0, 0, -1] }],
   ['Tibialis posterior', [[0.108, 0.42, -0.014], [0.106, 0.32, -0.018], [0.102, 0.2, -0.017], [0.098, 0.13, -0.016]], 0.0095, { peak: 0.4, mt: DP, up: [0, 0, -1] }],
   ['Flexor digitorum longus', [[0.093, 0.38, -0.014], [0.091, 0.28, -0.019], [0.092, 0.16, -0.018]], 0.0075, { peak: 0.45, mt: DP, up: [0, 0, -1] }],
   ['Flexor hallucis longus', [[0.119, 0.33, -0.019], [0.114, 0.24, -0.024], [0.106, 0.14, -0.024]], 0.0085, { peak: 0.5, mt: DP, up: [0, 0, -1] }],
   ['Supinator', [[0.253, 1.082, -0.004], [0.253, 1.06, 0.01], [0.249, 1.03, 0.013]], 0.0068, { w: 1.4, d: 0.5, mt: DP }],
   ['Pronator quadratus', [[0.255, 0.876, 0.011], [0.262, 0.873, 0.016], [0.27, 0.876, 0.019]], 0.0048, { w: 1.6, d: 0.4, mt: DP }],
 ];
-const TD = [ // tendons and ligaments [label, pts, radius]
-  ['Biceps brachii, tendon of long head', [[0.171, 1.395, -0.012], [0.184, 1.413, 0.004], [0.198, 1.398, 0.02], [0.2, 1.37, 0.026]], 0.0032],
-  ['Biceps brachii, tendon of insertion', [[0.242, 1.12, 0.018], [0.248, 1.085, 0.02], [0.2495, 1.06, 0.016], [0.249, 1.04, 0.0135]], 0.0045],
-  ['Triceps brachii, tendon', [[0.232, 1.12, -0.022], [0.2325, 1.103, -0.025], [0.232, 1.09, -0.023]], 0.0045],
-  ['Brachioradialis, tendon', [[0.268, 0.93, 0.024], [0.283, 0.89, 0.022], [0.288, 0.856, 0.018]], 0.0035],
-  ['Flexor carpi radialis, tendon', [[0.262, 0.9, 0.025], [0.268, 0.862, 0.034], [0.275, 0.82, 0.034]], 0.0035],
-  ['Palmaris longus, tendon', [[0.256, 0.92, 0.03], [0.25, 0.87, 0.042], [0.258, 0.838, 0.04]], 0.0032],
-  ['Flexor carpi ulnaris, tendon', [[0.246, 0.89, 0.004], [0.248, 0.86, 0.014], [0.256, 0.836, 0.022]], 0.0035],
-  ['Flexor pollicis longus, tendon', [[0.268, 0.88, 0.03], [0.28, 0.83, 0.04], [0.304, 0.78, 0.048], [0.33, 0.745, 0.044]], 0.0028],
-  ['Abductor pollicis longus, tendon', [[0.274, 0.88, 0.016], [0.284, 0.858, 0.02], [0.292, 0.83, 0.024]], 0.0028],
-  ['Quadriceps tendon', [[0.098, 0.55, 0.044], [0.098, 0.5, 0.044], [0.098, 0.485, 0.042]], 0.011],
-  ['Patellar ligament', [[0.098, 0.447, 0.044], [0.098, 0.436, 0.038], [0.098, 0.425, 0.028]], 0.0075],
-  ['Calcaneal (Achilles) tendon', [[0.102, 0.22, -0.022], [0.103, 0.14, -0.026], [0.104, 0.07, -0.034], [0.104, 0.04, -0.04]], 0.0075],
-  ['Plantaris, tendon', [[0.11, 0.4, -0.026], [0.104, 0.25, -0.026], [0.103, 0.15, -0.028]], 0.0022],
-  ['Tibialis anterior, tendon', [[0.097, 0.16, 0.026], [0.093, 0.1, 0.02], [0.092, 0.05, 0.04], [0.094, 0.03, 0.058]], 0.0045],
-  ['Extensor hallucis longus, tendon', [[0.1, 0.18, 0.02], [0.098, 0.09, 0.03], [0.094, 0.04, 0.07], [0.092, 0.03, 0.115]], 0.0032],
-  ['Fibularis longus, tendon', [[0.118, 0.15, -0.012], [0.12, 0.08, -0.02], [0.122, 0.04, -0.01], [0.112, 0.026, 0.03]], 0.0035],
-  ['Fibularis brevis, tendon', [[0.118, 0.14, -0.014], [0.12, 0.075, -0.018], [0.126, 0.03, 0.0], [0.128, 0.026, 0.06]], 0.003],
-  ['Sartorius, gracilis and semitendinosus (pes anserinus)', [[0.08, 0.46, 0.02], [0.082, 0.435, 0.02], [0.083, 0.418, 0.02]], 0.004],
-  ['Tibialis posterior, tendon (behind medial malleolus to navicular tuberosity)', [[0.098, 0.13, -0.016], [0.093, 0.09, -0.017], [0.086, 0.066, -0.014], [0.082, 0.046, 0.012], [0.083, 0.034, 0.03]], 0.0034],
-  ['Flexor digitorum longus, tendon', [[0.092, 0.16, -0.018], [0.089, 0.09, -0.02], [0.083, 0.06, -0.017], [0.086, 0.024, 0.0], [0.098, 0.008, 0.04]], 0.003],
-  ['Flexor hallucis longus, tendon (groove on talus, under sustentaculum tali)', [[0.106, 0.14, -0.024], [0.102, 0.08, -0.03], [0.098, 0.05, -0.033], [0.09, 0.028, -0.012], [0.089, 0.01, 0.04], [0.091, 0.004, 0.1], [0.089, 0.006, 0.158]], 0.003],
-  ['Fibularis tertius, tendon', [[0.114, 0.12, 0.022], [0.118, 0.06, 0.03], [0.124, 0.032, 0.05], [0.128, 0.025, 0.08]], 0.0024],
-];
-[[0.1015, 0.16], [0.112, 0.154], [0.122, 0.144], [0.133, 0.137]].forEach(([x, z]) => TD.push(['Flexor digitorum longus, tendon', [[0.098, 0.008, 0.04], [x - 0.004, 0.004, 0.09], [x, 0.004, z]], 0.0017]));
-// finger tendons [x, tip y]
-[[0.282, 0.74, 0.69], [0.272, 0.735, 0.685], [0.262, 0.74, 0.695], [0.252, 0.75, 0.715]].forEach(([x, ys, yd], i) => {
-  TD.push(['Flexor digitorum superficialis, tendon', [[0.262, 0.89, 0.032], [0.266, 0.85, 0.035], [x - 0.004 + (i - 1.5) * -0.002, 0.8, 0.034], [x, ys, 0.032]], 0.0024]);
-  TD.push(['Flexor digitorum profundus, tendon', [[0.258, 0.9, 0.027], [0.264, 0.85, 0.032], [x - 0.003, 0.78, 0.028], [x, yd, 0.026]], 0.0021]);
-});
-// rotator cuff tendons: arcs on a shell round the humeral head, from the scapular side up to the edge of the tubercle they insert on
-{ const C = V(0.188, 1.388, 0), R = 0.0235;
-  const arc = (a, b, tub, rt) => { const pts = []; for (let i = 0; i <= 14; i++) { const p = C.clone().addScaledVector(V(...a).normalize().lerp(V(...b).normalize(), i / 14).normalize(), R); if (pts.length >= 3 && p.distanceTo(V(...tub)) < rt + 0.0012) break; pts.push(p.toArray()); } return pts; };
-  const GT = [0.205, 1.377, 0.004], LT = [0.196, 1.372, 0.017];
-  [['Supraspinatus, tendon', [-0.1, 0.9, -0.4], [0.89, -0.58, 0.21], GT, 0.011, 0.0028], ['Infraspinatus, tendon', [-0.35, 0.2, -0.9], [0.8, -0.35, -0.45], GT, 0.011, 0.0028],
-   ['Teres minor, tendon', [-0.25, -0.4, -0.85], [0.75, -0.5, -0.4], GT, 0.011, 0.0024], ['Subscapularis, tendon', [-0.6, -0.1, 0.8], [0.3, -0.6, 0.65], LT, 0.007, 0.003]].forEach(([l, a, b, t, rt, r]) => TD.push([l, arc(a, b, t, rt), r]));
-}
-TD.push(['Pectoralis major, tendon', [[0.205, 1.35, 0.031], [0.207, 1.335, 0.03], [0.2085, 1.32, 0.027]], 0.004]);
-TD.push(['Brachialis, tendon', [[0.238, 1.08, 0.021], [0.2385, 1.065, 0.0185], [0.2385, 1.052, 0.0105]], 0.004]);
-TD.push(['Pronator teres, tendon', [[0.258, 0.97, 0.016], [0.266, 0.955, 0.014], [0.268, 0.94, 0.011]], 0.003]);
-// back of the wrist and hand: the extensor tendons run under the extensor retinaculum and along the dorsum of the fingers to the distal phalanges
-{ const DG4 = [[0.282, 0.07, [0.062, 0.032, 0.019, 0.016]], [0.272, 0, [0.06, 0.036, 0.022, 0.017]], [0.262, -0.06, [0.054, 0.033, 0.021, 0.016]], [0.252, -0.14, [0.048, 0.025, 0.014, 0.014]]];
-  const onDigit = (k, a) => { const [x0, dx] = DG4[k], n = Math.hypot(dx, 1); return [x0 + dx / n * a, 0.812 - a / n]; };
-  DG4.forEach(([x0, dx, ls], k) => { const xw = [0.2735, 0.2655, 0.2575, 0.249][k], zw = [-0.003, -0.006, -0.016, -0.018][k], m = onDigit(k, ls[0] * 0.15), p1 = onDigit(k, ls[0] + 0.012), p2 = onDigit(k, ls[0] + ls[1] + 0.004), p3 = onDigit(k, ls[0] + ls[1] + ls[2] + 0.0045);
-    TD.push(['Extensor digitorum (forearm), tendon', [[0.262, 0.905, -0.016], [(0.262 + xw) / 2, 0.88, (-0.016 + zw) / 2], [xw, 0.858, zw], [xw, 0.84, zw * 0.8], [m[0], m[1], 0.003], [p1[0], p1[1], 0.0105], [p2[0], p2[1], 0.0115], [p3[0], p3[1], 0.0125]], 0.0016]); }); }
-TD.push(['Extensor carpi radialis longus, tendon', [[0.272, 0.88, 0.01], [0.281, 0.85, 0.002], [0.2815, 0.83, 0.002], [0.2825, 0.807, 0.0105]], 0.0022]);
-TD.push(['Extensor carpi radialis brevis, tendon', [[0.268, 0.92, 0.0], [0.27, 0.87, -0.002], [0.272, 0.835, 0.0], [0.272, 0.805, 0.0105]], 0.002]);
-[[0.12, 0.02, 0.108], [0.116, 0.02, 0.1], [0.112, 0.02, 0.092], [0.108, 0.02, 0.084]].forEach(([x0, _, xe], i) => TD.push(['Extensor digitorum longus, tendon', [[0.108, 0.17, 0.026], [0.106, 0.1, 0.034], [0.096 + i * 0.01, 0.045, 0.07], [0.09 + i * 0.012, 0.022, 0.125]], 0.0022]));
 const SH = [ // aponeuroses and retinacula [label, edgeA, edgeB]
   ['Bicipital aponeurosis', [[0.232, 1.105, 0.018], [0.236, 1.08, 0.015], [0.24, 1.055, 0.011]], [[0.222, 1.07, 0.02], [0.222, 1.03, 0.017], [0.23, 1.0, 0.013]]],
   ['Flexor retinaculum (transverse carpal ligament)', [[0.254, 0.858, 0.03], [0.268, 0.86, 0.037], [0.284, 0.858, 0.03]], [[0.254, 0.842, 0.03], [0.268, 0.844, 0.037], [0.284, 0.842, 0.03]]],
@@ -611,7 +569,10 @@ const SH = [ // aponeuroses and retinacula [label, edgeA, edgeB]
 for (const s of [-1, 1]) {
   const sd = s < 0 ? 'right' : 'left', P = p => [s * p[0], p[1], p[2]], lb = t => t + ' (' + sd + ')';
   BL.forEach(([l, pts, r, o]) => belly(lb(l), pts.map(P), r, { ...o, up: o.up && [s * o.up[0], o.up[1], o.up[2]] }));
-  TD.forEach(([l, pts, r]) => tube(MS, 'tendon_' + (++mcount), pts.map(P), r, mm.ten, { label: lb(l) }));
+  // noCover: the tendons are placed against the bones; the skin fit used to tear the finger tendons into sheets
+  const tendon = (l, g) => { reg(MS, 'tendon_' + (++mcount), new THREE.Mesh(g, mm.ten), { label: lb(l) }).userData.noCover = 1; };
+  TENDONS.forEach(([l, pts, o]) => tendon(l, tendonGeo(THREE, pts.map(P), { ...o, c: o.c && P(o.c) })));
+  tendon('Pectoralis major, tendon', sheetGeo(THREE, PEC[0].map(P), PEC[1].map(P), 0.0014));
   SH.forEach(([l, A, B2]) => sheet(lb(l), A.map(P), B2.map(P)));
 }
 { const ar = [[0.03, 1.28, 0.115]]; for (let i = 0; i < 3; i++) box(MS, 'tendinous_intersection_' + i, [0.056, 0.004, 0.006], [0, 0, 0], mm.ten, { label: 'Rectus abdominis, tendinous intersection' }).position.set(0, 0.99 + i * 0.075, 0.098 + i * 0.002); }
@@ -676,7 +637,7 @@ const TB = [ // extra trunk and neck bellies
   ['Erector spinae, iliocostalis', [[0.05, 0.9, -0.07], [0.06, 1.05, -0.08], [0.065, 1.2, -0.09], [0.055, 1.35, -0.085]], 0.011, { w: 1.2, d: 0.6, mt: DP, up: [0, 0, -1] }],
   ['Erector spinae, longissimus', [[0.03, 0.9, -0.075], [0.035, 1.05, -0.085], [0.035, 1.2, -0.09], [0.03, 1.4, -0.075], [0.025, 1.52, -0.05]], 0.011, { w: 1.1, d: 0.6, mt: DP, up: [0, 0, -1] }],
   ['Erector spinae, spinalis', [[0.012, 1.05, -0.085], [0.012, 1.2, -0.095], [0.012, 1.35, -0.09]], 0.006, { mt: DP, up: [0, 0, -1] }],
-  ['Teres minor', [[0.13, 1.31, -0.112], [0.17, 1.335, -0.08], [0.2, 1.355, -0.03]], 0.008, { mt: mm.mid, up: [0, 0, -1] }],
+  ['Teres minor', [[0.13, 1.31, -0.112], [0.17, 1.335, -0.08], [0.175, 1.345, -0.058]], 0.008, { mt: mm.mid, up: [0, 0, -1] }],
   ['Subclavius', [[0.03, 1.372, 0.085], [0.08, 1.383, 0.08], [0.125, 1.395, 0.06]], 0.0045, { mt: DP }],
   ['Sternohyoid', [[0.01, 1.385, 0.075], [0.012, 1.44, 0.06], [0.008, 1.5, 0.05]], 0.004, { mt: mm.mid }],
   ['Omohyoid', [[0.11, 1.405, -0.04], [0.07, 1.43, 0.02], [0.035, 1.45, 0.05], [0.015, 1.5, 0.052]], 0.003, { mt: mm.mid }],

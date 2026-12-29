@@ -300,6 +300,13 @@ Flexor pollicis longus|Flexor largo del pulgar
 Abductor pollicis longus|Abductor largo del pulgar
 Extensor carpi radialis longus|Extensor radial largo del carpo
 Extensor carpi radialis brevis|Extensor radial corto del carpo
+Extensor carpi ulnaris|Extensor cubital del carpo
+Extensor digiti minimi|Extensor del meñique
+Biceps femoris|Bíceps femoral
+Extensor indicis|Extensor del índice
+Extensor pollicis longus|Extensor largo del pulgar
+Extensor pollicis brevis|Extensor corto del pulgar
+Iliopsoas|Iliopsoas
 Extensor digitorum (forearm)|Extensor de los dedos (antebrazo)
 Flexor retinaculum|Retináculo flexor
 Extensor retinaculum|Retináculo extensor

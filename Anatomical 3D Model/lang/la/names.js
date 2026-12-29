@@ -21,6 +21,13 @@ Neck, trunk and shoulder|Collum, truncus et cingulum membri superioris|n
 External oblique, aponeurosis|Musculus obliquus externus abdominis, aponeurosis|m
 Biceps brachii, tendon|Musculus biceps brachii, tendo|m
 Triceps brachii, tendon|Musculus triceps brachii, tendo|m
+Extensor carpi ulnaris|Musculus extensor carpi ulnaris|m
+Extensor digiti minimi|Musculus extensor digiti minimi|m
+Biceps femoris|Musculus biceps femoris|m
+Extensor indicis|Musculus extensor indicis|m
+Extensor pollicis longus|Musculus extensor pollicis longus|m
+Extensor pollicis brevis|Musculus extensor pollicis brevis|m
+Iliopsoas|Musculus iliopsoas|m
 Extensor digitorum (forearm)|Musculus extensor digitorum (antebrachium)|m
 Thenar muscles|Musculi thenaris|x
 Biceps femoris, long head|Musculus biceps femoris, caput longum|m
