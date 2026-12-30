@@ -38,7 +38,7 @@ FIXES = [
     ('海马体', '海马'),
     ('食指', '示指'),  # index finger, anatomical term
     ('无名指', '环指'),  # ring finger, anatomical term
-    ('拇长伸肌', '姆长伸肌'),  # extensor hallucis longus (the pack has no extensor pollicis longus)
+    ('拇长伸肌（足）', '姆长伸肌'),  # extensor hallucis longus
     ('拇长屈肌（足）', '姆长屈肌'),  # flexor hallucis longus
     ('培氏斑', '派尔斑'),  # Peyer's patch
 ]

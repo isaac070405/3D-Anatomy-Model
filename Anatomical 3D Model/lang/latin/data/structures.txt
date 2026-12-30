@@ -278,6 +278,11 @@ Flexor pollicis longus|Musculus flexor pollicis longus|m
 Flexor retinaculum|Retinaculum flexorum|n
 Extensor retinaculum|Retinaculum extensorum|n
 Extensor digitorum (forearm)|Musculus extensor digitorum|m
+Extensor carpi ulnaris|Musculus extensor carpi ulnaris|m
+Extensor digiti minimi|Musculus extensor digiti minimi|m
+Extensor pollicis longus|Musculus extensor pollicis longus|m
+Extensor pollicis brevis|Musculus extensor pollicis brevis|m
+Extensor indicis|Musculus extensor indicis|m
 Floor of the mouth|Pavimentum oris|n
 Fold|Plica|f
 Foramen|Foramen|n
