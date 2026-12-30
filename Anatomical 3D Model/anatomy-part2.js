@@ -8,6 +8,7 @@ import './anatomy-lymph.js';
 import { buildHead } from './anatomy-head.js';
 import { buildOral } from './anatomy-oral.js';
 import { buildNeck } from './anatomy-neck.js';
+import { handPoint } from './anatomy-hand.js';
 
 
 // ───────── URINARY ─────────
@@ -1327,6 +1328,10 @@ let femaleOK = false;
       const ca = (a0 + a1) / 2, cb = (b0 + b1) / 2;
       for (const w of sel) { d.set(PU[w * 3], PU[w * 3 + 1], PU[w * 3 + 2]).sub(H2); const al = d.dot(u) / L2, a = d.dot(e1), b = d.dot(e2), t0 = Math.min(1, al / 0.33), t = t0 * t0 * (3 - 2 * t0);
         d.addScaledVector(e1, (ca + (a - ca) * (1 - (1 - SX) * t)) - a).addScaledVector(e2, (cb + (b - cb) * (1 - (1 - SZ) * t)) - b).add(H2); PU[w * 3] = d.x; PU[w * 3 + 1] = d.y; PU[w * 3 + 2] = d.z; } }
+    // move the skin hands onto the hand skeleton (anatomy-hand.js); the offsets are smoothed over the mesh so that neighbouring points never part
+    { const sex = label.startsWith('female') ? 'female' : 'male', OF = new Float32Array(U * 3), still = new Uint8Array(U).fill(1);
+      for (let w = 0; w < U; w++) { if ((RG[w] !== 2 && RG[w] !== 3) || PU[w * 3 + 1] > 0.93) continue; still[w] = 0; const sg = RG[w] === 2 ? 1 : -1, q = handPoint(sex, sg * PU[w * 3], PU[w * 3 + 1], PU[w * 3 + 2]); OF[w * 3] = sg * q[0] - PU[w * 3]; OF[w * 3 + 1] = q[1] - PU[w * 3 + 1]; OF[w * 3 + 2] = q[2] - PU[w * 3 + 2]; }
+      const S = lap(OF, 1, 0.4, still); for (let j = 0; j < U * 3; j++) PU[j] += S[j]; }
     const g = new THREE.BufferGeometry(), GP = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const w = wid[i]; GP[i * 3] = PU[w * 3]; GP[i * 3 + 1] = PU[w * 3 + 1]; GP[i * 3 + 2] = PU[w * 3 + 2]; }
     g.setAttribute('position', new THREE.BufferAttribute(GP, 3)); g.setIndex(src.index); g.computeVertexNormals();
     const NR = new Float32Array(U * 3), nrm = g.attributes.normal; for (let i = 0; i < N; i++) { const w = wid[i]; NR[w * 3] += nrm.getX(i); NR[w * 3 + 1] += nrm.getY(i); NR[w * 3 + 2] += nrm.getZ(i); }
@@ -1379,7 +1384,7 @@ let femaleOK = false;
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) { const arr = hmap.get(ck(gx + a, gy + b, gz + c)); if (!arr) continue;
           for (const w of arr) { if (!elig(w)) continue; const dx = X[w * 3] - cx, dy = X[w * 3 + 1] - cy, dz = X[w * 3 + 2] - cz, d2 = dx * dx + dy * dy + dz * dz; if (d2 < bd) { bd = d2; bw = w; } } }
         if (bw < 0) continue; const sd = (cx - X[bw * 3]) * NR[bw * 3] + (cy - X[bw * 3 + 1]) * NR[bw * 3 + 1] + (cz - X[bw * 3 + 2]) * NR[bw * 3 + 2];
-        if (sd > -0.004) need[bw] = Math.max(need[bw], Math.min(DB[bw] === 'foot' ? 0.04 : DB[bw] === 'hand' ? 0.016 : 0.03, sd + 0.0045)); }
+        if (sd > -0.004) need[bw] = Math.max(need[bw], Math.min(DB[bw] === 'foot' ? 0.04 : DB[bw] === 'hand' || (DB[bw] === 'forearm' && X[bw * 3 + 1] < 0.85) ? (Math.abs(X[bw * 3]) > 0.295 && X[bw * 3 + 1] > 0.73 ? 0.01 : 0.005) : 0.03, sd + 0.0045)); }
       // spread each requirement over its neighbours with a gentle falloff, then blur, so the skin rises as a smooth swell
       let ND = need; for (let it = 0; it < 6; it++) { const Rn = ND.slice(); for (let w = 0; w < U; w++) { let mx = ND[w]; for (const q of nb[w]) if (elig(q)) mx = Math.max(mx, ND[q] - 0.0015); Rn[w] = mx; } ND = Rn; }
       ND = lap1(ND, 6, 0.5); for (let w = 0; w < U; w++) { const v = Math.max(ND[w], need[w]); if (v > 0 && elig(w)) for (let c = 0; c < 3; c++) X[w * 3 + c] += NR[w * 3 + c] * v; } }
