@@ -301,6 +301,11 @@ Abductor pollicis longus|拇長展肌
 Extensor carpi radialis longus|橈側腕長伸肌
 Extensor carpi radialis brevis|橈側腕短伸肌
 Extensor digitorum (forearm)|指伸肌（前臂）
+Extensor carpi ulnaris|尺側腕伸肌
+Extensor digiti minimi|小指伸肌
+Extensor pollicis longus|拇長伸肌
+Extensor pollicis brevis|拇短伸肌
+Extensor indicis|食指伸肌
 Flexor retinaculum|屈肌支持帶
 Extensor retinaculum|伸肌支持帶
 Palmar aponeurosis|掌腱膜
@@ -342,7 +347,7 @@ Plantaris|蹠肌
 Calcaneal (Achilles) tendon|跟腱（阿基里斯腱）
 Tibialis anterior|脛骨前肌
 Extensor digitorum longus|趾長伸肌
-Extensor hallucis longus|拇長伸肌
+Extensor hallucis longus|拇長伸肌（足）
 Fibularis longus|腓骨長肌
 Fibularis brevis|腓骨短肌
 Fibularis tertius|第三腓骨肌

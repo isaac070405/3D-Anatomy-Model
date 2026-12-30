@@ -6,6 +6,8 @@ Literature research that backs the physiological and size data in the model. Eac
 |---|---|---|
 | 1 | Reference organ size and mass against the model's organs | [part1-organ-size/README.md](part1-organ-size/README.md) |
 | 2 | Adult cardiovascular dimensions for the vessel graph | [part2-cardiovascular-dimensions/README.md](part2-cardiovascular-dimensions/README.md) |
+| 3 | Tendons: audit and literature targets | [part3-tendons/README.md](part3-tendons/README.md) |
+| 4 | Limb muscles: audit and literature targets | [part4-limb-muscles/README.md](part4-limb-muscles/README.md) |
 
 Notes:
 
