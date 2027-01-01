@@ -308,6 +308,11 @@ Extensor pollicis longus|Extensor largo del pulgar
 Extensor pollicis brevis|Extensor corto del pulgar
 Iliopsoas|Iliopsoas
 Extensor digitorum (forearm)|Extensor de los dedos (antebrazo)
+Extensor carpi ulnaris|Extensor cubital del carpo
+Extensor digiti minimi|Extensor del meñique
+Extensor pollicis longus|Extensor largo del pulgar
+Extensor pollicis brevis|Extensor corto del pulgar
+Extensor indicis|Extensor del índice
 Flexor retinaculum|Retináculo flexor
 Extensor retinaculum|Retináculo extensor
 Palmar aponeurosis|Aponeurosis palmar

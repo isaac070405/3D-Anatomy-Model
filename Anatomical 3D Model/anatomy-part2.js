@@ -658,7 +658,7 @@ const PL = [ // [name, label, pts (right side positive x), radius]
   ['ulnar', 'Ulnar nerve', [[0.176, 1.344, 0.014], [0.19, 1.3, 0.016], [0.195, 1.25, 0.012], [0.198, 1.22, 0.006], [0.21, 1.14, -0.01], [0.213, 1.1, -0.022], [0.206, 1.07, -0.028], [0.221, 1.04, -0.002], [0.226, 1.02, 0.012], [0.232, 0.95, 0.012], [0.244, 0.89, 0.014], [0.254, 0.846, 0.026], [0.26, 0.83, 0.034]], 0.0028],
 ];
 function scapW(x, y, z) { return [0.055 + 0.93937 * x - 0.3429 * z, 1.292 + y, -0.106 + 0.3429 * x + 0.93937 * z]; }
-const FT = [[0.31, 0.775, 0.045], [0.292, 0.7, 0.022], [0.274, 0.685, 0.022], [0.258, 0.695, 0.022], [0.246, 0.72, 0.022]];
+const FT = [[0.31, 0.775, 0.045], [0.2988, 0.7, 0.022], [0.272, 0.685, 0.022], [0.248, 0.695, 0.022], [0.2244, 0.72, 0.022]];
 const dig = (from, i, nmS, lab, r) => { const t = FT[i], f = from; return [nmS, lab, [f, [(f[0] + t[0]) / 2, (f[1] + t[1]) / 2, (f[2] + t[2]) / 2 + (i === 0 ? 0 : 0.008)], [t[0], t[1], t[2] + (i === 0 ? 0.002 : 0.006)]], r]; };
 PL.push(dig([0.272, 0.835, 0.032], 0, 'digital_median_thumb', 'Median nerve, digital branch to thumb', 0.0014));
 PL.push(dig([0.272, 0.835, 0.034], 1, 'digital_median_index', 'Median nerve, digital branch to index finger', 0.0013));
@@ -1234,6 +1234,21 @@ let femaleOK = false;
         const id = SR.length; SP.push(w3.x, w3.y, w3.z); SN.push(n3.x, n3.y, n3.z); SR.push(partR(m.userData.label, w3.x));
         const k = key(Math.floor(w3.x / C), Math.floor(w3.y / C), Math.floor(w3.z / C)); let a = H.get(k); if (!a) H.set(k, a = []); a.push(id); } });
     const okR = (sr, mr) => sr === 1 || sr === mr;
+    // True inside test for the closed skin (all pieces together): signed crossings of a ray along each axis, two votes of three.
+    // The normal of the nearest skin point is not enough: a point deep in the arm can be nearest to the flank, and one in the inner thigh to the midline.
+    const TV = [], TG = [new Map(), new Map(), new Map()], ta = V(0, 0, 0);
+    skinMeshes.forEach(m => { const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count;
+      for (let i = 0; i < n; i += 3) { const id = TV.length / 9;
+        for (let k = 0; k < 3; k++) { ta.fromBufferAttribute(p, ix ? ix.getX(i + k) : i + k).applyMatrix4(m.matrixWorld); TV.push(ta.x, ta.y, ta.z); }
+        for (let ax = 0; ax < 3; ax++) { const u = (ax + 1) % 3, v = (ax + 2) % 3, o = id * 9, lo = c => Math.floor(Math.min(TV[o + c], TV[o + 3 + c], TV[o + 6 + c]) / C), hi = c => Math.floor(Math.max(TV[o + c], TV[o + 3 + c], TV[o + 6 + c]) / C);
+          for (let a = lo(u); a <= hi(u); a++) for (let b = lo(v); b <= hi(v); b++) { const q = a + ',' + b; let l = TG[ax].get(q); if (!l) TG[ax].set(q, l = []); l.push(o); } } } });
+    const inside = (x, y, z) => { const P = [x, y, z]; let votes = 0;
+      for (let ax = 0; ax < 3; ax++) { const u = (ax + 1) % 3, v = (ax + 2) % 3, l = TG[ax].get(Math.floor(P[u] / C) + ',' + Math.floor(P[v] / C)); if (!l) continue; let w = 0;
+        for (const o of l) { const au = TV[o + u] - P[u], av = TV[o + v] - P[v], bu = TV[o + 3 + u] - P[u], bv = TV[o + 3 + v] - P[v], cu = TV[o + 6 + u] - P[u], cv = TV[o + 6 + v] - P[v];
+          const e0 = bu * cv - bv * cu, e1 = cu * av - cv * au, e2 = au * bv - av * bu; if (!((e0 >= 0 && e1 >= 0 && e2 >= 0) || (e0 <= 0 && e1 <= 0 && e2 <= 0))) continue; const d = e0 + e1 + e2; if (!d) continue;
+          if ((e0 * TV[o + ax] + e1 * TV[o + 3 + ax] + e2 * TV[o + 6 + ax]) / d > P[ax]) w += d > 0 ? 1 : -1; }
+        if (w) votes++; }
+      return votes >= 2; };
     const near = (x, y, z, mr) => { const cx = Math.floor(x / C), cy = Math.floor(y / C), cz = Math.floor(z / C); let best = -1, bd = Infinity, found = -1;
       for (let r = 0; r <= 5; r++) { if (found >= 0 && r > found + 1) break;
         for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) for (let k = -r; k <= r; k++) { if (Math.max(Math.abs(i), Math.abs(j), Math.abs(k)) !== r) continue; const a = H.get(key(cx + i, cy + j, cz + k)); if (!a) continue;
@@ -1247,7 +1262,7 @@ let femaleOK = false;
       const p = o.geometry.attributes.position; inv.copy(o.matrixWorld).invert(); let ch = false;
       for (let i = 0; i < p.count; i++) { w3.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const b = near(w3.x, w3.y, w3.z, mr); if (b < 0) continue;
         const nx = SN[b * 3], ny = SN[b * 3 + 1], nz = SN[b * 3 + 2], sd = (w3.x - SP[b * 3]) * nx + (w3.y - SP[b * 3 + 1]) * ny + (w3.z - SP[b * 3 + 2]) * nz;
-        if (sd <= -MG || sd > 0.08) continue; const k = sd + MG; w3.x -= nx * k; w3.y -= ny * k; w3.z -= nz * k; w3.applyMatrix4(inv); p.setXYZ(i, w3.x, w3.y, w3.z); ch = true; }
+        if (sd <= -MG || sd > 0.08 || (sd > 0 && inside(w3.x, w3.y, w3.z))) continue; const k = sd + MG; w3.x -= nx * k; w3.y -= ny * k; w3.z -= nz * k; w3.applyMatrix4(inv); p.setXYZ(i, w3.x, w3.y, w3.z); ch = true; }
       if (ch) { p.needsUpdate = true; o.geometry.computeVertexNormals(); o.geometry.computeBoundingSphere(); o.geometry.computeBoundingBox(); moved++; } });
     return moved; };
   // The Realistic base meshes have no skeleton. Joints measured on each mesh (metres, left side; x is mirrored for the right) define capsule bones,

@@ -9,7 +9,7 @@ const H = 0.0016, MARGIN = 0.0019;        // grid step; skin thickness kept over
 const LO = [0.20, 0.655, -0.040], HI = [0.375, CUT + 3 * H, 0.075];
 const N = LO.map((v, i) => Math.ceil((HI[i] - v) / H) + 1);
 // fingers 2 to 5 (index first): x at the carpus, x drift per metre, knuckle height, fingertip height
-const RAY = [[0.282, 0.07, 0.750, 0.6775], [0.272, 0, 0.752, 0.6715], [0.262, -0.06, 0.758, 0.6825], [0.252, -0.14, 0.764, 0.7045]];
+const RAY = [[0.282, 0.15, 0.750, 0.6775], [0.272, 0, 0.752, 0.6715], [0.262, -0.12, 0.758, 0.6825], [0.252, -0.3, 0.764, 0.7045]];
 const axisX = (k, y) => RAY[k][0] + RAY[k][1] * (0.812 - y);
 
 const smin = (a, b, k) => { const h = Math.max(0, k - Math.abs(a - b)) / k; return Math.min(a, b) - h * h * k / 4; };

@@ -95,19 +95,24 @@ const FDS = [
   [[0.2609, 0.895, 0.03], [0.2649, 0.852, 0.0358], [0.263, 0.8, 0.033], [0.259, 0.758, 0.0308], [0.2563, 0.7405, 0.0325], [0.252, 0.718, 0.0215]],
   [[0.2587, 0.895, 0.03], [0.2627, 0.852, 0.0358], [0.2565, 0.8, 0.033], [0.2465, 0.764, 0.0308], [0.2419, 0.751, 0.0313], [0.237, 0.732, 0.0215]],
 ];
+// the finger bones splay from the palm (digit() in anatomy-part1.js): carry each finger's points sideways with them, index first
+const SPLAY = [0.08, 0, -0.06, -0.16], splay = (k, p) => [p[0] + SPLAY[k] * Math.max(0, 0.812 - p[1]), p[1], p[2]];
+[FDP, FDS].forEach(set => set.forEach((ray, k) => ray.forEach((p, i) => ray[i] = splay(k, p))));
 FDP.forEach(p => TENDONS.push(['Flexor digitorum profundus, tendon', p, { w: [0.0032, 0.0032], foot: 0.0055, t: [0.0032, 0.0022] }]));
 FDS.forEach((p, i) => {
   const split = p[p.length - 2], end = p[p.length - 1], mid = (split[1] + end[1]) / 2;
-  const axis = y => [0.282, 0.272, 0.262, 0.252][i] + [0.07, 0, -0.06, -0.14][i] * (0.812 - y); // centre line of the finger
+  const axis = y => [0.282, 0.272, 0.262, 0.252][i] + [0.15, 0, -0.12, -0.3][i] * (0.812 - y); // centre line of the finger
   TENDONS.push(['Flexor digitorum superficialis, tendon', p.slice(0, -1), { w: [0.0034, 0.0044], t: [0.0032, 0.0022] }]);
   for (const side of [-1, 1]) TENDONS.push(['Flexor digitorum superficialis, tendon', [split, [axis(mid) + side * 0.005, mid, 0.0262], [axis(end[1]) + side * 0.0052, end[1], 0.0205]], { w: 0.0024, t: 0.0019 }]);
 });
 
 // extensor digitorum (forearm): under the retinaculum, then along the dorsum of fingers 2 to 5
-{ const DG4 = [[0.282, 0.07, [0.062, 0.032, 0.019, 0.016]], [0.272, 0, [0.06, 0.036, 0.022, 0.017]], [0.262, -0.06, [0.054, 0.033, 0.021, 0.016]], [0.252, -0.14, [0.048, 0.025, 0.014, 0.014]]];
+{ const DG4 = [[0.282, 0.15, [0.062, 0.032, 0.019, 0.016]], [0.272, 0, [0.06, 0.036, 0.022, 0.017]], [0.262, -0.12, [0.054, 0.033, 0.021, 0.016]], [0.252, -0.3, [0.048, 0.025, 0.014, 0.014]]];
   const onDigit = (k, a) => { const [x0, dx] = DG4[k], n = Math.hypot(dx, 1); return [x0 + dx / n * a, 0.812 - a / n]; };
   DG4.forEach(([, , ls], k) => { const xw = [0.2735, 0.2655, 0.2575, 0.249][k], zw = [-0.003, -0.006, -0.016, -0.018][k], m = onDigit(k, ls[0] * 0.15), p1 = onDigit(k, ls[0] + 0.012), p2 = onDigit(k, ls[0] + ls[1] + 0.004), p3 = onDigit(k, ls[0] + ls[1] + ls[2] + 0.0045);
     TENDONS.push(['Extensor digitorum (forearm), tendon', [[0.262, 0.905, -0.016], [(0.262 + xw) / 2, 0.88, (-0.016 + zw) / 2], [xw, 0.858, zw], [xw, 0.84, zw * 0.8], [m[0], m[1], 0.0085], [p1[0], p1[1], 0.0105], [p2[0], p2[1], 0.0115], [p3[0], p3[1], 0.0125]], { w: [0.0034, 0.0038], t: [0.003, 0.0018] }]); }); }
+
+for (const t of TENDONS) { const k = ['Extensor indicis, tendon', '', '', 'Extensor digiti minimi, tendon'].indexOf(t[0]); if (k >= 0) t[1] = t[1].map(p => splay(k, p)); }
 
 // pectoralis major: a flat sheet between an upper and a lower edge, attached to the lateral lip of the intertubercular groove
 export const PEC = [
