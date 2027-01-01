@@ -8,7 +8,7 @@ import './anatomy-lymph.js';
 import { buildHead } from './anatomy-head.js';
 import { buildOral } from './anatomy-oral.js';
 import { buildNeck } from './anatomy-neck.js';
-import { CUT as HAND_CUT, handPoints, buildHand, clip as cutAt } from './anatomy-handskin.js';
+import { CUT as HAND_CUT, handPoints, buildHand, clip as cutAt, refine } from './anatomy-handskin.js';
 
 
 // ───────── URINARY ─────────
@@ -659,8 +659,8 @@ const PL = [ // [name, label, pts (right side positive x), radius]
 ];
 function scapW(x, y, z) { return [0.055 + 0.93937 * x - 0.3429 * z, 1.292 + y, -0.106 + 0.3429 * x + 0.93937 * z]; }
 const FT = [[0.31, 0.775, 0.045], [0.292, 0.7, 0.022], [0.274, 0.685, 0.022], [0.258, 0.695, 0.022], [0.246, 0.72, 0.022]];
-const dig = (from, i, nmS, lab, r) => { const t = FT[i], f = from; return [nmS, lab, [f, [(f[0] + t[0]) / 2, (f[1] + t[1]) / 2, (f[2] + t[2]) / 2 + 0.008], [t[0], t[1], t[2] + 0.006]], r]; };
-PL.push(dig([0.272, 0.835, 0.034], 0, 'digital_median_thumb', 'Median nerve, digital branch to thumb', 0.0014));
+const dig = (from, i, nmS, lab, r) => { const t = FT[i], f = from; return [nmS, lab, [f, [(f[0] + t[0]) / 2, (f[1] + t[1]) / 2, (f[2] + t[2]) / 2 + (i === 0 ? 0 : 0.008)], [t[0], t[1], t[2] + (i === 0 ? 0.002 : 0.006)]], r]; };
+PL.push(dig([0.272, 0.835, 0.032], 0, 'digital_median_thumb', 'Median nerve, digital branch to thumb', 0.0014));
 PL.push(dig([0.272, 0.835, 0.034], 1, 'digital_median_index', 'Median nerve, digital branch to index finger', 0.0013));
 PL.push(dig([0.272, 0.835, 0.034], 2, 'digital_median_middle', 'Median nerve, digital branch to middle finger', 0.0013));
 PL.push(dig([0.268, 0.835, 0.034], 3, 'digital_median_ring', 'Median nerve, digital branch to ring finger (lateral half)', 0.0012));
@@ -1407,9 +1407,13 @@ let femaleOK = false;
         for (let i = 0; i < N; i++) if ((RG[wid[i]] === 2 || RG[wid[i]] === 3) && Math.abs(P[i * 3]) > 0.19) { const y = P[i * 3 + 1]; P[i * 3 + 2] += 0.012 * sm(0.82, 0.845, y) * sm(0.93, 0.89, y) * sm(0.015, 0.04, P[i * 3 + 2]); } }
       const out = [], arm = { 2: [], 3: [] };
       for (let t = 0; t < ixa.length; t += 3) { const tri = [ixa[t], ixa[t + 1], ixa[t + 2]], r = RG[wid[tri[0]]];
-        if ((r === 2 || r === 3) && tri.some(i => P[i * 3 + 1] < HAND_CUT) && tri.every(i => Math.abs(P[i * 3]) > 0.19 && P[i * 3 + 1] < 0.93)) { arm[r].push(...tri); cutTri.add(t); } else out.push(...tri); }
+        if ((r === 2 || r === 3) && tri.every(i => Math.abs(P[i * 3]) > 0.19 && P[i * 3 + 1] < 1.02)) { arm[r].push(...tri); cutTri.add(t); } else out.push(...tri); }
       for (const r of [2, 3]) { if (!arm[r].length) continue;
-        const ring = [], kept = cutAt(P, arm[r], false, ring, add); out.push(...kept);
+        // the fitted forearm swells just above the wrist, which would leave a ledge at the join: draw that ring in
+        { const vs = [...new Set(arm[r].concat(out.filter(i => RG[wid[i]] === r)))].filter(i => Math.abs(P[i * 3 + 1] - HAND_CUT) < 0.04), mid = vs.filter(i => Math.abs(P[i * 3 + 1] - HAND_CUT) < 0.012);
+          const ax = mid.reduce((s, i) => s + P[i * 3], 0) / mid.length, az = mid.reduce((s, i) => s + P[i * 3 + 2], 0) / mid.length, k = label.startsWith('female') ? 0.08 : 0.055;
+          for (const i of vs) { const f = 1 - k * Math.cos((P[i * 3 + 1] - HAND_CUT) / 0.04 * Math.PI / 2) ** 2; P[i * 3] = ax + (P[i * 3] - ax) * f; P[i * 3 + 2] = az + (P[i * 3 + 2] - az) * f; } }
+        const ring = [], kept = refine(P, cutAt(P, arm[r], false, ring, add), ring, add, HAND_CUT + 0.035); for (const i of kept) out.push(i); // the whole forearm goes in, so both sides of every split edge are present
         const sg = Math.sign(P[ring[0] * 3]), cx = ring.reduce((s, i) => s + P[i * 3], 0) / ring.length, cz = ring.reduce((s, i) => s + P[i * 3 + 2], 0) / ring.length;
         const around = (A, v, mx) => { const at = i => Math.atan2(A[i * 3 + 2] - cz, A[i * 3] * mx - cx * sg); return v.map(i => [at(i), i]).sort((a, b) => a[0] - b[0]); };
         const top = around(P, ring, sg), hand = buildHand(pts, top.map(([, i]) => [P[i * 3] * sg, P[i * 3 + 2]]));
@@ -1427,12 +1431,21 @@ let femaleOK = false;
           if (stepTop) i++; else j++; }
         h.push(...zip); hands.push(h);
       }
+      // relax the band around each seam so the forearm runs into the hand without a crease; points are welded by position
+      { const id = new Int32Array(P.length / 3).fill(-1), grid = new Map(), ids = [], list = out.concat(...hands);
+        for (const i of list) { if (id[i] >= 0) continue; const y = P[i * 3 + 1];
+          if (y < HAND_CUT - 0.09 || y > HAND_CUT + 0.05 || Math.abs(P[i * 3]) < 0.19) continue;
+          const k = Math.round(P[i * 3] / 4e-4) + ':' + Math.round(y / 4e-4) + ':' + Math.round(P[i * 3 + 2] / 4e-4); let w = grid.get(k); if (w === undefined) { grid.set(k, w = ids.length); ids.push([]); } id[i] = w; ids[w].push(i); W[i] = 's' + w; }
+        const nbr = ids.map(() => new Set()); for (let t = 0; t < list.length; t += 3) for (let k = 0; k < 3; k++) { const a = id[list[t + k]], b = id[list[t + (k + 1) % 3]]; if (a >= 0 && b >= 0 && a !== b) { nbr[a].add(b); nbr[b].add(a); } }
+        const X = ids.map(v => [P[v[0] * 3], P[v[0] * 3 + 1], P[v[0] * 3 + 2]]), amt = X.map(q => Math.max(0, 1 - Math.abs(q[1] - HAND_CUT) / 0.045));
+        for (let it = 0; it < 60; it++) for (const f of [0.6, -0.62]) { const Y = X.map(q => q.slice()); X.forEach((q, w) => { if (!amt[w] || !nbr[w].size) return; for (let c = 0; c < 3; c++) { let s = 0; for (const o of nbr[w]) s += X[o][c]; Y[w][c] = q[c] + f * amt[w] * (s / nbr[w].size - q[c]); } }); Y.forEach((q, w) => X[w] = q); }
+        ids.forEach((v, w) => v.forEach(i => { for (let c = 0; c < 3; c++) P[i * 3 + c] = X[w][c]; })); }
       // normals for the new vertices, welded across the seam
       const sum = new Map(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), vp = i => new THREE.Vector3(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
       const all = out.concat(...hands);
       for (let t = 0; t < all.length; t += 3) { const a = vp(all[t]); e1.copy(vp(all[t + 1])).sub(a); e2.copy(vp(all[t + 2])).sub(a); e1.cross(e2);
         for (let k = 0; k < 3; k++) { const key = W[all[t + k]]; let s = sum.get(key); if (!s) sum.set(key, s = new THREE.Vector3()); s.add(e1); } }
-      for (const i of new Set(all)) if (i >= N || P[i * 3 + 1] < HAND_CUT + 0.02) { const s = sum.get(W[i]).clone().normalize(); NV[i * 3] = s.x; NV[i * 3 + 1] = s.y; NV[i * 3 + 2] = s.z; }
+      for (const i of new Set(all)) if (i >= N || P[i * 3 + 1] < HAND_CUT + 0.05) { const s = sum.get(W[i]).clone().normalize(); NV[i * 3] = s.x; NV[i * 3 + 1] = s.y; NV[i * 3 + 2] = s.z; }
       g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(NV, 3)); if (UV) g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
       tris = out; }
     // split by region so the skin's parts list (head, torso, arms, legs) still works

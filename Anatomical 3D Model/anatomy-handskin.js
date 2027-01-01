@@ -4,7 +4,7 @@
 // shell around every bone, tendon, muscle, vessel and nerve vertex, so those stay inside by construction.
 // Left side, metres: x lateral, y up, z front (the palm). The right hand is built from mirrored data.
 
-export const CUT = 0.862;                 // height of the seam with the forearm skin
+export const CUT = 0.895;                 // height of the seam with the forearm skin
 const H = 0.0016, MARGIN = 0.0019;        // grid step; skin thickness kept over the internal structures
 const LO = [0.20, 0.655, -0.040], HI = [0.375, CUT + 3 * H, 0.075];
 const N = LO.map((v, i) => Math.ceil((HI[i] - v) / H) + 1);
@@ -28,6 +28,12 @@ function base(x, y, z) {
     fingers = Math.min(fingers, cone(x, y, z, [axisX(k, yk + 0.006), yk + 0.006, 0.0215], [axisX(k, yt), yt + 0.002, 0.020], [w, 0.0118], [0.0052, 0.0068]));
   });
   let d = smin(palm, fingers, 0.004);
+  // distal forearm and wrist
+  d = smin(d, cone(x, y, z, [0.262, 0.905, 0.008], [0.266, 0.850, 0.010], [0.032, 0.029], [0.0265, 0.028]), 0.006);
+  d = smin(d, cone(x, y, z, [0.266, 0.850, 0.010], [0.270, 0.815, 0.015], [0.0265, 0.028], [0.029, 0.022]), 0.008);
+  // thenar eminence
+  d = smin(d, cone(x, y, z, [0.278, 0.832, 0.022], [0.298, 0.784, 0.028], [0.012, 0.018], [0.009, 0.0155]), 0.014);
+  d = smin(d, cone(x, y, z, [0.298, 0.790, 0.030], [0.316, 0.762, 0.034], [0.0085, 0.0165], [0.0065, 0.0095]), 0.010);
   // thumb and thenar eminence
   d = smin(d, cone(x, y, z, [0.284, 0.828, 0.022], [0.309, 0.782, 0.029], [0.0135, 0.018], [0.0105, 0.0125]), 0.010);
   d = smin(d, cone(x, y, z, [0.309, 0.782, 0.029], [0.342, 0.729, 0.043], [0.0105, 0.0115], [0.0068, 0.0068]), 0.004);
@@ -64,7 +70,7 @@ function field(points, loop) {
   for (let k = 0; k < N[2]; k++) for (let j = 0; j < N[1]; j++) for (let i = 0; i < N[0]; i++) {
     const x = LO[0] + i * H, y = LO[1] + j * H, z = LO[2] + k * H; let d = base(x, y, z);
     // morph the forearm section into the palm between the seam and the carpus
-    if (y > 0.80) { const t = Math.min(1, Math.max(0, (CUT - y) / (CUT - 0.80))), w = t * t * (3 - 2 * t); d = sec[k * N[0] + i] * (1 - w) + Math.min(d, 0.03) * w; }
+    if (y > 0.835) { const t = Math.min(1, Math.max(0, (CUT - y) / (CUT - 0.835))), w = t * t * (3 - 2 * t); d = sec[k * N[0] + i] * (1 - w) + Math.min(d, 0.03) * w; }
     F[id(i, j, k)] = d;
   }
   const R = Math.ceil((MARGIN + 2 * H) / H);
@@ -106,8 +112,8 @@ function surface(F) {
 }
 
 // keep the part of a triangle list below (or above) the seam height; new seam vertices are collected in `ring`
-export function clip(pos, tris, keepBelow, ring, add) {
-  const out = [], made = new Map(), y = i => pos[i * 3 + 1] - CUT, keep = i => (y(i) <= 0) === keepBelow;
+export function clip(pos, tris, keepBelow, ring, add, level = CUT) {
+  const out = [], made = new Map(), y = i => pos[i * 3 + 1] - level, keep = i => (y(i) <= 0) === keepBelow;
   const cross = (a, b) => { const key = a < b ? a + ':' + b : b + ':' + a; let v = made.get(key);
     if (v === undefined) { v = add(a, b, y(a) / (y(a) - y(b))); made.set(key, v); ring.push(v); } return v; };
   for (let t = 0; t < tris.length; t += 3) {
@@ -118,12 +124,40 @@ export function clip(pos, tris, keepBelow, ring, add) {
   return out;
 }
 
+// Split every edge longer than `len` that lies below `top`, so the forearm skin at the join is as fine as the hand. Both
+// triangles on an edge split it at the same midpoint, so no gaps open. Midpoints of seam edges are added to `ring`.
+export function refine(pos, tris, ring, add, top, len = 0.0028) {
+  const onRing = new Set(ring);
+  for (let pass = 0; pass < 6; pass++) {
+    const made = new Map(), out = [];
+    const mid = (a, b) => { const key = a < b ? a + ':' + b : b + ':' + a; let v = made.get(key);
+      if (v === undefined) { const d = Math.hypot(pos[a * 3] - pos[b * 3], pos[a * 3 + 1] - pos[b * 3 + 1], pos[a * 3 + 2] - pos[b * 3 + 2]);
+        v = d > len && (pos[a * 3 + 1] + pos[b * 3 + 1]) / 2 < top ? add(a, b, 0.5) : -1; made.set(key, v);
+        if (v >= 0 && onRing.has(a) && onRing.has(b)) { onRing.add(v); ring.push(v); } }
+      return v; };
+    for (let t = 0; t < tris.length; t += 3) {
+      let c = [tris[t], tris[t + 1], tris[t + 2]], m = [mid(c[0], c[1]), mid(c[1], c[2]), mid(c[2], c[0])];
+      const n = m.filter(v => v >= 0).length;
+      if (!n) { out.push(...c); continue; }
+      // turn the triangle so that the split edges come first
+      for (let r = 0; r < 2 && !(m[0] >= 0 && (n !== 2 || m[1] >= 0)); r++) { c = [c[1], c[2], c[0]]; m = [m[1], m[2], m[0]]; }
+      const [a, b, d] = c, [x, y, z] = m;
+      if (n === 1) out.push(a, x, d, x, b, d);
+      else if (n === 2) out.push(x, b, y, a, x, y, a, y, d);
+      else out.push(a, x, z, x, b, y, z, y, d, x, y, z);
+    }
+    tris = out;
+    if (![...made.values()].some(v => v >= 0)) break;
+  }
+  return tris;
+}
+
 // The new hand below the seam as { pos, idx, ring }; ring lists its vertices on the seam.
 export function buildHand(points, loop) {
   const m = surface(field(points, loop)), n = m.pos.length / 3, nb = Array.from({ length: n }, () => new Set());
   for (let t = 0; t < m.idx.length; t += 3) for (let k = 0; k < 3; k++) { const a = m.idx[t + k], b = m.idx[t + (k + 1) % 3]; nb[a].add(b); nb[b].add(a); }
   let P = m.pos; // Taubin smoothing takes out the grid steps without shrinking the surface
   for (let it = 0; it < 10; it++) for (const f of [0.5, -0.53]) { const Q = P.slice(); for (let w = 0; w < n; w++) { if (!nb[w].size) continue; for (let c = 0; c < 3; c++) { let s = 0; for (const q of nb[w]) s += P[q * 3 + c]; Q[w * 3 + c] += f * (s / nb[w].size - P[w * 3 + c]); } } P = Q; }
-  const ring = [], idx = clip(P, m.idx, true, ring, (a, b, t) => { const v = P.length / 3; for (let c = 0; c < 3; c++) P.push(P[a * 3 + c] + (P[b * 3 + c] - P[a * 3 + c]) * t); return v; });
+  const ring = [], idx = clip(P, m.idx, true, ring, (a, b, t) => { const v = P.length / 3; for (let c = 0; c < 3; c++) P.push(P[a * 3 + c] + (P[b * 3 + c] - P[a * 3 + c]) * t); return v; }, CUT - 0.005); // 5 mm is left for the joining band
   return { pos: P, idx, ring };
 }
