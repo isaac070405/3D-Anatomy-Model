@@ -300,13 +300,6 @@ Flexor pollicis longus|拇長屈肌
 Abductor pollicis longus|拇長展肌
 Extensor carpi radialis longus|橈側腕長伸肌
 Extensor carpi radialis brevis|橈側腕短伸肌
-Extensor carpi ulnaris|尺側腕伸肌
-Extensor digiti minimi|小指伸肌
-Biceps femoris|股二頭肌
-Extensor indicis|食指伸肌
-Extensor pollicis longus|拇長伸肌
-Extensor pollicis brevis|拇短伸肌
-Iliopsoas|髂腰肌
 Extensor digitorum (forearm)|指伸肌（前臂）
 Extensor carpi ulnaris|尺側腕伸肌
 Extensor digiti minimi|小指伸肌
@@ -320,6 +313,8 @@ Thenar muscles|大魚際肌
 Supinator|旋後肌
 Pronator quadratus|旋前方肌
 Hip and thigh|髖及大腿
+Biceps femoris|股二頭肌
+Iliopsoas|髂腰肌
 Gluteus maximus|臀大肌
 Gluteus medius|臀中肌
 Gluteus minimus|臀小肌

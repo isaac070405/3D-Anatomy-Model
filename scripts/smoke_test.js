@@ -60,6 +60,25 @@ const fails = [], check = (ok, msg) => { console.log((ok ? 'ok    ' : 'FAIL  ') 
     check(m.per.every(([, n]) => n > 0), 'every system lists parts: ' + m.per.map(([k, n]) => k + ' ' + n).join(', '));
     check(m.meshes > 1000, `model holds ${m.meshes} meshes (more than 1000)`);
 
+    // hand mesh: sampling and distance field (anatomy-handskin.js)
+    const h = await page.evaluate(async () => {
+      const K = await import('./anatomy-handskin.js'), T = window.__anat.THREE;
+      const sample = (verts, move) => { const model = new T.Group(), g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(verts, 3)); model.add(new T.Mesh(g)); model.updateMatrixWorld(true); if (move) model.position.x = 1; return K.handPoints(T, model, [model]); };
+      const moved = sample([0.27, 0.75, 0.02, 0.28, 0.75, 0.02, 0.27, 0.76, 0.02], true).length / 3;
+      const edge = sample([0.36, 0.75, 0.02, 0.36, 0.76, 0.02, 0.38, 0.75, 0.02], false), ex = edge.filter((v, i) => i % 3 === 0);
+      // a tendon of 1.6 mm radius centred 6.5 mm beside the middle finger axis: its far side, 8 mm out, has to lie inside the surface
+      const pts = []; for (let y = 0.69; y <= 0.71; y += 0.0012) for (let i = 0; i < 12; i++) pts.push(0.2785 + 0.0016 * Math.cos(i * Math.PI / 6), y, 0.0285 + 0.0016 * Math.sin(i * Math.PI / 6));
+      const F = K.field(pts, [[0.24, -0.01], [0.3, -0.01], [0.3, 0.04], [0.24, 0.04]]), { LO, H, N } = K.GRID, c = [0.28, 0.70, 0.0285].map((v, a) => Math.round((v - LO[a]) / H));
+      return { moved, edge: ex.length, far: ex.filter(x => x > 0.37).length, side: F[(c[2] * N[1] + c[1]) * N[0] + c[0]] };
+    });
+    check(h.moved > 0, `hand sampling reads the current model transform (${h.moved} points)`);
+    check(h.edge > 0 && h.far === 0, `hand sampling keeps the inside part of a triangle that crosses the box (${h.edge} points, ${h.far} outside)`);
+    check(h.side < 0, `hand field encloses a tendon reaching 8 mm beside a finger axis (${h.side.toFixed(4)})`);
+
+    // the swimwear is cut from the skin by a box around the hips, which must stay clear of the hands
+    const wide = await page.evaluate(() => Object.values(window.__anat.SEXG).map(g => { let x = 0; g.traverse(o => { if (o.isMesh && o.userData.cover) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) x = Math.max(x, Math.abs(p.getX(i))); } }); return +x.toFixed(3); }));
+    check(wide.every(x => x > 0.1 && x < 0.2085), `swimwear stays off the hands (widest x ${wide.join(', ')})`);
+
     // language switch: choose each pack in turn, the page must not navigate
     await page.getByRole('button').filter({ hasText: /Show all|顯示全部/ }).first().click().catch(() => { });
     const before = navigations;

@@ -17,6 +17,8 @@ Biceps brachii, tendon|Musculus biceps brachii, tendo|m
 Triceps brachii, tendon|Musculus triceps brachii, tendo|m
 Extensor digitorum (forearm)|Musculus extensor digitorum (antebrachium)|m
 Thenar muscles|Musculi thenaris|x
+Biceps femoris|Musculus biceps femoris|m
+Iliopsoas|Musculus iliopsoas|m
 Biceps femoris, long head|Musculus biceps femoris, caput longum|m
 Biceps femoris, short head|Musculus biceps femoris, caput breve|m
 Calcaneal (Achilles) tendon|Tendo calcaneus (Achillis)|m

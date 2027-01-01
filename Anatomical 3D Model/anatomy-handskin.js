@@ -8,6 +8,9 @@ export const CUT = 0.895;                 // height of the seam with the forearm
 const H = 0.0016, MARGIN = 0.0019;        // grid step; skin thickness kept over the internal structures
 const LO = [0.20, 0.655, -0.040], HI = [0.375, CUT + 3 * H, 0.075];
 const N = LO.map((v, i) => Math.ceil((HI[i] - v) / H) + 1);
+export const GRID = { LO, H, N };
+const BOX = [[0.205, 0.66, -0.04], [0.37, CUT + 0.004, 0.075]]; // the left hand and wrist
+const RAY_HALF = 0.0085; // a finger structure lies within this distance of its finger's axis
 // fingers 2 to 5 (index first): x at the carpus, x drift per metre, knuckle height, fingertip height
 const RAY = [[0.282, 0.15, 0.750, 0.6775], [0.272, 0, 0.752, 0.6715], [0.262, -0.12, 0.758, 0.6825], [0.252, -0.3, 0.764, 0.7045]];
 const axisX = (k, y) => RAY[k][0] + RAY[k][1] * (0.812 - y);
@@ -43,23 +46,24 @@ function base(x, y, z) {
 
 // points spread over the internal structures of the left hand, one per 1.5 mm voxel
 export function handPoints(THREE, model, groups) {
-  const out = [], seen = new Set(), inv = model.matrixWorld.clone().invert(), m = new THREE.Matrix4(), v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], q = new THREE.Vector3();
   model.updateMatrixWorld(true);
+  const out = [], seen = new Set(), inv = model.matrixWorld.clone().invert(), m = new THREE.Matrix4(), v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], q = new THREE.Vector3();
   for (const G of groups) G.traverse(o => {
     if (!o.isMesh) return; const g = o.geometry, p = g.attributes.position, ix = g.index && g.index.array, n = ix ? ix.length : p.count;
     m.multiplyMatrices(inv, o.matrixWorld);
     for (let t = 0; t + 2 < n; t += 3) {
       v.forEach((u, k) => u.fromBufferAttribute(p, ix ? ix[t + k] : t + k).applyMatrix4(m));
-      if (!v.every(u => u.x > 0.205 && u.x < 0.37 && u.y < CUT + 0.004 && u.y > 0.66 && u.z > -0.04 && u.z < 0.075)) continue;
+      // skip triangles wholly outside the sampling box; points of the others are tested one by one
+      if (['x', 'y', 'z'].some((a, c) => v.every(u => u[a] <= BOX[0][c]) || v.every(u => u[a] >= BOX[1][c]))) continue;
       const s = Math.max(1, Math.ceil(Math.max(v[0].distanceTo(v[1]), v[1].distanceTo(v[2]), v[2].distanceTo(v[0])) / 0.002));
-      for (let i = 0; i <= s; i++) for (let j = 0; i + j <= s; j++) { q.set(0, 0, 0).addScaledVector(v[0], i / s).addScaledVector(v[1], j / s).addScaledVector(v[2], 1 - (i + j) / s); const key = Math.round(q.x / 0.0015) * 1e8 + Math.round(q.y / 0.0015) * 1e4 + Math.round(q.z / 0.0015); if (!seen.has(key)) { seen.add(key); out.push(q.x, q.y, q.z); } }
+      for (let i = 0; i <= s; i++) for (let j = 0; i + j <= s; j++) { q.set(0, 0, 0).addScaledVector(v[0], i / s).addScaledVector(v[1], j / s).addScaledVector(v[2], 1 - (i + j) / s); if (![q.x, q.y, q.z].every((x, c) => x > BOX[0][c] && x < BOX[1][c])) continue; const key = Math.round(q.x / 0.0015) * 1e8 + Math.round(q.y / 0.0015) * 1e4 + Math.round(q.z / 0.0015); if (!seen.has(key)) { seen.add(key); out.push(q.x, q.y, q.z); } }
     }
   });
   return out;
 }
 
 // loop: [x, z] points of the forearm skin section at the seam, in order
-function field(points, loop) {
+export function field(points, loop) {
   const F = new Float32Array(N[0] * N[1] * N[2]), id = (i, j, k) => (k * N[1] + j) * N[0] + i;
   const section = (x, z) => { let d = 1, inside = false;
     for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) { const [ax, az] = loop[i], [bx, bz] = loop[j], ex = bx - ax, ez = bz - az;
@@ -76,11 +80,11 @@ function field(points, loop) {
   const R = Math.ceil((MARGIN + 2 * H) / H);
   for (let p = 0; p < points.length; p += 3) {
     const px = points[p], py = points[p + 1], pz = points[p + 2], c = [px, py, pz].map((v, a) => Math.round((v - LO[a]) / H));
-    let ray = -1; if (py < 0.738) { let best = 0.0085; for (let r = 0; r < 4; r++) { const e = Math.abs(px - axisX(r, py)); if (e < best) { best = e; ray = r; } } }
+    let ray = -1, off = 0; if (py < 0.738) { let best = RAY_HALF; for (let r = 0; r < 4; r++) { const e = Math.abs(px - axisX(r, py)); if (e < best) { best = e; ray = r; off = e; } } }
     for (let k = Math.max(0, c[2] - R); k <= Math.min(N[2] - 1, c[2] + R); k++) for (let j = Math.max(0, c[1] - R); j <= Math.min(N[1] - 1, c[1] + R); j++) for (let i = Math.max(0, c[0] - R); i <= Math.min(N[0] - 1, c[0] + R); i++) {
       const x = LO[0] + i * H, y = LO[1] + j * H, z = LO[2] + k * H, n = id(i, j, k);
       let d = Math.hypot(x - px, y - py, z - pz) - MARGIN;
-      if (ray >= 0) d = Math.max(d, Math.abs(x - axisX(ray, y)) - 0.0069); // keep neighbouring fingers apart
+      if (ray >= 0) d = Math.max(d, Math.abs(x - axisX(ray, y)) - Math.max(0.0069, off + MARGIN)); // keep neighbouring fingers apart
       if (d < F[n]) F[n] = d;
     }
   }
