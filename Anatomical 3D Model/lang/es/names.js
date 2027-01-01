@@ -313,6 +313,8 @@ Thenar muscles|Músculos tenares
 Supinator|Supinador
 Pronator quadratus|Pronador cuadrado
 Hip and thigh|Cadera y muslo
+Biceps femoris|Bíceps femoral
+Iliopsoas|Iliopsoas
 Gluteus maximus|Glúteo mayor
 Gluteus medius|Glúteo medio
 Gluteus minimus|Glúteo menor

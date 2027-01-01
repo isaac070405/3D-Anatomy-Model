@@ -8,6 +8,7 @@ import './anatomy-lymph.js';
 import { buildHead } from './anatomy-head.js';
 import { buildOral } from './anatomy-oral.js';
 import { buildNeck } from './anatomy-neck.js';
+import { CUT as HAND_CUT, handPoints, buildHand, clip as cutAt, refine } from './anatomy-handskin.js';
 
 
 // ───────── URINARY ─────────
@@ -658,8 +659,8 @@ const PL = [ // [name, label, pts (right side positive x), radius]
 ];
 function scapW(x, y, z) { return [0.055 + 0.93937 * x - 0.3429 * z, 1.292 + y, -0.106 + 0.3429 * x + 0.93937 * z]; }
 const FT = [[0.31, 0.775, 0.045], [0.2988, 0.7, 0.022], [0.272, 0.685, 0.022], [0.248, 0.695, 0.022], [0.2244, 0.72, 0.022]];
-const dig = (from, i, nmS, lab, r) => { const t = FT[i], f = from; return [nmS, lab, [f, [(f[0] + t[0]) / 2, (f[1] + t[1]) / 2, (f[2] + t[2]) / 2 + 0.008], [t[0], t[1], t[2] + 0.006]], r]; };
-PL.push(dig([0.272, 0.835, 0.034], 0, 'digital_median_thumb', 'Median nerve, digital branch to thumb', 0.0014));
+const dig = (from, i, nmS, lab, r) => { const t = FT[i], f = from; return [nmS, lab, [f, [(f[0] + t[0]) / 2, (f[1] + t[1]) / 2, (f[2] + t[2]) / 2 + (i === 0 ? 0 : 0.008)], [t[0], t[1], t[2] + (i === 0 ? 0.002 : 0.006)]], r]; };
+PL.push(dig([0.272, 0.835, 0.032], 0, 'digital_median_thumb', 'Median nerve, digital branch to thumb', 0.0014));
 PL.push(dig([0.272, 0.835, 0.034], 1, 'digital_median_index', 'Median nerve, digital branch to index finger', 0.0013));
 PL.push(dig([0.272, 0.835, 0.034], 2, 'digital_median_middle', 'Median nerve, digital branch to middle finger', 0.0013));
 PL.push(dig([0.268, 0.835, 0.034], 3, 'digital_median_ring', 'Median nerve, digital branch to ring finger (lateral half)', 0.0012));
@@ -877,7 +878,7 @@ window.__brain = { cortexMats, classify, lobeCol, C0, B, CL };
     mus('Lateral pterygoid', [[0.035, 1.602, 0.026], [0.05, 1.608, 0.012], [0.066, 1.614, -0.002]], 0.004, { mt: DP });
     mus('Medial pterygoid', [[0.034, 1.598, 0.024], [0.048, 1.585, 0.012], [0.062, 1.567, 0.0]], 0.004, { w: 1.4, mt: DP });
     mus('Digastric, anterior belly', [[0.007, 1.534, 0.062], [0.015, 1.531, 0.038], [0.021, 1.531, 0.014]], 0.0025, { mt: mm.mid });
-    tube(MS, n('digastric_tendon'), [[0.021, 1.531, 0.014], [0.024, 1.531, 0.008], [0.027, 1.533, 0.003]].map(P), 0.0009, mm.ten, { label: lb('Digastric, intermediate tendon') });
+    tube(MS, n('digastric_tendon'), [[0.021, 1.531, 0.014], [0.024, 1.531, 0.008], [0.027, 1.533, 0.003]].map(P), 0.0018, mm.ten, { label: lb('Digastric, intermediate tendon') });
     mus('Digastric, posterior belly', [[0.027, 1.533, 0.003], [0.04, 1.55, -0.01], [0.055, 1.578, -0.026]], 0.003, { mt: mm.mid });
     seg(SK, n('styloid_process'), P([0.052, 1.606, -0.02]), P([0.044, 1.58, -0.01]), 0.0012, 0.0004, mat.bone, { label: lb('Styloid process') });
     mus('Stylohyoid', [[0.05, 1.598, -0.018], [0.04, 1.565, -0.006], [0.028, 1.535, 0.0]], 0.0014, { mt: mm.mid });
@@ -1266,15 +1267,10 @@ let femaleOK = false;
     return moved; };
   // The Realistic base meshes have no skeleton. Joints measured on each mesh (metres, left side; x is mirrored for the right) define capsule bones,
   // and each vertex takes soft weights from its distance to every capsule surface, so the same retarget and fit as a rigged mesh can run.
-  // finger bones II to V as [start x, sideways slope, length to the tip, distance to the web, shaft radius, segment lengths], little finger first; they match digit() in anatomy-part1.js
-  const HANDB = [{ x: 0.252, dx: -0.30, len: 0.1055, web: 0.060, r: 0.0052, ls: [0.048, 0.025, 0.014, 0.014] }, { x: 0.262, dx: -0.12, len: 0.1285, web: 0.072, r: 0.0056, ls: [0.054, 0.033, 0.021, 0.016] }, { x: 0.272, dx: 0, len: 0.1395, web: 0.076, r: 0.0058, ls: [0.06, 0.036, 0.022, 0.017] }, { x: 0.282, dx: 0.15, len: 0.1335, web: 0.075, r: 0.0058, ls: [0.062, 0.032, 0.019, 0.016] }];
-  // hand centre lines on each mesh (metres, left side, after thinning), little to index finger, wrist to fingertip: [y, x, z]. sx, sz: widening by height; zc: new centre depth; t: thumb axis on the mesh, then on the bones
-  const HANDF = { male: { web: 0.765, f: [[[0.9, 0.262, 0.018], [0.84, 0.270, 0.024], [0.80, 0.271, 0.027], [0.78, 0.270, 0.028], [0.765, 0.2665, 0.0280], [0.75, 0.2633, 0.0298], [0.73, 0.2595, 0.0325], [0.7094, 0.2558, 0.0353]], [[0.9, 0.262, 0.018], [0.84, 0.283, 0.024], [0.80, 0.283, 0.027], [0.78, 0.2865, 0.0275], [0.765, 0.2880, 0.0272], [0.75, 0.2892, 0.0283], [0.73, 0.2892, 0.0304], [0.71, 0.2867, 0.0338], [0.6851, 0.2844, 0.0378]], [[0.9, 0.262, 0.018], [0.84, 0.296, 0.024], [0.80, 0.296, 0.027], [0.78, 0.300, 0.0265], [0.765, 0.3025, 0.0260], [0.75, 0.3052, 0.0262], [0.73, 0.3076, 0.0281], [0.71, 0.3080, 0.0309], [0.6807, 0.3078, 0.0343]], [[0.9, 0.262, 0.018], [0.84, 0.309, 0.024], [0.80, 0.309, 0.028], [0.78, 0.313, 0.0305], [0.765, 0.3178, 0.0310], [0.75, 0.3230, 0.0312], [0.73, 0.3264, 0.0334], [0.7027, 0.3276, 0.0368]]], sx: [[0.9, 1], [0.84, 1.05], [0.80, 1.25], [0.765, 1.35], [0.74, 1.5], [0.70, 1.6], [0.68, 1.6]], sz: [[0.9, 1], [0.84, 1], [0.82, 1], [0.80, 1.25], [0.78, 1.9], [0.765, 2.4], [0.74, 2.1], [0.70, 1.8], [0.68, 1.75]], zc: [[0.9, 0.018], [0.84, 0.0205], [0.80, 0.0185], [0.765, 0.0180], [0.72, 0.0185], [0.68, 0.0185]], t: [[0.318, 0.836, 0.043], [0.3425, 0.794, 0.0535], [0.300, 0.792, 0.0235], [0.3420, 0.7225, 0.0445]], tb: 0.018, tr: 0.013, ts: 1.35 },
-    female: { web: 0.765, f: [[[0.9, 0.262, 0.004], [0.84, 0.262, 0.008], [0.80, 0.262, 0.013], [0.78, 0.2605, 0.015], [0.765, 0.2570, 0.0176], [0.75, 0.2543, 0.0222], [0.73, 0.2520, 0.0271], [0.7113, 0.2529, 0.0304]], [[0.9, 0.262, 0.004], [0.84, 0.274, 0.008], [0.80, 0.275, 0.013], [0.78, 0.2755, 0.015], [0.765, 0.2765, 0.0160], [0.75, 0.2785, 0.0186], [0.73, 0.2796, 0.0223], [0.71, 0.2788, 0.0270], [0.6841, 0.2808, 0.0333]], [[0.9, 0.262, 0.004], [0.84, 0.286, 0.008], [0.80, 0.287, 0.013], [0.78, 0.290, 0.0145], [0.765, 0.2930, 0.0143], [0.75, 0.2960, 0.0152], [0.73, 0.2995, 0.0189], [0.71, 0.3001, 0.0225], [0.6752, 0.3025, 0.0292]], [[0.9, 0.262, 0.004], [0.84, 0.298, 0.008], [0.80, 0.300, 0.013], [0.78, 0.304, 0.0155], [0.765, 0.3090, 0.0165], [0.75, 0.3148, 0.0168], [0.73, 0.3197, 0.0192], [0.71, 0.3240, 0.0237], [0.6986, 0.3270, 0.0265]]], sx: [[0.9, 1], [0.84, 1.05], [0.80, 1.25], [0.765, 1.35], [0.74, 1.45], [0.70, 1.6], [0.68, 1.6]], sz: [[0.9, 1], [0.84, 1], [0.82, 1.05], [0.80, 1.45], [0.78, 2.2], [0.765, 2.6], [0.74, 2.1], [0.70, 1.8], [0.68, 1.75]], zc: [[0.9, 0.010], [0.84, 0.0175], [0.80, 0.0180], [0.765, 0.0180], [0.72, 0.0185], [0.68, 0.0185]], t: [[0.318, 0.834, 0.0225], [0.3425, 0.8085, 0.0310], [0.297, 0.792, 0.0235], [0.3395, 0.7225, 0.0445]], tb: 0.018, tr: 0.014, ts: 1.15 } };
   const RIGS = {
-    male: { hand: HANDF.male, neckA: [0, 1.405, 0], neckB: [0, 1.48, 0.03], crown: [0, 1.684, 0.03], trunkA: [0, 0.93, 0], trunkB: [0, 1.36, 0], rt: 0.15, clav: [0.03, 1.4, 0.03], sh: [0.17, 1.34, 0], el: [0.295, 1.07, 0.01], wr: [0.385, 0.84, 0.07], hd: [0.43, 0.7, 0.115],
+    male: { neckA: [0, 1.405, 0], neckB: [0, 1.48, 0.03], crown: [0, 1.684, 0.03], trunkA: [0, 0.93, 0], trunkB: [0, 1.36, 0], rt: 0.15, clav: [0.03, 1.4, 0.03], sh: [0.17, 1.34, 0], el: [0.295, 1.07, 0.01], wr: [0.385, 0.84, 0.07], hd: [0.43, 0.7, 0.115],
       hip: [0.095, 0.87, 0], kn: [0.145, 0.43, -0.01], an: [0.165, 0.085, -0.04], toe: [0.18, 0.015, 0.12], hoff: [0.007, 0, 0.02], foff: [-0.03, 0, 0], r: { clav: 0.05, ua: 0.055, fa: 0.045, hand: 0.045, th: 0.085, sh: 0.055, ft: 0.05, neck: 0.07, head: 0.07 } },
-    female: { hand: HANDF.female, neckA: [0, 1.39, 0], neckB: [0, 1.46, 0.04], crown: [0, 1.641, 0.03], trunkA: [0, 0.92, 0], trunkB: [0, 1.34, 0], rt: 0.125, clav: [0.03, 1.38, 0.03], sh: [0.15, 1.31, 0], el: [0.235, 1.03, -0.02], wr: [0.335, 0.8, 0.035], hd: [0.41, 0.68, 0.07],
+    female: { neckA: [0, 1.39, 0], neckB: [0, 1.46, 0.04], crown: [0, 1.641, 0.03], trunkA: [0, 0.92, 0], trunkB: [0, 1.34, 0], rt: 0.125, clav: [0.03, 1.38, 0.03], sh: [0.15, 1.31, 0], el: [0.235, 1.03, -0.02], wr: [0.335, 0.8, 0.035], hd: [0.41, 0.68, 0.07],
       hip: [0.085, 0.85, 0], kn: [0.115, 0.42, -0.025], an: [0.12, 0.075, -0.03], toe: [0.13, 0.015, 0.13], hoff: [0, 0, 0.035], foff: [-0.012, 0, 0], r: { clav: 0.045, ua: 0.045, fa: 0.038, hand: 0.04, th: 0.085, sh: 0.05, ft: 0.045, neck: 0.07, head: 0.07 } } };
   const makeRig = (root, J) => {
     let body = null; root.traverse(o => { if (o.isMesh && (!body || o.geometry.attributes.position.count > body.geometry.attributes.position.count)) body = o; });
@@ -1347,41 +1343,6 @@ let femaleOK = false;
       const ca = (a0 + a1) / 2, cb = (b0 + b1) / 2;
       for (const w of sel) { d.set(PU[w * 3], PU[w * 3 + 1], PU[w * 3 + 2]).sub(H2); const al = d.dot(u) / L2, a = d.dot(e1), b = d.dot(e2), t0 = Math.min(1, al / 0.33), t = t0 * t0 * (3 - 2 * t0);
         d.addScaledVector(e1, (ca + (a - ca) * (1 - (1 - SX) * t)) - a).addScaledVector(e2, (cb + (b - cb) * (1 - (1 - SZ) * t)) - b).add(H2); PU[w * 3] = d.x; PU[w * 3 + 1] = d.y; PU[w * 3 + 2] = d.z; } }
-    // the sculpted fingers do not lie over the finger bones, and the mesh has no finger joints. Carry each finger, the palm and the thumb onto the skeleton:
-    // centre lines measured on each mesh after thinning (J.hand: x and z at given heights, left side) go to the centre lines of the metacarpals and phalanges.
-    if (J && J.hand) { const H = J.hand, sm = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }, D3 = HANDB;
-      const li = (T, v, c) => { let i = 0; while (i < T.length - 2 && v < T[i + 1][0]) i++; const a = T[i], b = T[i + 1], f = Math.min(1, Math.max(0, (v - a[0]) / (b[0] - a[0]))); return a[c] + (b[c] - a[c]) * f; };
-      const F = H.f.map((rows, k) => { const b = D3[k], n = Math.hypot(b.dx, 1), tip = 0.812 - (b.len + 0.0055) / n, web = 0.812 - b.web / n, sw = rows.find(r => r[0] <= H.web)[0], st = rows[rows.length - 1][0];
-        return { rows, bx: y => b.x + b.dx * Math.max(-0.02, 0.812 - y), ym: [[0.9, 0.9], [0.84, 0.838], [sw, web], [st, tip]] }; });
-      const TA = V(...H.t[0]), TB = V(...H.t[1]), tu = TB.clone().sub(TA), tl = tu.length(); tu.normalize(); const BA = V(...H.t[2]), BB = V(...H.t[3]), bu = BB.clone().sub(BA), bl = bu.length(); bu.normalize(); const tq = new THREE.Quaternion().setFromUnitVectors(tu, bu);
-      const O2 = new Float32Array(U * 3), OWN = new Int8Array(U).fill(-1), p = V(0, 0, 0), d = V(0, 0, 0);
-      for (let w = 0; w < U; w++) { if (RG[w] !== 2 && RG[w] !== 3) continue; const sg = RG[w] === 2 ? 1 : -1; p.set(PU[w * 3] * sg, PU[w * 3 + 1], PU[w * 3 + 2]); if (p.y > 0.9) continue;
-        const C = F.map(f => li(f.rows, p.y, 1)), Z = F.map(f => li(f.rows, p.y, 2)), Y = F.map(f => li(f.ym, p.y, 1)), X = F.map((f, k) => f.bx(Y[k]));
-        const at = k => { const fz = li(H.sz, p.y, 1), fx = li(H.sx, p.y, 1); return [X[k] + (p.x - C[k]) * fx, Y[k], li(H.zc, p.y, 1) + (p.z - Z[k]) * fz]; };
-        // fingers: the nearest centre line; palm: interpolation between neighbouring centre lines
-        let kn = 0; C.forEach((c, k) => { if (Math.hypot(p.x - c, p.z - Z[k]) < Math.hypot(p.x - C[kn], p.z - Z[kn])) kn = k; });
-        const near = at(kn); let i = 0; while (i < 2 && p.x > C[i + 1]) i++; const f = Math.min(1, Math.max(0, (p.x - C[i]) / (C[i + 1] - C[i]))), a = at(i), b = at(i + 1), pal = f === 0 ? a : f === 1 ? b : [X[i] + (X[i + 1] - X[i]) * f, a[1] * (1 - f) + b[1] * f, a[2] * (1 - f) + b[2] * f];
-        const m = sm((H.web + 0.008 - p.y) / 0.012), q = [0, 1, 2].map(c => pal[c] * (1 - m) + near[c] * m), g = sm((0.9 - p.y) / 0.075); for (let c = 0; c < 3; c++) q[c] = p.getComponent(c) * (1 - g) + q[c] * g;
-        // thumb
-        d.copy(p).sub(TA); const al = d.dot(tu), e = d.addScaledVector(tu, -al), r = e.length(), tw = sm((al + H.tb) / (H.tb + 0.012)) * sm((H.tr + 0.012 - r) / 0.012) * sm((p.y - H.web - 0.012) / 0.01);
-        if (tw > 0) { const s = Math.min(1.1, al / tl); e.multiplyScalar(1 + (H.ts - 1) * sm(al / tl * 2)).applyQuaternion(tq).addScaledVector(bu, s * bl).add(BA); q[0] += (e.x - q[0]) * tw; q[1] += (e.y - q[1]) * tw; q[2] += (e.z - q[2]) * tw; }
-        OWN[w] = tw > 0.6 ? 4 : m > 0.6 ? kn : -1;
-        O2[w * 3] = (q[0] - p.x) * sg; O2[w * 3 + 1] = q[1] - p.y; O2[w * 3 + 2] = q[2] - p.z; }
-      const O3 = lap(O2, 5, 0.5); for (let w = 0; w < U; w++) if (RG[w] === 2 || RG[w] === 3) for (let c = 0; c < 3; c++) PU[w * 3 + c] += O3[w * 3 + c]; 
-      // keep every hand bone under the skin with room for its tendons: 5 mm on the back and sides, 9 to 14 mm on the palm side
-      const own = new Int8Array(U).fill(-1), CP = []; HANDB.forEach((b, k) => { const n = Math.hypot(b.dx, 1), at = a => V(b.x + b.dx / n * a, 0.812 - a / n, 0.018); let a = 0; b.ls.forEach((L, i) => { const r = b.r * (1 - 0.12 * i); CP.push({ k, i, a: at(a), b: at(a + L), r0: r, r1: r * 1.09 }); a += L + 0.0015; }); });
-      { const n = Math.hypot(0.5, 0.8, 0.25), at = a => V(0.288 + 0.5 / n * a, 0.812 - 0.8 / n * a, 0.018 + 0.25 / n * a); let a = 0; [0.04, 0.032, 0.026].forEach((L, i) => { const r = 0.0062 * (1 - 0.12 * i); CP.push({ k: 4, i, a: at(a), b: at(a + L), r0: r, r1: r * 1.09 }); a += L + 0.0015; }); }
-      for (let w = 0; w < U; w++) own[w] = OWN[w];
-      const ab = V(0, 0, 0), nn = V(0, 0, 0);
-      for (let it = 0; it < 8; it++) { const NN = new Float32Array(U * 3), ix = src.index.array;
-        for (let t = 0; t < ix.length; t += 3) { const A = wid[ix[t]] * 3, B = wid[ix[t + 1]] * 3, C = wid[ix[t + 2]] * 3, ux = PU[B] - PU[A], uy = PU[B + 1] - PU[A + 1], uz = PU[B + 2] - PU[A + 2], vx = PU[C] - PU[A], vy = PU[C + 1] - PU[A + 1], vz = PU[C + 2] - PU[A + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; for (const o of [A, B, C]) { NN[o] += x; NN[o + 1] += y; NN[o + 2] += z; } }
-        const NS = lap(NN, 2, 0.5), push = new Float32Array(U * 3);
-        for (let w = 0; w < U; w++) { if (RG[w] !== 2 && RG[w] !== 3) continue; const sg = RG[w] === 2 ? 1 : -1; p.set(PU[w * 3] * sg, PU[w * 3 + 1], PU[w * 3 + 2]); if (p.y > 0.83) continue; nn.set(NS[w * 3] * sg, NS[w * 3 + 1], NS[w * 3 + 2]).normalize(); let need = 0;
-          for (const c of CP) { if (own[w] >= 0 && own[w] !== c.k) continue; ab.copy(c.b).sub(c.a); const s = Math.min(1, Math.max(0, d.copy(p).sub(c.a).dot(ab) / ab.lengthSq())); d.copy(p).sub(c.a).addScaledVector(ab, -s);
-            const pz = c.k === 4 ? -nn.x * 0.35 + nn.z * 0.9 : nn.z, R = (c.r0 + (c.r1 - c.r0) * s) + (pz > 0 ? 0.0052 + pz * (c.i === 0 ? 0.009 : c.i === 1 ? 0.007 : 0.004) : 0.0052), h = d.dot(nn); if (h > R || h < -R * 0.9 || d.lengthSq() - h * h > c.r0 * c.r0) continue; need = Math.max(need, R - h); }
-          if (need) { nn.multiplyScalar(Math.min(need, 0.004)); push[w * 3] = nn.x * sg; push[w * 3 + 1] = nn.y; push[w * 3 + 2] = nn.z; } }
-        const PS = lap(push, 3, 0.5); for (let j = 0; j < U * 3; j++) PU[j] += Math.abs(PS[j]) > Math.abs(push[j]) ? PS[j] : (PS[j] + push[j]) / 2; }
-    }
     const g = new THREE.BufferGeometry(), GP = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const w = wid[i]; GP[i * 3] = PU[w * 3]; GP[i * 3 + 1] = PU[w * 3 + 1]; GP[i * 3 + 2] = PU[w * 3 + 2]; }
     g.setAttribute('position', new THREE.BufferAttribute(GP, 3)); g.setIndex(src.index); g.computeVertexNormals();
     const NR = new Float32Array(U * 3), nrm = g.attributes.normal; for (let i = 0; i < N; i++) { const w = wid[i]; NR[w * 3] += nrm.getX(i); NR[w * 3 + 1] += nrm.getY(i); NR[w * 3 + 2] += nrm.getZ(i); }
@@ -1434,7 +1395,7 @@ let femaleOK = false;
         for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) { const arr = hmap.get(ck(gx + a, gy + b, gz + c)); if (!arr) continue;
           for (const w of arr) { if (!elig(w)) continue; const dx = X[w * 3] - cx, dy = X[w * 3 + 1] - cy, dz = X[w * 3 + 2] - cz, d2 = dx * dx + dy * dy + dz * dz; if (d2 < bd) { bd = d2; bw = w; } } }
         if (bw < 0) continue; const sd = (cx - X[bw * 3]) * NR[bw * 3] + (cy - X[bw * 3 + 1]) * NR[bw * 3 + 1] + (cz - X[bw * 3 + 2]) * NR[bw * 3 + 2];
-        if (sd > -0.004) need[bw] = Math.max(need[bw], Math.min(DB[bw] === 'foot' ? 0.04 : DB[bw] === 'hand' ? (J && J.hand ? 0.004 : 0.016) : 0.03, sd + 0.0045)); }
+        if (sd > -0.004) need[bw] = Math.max(need[bw], Math.min(DB[bw] === 'foot' ? 0.04 : DB[bw] === 'hand' ? 0.016 : 0.03, sd + 0.0045)); }
       // spread each requirement over its neighbours with a gentle falloff, then blur, so the skin rises as a smooth swell
       let ND = need; for (let it = 0; it < 6; it++) { const Rn = ND.slice(); for (let w = 0; w < U; w++) { let mx = ND[w]; for (const q of nb[w]) if (elig(q)) mx = Math.max(mx, ND[q] - 0.0015); Rn[w] = mx; } ND = Rn; }
       ND = lap1(ND, 6, 0.5); for (let w = 0; w < U; w++) { const v = Math.max(ND[w], need[w]); if (v > 0 && elig(w)) for (let c = 0; c < 3; c++) X[w * 3 + c] += NR[w * 3 + c] * v; } }
@@ -1445,35 +1406,72 @@ let femaleOK = false;
     // Taubin smoothing (shrink-free) to take out any remaining ripples
     for (let it = 0; it < 20; it++) for (const f of [0.5, -0.53]) { const Y = new Float32Array(X); for (let w = 0; w < U; w++) { const Lw = nb[w]; if (!Lw.length) continue; let ax = 0, ay = 0, az = 0; for (const q of Lw) { ax += X[q * 3]; ay += X[q * 3 + 1]; az += X[q * 3 + 2]; } const n = Lw.length;
       Y[w * 3] += f * (ax / n - X[w * 3]); Y[w * 3 + 1] += f * (ay / n - X[w * 3 + 1]); Y[w * 3 + 2] += f * (az / n - X[w * 3 + 2]); } X = Y; }
-    // smoothing draws the fingers in slightly: lift the hand skin over any hand tendon point that is outside it
-    if (J && J.hand) { const HT = []; G.muscular.traverse(o => { if (!o.isMesh || !o.userData.noCover) return; const pp = o.geometry.attributes.position; for (let i = 0; i < pp.count; i++) { t3.fromBufferAttribute(pp, i).applyMatrix4(o.matrixWorld); if (t3.y < 0.87 && t3.y > 0.6 && Math.abs(t3.x) > 0.2) HT.push(t3.x, t3.y, t3.z); } });
-      const hv = []; for (let w = 0; w < U; w++) if ((RG[w] === 2 || RG[w] === 3) && X[w * 3 + 1] < 0.89) hv.push(w);
-      for (let it = 0; it < 10; it++) { const NN = new Float32Array(U * 3);
-        for (let t = 0; t < ixa.length; t += 3) { const A = wid[ixa[t]] * 3, B = wid[ixa[t + 1]] * 3, C = wid[ixa[t + 2]] * 3, ux = X[B] - X[A], uy = X[B + 1] - X[A + 1], uz = X[B + 2] - X[A + 2], vx = X[C] - X[A], vy = X[C + 1] - X[A + 1], vz = X[C + 2] - X[A + 2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx; for (const o of [A, B, C]) { NN[o] += x; NN[o + 1] += y; NN[o + 2] += z; } }
-        // inside test against the current hand surface: signed crossings of level rays along x and z
-        const TG = [new Map(), new Map()], gc = 0.006; for (let t = 0; t < ixa.length; t += 3) { const o = [wid[ixa[t]] * 3, wid[ixa[t + 1]] * 3, wid[ixa[t + 2]] * 3], y0 = Math.min(X[o[0] + 1], X[o[1] + 1], X[o[2] + 1]), y1 = Math.max(X[o[0] + 1], X[o[1] + 1], X[o[2] + 1]); if (y1 < 0.6 || y0 > 0.88) continue;
-          [2, 0].forEach((c, k) => { const lo = Math.min(X[o[0] + c], X[o[1] + c], X[o[2] + c]), hi = Math.max(X[o[0] + c], X[o[1] + c], X[o[2] + c]); for (let i = Math.floor(y0 / gc); i <= Math.floor(y1 / gc); i++) for (let j = Math.floor(lo / gc); j <= Math.floor(hi / gc); j++) { const q = i * 10000 + j; let l = TG[k].get(q); if (!l) TG[k].set(q, l = []); l.push(o); } }); }
-        const inHand = (x, y, z) => { for (let k = 0; k < 2; k++) { const c = k ? 0 : 2, ax = k ? 2 : 0, pc = k ? x : z, pa = k ? z : x; let n = 0; for (const o of TG[k].get(Math.floor(y / gc) * 10000 + Math.floor(pc / gc)) || []) { const au = X[o[0] + 1] - y, av = X[o[0] + c] - pc, bu = X[o[1] + 1] - y, bv = X[o[1] + c] - pc, cu = X[o[2] + 1] - y, cv = X[o[2] + c] - pc, e0 = bu * cv - bv * cu, e1 = cu * av - cv * au, e2 = au * bv - av * bu;
-              if (!((e0 >= 0 && e1 >= 0 && e2 >= 0) || (e0 <= 0 && e1 <= 0 && e2 <= 0))) continue; const d = e0 + e1 + e2; if (d && (e0 * X[o[0] + ax] + e1 * X[o[1] + ax] + e2 * X[o[2] + ax]) / d > pa) n += d > 0 ? 1 : -1; } if (!n) return false; } return true; };
-        const up = new Float32Array(U), gr = new Map(), R = 0.012, kk = (x, y, z) => Math.floor(x / R) + ',' + Math.floor(y / R) + ',' + Math.floor(z / R); let any = 0;
-        for (const w of hv) { const l = Math.hypot(NN[w * 3], NN[w * 3 + 1], NN[w * 3 + 2]) || 1; for (let c = 0; c < 3; c++) NN[w * 3 + c] /= l; const k = kk(X[w * 3], X[w * 3 + 1], X[w * 3 + 2]); let a = gr.get(k); if (!a) gr.set(k, a = []); a.push(w); }
-        for (let i = 0; i < HT.length; i += 3) { const hx = HT[i], hy = HT[i + 1], hz = HT[i + 2]; let bw = -1, bd = R * R;
-          for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) for (const w of gr.get(kk(hx + a * R, hy + b * R, hz + c * R)) || []) { const d2 = (X[w * 3] - hx) ** 2 + (X[w * 3 + 1] - hy) ** 2 + (X[w * 3 + 2] - hz) ** 2; if (d2 < bd) { bd = d2; bw = w; } }
-          if (bw < 0 || inHand(hx, hy, hz)) continue; for (const w of [bw, ...nb[bw]]) { const sd = (hx - X[w * 3]) * NN[w * 3] + (hy - X[w * 3 + 1]) * NN[w * 3 + 1] + (hz - X[w * 3 + 2]) * NN[w * 3 + 2]; if (sd > -0.001 && sd < 0.007) { up[w] = Math.max(up[w], Math.min(0.0015, sd + 0.0005)); any = 1; } } }
-        if (!any) break; const sp = lap1(up, 2, 0.5); for (const w of hv) { const v = Math.max(sp[w], up[w] * 0.7); for (let c = 0; c < 3; c++) X[w * 3 + c] += NN[w * 3 + c] * v; } } }
     for (let i = 0; i < N; i++) { const w = wid[i]; GP[i * 3] = X[w * 3]; GP[i * 3 + 1] = X[w * 3 + 1]; GP[i * 3 + 2] = X[w * 3 + 2]; }
     g.attributes.position.needsUpdate = true; g.computeVertexNormals(); if (src.attributes.uv) g.setAttribute('uv', src.attributes.uv);
     // weld normals across UV seams so no seam lines show
     { const nn = g.attributes.normal, S = new Float32Array(U * 3); for (let i = 0; i < N; i++) { const w = wid[i]; S[w * 3] += nn.getX(i); S[w * 3 + 1] += nn.getY(i); S[w * 3 + 2] += nn.getZ(i); }
       for (let i = 0; i < N; i++) { const w = wid[i], l = Math.hypot(S[w * 3], S[w * 3 + 1], S[w * 3 + 2]) || 1; nn.setXYZ(i, S[w * 3] / l, S[w * 3 + 1] / l, S[w * 3 + 2] / l); } nn.needsUpdate = true; }
+    // hands: cut the base mesh off above the wrist and join on a hand built around the internal structures (anatomy-handskin.js)
+    const hands = [], cutTri = new Set(), DOM = Array.from(dom); let tris = ixa;
+    { const nn = g.attributes.normal, pts = handPoints(THREE, model, [G.skeletal, G.muscular, G.circulatory, G.nervous, G.lymphatic].filter(Boolean));
+      const P = Array.from(GP), NV = Array.from(nn.array), uv = src.attributes.uv, UV = uv ? Array.from(uv.array) : null, W = Array.from(wid);
+      const add = (a, b, t) => { const v = P.length / 3; for (let c = 0; c < 3; c++) { P.push(P[a * 3 + c] + (P[b * 3 + c] - P[a * 3 + c]) * t); NV.push(NV[a * 3 + c] + (NV[b * 3 + c] - NV[a * 3 + c]) * t); }
+        if (UV) UV.push(UV[a * 2] + (UV[b * 2] - UV[a * 2]) * t, UV[a * 2 + 1] + (UV[b * 2 + 1] - UV[a * 2 + 1]) * t); DOM.push(DOM[a]); W.push(W[a] + ':' + W[b]); return v; };
+      // the female forearm is shallower than the shared internals: ease its front over the palmaris longus tendon
+      if (label.startsWith('female')) { const sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+        for (let i = 0; i < N; i++) if ((RG[wid[i]] === 2 || RG[wid[i]] === 3) && Math.abs(P[i * 3]) > 0.19) { const y = P[i * 3 + 1]; P[i * 3 + 2] += 0.012 * sm(0.82, 0.845, y) * sm(0.93, 0.89, y) * sm(0.015, 0.04, P[i * 3 + 2]); } }
+      const out = [], arm = { 2: [], 3: [] };
+      for (let t = 0; t < ixa.length; t += 3) { const tri = [ixa[t], ixa[t + 1], ixa[t + 2]], r = RG[wid[tri[0]]];
+        if ((r === 2 || r === 3) && tri.every(i => Math.abs(P[i * 3]) > 0.19 && P[i * 3 + 1] < 1.02)) { arm[r].push(...tri); cutTri.add(t); } else out.push(...tri); }
+      for (const r of [2, 3]) { if (!arm[r].length) continue;
+        // the fitted forearm swells just above the wrist, which would leave a ledge at the join: draw that ring in
+        { const vs = [...new Set(arm[r].concat(out.filter(i => RG[wid[i]] === r)))].filter(i => Math.abs(P[i * 3 + 1] - HAND_CUT) < 0.04), mid = vs.filter(i => Math.abs(P[i * 3 + 1] - HAND_CUT) < 0.012);
+          const ax = mid.reduce((s, i) => s + P[i * 3], 0) / mid.length, az = mid.reduce((s, i) => s + P[i * 3 + 2], 0) / mid.length, k = label.startsWith('female') ? 0.08 : 0.055;
+          for (const i of vs) { const f = 1 - k * Math.cos((P[i * 3 + 1] - HAND_CUT) / 0.04 * Math.PI / 2) ** 2; P[i * 3] = ax + (P[i * 3] - ax) * f; P[i * 3 + 2] = az + (P[i * 3 + 2] - az) * f; } }
+        const ring = [], kept = refine(P, cutAt(P, arm[r], false, ring, add), ring, add, HAND_CUT + 0.035); for (const i of kept) out.push(i); // the whole forearm goes in, so both sides of every split edge are present
+        const sg = Math.sign(P[ring[0] * 3]), cx = ring.reduce((s, i) => s + P[i * 3], 0) / ring.length, cz = ring.reduce((s, i) => s + P[i * 3 + 2], 0) / ring.length;
+        const around = (A, v, mx) => { const at = i => Math.atan2(A[i * 3 + 2] - cz, A[i * 3] * mx - cx * sg); return v.map(i => [at(i), i]).sort((a, b) => a[0] - b[0]); };
+        const top = around(P, ring, sg), hand = buildHand(pts, top.map(([, i]) => [P[i * 3] * sg, P[i * 3 + 2]]));
+        const low = around(hand.pos, hand.ring, 1);
+        // the hand joins the shared vertex list, mirrored for the right side
+        const off = P.length / 3; for (let i = 0; i < hand.pos.length / 3; i++) { P.push(sg * hand.pos[i * 3], hand.pos[i * 3 + 1], hand.pos[i * 3 + 2]); NV.push(0, 0, 0); if (UV) UV.push(0, 0); DOM.push(DOM[ring[0]]); W.push('h' + r + ':' + i); }
+        const h = []; for (let t = 0; t < hand.idx.length; t += 3) h.push(off + hand.idx[t], off + hand.idx[t + (sg < 0 ? 2 : 1)], off + hand.idx[t + (sg < 0 ? 1 : 2)]);
+        // zip the two seam rings together by angle
+        const lo = low.map(([a, i]) => [a, off + i]), zip = [];
+        for (let i = 0, j = 0; i < top.length || j < lo.length;) {
+          const a = top[i % top.length], b = lo[j % lo.length];
+          const stepTop = j >= lo.length || (i < top.length && top[(i + 1) % top.length][0] + (i + 1 >= top.length ? 7 : 0) < lo[(j + 1) % lo.length][0] + (j + 1 >= lo.length ? 7 : 0));
+          const c = stepTop ? top[(i + 1) % top.length] : lo[(j + 1) % lo.length];
+          if (sg > 0) zip.push(a[1], c[1], b[1]); else zip.push(a[1], b[1], c[1]);
+          if (stepTop) i++; else j++; }
+        h.push(...zip); hands.push(h);
+      }
+      // relax the band around each seam so the forearm runs into the hand without a crease; points are welded by position
+      { const id = new Int32Array(P.length / 3).fill(-1), grid = new Map(), ids = [], list = out.concat(...hands);
+        for (const i of list) { if (id[i] >= 0) continue; const y = P[i * 3 + 1];
+          if (y < HAND_CUT - 0.09 || y > HAND_CUT + 0.05 || Math.abs(P[i * 3]) < 0.19) continue;
+          const k = Math.round(P[i * 3] / 4e-4) + ':' + Math.round(y / 4e-4) + ':' + Math.round(P[i * 3 + 2] / 4e-4); let w = grid.get(k); if (w === undefined) { grid.set(k, w = ids.length); ids.push([]); } id[i] = w; ids[w].push(i); W[i] = 's' + w; }
+        const nbr = ids.map(() => new Set()); for (let t = 0; t < list.length; t += 3) for (let k = 0; k < 3; k++) { const a = id[list[t + k]], b = id[list[t + (k + 1) % 3]]; if (a >= 0 && b >= 0 && a !== b) { nbr[a].add(b); nbr[b].add(a); } }
+        const X = ids.map(v => [P[v[0] * 3], P[v[0] * 3 + 1], P[v[0] * 3 + 2]]), amt = X.map(q => Math.max(0, 1 - Math.abs(q[1] - HAND_CUT) / 0.045));
+        for (let it = 0; it < 60; it++) for (const f of [0.6, -0.62]) { const Y = X.map(q => q.slice()); X.forEach((q, w) => { if (!amt[w] || !nbr[w].size) return; for (let c = 0; c < 3; c++) { let s = 0; for (const o of nbr[w]) s += X[o][c]; Y[w][c] = q[c] + f * amt[w] * (s / nbr[w].size - q[c]); } }); Y.forEach((q, w) => X[w] = q); }
+        ids.forEach((v, w) => v.forEach(i => { for (let c = 0; c < 3; c++) P[i * 3 + c] = X[w][c]; })); }
+      // normals for the new vertices, welded across the seam
+      const sum = new Map(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), vp = i => new THREE.Vector3(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
+      const all = out.concat(...hands);
+      for (let t = 0; t < all.length; t += 3) { const a = vp(all[t]); e1.copy(vp(all[t + 1])).sub(a); e2.copy(vp(all[t + 2])).sub(a); e1.cross(e2);
+        for (let k = 0; k < 3; k++) { const key = W[all[t + k]]; let s = sum.get(key); if (!s) sum.set(key, s = new THREE.Vector3()); s.add(e1); } }
+      for (const i of new Set(all)) if (i >= N || P[i * 3 + 1] < HAND_CUT + 0.05) { const s = sum.get(W[i]).clone().normalize(); NV[i * 3] = s.x; NV[i * 3 + 1] = s.y; NV[i * 3 + 2] = s.z; }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(NV, 3)); if (UV) g.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+      tris = out; }
     // split by region so the skin's parts list (head, torso, arms, legs) still works
-    const part = i => { const nm = base(bones[dom[i]].name); return nm === 'head' || nm === 'neck' ? 'Head' : /upper_arm|forearm|hand|index|middle|ring|pinky|thumb/.test(nm) ? 'Arms and hands' : /thigh|shin|foot|toe/.test(nm) ? 'Legs and feet' : 'Torso'; };
-    const groups = {}; for (let t = 0; t < ixa.length; t += 3) { const p = part(ixa[t]); (groups[p] = groups[p] || []).push(ixa[t], ixa[t + 1], ixa[t + 2]); }
+    const part = i => { const nm = base(bones[DOM[i]].name); return nm === 'head' || nm === 'neck' ? 'Head' : /upper_arm|forearm|hand|index|middle|ring|pinky|thumb/.test(nm) ? 'Arms and hands' : /thigh|shin|foot|toe/.test(nm) ? 'Legs and feet' : 'Torso'; };
+    const groups = {}; for (let t = 0; t < tris.length; t += 3) { const p = part(tris[t]); (groups[p] = groups[p] || []).push(tris[t], tris[t + 1], tris[t + 2]); }
+    for (const h of hands) { const a = groups['Arms and hands'] = groups['Arms and hands'] || []; for (const i of h) a.push(i); }
     const skin = Object.entries(groups).map(([p, ids]) => { const gg = new THREE.BufferGeometry(); for (const an of ['position', 'normal', 'uv']) if (g.attributes[an]) gg.setAttribute(an, g.attributes[an]); gg.setIndex(ids);
       return reg('skin', label + '_' + p.toLowerCase().replace(/\W+/g, '_'), new THREE.Mesh(gg, mat.skin), { label: p }); });
     // hypodermis: the fat layer's outer surface lies one dermis-thickness beneath the skin; its deep surface is the fascia over muscle and bone
     const nn = g.attributes.normal, FP = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const w = wid[i]; FP[i * 3] = GP[i * 3] - nn.getX(i) * DER[w]; FP[i * 3 + 1] = GP[i * 3 + 1] - nn.getY(i) * DER[w]; FP[i * 3 + 2] = GP[i * 3 + 2] - nn.getZ(i) * DER[w]; }
-    const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(FP, 3)); fg.setAttribute('normal', nn.clone()); fg.setIndex(src.index);
+    const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.BufferAttribute(FP, 3)); fg.setAttribute('normal', new THREE.BufferAttribute(nn.array.slice(0, N * 3), 3)); fg.setIndex(Array.from(ixa).filter((_, i) => !cutTri.has(i - i % 3)));
     const fat = [reg('fat', label + '_subcutaneous_fat', new THREE.Mesh(fg, fatMat), { label: 'Subcutaneous fat' })];
     return { skin, fat };
   };

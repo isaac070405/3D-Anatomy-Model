@@ -16,14 +16,14 @@ Interactive three.js model of the human body. Systems can be toggled, parts sear
 
 ## Systems
 
-1053 parts across 14 systems, counted from the sidebar lists in `anatomy-part1.js` (the `SYS` array), `anatomy-extras.js` (the `more()` additions), the female reproductive list in `anatomy-part2.js` and the lymphatic list in `anatomy-lymph.js`. Group headings are not counted, and left and right copies count once. The male and female reproductive lists are both included, and a part that is also drawn but not listed in the sidebar is not counted.
+1054 parts across 14 systems, counted from the sidebar lists in `anatomy-part1.js` (the `SYS` array), `anatomy-extras.js` (the `more()` additions), the female reproductive list in `anatomy-part2.js` and the lymphatic list in `anatomy-lymph.js`. Group headings are not counted, and left and right copies count once. The male and female reproductive lists are both included, and a part that is also drawn but not listed in the sidebar is not counted.
 
 | System | Parts |
 |---|--:|
 | [Skin](System-Skin.md) | 5 |
 | [Subcutaneous fat](System-Subcutaneous-fat.md) | 1 |
 | [Skeletal](System-Skeletal.md) | 103 |
-| [Muscular](System-Muscular.md) | 194 |
+| [Muscular](System-Muscular.md) | 195 |
 | [Circulatory](System-Circulatory.md) | 172 |
 | [Respiratory](System-Respiratory.md) | 76 |
 | [Digestive](System-Digestive.md) | 164 |
@@ -34,4 +34,4 @@ Interactive three.js model of the human body. Systems can be toggled, parts sear
 | [Endocrine (thyroid, parathyroid, thymus)](System-Endocrine-thyroid-parathyroid-thymus.md) | 7 |
 | [Nervous](System-Nervous.md) | 132 |
 | Lymphatic | 44 |
-| **Total** | **1053** |
+| **Total** | **1054** |

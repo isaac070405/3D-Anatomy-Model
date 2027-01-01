@@ -12,7 +12,7 @@
 
   // swimwear: cut the skin triangles exactly along flat boundaries (so the hems are straight), weld the cut pieces,
   // smooth the normals, then push the shell 3.5 mm outward along them
-  const BRIEF = [[1, 1, 0.66], [1, -1, 0.84], [0, 1, -0.23], [0, -1, 0.23]];   // [axis, sign, value]: keep sign*(p[axis]-value) >= 0
+  const BRIEF = [[1, 1, 0.66], [1, -1, 0.84], [0, 1, -0.205], [0, -1, 0.205]];   // [axis, sign, value]: keep sign*(p[axis]-value) >= 0
   const TOP = [[1, 1, 1.205], [1, -1, 1.345], [0, 1, -0.165], [0, -1, 0.165]];
   const clip = (poly, pl) => { const [ax, sg, val] = pl, out = [];
     for (let i = 0; i < poly.length; i++) { const A = poly[i], B = poly[(i + 1) % poly.length], da = sg * (A[ax] - val), db = sg * (B[ax] - val);

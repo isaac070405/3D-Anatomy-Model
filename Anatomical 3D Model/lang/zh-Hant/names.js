@@ -313,6 +313,8 @@ Thenar muscles|大魚際肌
 Supinator|旋後肌
 Pronator quadratus|旋前方肌
 Hip and thigh|髖及大腿
+Biceps femoris|股二頭肌
+Iliopsoas|髂腰肌
 Gluteus maximus|臀大肌
 Gluteus medius|臀中肌
 Gluteus minimus|臀小肌

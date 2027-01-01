@@ -24,6 +24,10 @@ jobs:
           pip install opencc-python-reimplemented==0.1.7
           python3 scripts/build_zh_hans.py
           git diff --exit-code -- "Anatomical 3D Model/lang/zh-Hans"
+      - name: Check that the Latin pack is up to date
+        run: |
+          node scripts/build_la_pack.js
+          git diff --exit-code -- "Anatomical 3D Model/lang/la"
       - name: Install Playwright and Chromium
         run: |
           npm install --no-save --no-package-lock playwright
