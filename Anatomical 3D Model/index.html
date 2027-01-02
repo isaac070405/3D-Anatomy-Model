@@ -191,6 +191,17 @@
   #loadbar .lt{display:flex;justify-content:space-between;margin-bottom:5px;font-feature-settings:"tnum"}
   #loadbar .tr{height:4px;background:var(--color-divider);border-radius:2px;overflow:hidden}
   #loadbar .fl{height:100%;width:0;background:var(--color-accent-700);transition:width .25s}
+  #splash{position:fixed;inset:0;z-index:49;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 24px 110px;box-sizing:border-box;background:var(--color-bg);text-align:center;transition:opacity .6s}
+  #splash.done{opacity:0;pointer-events:none}
+  #splash img{width:96px;height:96px;border-radius:22px;animation:beat 1.2s ease-in-out infinite}
+  #splash .nm{font-family:var(--font-heading);font-size:30px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent-700)}
+  #splash svg{width:min(280px,70vw);height:44px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #splash .bg{stroke:var(--color-divider)}
+  #splash .tc{stroke:#c9503a;stroke-dasharray:100 100;animation:trace 2.4s linear infinite}
+  #splash p{margin:0;max-width:34em;font-size:14px;line-height:1.6;color:var(--color-neutral-700)}
+  @keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.07)}}
+  @keyframes trace{from{stroke-dashoffset:100}to{stroke-dashoffset:-100}}
+  @media (prefers-reduced-motion:reduce){#splash img,#splash .tc{animation:none}#splash .tc{stroke-dasharray:none}}
 </style>
 </head>
 <body>
@@ -428,6 +439,7 @@
   <div class="bxkey"><span><i style="background:#a9d9c0"></i>Frontal</span><span><i style="background:#e8e5b4"></i>Parietal</span><span><i style="background:#a9c4de"></i>Temporal</span><span><i style="background:#e9b3bf"></i>Occipital</span><span><i style="background:#d4b6a2"></i>Limbic</span><span><i style="background:#a07aa4"></i>Insula</span><span style="margin-left:auto">Anterior up · patient's right on the left</span></div>
 </div>
 
+<div id="splash"><img src="icons/favicon.svg" alt="" width="96" height="96"><div class="nm" id="splashname">Human anatomy</div><svg viewBox="0 0 280 44" aria-hidden="true"><path class="bg" d="M0 22H90l8-6 8 6h14l6 8 9-28 9 36 7-16h20q12-16 24 0h85"/><path class="tc" pathLength="100" d="M0 22H90l8-6 8 6h14l6 8 9-28 9 36 7-16h20q12-16 24 0h85"/></svg><p id="splashfact"></p></div>
 <div id="loadbar" role="progressbar" aria-label="Loading model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="lt"><span id="loadmsg">Loading…</span><span id="loadpct">0%</span></div><label class="ll">Language <select id="loadlang" aria-label="Language"><option value="zh-Hant">繁體中文</option><option value="en">English</option><option value="zh-Hans">简体中文</option><option value="es">Español</option><option value="la">Latina</option></select></label><div class="tr"><div class="fl" id="loadfl"></div></div></div>
 <script>
 (function(){var b=document.getElementById('loadbar'),f=document.getElementById('loadfl'),m=document.getElementById('loadmsg'),n=document.getElementById('loadpct'),cur=0,fin=false;
@@ -436,9 +448,14 @@ var lang='zh-Hant';try{var sv=localStorage.getItem('anatomy-lang');if(sv==='zh-Y
 var ZH={'Loading…':'載入中…','Loading 3D engine':'正在載入 3D 引擎','Building anatomy':'正在建構解剖模型','Loading brain':'正在載入大腦','Loading male body':'正在載入男性身體','Loading female body':'正在載入女性身體','Starting tools':'正在啟動工具','Finishing':'即將完成','Ready':'載入完成','Loading model':'正在載入模型'};
 var CN={'Loading…':'加载中…','Loading 3D engine':'正在加载 3D 引擎','Building anatomy':'正在构建解剖模型','Loading brain':'正在加载大脑','Loading male body':'正在加载男性身体','Loading female body':'正在加载女性身体','Starting tools':'正在启动工具','Finishing':'即将完成','Ready':'加载完成','Loading model':'正在加载模型'};
 function tr(t){var d=lang==='zh-Hant'?ZH:lang==='zh-Hans'?CN:null;return d&&d[t]?d[t]:t}
+// Splash: translated title and one fact picked at random per load.
+var sp=document.getElementById('splash'),FACTS=[['An adult skeleton usually has 206 bones.','成年人的骨骼通常有 206 塊骨。','成年人的骨骼通常有 206 块骨。'],['The femur is the longest bone in the human body.','股骨是人體最長的骨。','股骨是人体最长的骨。'],['The stapes, in the middle ear, is the smallest bone in the body.','中耳的鐙骨是全身最小的骨。','中耳的镫骨是全身最小的骨。'],['The right lung has three lobes and the left lung has two.','右肺有三個肺葉，左肺有兩個。','右肺有三个肺叶，左肺有两个。']],li=lang==='zh-Hant'?1:lang==='zh-Hans'?2:0;
+document.getElementById('splashfact').textContent=FACTS[Math.floor(Math.random()*FACTS.length)][li];
+if(li)document.getElementById('splashname').textContent=li===1?'人體解剖':'人体解剖';
+function hideSplash(){sp.classList.add('done');setTimeout(function(){sp.remove()},700)}
 function set(p,t){if(fin)return;p=Math.max(cur,Math.min(99,Math.round(p)));cur=p;f.style.width=p+'%';n.textContent=p+'%';b.setAttribute('aria-valuenow',p);if(t)m.textContent=tr(t)}
-function done(){if(fin)return;fin=true;f.style.width='100%';n.textContent='100%';m.textContent=tr('Ready');b.setAttribute('aria-valuenow',100);setTimeout(function(){b.classList.add('done')},400);setTimeout(function(){b.remove()},1200)}
-function fail(t){if(fin)return;fin=true;f.style.background='#b3261e';m.textContent=t}
+function done(){if(fin)return;fin=true;f.style.width='100%';n.textContent='100%';m.textContent=tr('Ready');b.setAttribute('aria-valuenow',100);setTimeout(function(){b.classList.add('done');hideSplash()},400);setTimeout(function(){b.remove()},1200)}
+function fail(t){if(fin)return;fin=true;hideSplash();f.style.background='#b3261e';m.textContent=t}
 m.textContent=tr('Loading…');b.setAttribute('aria-label',tr('Loading model'));
 var ls=document.getElementById('loadlang');ls.value=lang;if(ls.value!==lang)ls.value='zh-Hant';
 // The pack switch does the same: save the choice and reload, because the loader picks one pack per page.
